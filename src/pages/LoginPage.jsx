@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Eye, EyeOff, Lock, MailCheck } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import { COURSE_COUNT } from "../data/siteCounts";
 import nuLogo from "../../assets/images/brand/nursing-uganda-logo-light.svg";
 import loginPhoto from "../../assets/images/udemy/hero-banner.webp";
 
