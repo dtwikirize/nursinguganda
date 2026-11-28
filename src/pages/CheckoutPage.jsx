@@ -4,11 +4,39 @@ import { Lock, ShieldCheck } from "lucide-react";
 import CardPaymentForm from "../components/CardPaymentForm";
 import { formatUgxApprox, formatUsd, useApp } from "../context/AppContext";
 
+/**
+ * Direct card entry is OFF until a real payment processor is wired up.
+ *
+ * CardPaymentForm currently collects a raw card number, expiry and CVC in
+ * component state and then *simulates* the charge (`Math.random() < 0.2`
+ * decline, otherwise a fabricated `CARD-<timestamp>` order id). Shipping that
+ * would take real card details from students on a page with no processor and
+ * no PCI scope, and the fabricated order id fails server-side PayPal
+ * verification anyway, so the learner is charged nothing and still sees a
+ * payment error after handing over their card.
+ *
+ * Nothing is lost by leaving this off: the PayPal button already accepts
+ * debit and credit cards through PayPal's own hosted fields, which keeps the
+ * card data off this origin entirely.
+ *
+ * To enable: integrate a real processor (PayPal Advanced Card Payments,
+ * Stripe Elements, Flutterwave) so the card data is tokenised by the provider
+ * and never touches this component, then flip this to true.
+ */
+const CARD_PAYMENTS_ENABLED = false;
+
 export default function CheckoutPage() {
   const { user, cart, cartTotalUsd, completePayPalPurchase } = useApp();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [processing, setProcessing] = useState(false);
+  // Must be declared before the empty-cart early return below. `cart` loads
+  // asynchronously, so this component first renders with an empty cart and
+  // then re-renders with items; a hook declared after that return would change
+  // the hook count between renders and crash with "Rendered more hooks than
+  // during the previous render", which the app error boundary surfaces as
+  // "Page update ready".
+  const [paymentMethod, setPaymentMethod] = useState("paypal");
 
   const handleSuccess = async (payload) => {
     setProcessing(true);
@@ -22,6 +50,9 @@ export default function CheckoutPage() {
     navigate("/my-learning?purchased=1");
   };
 
+  const handleCardSuccess = (payload) => handleSuccess(payload);
+  const handleCardError = (msg) => setError(msg);
+
   if (cart.length === 0) {
     return (
       <main className="nu-section">
@@ -34,28 +65,34 @@ export default function CheckoutPage() {
     );
   }
 
-  // payment method selector added
-    const [paymentMethod, setPaymentMethod] = useState('paypal');
-    const handleCardSuccess = async (payload) => {
-      // reuse existing success flow
-      await handleSuccess(payload);
-    };
-    const handleCardError = (msg) => {
-      setError(msg);
-    };
-    return (
-
+  return (
     <main className="nu-section">
       <div className="nu-container">
         <h1 style={{ fontFamily: "var(--nu-font-serif)", marginBottom: 12 }}>Secure Checkout</h1>
-        <div style={{ marginBottom: 16, display: 'flex', gap: 12, alignItems: 'center' }}>
-          <label>
-            <input type="radio" name="paymentMethod" value="paypal" checked={paymentMethod === 'paypal'} onChange={() => setPaymentMethod('paypal')} /> PayPal
-          </label>
-          <label>
-            <input type="radio" name="paymentMethod" value="card" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} /> Card
-          </label>
-        </div>
+        {CARD_PAYMENTS_ENABLED && (
+          <div style={{ marginBottom: 16, display: "flex", gap: 12, alignItems: "center" }}>
+            <label>
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="paypal"
+                checked={paymentMethod === "paypal"}
+                onChange={() => setPaymentMethod("paypal")}
+              />{" "}
+              PayPal
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="card"
+                checked={paymentMethod === "card"}
+                onChange={() => setPaymentMethod("card")}
+              />{" "}
+              Card
+            </label>
+          </div>
+        )}
 
         <div className="nu-cl-grid">
           <div style={{ display: "grid", gap: 20 }}>
@@ -69,12 +106,14 @@ export default function CheckoutPage() {
                   Sign in / Create Account to Pay
                 </Link>
               </div>
+
             ) : (
               <div style={{ border: "1px solid var(--nu-border)", padding: 24, background: "#fff" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
                   <Lock size={17} color="#a435f0" />
                   <strong>Pay securely with PayPal or Debit/Credit Card</strong>
                 </div>
+
                 <p style={{ fontSize: "0.88rem", color: "var(--nu-ink-muted)", marginBottom: 18 }}>
                   Enrolling account: <strong>{user.name}</strong> ({user.email})
                 </p>
@@ -83,11 +122,12 @@ export default function CheckoutPage() {
                   <div style={{ padding: 12, background: "var(--nu-danger-bg)", color: "var(--nu-danger)", marginBottom: 14 }}>
                     {error}
                   </div>
+
                 )}
 
                 {processing ? (
                   <p>Verifying payment and unlocking your study units...</p>
-                ) : paymentMethod === 'paypal' ? (
+                ) : !CARD_PAYMENTS_ENABLED || paymentMethod === "paypal" ? (
                   <PayPalCheckoutButton
                     totalUsd={cartTotalUsd}
                     items={cart}
@@ -103,6 +143,7 @@ export default function CheckoutPage() {
                   />
                 )}
               </div>
+
             )}
 
             <div style={{ border: "1px solid var(--nu-border)", padding: 20 }}>
@@ -113,10 +154,14 @@ export default function CheckoutPage() {
                     <span>{item.title}</span>
                     <strong>{formatUsd(item.priceUsd)}</strong>
                   </div>
+
                 ))}
               </div>
+
             </div>
+
           </div>
+
 
           <aside style={{ border: "1px solid var(--nu-border)", padding: 24, background: "var(--nu-bg-subtle)" }}>
             <h3 style={{ marginTop: 0 }}>Summary</h3>
@@ -124,17 +169,21 @@ export default function CheckoutPage() {
               <span>Subtotal:</span>
               <strong>{formatUsd(cartTotalUsd)}</strong>
             </div>
+
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "1.2rem", fontWeight: 800, paddingTop: 12, borderTop: "1px solid var(--nu-border)" }}>
               <span>Total:</span>
               <span>{formatUsd(cartTotalUsd)}</span>
             </div>
+
             <div style={{ fontSize: "0.82rem", color: "var(--nu-ink-muted)", marginTop: 6 }}>
               {formatUgxApprox(cartTotalUsd)}
             </div>
+
             <div style={{ marginTop: 18, fontSize: "0.82rem", color: "var(--nu-ink-muted)", display: "flex", gap: 8 }}>
               <ShieldCheck size={18} color="#15803d" style={{ flexShrink: 0 }} />
               <span>Every paid purchase is verified server-side and immediately unlocks lifetime unit access + UNMEB mock papers.</span>
             </div>
+
           </aside>
         </div>
       </div>

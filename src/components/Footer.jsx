@@ -215,7 +215,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Nursing Uganda (nursinguganda.com). Independent educational revision resource | NOT affiliated with or an official credential from UNMEB, UHPAB, UNMC, or the Ministry of Health Uganda. Updated Nov 2026.
             <Link to="/terms" style={{ color: "#e2e8f0", textDecoration: "underline" }}>Read Medical &amp; Certificate Disclaimers</Link>.
           </span>
-          <span>Kampala, Uganda · support@nursinguganda.com</span>
+          <span>Uganda · support@nursinguganda.com</span>
         </div>
       </div>
     </footer>

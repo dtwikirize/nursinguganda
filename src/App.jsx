@@ -6,28 +6,39 @@ import RouteSeo from "./components/RouteSeo";
 import NursingLoader from "./components/NursingLoader";
 import ContextOfferPopup from "./components/ContextOfferPopup";
 import HomePage from "./pages/HomePage";
+import { recoverFromChunkError } from "./utils/appRecovery";
 
+/**
+ * Lazy route loader that survives a dropped request and a mid-session deploy.
+ *
+ * Two failure modes, handled differently:
+ *   transient network  retry the import a couple of times with a short backoff,
+ *                      which costs nothing and avoids reloading the whole app
+ *                      over one dropped request on a weak mobile connection
+ *   stale build        the chunk hash no longer exists after a deploy, so retry
+ *                      cannot help — purge the code caches and reload to pick
+ *                      up the current bundle
+ */
 function lazyWithRetry(importer) {
   return lazy(async () => {
-    try {
-      return await importer();
-    } catch (err) {
-      const key = "nu.chunk_reload_at";
-      let reloaded = false;
+    const MAX_ATTEMPTS = 3;
+    let lastErr;
+
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
       try {
-        const last = Number(sessionStorage.getItem(key) || 0);
-        if (Date.now() - last > 15000) {
-          sessionStorage.setItem(key, String(Date.now()));
-          reloaded = true;
-          window.location.reload();
+        return await importer();
+      } catch (err) {
+        lastErr = err;
+        if (attempt < MAX_ATTEMPTS) {
+          await new Promise((r) => setTimeout(r, attempt * 350));
         }
-      } catch {
-        reloaded = true;
-        window.location.reload();
       }
-      if (!reloaded) throw err;
-      return new Promise(() => {});
     }
+
+    // Still failing: treat it as a stale build and reload onto the new one.
+    const reloading = await recoverFromChunkError();
+    if (!reloading) throw lastErr;
+    return new Promise(() => {}); // hold the render while the page reloads
   });
 }
 
@@ -48,7 +59,11 @@ class AppErrorBoundary extends Component {
             <p style={{ color: "var(--nu-ink-muted)", marginBottom: 20 }}>
               A newer version of this page was just published or your connection dropped briefly.
             </p>
-            <button type="button" className="nu-btn nu-btn-primary" onClick={() => window.location.reload()}>
+            <button
+              type="button"
+              className="nu-btn nu-btn-primary"
+              onClick={() => recoverFromChunkError(true)}
+            >
               Reload Page Now
             </button>
           </div>
