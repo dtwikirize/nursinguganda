@@ -158,8 +158,8 @@ export function AppProvider({ children }) {
     return res;
   };
 
-  const handleGoogleLogin = async (credential) => {
-    const res = await loginWithGoogle(credential);
+  const handleGoogleLogin = async (credential, consent = {}) => {
+    const res = await loginWithGoogle(credential, consent);
     if (res.ok) {
       setUser(res.user);
       if (res.enrollments) setEnrollments(res.enrollments);

@@ -51,6 +51,14 @@ try {
 }
 
 const COOKIE_NAME = "nu_session";
+
+/**
+ * Bump when the privacy notice or terms change materially. Stored per user at
+ * signup so we can demonstrate what each person agreed to (GDPR Art.7(1)), and
+ * so a future change can re-prompt rather than silently assume continued
+ * consent.
+ */
+const POLICY_VERSION = "2026-11-28";
 const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString("hex");
 let _warnedSecret = false;
 
@@ -83,6 +91,11 @@ const SCHEMA_SQL = [
     locked_until DATETIME NULL,
     last_login_at DATETIME NULL,
     last_login_ip VARCHAR(64) NULL,
+    age_confirmed_18 TINYINT(1) NOT NULL DEFAULT 0,
+    marketing_opt_in TINYINT(1) NOT NULL DEFAULT 0,
+    marketing_opt_in_at DATETIME NULL,
+    consent_accepted_at DATETIME NULL,
+    consent_version VARCHAR(16) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
   `CREATE TABLE IF NOT EXISTS email_verifications (
@@ -253,7 +266,12 @@ const USER_MIGRATION_COLUMNS = [
   ["locked_until", "DATETIME NULL"],
   ["last_login_at", "DATETIME NULL"],
   ["last_login_ip", "VARCHAR(64) NULL"],
-  ["last_active_at", "DATETIME NULL"]
+  ["last_active_at", "DATETIME NULL"],
+  ["age_confirmed_18", "TINYINT(1) NOT NULL DEFAULT 0"],
+  ["marketing_opt_in", "TINYINT(1) NOT NULL DEFAULT 0"],
+  ["marketing_opt_in_at", "DATETIME NULL"],
+  ["consent_accepted_at", "DATETIME NULL"],
+  ["consent_version", "VARCHAR(16) NULL"]
 ];
 
 const SUBSCRIBER_MIGRATION_COLUMNS = [
@@ -1266,13 +1284,27 @@ function createApiRouter() {
 
     if (action === "register") {
       if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed." });
-      const { name = "", email = "", password = "", programme = "certificate-in-nursing" } = req.body || {};
+      const {
+        name = "",
+        email = "",
+        password = "",
+        programme = "certificate-in-nursing",
+        ageConfirmed = false,
+        marketingOptIn = false
+      } = req.body || {};
       const cleanEmail = normalizeEmail(email);
+      // Consent is captured per-purpose and never inferred from the request
+      // simply having been sent.
+      const confirmedAdult = ageConfirmed === true || ageConfirmed === "true" || ageConfirmed === 1;
+      const wantsMarketing = marketingOptIn === true || marketingOptIn === "true" || marketingOptIn === 1;
       const cleanName = sanitizeText(name, 120);
       const cleanProgramme = isValidSlug(programme) ? programme : "certificate-in-nursing";
 
       if (!cleanName || cleanName.length < 2 || !cleanEmail) {
         return res.status(400).json({ error: "Enter a valid full name and email address." });
+      }
+      if (!confirmedAdult) {
+        return res.status(400).json({ error: "You must confirm you are 18 or older to create an account." });
       }
       const pwError = validatePasswordStrength(password);
       if (pwError) {
@@ -1287,8 +1319,13 @@ function createApiRouter() {
       const hash = hashPassword(String(password));
       const ip = getClientIp(req);
       const [result] = await pool.query(
-        "INSERT INTO users (name, email, password_hash, programme, email_verified, auth_provider, last_login_at, last_active_at, last_login_ip) VALUES (?, ?, ?, ?, 0, 'password', NOW(), NOW(), ?)",
-        [cleanName, cleanEmail, hash, cleanProgramme, ip]
+        `INSERT INTO users
+           (name, email, password_hash, programme, email_verified, auth_provider,
+            last_login_at, last_active_at, last_login_ip,
+            age_confirmed_18, marketing_opt_in, marketing_opt_in_at,
+            consent_accepted_at, consent_version)
+         VALUES (?, ?, ?, ?, 0, 'password', NOW(), NOW(), ?, 1, ?, ?, NOW(), ?)`,
+        [cleanName, cleanEmail, hash, cleanProgramme, ip, wantsMarketing ? 1 : 0, wantsMarketing ? new Date() : null, POLICY_VERSION]
       );
       const uid = result.insertId;
       const newUser = {
@@ -1301,13 +1338,18 @@ function createApiRouter() {
       };
 
       const emailSent = await issueEmailVerification(pool, req, newUser);
-      await upsertSubscriber(pool, { email: cleanEmail, name: cleanName, source: "signup", topicPreference: cleanProgramme });
+      // Only subscribe on an explicit, unticked-by-default opt-in. Creating an
+      // account is not consent to marketing (GDPR Art.7(4), PECR reg.22,
+      // Uganda DPPA s.7).
+      if (wantsMarketing) {
+        await upsertSubscriber(pool, { email: cleanEmail, name: cleanName, source: "signup", topicPreference: cleanProgramme });
+      }
       await recordSecurityEvent(pool, req, {
         userId: uid,
         email: cleanEmail,
         eventType: "REGISTER_SUCCESS",
         severity: "info",
-        details: "New password account registered"
+        details: `New password account registered (policy ${POLICY_VERSION}, age18=yes, marketing=${wantsMarketing ? "yes" : "no"})`
       });
 
       setSessionCookie(req, res, uid);
@@ -1439,6 +1481,12 @@ function createApiRouter() {
         return res.status(401).json({ error: "Google Sign-In verification failed." });
       }
 
+      // The Google button cannot carry a checkbox, so the client sends the
+      // consent state captured beside it. Required only when the account is
+      // being created; returning users are not re-asked.
+      const gAgeConfirmed = req.body?.ageConfirmed === true || req.body?.ageConfirmed === "true";
+      const gMarketing = req.body?.marketingOptIn === true || req.body?.marketingOptIn === "true";
+
       const googleSub = sanitizeText(tokenInfo.sub || "", 128);
       const googleName = sanitizeText(tokenInfo.name || cleanEmail.split("@")[0], 120);
       const ip = getClientIp(req);
@@ -1450,10 +1498,21 @@ function createApiRouter() {
       let user = rows[0];
 
       if (!user) {
+        if (!gAgeConfirmed) {
+          return res.status(400).json({
+            error: "Confirm you are 18 or older before creating an account with Google.",
+            needsConsent: true
+          });
+        }
         const randomHash = hashPassword(crypto.randomBytes(32).toString("hex"));
         const [result] = await pool.query(
-          "INSERT INTO users (name, email, password_hash, programme, email_verified, auth_provider, google_sub, last_login_at, last_active_at, last_login_ip) VALUES (?, ?, ?, 'certificate-in-nursing', 1, 'google', ?, NOW(), NOW(), ?)",
-          [googleName, cleanEmail, randomHash, googleSub, ip]
+          `INSERT INTO users
+             (name, email, password_hash, programme, email_verified, auth_provider, google_sub,
+              last_login_at, last_active_at, last_login_ip,
+              age_confirmed_18, marketing_opt_in, marketing_opt_in_at,
+              consent_accepted_at, consent_version)
+           VALUES (?, ?, ?, 'certificate-in-nursing', 1, 'google', ?, NOW(), NOW(), ?, 1, ?, ?, NOW(), ?)`,
+          [googleName, cleanEmail, randomHash, googleSub, ip, gMarketing ? 1 : 0, gMarketing ? new Date() : null, POLICY_VERSION]
         );
         user = {
           id: result.insertId,
@@ -1463,7 +1522,10 @@ function createApiRouter() {
           email_verified: 1,
           auth_provider: "google"
         };
-        await upsertSubscriber(pool, { email: user.email, name: user.name, source: "google" });
+        // Same rule as the password path: subscribe only on explicit opt-in.
+        if (gMarketing) {
+          await upsertSubscriber(pool, { email: user.email, name: user.name, source: "google" });
+        }
         const welcomeMail = buildWelcomeVerificationEmail({ name: user.name, authProvider: "google" });
         await sendBrandedEmail(pool, { to: user.email, ...welcomeMail, category: "transactional" });
         await recordSecurityEvent(pool, req, {
@@ -2195,11 +2257,14 @@ function createApiRouter() {
   router.post("/ebooks", writeRateLimiter, async (req, res) => {
     const pool = await requireDb(res);
     if (!pool) return;
-    const { ebookSlug = "", email = "guest" } = req.body || {};
+    const { ebookSlug = "", email = "guest", marketingOptIn = false } = req.body || {};
     if (!isValidSlug(ebookSlug)) return res.status(400).json({ error: "Invalid ebookSlug." });
     const cleanEmail = email === "guest" ? "guest" : normalizeEmail(email) || "guest";
+    const wantsMarketing = marketingOptIn === true || marketingOptIn === "true" || marketingOptIn === 1;
     await pool.query("INSERT INTO ebook_downloads (ebook_slug, email) VALUES (?, ?)", [ebookSlug, cleanEmail]);
-    if (cleanEmail !== "guest") {
+    // Downloading a free eBook is not consent to a mailing list. Subscribe only
+    // when the reader ticked the box beside the email field.
+    if (cleanEmail !== "guest" && wantsMarketing) {
       await upsertSubscriber(pool, { email: cleanEmail, source: "ebook", topicPreference: ebookSlug });
     }
     return res.json({ ok: true });

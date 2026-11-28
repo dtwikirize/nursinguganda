@@ -30,6 +30,8 @@ export default function EbookReaderPage() {
   const [downloadedMsg, setDownloadedMsg] = useState("");
   const [offlineState, setOfflineState] = useState("idle"); // idle | saving | saved | error
   const [offlineMsg, setOfflineMsg] = useState("");
+  // Downloading a free eBook is not consent to a mailing list.
+  const [ebookMarketingOptIn, setEbookMarketingOptIn] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -141,7 +143,11 @@ export default function EbookReaderPage() {
     if (!ebook) return;
     setDownloadedMsg("Generating your designed full-color textbook .pdf...");
     downloadEbookPdf(ebook, themePreset);
-    await recordEbookDownload({ ebookSlug: slug, email: email.trim() }).catch(() => {});
+    await recordEbookDownload({
+      ebookSlug: slug,
+      email: email.trim(),
+      marketingOptIn: ebookMarketingOptIn
+    }).catch(() => {});
     setDownloadedMsg(`Downloaded ${ebook.title} (.pdf)`);
   };
 
@@ -206,9 +212,23 @@ export default function EbookReaderPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Optional: your email for exam updates"
+                  placeholder="Your email (optional)"
+                  aria-label="Your email address, optional"
                   style={{ height: 36, padding: "0 10px", border: "1px solid var(--nu-border)", borderRadius: 4, fontSize: "0.84rem" }}
                 />
+                {email.trim() && (
+                  <label className="nu-consent-row" style={{ fontSize: "0.76rem" }}>
+                    <input
+                      type="checkbox"
+                      checked={ebookMarketingOptIn}
+                      onChange={(e) => setEbookMarketingOptIn(e.target.checked)}
+                      className="nu-consent-box"
+                    />
+                    <span>
+                      Also email me the weekly revision digest. <span className="nu-consent-opt">Optional</span>
+                    </span>
+                  </label>
+                )}
                 <button type="submit" className="nu-btn nu-btn-primary" style={{ width: "100%" }}>
                   <Download size={16} /> Download Full Textbook (.pdf)
                 </button>

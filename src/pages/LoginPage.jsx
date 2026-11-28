@@ -49,8 +49,18 @@ export default function LoginPage() {
   const [googleClientId, setGoogleClientId] = useState("");
   const [googleReady, setGoogleReady] = useState(false);
   const [slideIdx, setSlideIdx] = useState(0);
+  // Consent is captured per purpose and starts unticked. Account creation and
+  // marketing are separate decisions.
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const googleBtnRef = useRef(null);
   const googleWrapRef = useRef(null);
+  // The Google callback is created once inside an effect, so reading the
+  // consent state directly there would capture a stale closure. Mirror it.
+  const ageConfirmedRef = useRef(false);
+  const marketingOptInRef = useRef(false);
+  ageConfirmedRef.current = ageConfirmed;
+  marketingOptInRef.current = marketingOptIn;
 
   const redirectTo = searchParams.get("redirect") || "/my-learning";
 
@@ -91,7 +101,10 @@ export default function LoginPage() {
           if (!response?.credential) return;
           setError("");
           setLoading(true);
-          const res = await googleLogin(response.credential);
+          const res = await googleLogin(response.credential, {
+            ageConfirmed: ageConfirmedRef.current,
+            marketingOptIn: marketingOptInRef.current
+          });
           setLoading(false);
           if (!res.ok) {
             setError(res.error || "Google Sign-In failed. Please try again.");
@@ -164,7 +177,7 @@ export default function LoginPage() {
 
       const res =
         mode === "signup"
-          ? await register({ name, email, password, programme })
+          ? await register({ name, email, password, programme, ageConfirmed, marketingOptIn })
           : await login({ email, password });
 
       setLoading(false);
@@ -265,7 +278,15 @@ export default function LoginPage() {
 
             {mode !== "verify" && (
               <>
-                <div ref={googleWrapRef} className="nu-auth-google-wrap">
+                {mode === "signup" && !ageConfirmed && (
+                  <p className="nu-consent-gate-note">
+                    Confirm you are 18 or older below to continue with Google.
+                  </p>
+                )}
+                <div
+                  ref={googleWrapRef}
+                  className={`nu-auth-google-wrap${mode === "signup" && !ageConfirmed ? " is-gated" : ""}`}
+                >
                   {googleClientId ? (
                     <div ref={googleBtnRef} className="nu-auth-google-slot" />
                   ) : (
@@ -393,7 +414,40 @@ export default function LoginPage() {
                     </button>
                   </div>
 
-                  <button type="submit" disabled={loading} className="nu-auth-submit">
+                  {mode === "signup" && (
+                    <div className="nu-consent-group">
+                      <label className="nu-consent-row">
+                        <input
+                          type="checkbox"
+                          checked={ageConfirmed}
+                          onChange={(e) => setAgeConfirmed(e.target.checked)}
+                          className="nu-consent-box"
+                        />
+                        <span>
+                          I am 18 or older. <span className="nu-consent-req">Required</span>
+                        </span>
+                      </label>
+
+                      <label className="nu-consent-row">
+                        <input
+                          type="checkbox"
+                          checked={marketingOptIn}
+                          onChange={(e) => setMarketingOptIn(e.target.checked)}
+                          className="nu-consent-box"
+                        />
+                        <span>
+                          Email me the weekly UNMEB &amp; clinical revision digest.{" "}
+                          <span className="nu-consent-opt">Optional</span> — unsubscribe from any email, any time.
+                        </span>
+                      </label>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading || (mode === "signup" && !ageConfirmed)}
+                    className="nu-auth-submit"
+                  >
                     {loading
                       ? "Please wait..."
                       : mode === "signup"
@@ -407,6 +461,7 @@ export default function LoginPage() {
             <p className="nu-auth-legal">
               By continuing, you acknowledge Nursing Uganda&apos;s{" "}
               <Link to="/terms">Terms</Link> &amp; <Link to="/privacy-policy">Privacy Policy</Link>.
+              {mode === "signup" && " We never add you to a mailing list unless you ask us to."}
             </p>
           </div>
 

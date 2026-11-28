@@ -100,10 +100,10 @@ export async function loginUser({ email, password }) {
   };
 }
 
-export async function registerUser({ name, email, password, programme }) {
+export async function registerUser({ name, email, password, programme, ageConfirmed = false, marketingOptIn = false }) {
   const res = await apiFetch("/api/auth?action=register", {
     method: "POST",
-    body: JSON.stringify({ name, email, password, programme })
+    body: JSON.stringify({ name, email, password, programme, ageConfirmed, marketingOptIn })
   });
   if (!res.__noPhp) return res;
 
@@ -124,10 +124,12 @@ export async function registerUser({ name, email, password, programme }) {
   return { ok: true, user, enrollments: [], progress: {} };
 }
 
-export async function loginWithGoogle(credential) {
+export async function loginWithGoogle(credential, { ageConfirmed = false, marketingOptIn = false } = {}) {
+  // The consent flags are only consulted when the Google account is new; the
+  // server ignores them for returning users.
   return apiFetch("/api/auth?action=google", {
     method: "POST",
-    body: JSON.stringify({ credential })
+    body: JSON.stringify({ credential, ageConfirmed, marketingOptIn })
   });
 }
 
@@ -239,10 +241,10 @@ export async function postCourseQuestion({ courseSlug, title, body, user }) {
   return { ok: true, question: item, questions: list };
 }
 
-export async function recordEbookDownload({ ebookSlug, email }) {
+export async function recordEbookDownload({ ebookSlug, email, marketingOptIn = false }) {
   const res = await apiFetch("/api/ebooks", {
     method: "POST",
-    body: JSON.stringify({ ebookSlug, email })
+    body: JSON.stringify({ ebookSlug, email, marketingOptIn })
   });
   if (!res.__noPhp) return res;
 

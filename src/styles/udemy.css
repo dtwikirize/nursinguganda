@@ -4332,6 +4332,69 @@ img {
   opacity: 0.55;
   cursor: not-allowed;
 }
+/* ---------------------------------------------------------------------------
+   Signup consent. Both boxes start unticked and are visually equal — neither
+   is styled to look like the "expected" choice. Account creation and marketing
+   are separate decisions (GDPR Art.7(4), PECR reg.22, Uganda DPPA s.7).
+   --------------------------------------------------------------------------- */
+.nu-consent-group {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 6px;
+}
+.nu-consent-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  align-items: start;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--nu-ink);
+  cursor: pointer;
+  /* The box itself is 17px; the whole row is the hit target, so keep it at or
+     above the WCAG 2.2 AA minimum of 24px (SC 2.5.8). */
+  min-height: 26px;
+  padding: 3px 0;
+}
+.nu-consent-box {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--nu-purple);
+  cursor: pointer;
+  flex: none;
+}
+.nu-consent-req,
+.nu-consent-opt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.nu-consent-req {
+  background: var(--nu-danger-bg);
+  color: var(--nu-danger);
+}
+.nu-consent-opt {
+  background: var(--nu-bg-subtle);
+  color: var(--nu-ink-muted);
+}
+.nu-consent-gate-note {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  text-align: center;
+  color: var(--nu-ink-muted);
+}
+/* Google renders its button in an iframe we cannot disable, so block the
+   interaction at the wrapper until the age confirmation is ticked. */
+.nu-auth-google-wrap.is-gated {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
 .nu-auth-legal {
   margin: 2px 0 0;
   text-align: center;
