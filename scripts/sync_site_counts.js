@@ -86,6 +86,34 @@ const featured = (ebooks.ebooks || []).slice(0, 4).map((book) => {
 const featuredFile = path.join(DATA_DIR, "ebooks-featured.json");
 fs.writeFileSync(featuredFile, JSON.stringify({ ebooks: featured }, null, 2));
 
+// --- 404 page counts ----------------------------------------------------
+// The 404 page is static HTML outside the Vite pipeline, so its figures were
+// hand-maintained and had already drifted — it advertised 95 courses against a
+// catalog of 85. Each figure is now a <span data-nu-count="..."> rewritten here.
+const NOT_FOUND_COUNTS = {
+  courses: counts.COURSE_COUNT,
+  ebooks: counts.EBOOK_COUNT,
+  pastPapers: counts.PAST_PAPER_COUNT,
+  dictionary: counts.DICTIONARY_TERM_COUNT
+};
+
+const notFoundFile = path.join(ROOT, "404.html");
+try {
+  let html = fs.readFileSync(notFoundFile, "utf8");
+  let rewritten = 0;
+  for (const [key, value] of Object.entries(NOT_FOUND_COUNTS)) {
+    const pattern = new RegExp(`(<span data-nu-count="${key}">)[^<]*(</span>)`, "g");
+    html = html.replace(pattern, (_m, open, close) => {
+      rewritten += 1;
+      return `${open}${value.toLocaleString("en-US")}${close}`;
+    });
+  }
+  fs.writeFileSync(notFoundFile, html);
+  console.log(`404.html -> ${rewritten} counts refreshed`);
+} catch {
+  console.warn("404.html not found; skipped count refresh");
+}
+
 console.log("site counts →", counts);
 console.log(
   `ebooks-featured.json → ${featured.length} records, ${(

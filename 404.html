@@ -1,110 +1,181 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page Not Found | Nursing Uganda</title>
-    <meta name="description" content="The page you are looking for could not be found on Nursing Uganda." />
-    <meta name="robots" content="noindex" />
-    <link rel="icon" href="/assets/images/brand/nu-variant-3-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/assets/images/brand/nu-variant-3.svg" type="image/svg+xml" />
-    <style>
-      :root {
-        --nu-purple: #a137f2;
-        --nu-purple-hover: #8710d8;
-        --nu-ink: #1c1d1f;
-        --nu-muted: #6a6f73;
-        --nu-bg: #f7f9fa;
-        --nu-card: #ffffff;
-        --nu-border: #d1d7dc;
+<!DOCTYPE html>
+<html lang="en-UG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Page not found | Nursing Uganda</title>
+<style>
+  :root{
+    --navy:#0f2942; --purple:#8710d8; --purple-soft:#f5f3ff;
+    --ink:#1c1d1f; --muted:#5a6068; --rule:#e2e8f0;
+    --paper:#f7f9fa; --card:#ffffff;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --navy:#dbe6f3; --purple:#c79bf5; --purple-soft:#241a33;
+      --ink:#eef2f7; --muted:#9aa3ad; --rule:#2a3442;
+      --paper:#0e1621; --card:#15202e;
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:var(--paper);color:var(--ink);padding:1.5rem 1rem;line-height:1.55;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  .card{
+    width:100%;max-width:620px;background:var(--card);
+    border:1px solid var(--rule);border-radius:16px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(15,41,66,.04),0 18px 44px -20px rgba(15,41,66,.20);
+  }
+  .accent{height:3px;background:linear-gradient(90deg,var(--navy),var(--purple))}
+  .body{padding:2.25rem 1.75rem 1.5rem}
+
+  .brand{display:inline-flex;align-items:center;gap:9px;margin-bottom:1.5rem;text-decoration:none;color:var(--ink)}
+  .brand:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;background:var(--navy);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    font-weight:800;font-size:.84rem;letter-spacing:.02em;color:#fff;
+  }
+  .brand-mark i{color:#c79bf5;font-style:normal}
+  .brand-name{font-weight:700;font-size:.95rem;color:var(--ink)}
+  /* In dark mode --navy flips to a pale blue, so the light purple U drops to
+     1.76:1 against it. Darken both glyph colours for that mode. */
+  @media (prefers-color-scheme:dark){
+    .brand-mark{color:#0e1621}
+    .brand-mark i{color:#6b21a8}
+  }
+
+  .code{
+    display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--purple);background:var(--purple-soft);
+    padding:3px 9px;border-radius:4px;margin-bottom:.7rem;
+  }
+  h1{font-size:1.65rem;line-height:1.2;letter-spacing:-.015em;margin-bottom:.55rem}
+  .lede{color:var(--muted);font-size:.96rem;max-width:46ch}
+  .tried{
+    margin-top:.9rem;font-size:.8rem;color:var(--muted);
+    background:var(--paper);border:1px solid var(--rule);border-radius:6px;
+    padding:.5rem .7rem;word-break:break-all;
+  }
+  .tried b{font-weight:600;color:var(--ink)}
+
+  form{display:flex;gap:8px;margin:1.5rem 0 .4rem}
+  label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  input[type=search]{
+    flex:1;min-width:0;height:44px;padding:0 .9rem;font:inherit;font-size:.92rem;
+    color:var(--ink);background:var(--card);
+    border:1px solid var(--rule);border-radius:9px;
+  }
+  input[type=search]:focus-visible{outline:3px solid var(--purple);outline-offset:1px;border-color:var(--purple)}
+  button{
+    height:44px;padding:0 1.15rem;font:inherit;font-size:.92rem;font-weight:600;
+    color:#fff;background:var(--purple);border:0;border-radius:9px;cursor:pointer;flex:none;
+  }
+  button:hover{filter:brightness(1.08)}
+  button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+  @media (prefers-color-scheme:dark){button{color:#0e1621}}
+
+  h2{
+    font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);margin:1.6rem 0 .7rem;
+  }
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:8px}
+  .links a{
+    display:flex;flex-direction:column;gap:1px;
+    padding:.7rem .85rem;border:1px solid var(--rule);border-radius:9px;
+    text-decoration:none;color:var(--ink);background:var(--card);
+    min-height:44px;justify-content:center;
+  }
+  .links a:hover{border-color:var(--purple)}
+  .links a:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+  .links strong{font-size:.88rem;font-weight:600}
+  .links span{font-size:.76rem;color:var(--muted)}
+
+  .foot{
+    padding:1rem 1.75rem 1.4rem;border-top:1px solid var(--rule);
+    display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.8rem;
+  }
+  .foot a{
+    color:var(--muted);text-decoration:none;
+    /* WCAG 2.2 SC 2.5.8: these were 20px tall. */
+    display:inline-flex;align-items:center;min-height:24px;
+  }
+  .foot a:hover{color:var(--purple);text-decoration:underline}
+  .foot a:focus-visible{outline:3px solid var(--purple);outline-offset:2px;border-radius:3px}
+  @media (max-width:420px){
+    .body{padding:1.75rem 1.15rem 1.25rem}
+    .foot{padding:1rem 1.15rem 1.25rem}
+    h1{font-size:1.4rem}
+    form{flex-direction:column}
+    /* Once the form stacks, flex:1 governs HEIGHT and collapses the field to
+       22px. Pin it back so it keeps its 44px touch target. */
+    input[type=search]{flex:none;width:100%;height:44px}
+    button{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="accent"></div>
+
+  <div class="body">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">N<i>U</i></span>
+      <span class="brand-name">Nursing Uganda</span>
+    </a>
+
+    <p class="code">Error 404</p>
+    <h1>We couldn&rsquo;t find that page</h1>
+    <p class="lede">
+      The course unit, lesson or clinical resource you asked for doesn&rsquo;t exist, or it has moved
+      since you last saved the link.
+    </p>
+
+    <p class="tried" id="tried" hidden>You asked for <b id="tried-path"></b></p>
+
+    <form action="/courses" method="get" role="search">
+      <label for="q">Search courses, topics and clinical notes</label>
+      <input type="search" id="q" name="q" placeholder="Search courses, topics, drugs, midwifery…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <h2>Or start from here</h2>
+    <div class="links">
+      <a href="/courses"><strong>Browse all <span data-nu-count="courses">85</span> courses</strong><span>Certificate, Diploma &amp; BScN units</span></a>
+      <a href="/mock-exams"><strong>UNMEB &amp; UHPAB papers</strong><span><span data-nu-count="pastPapers">109</span> past papers with answers</span></a>
+      <a href="/ebooks"><strong>Free study eBooks</strong><span><span data-nu-count="ebooks">87</span> referenced textbooks</span></a>
+      <a href="/nclex-rn"><strong>NCLEX-RN Academy</strong><span>16 units &amp; 4 CAT exams</span></a>
+      <a href="/dictionary"><strong>Medical dictionary</strong><span><span data-nu-count="dictionary">1,079</span> A&ndash;Z terms</span></a>
+      <a href="/clinical-tools"><strong>Clinical calculators</strong><span>IV rates, dosages, lab ranges</span></a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <a href="/">Home</a>
+    <a href="/contact">Contact support</a>
+    <a href="/about">About</a>
+    <a href="mailto:support@nursinguganda.com">support@nursinguganda.com</a>
+  </div>
+</main>
+
+<script>
+  // Show the path that failed, so the reader can see whether they mistyped it.
+  // Written as text, never as HTML, so a crafted URL cannot inject markup.
+  (function () {
+    try {
+      var p = window.location.pathname + window.location.search;
+      if (p && p !== "/" && p.length < 120) {
+        document.getElementById("tried-path").textContent = p;
+        document.getElementById("tried").hidden = false;
       }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body {
-        background: var(--nu-bg);
-        color: var(--nu-ink);
-        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-      }
-      .card {
-        background: var(--nu-card);
-        border: 1px solid var(--nu-border);
-        border-radius: 12px;
-        box-shadow: 0 8px 28px rgba(28, 29, 31, 0.08);
-        max-width: 520px;
-        padding: 40px 36px;
-        text-align: center;
-        width: 100%;
-      }
-      .wordmark {
-        color: var(--nu-purple);
-        font-size: 1rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        margin-bottom: 16px;
-        display: inline-block;
-        text-decoration: none;
-      }
-      .badge {
-        display: inline-block;
-        background: #f7edff;
-        color: #6d28d9;
-        border: 1px solid #e9d5ff;
-        font-size: 0.75rem;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 999px;
-        margin-bottom: 14px;
-      }
-      h1 {
-        color: var(--nu-ink);
-        font-size: 1.85rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        margin-bottom: 10px;
-      }
-      p {
-        color: var(--nu-muted);
-        font-size: 0.98rem;
-        line-height: 1.6;
-        margin-bottom: 24px;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-      }
-      a.btn {
-        border-radius: 6px;
-        font-size: 0.92rem;
-        font-weight: 700;
-        padding: 11px 20px;
-        text-decoration: none;
-        display: inline-block;
-      }
-      a.btn-primary { background: var(--nu-purple); color: #ffffff; }
-      a.btn-primary:hover { background: var(--nu-purple-hover); }
-      a.btn-secondary { background: #ffffff; color: var(--nu-ink); border: 1px solid var(--nu-border); }
-      a.btn-secondary:hover { background: #f3f4f6; }
-    </style>
-  </head>
-  <body>
-    <main class="card">
-      <a href="/" class="wordmark">Nursing Uganda</a>
-      <div><span class="badge">HTTP 404</span></div>
-      <h1>Page Not Found</h1>
-      <p>
-        The course unit, lesson, or clinical resource you requested does not exist or may have moved.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/courses">Browse 95 Courses</a>
-        <a class="btn btn-secondary" href="/">Go Home</a>
-      </div>
-    </main>
-  </body>
+    } catch (e) {}
+  })();
+</script>
+</body>
 </html>

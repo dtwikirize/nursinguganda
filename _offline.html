@@ -49,7 +49,12 @@
     }
     .mark span{font-weight:800;font-size:1.15rem;letter-spacing:.02em;color:#fff}
     .mark span i{color:#c79bf5;font-style:normal}
-    @media (prefers-color-scheme: dark){ .mark span{color:#0e1621} }
+    /* Same dark-mode flip as 404.html: --navy becomes pale, so the light
+       purple U would sit at 1.76:1. */
+    @media (prefers-color-scheme: dark){
+      .mark span{color:#0e1621}
+      .mark span i{color:#6b21a8}
+    }
 
     .badge{
       display:inline-flex;align-items:center;gap:7px;
