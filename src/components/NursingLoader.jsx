@@ -1,10 +1,18 @@
 import React from "react";
 
 /**
- * Unique Nursing Uganda clinical loader featuring the Option 4 Navy & Purple NU emblem,
- * dual-arc orbital spinner, and animated ECG clinical pulse trace.
+ * Nursing Uganda loading indicator: the NU emblem held steady inside a single
+ * rotating navy arc.
+ *
+ * Deliberately one moving part. This previously ran four animations at once —
+ * two counter-rotating arcs, a pulsing logo core, and an ECG trace below — which
+ * read as two separate loaders stacked on top of each other and gave the eye
+ * nowhere to settle.
  */
 export default function NursingLoader({ label = "Loading Nursing Uganda study module...", compact = false }) {
+  const ringSize = compact ? 56 : 76;
+  const markSize = compact ? 26 : 36;
+
   return (
     <div
       className={`nu-loader-wrap ${compact ? "is-compact" : ""}`}
@@ -13,13 +21,7 @@ export default function NursingLoader({ label = "Loading Nursing Uganda study mo
       aria-busy="true"
     >
       <div className="nu-loader-emblem">
-        <svg
-          className="nu-loader-ring"
-          viewBox="0 0 96 96"
-          width={compact ? 56 : 76}
-          height={compact ? 56 : 76}
-          aria-hidden="true"
-        >
+        <svg className="nu-loader-ring" viewBox="0 0 96 96" width={ringSize} height={ringSize} aria-hidden="true">
           <circle cx="48" cy="48" r="42" fill="none" stroke="#E2E8F0" strokeWidth="4" />
           <circle
             className="nu-loader-arc-navy"
@@ -32,26 +34,10 @@ export default function NursingLoader({ label = "Loading Nursing Uganda study mo
             strokeLinecap="round"
             strokeDasharray="72 192"
           />
-          <circle
-            className="nu-loader-arc-purple"
-            cx="48"
-            cy="48"
-            r="34"
-            fill="none"
-            stroke="#A137F2"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeDasharray="56 160"
-          />
         </svg>
 
         <div className="nu-loader-icon-core">
-          <svg
-            viewBox="50 80 430 330"
-            width={compact ? 26 : 36}
-            height={compact ? 26 : 36}
-            aria-hidden="true"
-          >
+          <svg viewBox="50 80 430 330" width={markSize} height={markSize} aria-hidden="true">
             <path
               d="M88 368V152C88 142 96 134 106 134H134C144 134 152 139 158 148L244 294V134H294V352C294 362 286 370 276 370H248C238 370 230 365 224 356L138 210V368H88Z"
               fill="#0F2942"
@@ -67,34 +53,6 @@ export default function NursingLoader({ label = "Loading Nursing Uganda study mo
           </svg>
         </div>
       </div>
-
-      {/* Clinical ECG Pulse Trace */}
-      <svg
-        className="nu-loader-ecg"
-        viewBox="0 0 180 28"
-        width={compact ? 110 : 148}
-        height={compact ? 20 : 24}
-        aria-hidden="true"
-      >
-        <path
-          className="nu-loader-ecg-track"
-          d="M2 16 H48 L58 16 L66 7 L75 23 L84 3 L93 25 L101 12 L110 16 H178"
-          fill="none"
-          stroke="#E2E8F0"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          className="nu-loader-ecg-wave"
-          d="M2 16 H48 L58 16 L66 7 L75 23 L84 3 L93 25 L101 12 L110 16 H178"
-          fill="none"
-          stroke="#A137F2"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
 
       {label && <p className="nu-loader-label">{label}</p>}
     </div>

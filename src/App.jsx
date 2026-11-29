@@ -1,4 +1,4 @@
-import React, { Component, Suspense, lazy, useEffect } from "react";
+import React, { Component, Suspense, lazy, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
@@ -100,7 +100,27 @@ const NclexRnPlayerPage = lazyWithRetry(() => import("./pages/NclexRnPlayerPage"
 const NurseTopicsPage = lazyWithRetry(() => import("./pages/NurseTopicsPage"));
 const TrustPage = lazyWithRetry(() => import("./pages/TrustPage"));
 
+/**
+ * Suspense fallback for lazy routes, deliberately delayed.
+ *
+ * Opening a page used to show the loader twice in a row: once here while the
+ * route chunk downloaded, then again inside the page while it fetched its data,
+ * with the label swapping mid-load. The chunk is content-hashed and usually
+ * cached, so it normally resolves well inside this delay — which means nothing
+ * renders here and the page's own loader, with its specific label, is the only
+ * one the reader sees. On a genuinely slow connection the fallback still
+ * appears rather than leaving a blank screen.
+ */
 function PageLoader() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 300);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!visible) return null;
+
   return (
     <main className="nu-section">
       <div className="nu-container">
