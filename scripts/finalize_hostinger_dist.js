@@ -64,6 +64,11 @@ for (const f of dataFiles) {
 copyDirSafe(path.join("assets", "data", "courses"));
 copyDirSafe(path.join("assets", "data", "books"));
 
+// Web fonts are NOT copied here: Vite fingerprints them out of
+// src/styles/fonts.css into dist/assets/app/ and rewrites the preload hrefs in
+// index.html to match. Copying assets/fonts/ as well would ship a second,
+// unreferenced 228 KB set.
+
 // 2. Clean stale dist/assets/images then copy current WebP/SVG assets
 fs.rmSync(path.join(DIST, "assets", "images"), { recursive: true, force: true });
 copyDirSafe(path.join("assets", "images", "brand"));

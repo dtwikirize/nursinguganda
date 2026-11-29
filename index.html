@@ -42,20 +42,10 @@
     <link rel="icon" href="/assets/images/brand/nu-variant-3.svg?v=4" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/images/brand/nu-variant-3-192.png?v=4" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <!-- Fonts are self-hosted (see src/styles/fonts.css). Preload only the
+         latin subsets actually used above the fold. -->
+    <link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -151,6 +141,15 @@
         ]
       }
     </script>
+    <!-- Umami: self-hosted, cookieless analytics. Sets no cookies and writes
+         nothing to localStorage, so it is outside PECR reg.6 consent scope.
+         Must still be named as a processor in the privacy notice. -->
+    <link rel="dns-prefetch" href="https://analytics.onebigfile.com" />
+    <script
+      defer
+      src="https://analytics.onebigfile.com/script.js"
+      data-website-id="c4bb829f-2996-48f0-9f73-44bf36fcef47"
+    ></script>
   </head>
   <body>
     <div id="root">
