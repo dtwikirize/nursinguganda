@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Search,
   ShoppingCart,
+  Sparkles,
   XCircle
 } from "lucide-react";
 import AdSlot from "../components/AdSlot";

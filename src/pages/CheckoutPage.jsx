@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Lock, ShieldCheck } from "lucide-react";
 import CardPaymentForm from "../components/CardPaymentForm";
+import PayPalCheckoutButton from "../components/PayPalCheckoutButton";
 import { formatUgxApprox, formatUsd, useApp } from "../context/AppContext";
 
 /**
