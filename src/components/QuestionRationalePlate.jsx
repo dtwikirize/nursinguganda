@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink, Eye, Sparkles } from "lucide-react";
 import MedicalImageFrame from "./MedicalImageFrame";
+import PlateAttribution from "./PlateAttribution";
 
 export default function QuestionRationalePlate({ plate }) {
   if (!plate || !plate.file) return null;
@@ -51,6 +52,14 @@ export default function QuestionRationalePlate({ plate }) {
           style={{ maxHeight: 380, margin: "0 auto" }}
         />
       </div>
+
+      {/* Renders only for plates carrying a licence (imported CC BY work);
+          in-house plates have no licence field and render nothing. */}
+      {plate.license && (
+        <div style={{ padding: "0 14px 10px" }}>
+          <PlateAttribution plate={plate} compact />
+        </div>
+      )}
 
       {plate.clinicalPearl && (
         <div

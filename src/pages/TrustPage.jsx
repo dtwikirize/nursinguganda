@@ -35,18 +35,22 @@ const PAGES = {
     sections: [
       {
         heading: "1. Authoritative Primary Clinical Sources",
-        body: "Study materials cite recognized reference authorities including the Uganda Clinical Guidelines 2023 (Ministry of Health Uganda), UNMEB curriculum syllabi, UNMC Scope of Practice, WHO Maternal/Newborn/Child Care Guidelines, Open RN (NCBI Bookshelf), OpenStax, and peer-reviewed pharmacology texts. All cited trademarks and guidelines remain the property of their respective authorities."
+        body: "Study materials cite recognized reference authorities including the Uganda Clinical Guidelines 2023 (Ministry of Health Uganda), UNMEB curriculum syllabi, UNMC Scope of Practice, WHO Maternal/Newborn/Child Care Guidelines, Open RN (NCBI Bookshelf), OpenStax, the WikiJournal of Medicine on Wikiversity, and peer-reviewed pharmacology texts. All cited trademarks and guidelines remain the property of their respective authorities."
       },
       {
-        heading: "2. Hierarchy of National Clinical Guidelines",
+        heading: "2. Medical Illustration Sources & Licensing",
+        body: "Clinical plates in the Medical Images Dictionary are either drawn in-house or reproduced from openly licensed collections — principally the Medical gallery of Blausen Medical 2014, published in the WikiJournal of Medicine on Wikiversity (en.wikiversity.org) under Creative Commons Attribution, alongside OpenStax Anatomy & Physiology 2e. Every reproduced plate displays its author, its licence, and a link to the original file wherever it appears, including inside course lessons and downloadable notes. Where a plate has been resized, converted, or re-captioned for web delivery, that change is declared with the credit."
+      },
+      {
+        heading: "3. Hierarchy of National Clinical Guidelines",
         body: "Where any discrepancy exists between Nursing Uganda educational summaries and official Ministry of Health Uganda treatment protocols, Uganda National Drug Authority (NDA) bulletins, or your employing hospital's standard operating procedures, official national guidelines and direct prescriber orders ALWAYS take precedence."
       },
       {
-        heading: "3. Editorial Independence & Zero Unverified Filler",
+        heading: "4. Editorial Independence & Zero Unverified Filler",
         body: "Placeholder or incomplete study stubs are stripped prior to publication. Custom anatomical diagrams, clinical tables, and assessment banks undergo syllabus alignment checks to support clear student comprehension without substituting for accredited classroom lectures or supervised ward practicums."
       },
       {
-        heading: "4. Corrections, Updates & Pharmacovigilance Reporting",
+        heading: "5. Corrections, Updates & Pharmacovigilance Reporting",
         body: "Clinical medicine evolves rapidly. Because drug regimens, paediatric weight bands, and national immunization or obstetric protocols change over time, Nursing Uganda does not guarantee real-time alignment after external guideline revisions. Please report any discrepancy immediately to editorial@nursinguganda.com so our review desk can investigate and issue corrections promptly."
       }
     ]

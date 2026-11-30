@@ -5,6 +5,15 @@ _Last Updated: 2026-11-26 19:00 EAT_
 ## ⏸️ Medical Image Generation Status (Cleanly Paused)
 Curriculum diagram regeneration is **paused on hold** after completing **8 major clinical domains** + **NCLEX & Global Pathway visuals** (`149` verified plates in `assets/data/medical-images.json`, `0` missing files).
 
+### 📥 Wikiversity / Blausen Plate Import (Active)
+The atlas is no longer limited to in-house artwork. `scripts/fetch_wikiversity_plates.js` imports the **Medical gallery of Blausen Medical 2014** — published in the WikiJournal of Medicine on **Wikiversity** (`https://en.wikiversity.org/`) and hosted on Wikimedia Commons — into `assets/images/wikiversity/`, with the manifest at `assets/data/wikiversity-plates.json`.
+
+- Source set: ~`1,041` files (`802` English-labelled + `239` language-neutral).
+- Licence: **CC BY 3.0**, verified per file from the Commons API. The importer skips anything it cannot positively identify as free rather than guessing.
+- CC BY permits commercial reuse, so these plates may be redistributed through **course lessons and downloadable notes**, not just free pages — provided the credit travels with the image.
+- `src/components/PlateAttribution.jsx` renders the required author / licence / source / changes line. Plates with no `license` field (all in-house work) render nothing.
+- Full terms and obligations: **`IMAGE-SOURCES.md`**.
+
 ### ✅ Completed & Pushed Visual Modules (Latest First)
 - **NCLEX-RN Hero & Global Country Pathway Plates (`6` filled-shape visuals + `nclex-rn-hero-bg.webp`)**: `nclex-foreign-rn-licensure-roadmap.webp`, `nclex-ngn-cat-question-formats.webp`, `nclex-24week-curriculum-value-map.webp`, `hub-uk-nmc-pathway-news2.webp`, `hub-canada-nnas-rexpn.webp`, `hub-australia-oba-isbar.webp`.
 - **Microbiology, WASH, STI/HIV & Immunology (`8` plates across `127` lessons, `6` eBook chapters — `0b001640`)**: Chain of infection, bacterial cell/Gram stain, WASH/food safety, urethral/vaginal discharge/PID, genital ulcers/syphilis/chancroid/buboes, innate/adaptive B & T cells, lymphatic system/Hodgkin/splenomegaly, HIV/AIDS CD4 OIs & 72h PEP.

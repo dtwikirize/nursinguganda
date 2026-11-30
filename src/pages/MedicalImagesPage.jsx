@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
 import MedicalImageFrame from "../components/MedicalImageFrame";
+import PlateAttribution from "../components/PlateAttribution";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
 import { setPageSeo } from "../components/RouteSeo";
@@ -56,12 +57,24 @@ export default function MedicalImagesPage() {
   const inspectorRef = useRef(null);
 
   useEffect(() => {
-    fetch("/assets/data/medical-images.json")
-      .then((r) => r.json())
-      .then((d) => {
+    // The curated plates and the Wikiversity/Blausen import are kept in separate
+    // manifests so provenance stays obvious, and merged for display. A missing
+    // or failed Wikiversity manifest must not take the curated atlas down.
+    Promise.all([
+      fetch("/assets/data/medical-images.json").then((r) => r.json()),
+      fetch("/assets/data/wikiversity-plates.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+    ])
+      .then(([curated, imported]) => {
+        const images = [...(curated?.images || []), ...(imported?.images || [])];
+        const categories = [
+          ...new Set([...(curated?.categories || []), ...(imported?.categories || [])])
+        ];
+        const d = { ...curated, categories, images };
         setData(d);
-        if (initialId && Array.isArray(d?.images)) {
-          const hit = d.images.find((im) => im.id === initialId);
+        if (initialId) {
+          const hit = images.find((im) => im.id === initialId);
           if (hit) setSelected(hit);
         }
       })
@@ -328,6 +341,13 @@ export default function MedicalImagesPage() {
                         </Link>
                       ))}
                     </div>
+                  )}
+
+                  {/* Attribution is a licence condition for every imported plate,
+                      not decoration -- CC BY requires the author, the licence and
+                      a link back to the source wherever the image is shown. */}
+                  {selected.license && (
+                    <PlateAttribution plate={selected} />
                   )}
                 </div>
               </div>
