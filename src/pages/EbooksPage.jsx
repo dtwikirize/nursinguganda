@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { BookMarked, Download, Search } from "lucide-react";
+import { BadgeCheck, Download, Search } from "lucide-react";
 import AdSlot from "../components/AdSlot";
 import EbookCover from "../components/EbookCover";
 import NursingLoader from "../components/NursingLoader";
@@ -102,9 +102,9 @@ export default function EbooksPage() {
                       <Link to={`/ebooks/${eb.slug}`}>{eb.title}</Link>
                     </h2>
                     {originals.has(eb.slug) && (
-                      <small style={{ fontSize: "0.72rem", color: "var(--nu-ink-muted)", display: "flex", alignItems: "center", gap: 5 }}>
-                        <BookMarked size={13} /> Original edition &middot; {originals.get(eb.slug).pages} pp.
-                      </small>
+                      <span className="nu-ebook-origin">
+                        <BadgeCheck size={12} /> Original edition &middot; {originals.get(eb.slug).pages} pp.
+                      </span>
                     )}
                     <Link
                       to={`/ebooks/${eb.slug}`}

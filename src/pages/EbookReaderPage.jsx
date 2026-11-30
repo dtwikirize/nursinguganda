@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, CloudDownload, Download, List, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, BadgeCheck, BookOpen, Check, ChevronLeft, ChevronRight, CloudDownload, Download, FileText, HardDrive, List, ShieldCheck, Trash2 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
 import EbookCover from "../components/EbookCover";
 import MedicalImageFrame from "../components/MedicalImageFrame";
@@ -225,24 +225,41 @@ export default function EbookReaderPage() {
               </div>
             </div>
 
-            <div style={{ background: "#fff", color: "var(--nu-ink)", padding: 18, borderRadius: 8, display: "grid", gap: 10 }}>
+            <div className="nu-ebook-panel">
               <EbookCover ebook={ebook} presetId={themePreset} compact />
-              <strong style={{ display: "block", fontSize: "0.96rem" }}>
-                {original ? "Download Original Textbook (.pdf)" : "Download Designed eBook (.pdf)"}
-              </strong>
-              {original && (
-                <small style={{ display: "block", marginTop: -4, color: "var(--nu-ink-muted)", fontSize: "0.76rem" }}>
-                  Complete publisher edition &mdash; {original.pages} pages, {formatMb(original.bytes)}, every figure and table intact.
-                </small>
-              )}
-              <form onSubmit={original ? (e) => e.preventDefault() : handleDownloadPdf} style={{ display: "grid", gap: 8 }}>
-                {!original && (
+
+              {original ? (
+                <>
+                  <span className="nu-ebook-panel__flag">
+                    <BadgeCheck size={13} /> Original edition
+                  </span>
+                  <h2 className="nu-ebook-panel__title">Download the complete textbook</h2>
+                  <p className="nu-ebook-panel__note">
+                    The publisher&rsquo;s own file, exactly as printed &mdash; every figure,
+                    table and plate intact.
+                  </p>
+                  <div className="nu-ebook-panel__chips">
+                    <span className="nu-ebook-panel__chip"><BookOpen size={12} /> {original.pages} pages</span>
+                    <span className="nu-ebook-panel__chip"><HardDrive size={12} /> {formatMb(original.bytes)}</span>
+                    <span className="nu-ebook-panel__chip"><FileText size={12} /> PDF</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="nu-ebook-panel__title">Download this study eBook</h2>
+                  <p className="nu-ebook-panel__note">
+                    Generated from the Nursing Uganda study notes for this module.
+                  </p>
+                  <div className="nu-ebook-panel__chips">
+                    <span className="nu-ebook-panel__chip"><BookOpen size={12} /> {(ebook.chapters || []).length} chapters</span>
+                    <span className="nu-ebook-panel__chip"><FileText size={12} /> PDF</span>
+                  </div>
                   <label style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nu-ink-muted)" }}>
-                    Choose PDF Color Theme
+                    PDF colour theme
                     <select
                       value={themePreset}
                       onChange={(e) => setThemePreset(e.target.value)}
-                      style={{ display: "block", width: "100%", height: 36, marginTop: 4, padding: "0 8px", border: "1px solid var(--nu-border)", borderRadius: 4, fontSize: "0.82rem", background: "#fff" }}
+                      className="nu-ebook-panel__field"
                     >
                       <option value="">Default Volume Signature Theme</option>
                       {Object.values(EBOOK_PRESET_PALETTES).map((p) => (
@@ -250,17 +267,44 @@ export default function EbookReaderPage() {
                       ))}
                     </select>
                   </label>
+                </>
+              )}
+
+              <div className="nu-ebook-panel__actions">
+                {original ? (
+                  <a
+                    href={original.url}
+                    download={`${ebook.slug}.pdf`}
+                    onClick={handleDownloadOriginal}
+                    className="nu-btn nu-btn-primary nu-ebook-panel__cta"
+                  >
+                    <Download size={17} /> Download textbook
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleDownloadPdf}
+                    className="nu-btn nu-btn-primary nu-ebook-panel__cta"
+                  >
+                    <Download size={17} /> Download eBook
+                  </button>
                 )}
+              </div>
+
+              {downloadedMsg && <p className="nu-ebook-panel__status">{downloadedMsg}</p>}
+
+              <details className="nu-ebook-panel__more">
+                <summary>Email me a copy of the link</summary>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email (optional)"
+                  placeholder="you@example.com"
                   aria-label="Your email address, optional"
-                  style={{ height: 36, padding: "0 10px", border: "1px solid var(--nu-border)", borderRadius: 4, fontSize: "0.84rem" }}
+                  className="nu-ebook-panel__field"
                 />
                 {email.trim() && (
-                  <label className="nu-consent-row" style={{ fontSize: "0.76rem" }}>
+                  <label className="nu-consent-row" style={{ fontSize: "0.76rem", marginTop: 8 }}>
                     <input
                       type="checkbox"
                       checked={ebookMarketingOptIn}
@@ -272,25 +316,7 @@ export default function EbookReaderPage() {
                     </span>
                   </label>
                 )}
-                {original ? (
-                  <a
-                    href={original.url}
-                    download={`${ebook.slug}.pdf`}
-                    onClick={handleDownloadOriginal}
-                    className="nu-btn nu-btn-primary"
-                    style={{ width: "100%" }}
-                  >
-                    <Download size={16} /> Download Original Textbook (.pdf)
-                  </a>
-                ) : (
-                  <button type="submit" className="nu-btn nu-btn-primary" style={{ width: "100%" }}>
-                    <Download size={16} /> Download Full Textbook (.pdf)
-                  </button>
-                )}
-              </form>
-              {downloadedMsg && (
-                <small style={{ display: "block", marginTop: 8, color: "var(--nu-success)" }}>{downloadedMsg}</small>
-              )}
+              </details>
 
               {offlineSupported() && (
                 <>
