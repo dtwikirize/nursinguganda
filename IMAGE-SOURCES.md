@@ -111,6 +111,22 @@ acceptable on a CC BY image provided it does not obscure or replace the credit,
 and provided the modification is declared. Never watermark over an attribution
 that is baked into the source image.
 
+## Current usage status
+
+The imported Wikiversity plates are browsable in the atlas at `/medical-images`
+and are **not yet embedded in any lesson, course, eBook, or exam rationale** —
+verified as `0` references from course data, book content, and the exam plate
+matcher.
+
+`PlateAttribution` is already wired into both the atlas inspector and
+`QuestionRationalePlate`, so the credit renders automatically the moment an
+imported plate is used in an exam rationale. Nothing can ship uncredited by
+accident: the component keys off the plate’s `license` field, which only
+imported plates carry.
+
+Planned integration routes and their constraints are tracked in `STATUS.md`
+under *Pending — Wikiversity Plates*.
+
 ## Re-running the import
 
 ```bash

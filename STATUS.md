@@ -1,6 +1,6 @@
 # Nursing Uganda (`nursinguganda.com`) — Live Project Status
 
-_Last Updated: 2026-11-26 19:00 EAT_
+_Last Updated: 2026-12-01 EAT_
 
 ## ⏸️ Medical Image Generation Status (Cleanly Paused)
 Curriculum diagram regeneration is **paused on hold** after completing **8 major clinical domains** + **NCLEX & Global Pathway visuals** (`149` verified plates in `assets/data/medical-images.json`, `0` missing files).
@@ -15,6 +15,30 @@ The atlas is no longer limited to in-house artwork. `scripts/fetch_wikiversity_p
 - Review workflow: `assets/data/wikiversity-excluded.txt` (ids to drop) + `scripts/review_wikiversity_sheets.js` (labelled contact sheets).
 - `src/components/PlateAttribution.jsx` renders the required author / licence / source / changes line. Plates with no `license` field (all in-house work) render nothing.
 - Full terms and obligations: **`IMAGE-SOURCES.md`**.
+
+### ⏳ Pending — Wikiversity Plates (Deferred, Not Started)
+
+The 1,012 imported plates are live in the atlas at `/medical-images` but are
+**not yet used anywhere in teaching content**. Verified: `0` references from
+`assets/data/courses/`, `0` from book content, and `0` in the exam plate
+matcher, whose 26 plates are all in-house `medical-illustrations/`.
+
+Three routes were scoped, all deferred:
+
+1. **Exam rationales** — extend `HIGH_YIELD_PLATES` in `src/utils/questionPlateMatcher.js` so imported plates can surface under quiz and exam answers. Smallest change; attribution already renders there via `PlateAttribution` in `QuestionRationalePlate`. Design notes for whoever picks this up:
+   - The matcher scores keyword hits and needs `>= 4`, taking the highest score; ties go to whichever plate is listed first, so curated plates must stay ahead of imported ones.
+   - Imported plates carry a title and a licence and nothing else. **Do not write `clinicalPearl` text for them** — inventing bedside guidance under a nursing exam answer is fabricating clinical content. Leave it empty; the component already omits the block.
+   - Precision beats coverage: a wrong plate under a rationale is worse than none. Keyword generation should use the full title as a phrase plus only words specific enough to stand alone, with generic terms (`anatomy`, `system`, `normal`, `types`, `view`…) excluded as standalone keys.
+   - Bundling all 1,012 into the matcher module would bloat a chunk already at ~21 KB; a generated side index loaded separately is the better shape.
+   - There are `590` real questions (`320` NCLEX + `270` topic quizzes) to measure match rate and precision against before shipping.
+2. **Lesson gap-fill** — find lessons with no figure, propose matches by title/keyword for human approval. Notes currently reference `medical-illustrations/` (`1,662`) and `udemy/` (`89`).
+3. **Targeted topics** — pick one domain (midwifery, paediatrics) and map plates to its lessons properly rather than broadly.
+
+Also outstanding:
+
+- **Manual review for foreign-language labels.** `8` plates excluded so far, all caught by language-code suffixes on the Commons filename. Plates with English filenames but foreign text baked into the artwork can only be caught by eye — run `node scripts/review_wikiversity_sheets.js` for 26 captioned contact sheets, paste ids into `assets/data/wikiversity-excluded.txt`, re-run the importer.
+- **Visual check of the gallery at scale.** `/medical-images` went from `153` to `1,165` tiles and has never been confirmed rendering in a real browser — the verification pane never composited, so lazy images never fired. Files decode and the server returns 200, but the grid itself is unverified.
+- **Share-alike before compositing.** Roughly two thirds of the imported plates are `CC BY-SA`. Redrawing, re-labelling, cropping or compositing one through `plate_factory.js` produces an adaptation that must itself ship `BY-SA`. Check the plate’s `license` field first. See `IMAGE-SOURCES.md`.
 
 ### ✅ Completed & Pushed Visual Modules (Latest First)
 - **NCLEX-RN Hero & Global Country Pathway Plates (`6` filled-shape visuals + `nclex-rn-hero-bg.webp`)**: `nclex-foreign-rn-licensure-roadmap.webp`, `nclex-ngn-cat-question-formats.webp`, `nclex-24week-curriculum-value-map.webp`, `hub-uk-nmc-pathway-news2.webp`, `hub-canada-nnas-rexpn.webp`, `hub-australia-oba-isbar.webp`.
