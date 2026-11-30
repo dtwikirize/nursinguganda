@@ -63,6 +63,11 @@ function isDataAsset(url) {
   return url.pathname.startsWith("/assets/data/") && url.pathname.endsWith(".json");
 }
 
+/**
+ * Images and fonts only. The original textbook PDFs under /assets/ebooks/ are
+ * intentionally excluded: they run 10-40 MB each and would blow the origin's
+ * storage quota. A downloaded PDF lives in the device's own file storage.
+ */
 function isMediaAsset(url) {
   return /\.(webp|png|jpe?g|svg|gif|avif|ico|woff2?)$/i.test(url.pathname);
 }

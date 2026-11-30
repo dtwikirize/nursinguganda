@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Download, Search } from "lucide-react";
+import { BookMarked, Download, Search } from "lucide-react";
 import AdSlot from "../components/AdSlot";
 import EbookCover from "../components/EbookCover";
 import NursingLoader from "../components/NursingLoader";
@@ -10,12 +10,23 @@ export default function EbooksPage() {
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState("All");
   const [q, setQ] = useState("");
+  // Slugs that ship the publisher's original PDF rather than a generated one.
+  const [originals, setOriginals] = useState(new Map());
 
   useEffect(() => {
     fetch("/assets/data/ebooks.json")
       .then((r) => r.json())
       .then((d) => setEbooks(d.ebooks || []))
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    fetch("/assets/data/ebook-originals.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) setOriginals(new Map((d.books || []).map((b) => [b.slug, b])));
+      })
+      .catch(() => {});
   }, []);
 
   const categories = useMemo(() => {
@@ -43,6 +54,7 @@ export default function EbooksPage() {
           <h1>Free Referenced Nursing &amp; Medical eBooks</h1>
           <p className="nu-cl-subtitle" style={{ maxWidth: 740 }}>
             High-yield revision eBooks, open clinical textbooks, and WHO/MSF guidelines organized by specialty. All books are 100% free to read online or print to PDF | zero books are sold.
+            {originals.size > 0 && ` ${originals.size} titles download as the complete original edition, with every figure, table and plate intact.`}
           </p>
         </div>
       </section>
@@ -89,6 +101,11 @@ export default function EbooksPage() {
                     <h2 style={{ fontSize: "0.98rem", margin: 0, lineHeight: 1.35, flex: 1 }}>
                       <Link to={`/ebooks/${eb.slug}`}>{eb.title}</Link>
                     </h2>
+                    {originals.has(eb.slug) && (
+                      <small style={{ fontSize: "0.72rem", color: "var(--nu-ink-muted)", display: "flex", alignItems: "center", gap: 5 }}>
+                        <BookMarked size={13} /> Original edition &middot; {originals.get(eb.slug).pages} pp.
+                      </small>
+                    )}
                     <Link
                       to={`/ebooks/${eb.slug}`}
                       className="nu-btn nu-btn-primary"

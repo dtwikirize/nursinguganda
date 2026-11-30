@@ -35,6 +35,17 @@ Midwives Revision/
 NursesLabs Clone/
 *.pdf
 
+# ...except the 79 original textbooks. These ARE part of the deploy: the site is
+# built and released by Hostinger's own pipeline (/hbuilds on the server), so a
+# file only reaches the live document root by going through that build. Dropping
+# them in over FTP put them outside what is served. ~420 MB, no file over
+# GitHub's 100 MB limit. Plain git, not LFS -- LFS's 1 GB/month bandwidth quota
+# would be exhausted by two CI checkouts, while ordinary git objects are free.
+!assets/ebooks/*.pdf
+
+# Raw source PDFs stay local -- assets/ebooks/ is the prepared, deployable copy.
+extracted/
+
 # Internal enrichment research: keep raw or extracted third-party text local only
 research/enrichment/
 Nursing-ug Web_app/
