@@ -52,7 +52,8 @@ function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, o
     body{font-family:Inter,system-ui,sans-serif;margin:0;color:#1c1d1f;background:#fff;line-height:1.6}
     .wrap{max-width:920px;margin:0 auto;padding:32px 20px}
     .hero{background:#1c1d1f;color:#fff;padding:36px 20px}
-    .btn{display:inline-block;background:#a137f2;color:#fff;padding:12px 20px;font-weight:700;text-decoration:none;border-radius:6px;margin-top:12px}
+    .btn{display:inline-block;background:#a137f2;color:#fff;padding:12px 20px;font-weight:700;text-decoration:none;border-radius:6px;margin-top:12px;margin-right:10px}
+    .btn-alt{background:#fff;color:#4c1d95}
     .refs{background:#f7f9fa;border-left:4px solid #a137f2;padding:16px 20px;margin-top:28px}
     .nav{display:flex;flex-wrap:wrap;gap:14px;padding:16px 0;border-top:1px solid #d1d7dc;margin-top:32px;font-size:0.9rem}
     .nav a{color:#4c1d95;text-decoration:none;font-weight:600}
@@ -195,6 +196,18 @@ function main() {
     fs.writeFileSync(outPath, html);
   }
 
+  // Original publisher PDFs, keyed by slug (absent for the in-house guides).
+  const originalsPath = path.join(DATA_DIR, "ebook-originals.json");
+  const originals = new Map(
+    fs.existsSync(originalsPath)
+      ? (JSON.parse(fs.readFileSync(originalsPath, "utf8")).books || []).map((b) => [b.slug, b])
+      : []
+  );
+  const formatMb = (bytes) => {
+    const mb = (Number(bytes) || 0) / 1048576;
+    return mb >= 10 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+  };
+
   // Generate canonical Free eBook SEO pages (/ebooks/<slug>/index.html)
   for (const eb of ebooks) {
     const canonical = `${SITE_URL}/ebooks/${eb.slug}`;
@@ -245,7 +258,10 @@ function main() {
             <div>Free Referenced Study eBook · ${esc(eb.category)}</div>
             <h1>${esc(eb.title)}</h1>
             <p>${esc(eb.subtitle)}</p>
-            <a class="btn" href="/ebooks/${esc(eb.slug)}">Read &amp; Download Free eBook (.pdf)</a>
+            <a class="btn" href="/ebooks/${esc(eb.slug)}">Read Free eBook Online</a>
+            ${originals.has(eb.slug)
+              ? `<a class="btn btn-alt" href="${esc(originals.get(eb.slug).url)}" download>Download Original Textbook (.pdf) &middot; ${originals.get(eb.slug).pages} pp., ${formatMb(originals.get(eb.slug).bytes)}</a>`
+              : ""}
           </div>
         </header>
         <main class="wrap">

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, CloudDownload, Download, List, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, BadgeCheck, BookOpen, Check, ChevronLeft, ChevronRight, CloudDownload, Download, FileText, HardDrive, List, ShieldCheck, Trash2 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
 import EbookCover from "../components/EbookCover";
 import MedicalImageFrame from "../components/MedicalImageFrame";
@@ -19,6 +19,11 @@ import {
   saveEbookOffline
 } from "../utils/offlineLibrary";
 
+function formatMb(bytes) {
+  const mb = (Number(bytes) || 0) / 1048576;
+  return mb >= 10 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+}
+
 export default function EbookReaderPage() {
   const { slug } = useParams();
   const [ebook, setEbook] = useState(null);
@@ -28,6 +33,8 @@ export default function EbookReaderPage() {
   const [email, setEmail] = useState("");
   const [themePreset, setThemePreset] = useState("");
   const [downloadedMsg, setDownloadedMsg] = useState("");
+  // Imported textbooks ship the publisher's own PDF; in-house guides are generated.
+  const [original, setOriginal] = useState(null);
   const [offlineState, setOfflineState] = useState("idle"); // idle | saving | saved | error
   const [offlineMsg, setOfflineMsg] = useState("");
   // Downloading a free eBook is not consent to a mailing list.
@@ -99,6 +106,22 @@ export default function EbookReaderPage() {
     };
   }, [slug]);
 
+  // Resolve the original publisher PDF for imported textbooks (none for in-house guides).
+  useEffect(() => {
+    let cancelled = false;
+    setOriginal(null);
+    fetch("/assets/data/ebook-originals.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d) return;
+        setOriginal((d.books || []).find((b) => b.slug === slug) || null);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
+
   // Reflect whether this book is already in the offline cache.
   useEffect(() => {
     if (!ebook?.slug || !offlineSupported()) return;
@@ -138,16 +161,27 @@ export default function EbookReaderPage() {
     }
   };
 
+  const logDownload = () =>
+    recordEbookDownload({
+      ebookSlug: slug,
+      email: email.trim(),
+      marketingOptIn: ebookMarketingOptIn
+    }).catch(() => {});
+
+  // In-house guides have no source edition, so they keep the generated PDF.
   const handleDownloadPdf = async (e) => {
     if (e) e.preventDefault();
     if (!ebook) return;
     setDownloadedMsg("Generating your designed full-color textbook .pdf...");
     downloadEbookPdf(ebook, themePreset);
-    await recordEbookDownload({
-      ebookSlug: slug,
-      email: email.trim(),
-      marketingOptIn: ebookMarketingOptIn
-    }).catch(() => {});
+    await logDownload();
+    setDownloadedMsg(`Downloaded ${ebook.title} (.pdf)`);
+  };
+
+  // Imported textbooks hand over the publisher's original file, untouched.
+  const handleDownloadOriginal = async () => {
+    setDownloadedMsg(`Opening ${ebook.title} (.pdf)...`);
+    await logDownload();
     setDownloadedMsg(`Downloaded ${ebook.title} (.pdf)`);
   };
 
@@ -191,33 +225,86 @@ export default function EbookReaderPage() {
               </div>
             </div>
 
-            <div style={{ background: "#fff", color: "var(--nu-ink)", padding: 18, borderRadius: 8, display: "grid", gap: 10 }}>
+            <div className="nu-ebook-panel">
               <EbookCover ebook={ebook} presetId={themePreset} compact />
-              <strong style={{ display: "block", fontSize: "0.96rem" }}>Download Designed eBook (.pdf)</strong>
-              <form onSubmit={handleDownloadPdf} style={{ display: "grid", gap: 8 }}>
-                <label style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nu-ink-muted)" }}>
-                  Choose PDF Color Theme
-                  <select
-                    value={themePreset}
-                    onChange={(e) => setThemePreset(e.target.value)}
-                    style={{ display: "block", width: "100%", height: 36, marginTop: 4, padding: "0 8px", border: "1px solid var(--nu-border)", borderRadius: 4, fontSize: "0.82rem", background: "#fff" }}
+
+              {original ? (
+                <>
+                  <span className="nu-ebook-panel__flag">
+                    <BadgeCheck size={13} /> Original edition
+                  </span>
+                  <h2 className="nu-ebook-panel__title">Download the complete textbook</h2>
+                  <p className="nu-ebook-panel__note">
+                    The publisher&rsquo;s own file, exactly as printed &mdash; every figure,
+                    table and plate intact.
+                  </p>
+                  <div className="nu-ebook-panel__chips">
+                    <span className="nu-ebook-panel__chip"><BookOpen size={12} /> {original.pages} pages</span>
+                    <span className="nu-ebook-panel__chip"><HardDrive size={12} /> {formatMb(original.bytes)}</span>
+                    <span className="nu-ebook-panel__chip"><FileText size={12} /> PDF</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="nu-ebook-panel__title">Download this study eBook</h2>
+                  <p className="nu-ebook-panel__note">
+                    Generated from the Nursing Uganda study notes for this module.
+                  </p>
+                  <div className="nu-ebook-panel__chips">
+                    <span className="nu-ebook-panel__chip"><BookOpen size={12} /> {(ebook.chapters || []).length} chapters</span>
+                    <span className="nu-ebook-panel__chip"><FileText size={12} /> PDF</span>
+                  </div>
+                  <label style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nu-ink-muted)" }}>
+                    PDF colour theme
+                    <select
+                      value={themePreset}
+                      onChange={(e) => setThemePreset(e.target.value)}
+                      className="nu-ebook-panel__field"
+                    >
+                      <option value="">Default Volume Signature Theme</option>
+                      {Object.values(EBOOK_PRESET_PALETTES).map((p) => (
+                        <option key={p.id} value={p.id}>{p.label}</option>
+                      ))}
+                    </select>
+                  </label>
+                </>
+              )}
+
+              <div className="nu-ebook-panel__actions">
+                {original ? (
+                  <a
+                    href={original.url}
+                    download={`${ebook.slug}.pdf`}
+                    onClick={handleDownloadOriginal}
+                    className="nu-btn nu-btn-primary nu-ebook-panel__cta"
                   >
-                    <option value="">Default Volume Signature Theme</option>
-                    {Object.values(EBOOK_PRESET_PALETTES).map((p) => (
-                      <option key={p.id} value={p.id}>{p.label}</option>
-                    ))}
-                  </select>
-                </label>
+                    <Download size={17} /> Download textbook
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleDownloadPdf}
+                    className="nu-btn nu-btn-primary nu-ebook-panel__cta"
+                  >
+                    <Download size={17} /> Download eBook
+                  </button>
+                )}
+              </div>
+
+              {downloadedMsg && <p className="nu-ebook-panel__status">{downloadedMsg}</p>}
+
+              <details className="nu-ebook-panel__more">
+                <summary>Email me a copy of the link</summary>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email (optional)"
+                  placeholder="you@example.com"
                   aria-label="Your email address, optional"
-                  style={{ height: 36, padding: "0 10px", border: "1px solid var(--nu-border)", borderRadius: 4, fontSize: "0.84rem" }}
+                  className="nu-ebook-panel__field"
                 />
                 {email.trim() && (
-                  <label className="nu-consent-row" style={{ fontSize: "0.76rem" }}>
+                  <label className="nu-consent-row" style={{ fontSize: "0.76rem", marginTop: 8 }}>
                     <input
                       type="checkbox"
                       checked={ebookMarketingOptIn}
@@ -229,13 +316,7 @@ export default function EbookReaderPage() {
                     </span>
                   </label>
                 )}
-                <button type="submit" className="nu-btn nu-btn-primary" style={{ width: "100%" }}>
-                  <Download size={16} /> Download Full Textbook (.pdf)
-                </button>
-              </form>
-              {downloadedMsg && (
-                <small style={{ display: "block", marginTop: 8, color: "var(--nu-success)" }}>{downloadedMsg}</small>
-              )}
+              </details>
 
               {offlineSupported() && (
                 <>

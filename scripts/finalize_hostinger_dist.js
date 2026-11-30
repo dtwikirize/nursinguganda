@@ -56,13 +56,23 @@ const dataFiles = [
   "references.json",
   "topic-visuals-manifest.json",
   "topic-quizzes.json",
-  "unmeb-essay-papers.json"
+  "unmeb-essay-papers.json",
+  "ebook-originals.json"
 ];
 for (const f of dataFiles) {
   copyFileSafe(path.join("assets", "data", f));
 }
 copyDirSafe(path.join("assets", "data", "courses"));
 copyDirSafe(path.join("assets", "data", "books"));
+
+// 1b. Original publisher PDFs for the 79 imported textbooks (~420 MB).
+// These ship with the build. server.js serves them either from dist/ or from
+// the repo's own assets/ via the /assets mount, so copying them here covers
+// both layouts. Set SKIP_EBOOK_PDFS=1 for a fast local build that does not need
+// them -- never in CI, or the books 404 on the live site.
+if (process.env.SKIP_EBOOK_PDFS !== "1") {
+  copyDirSafe(path.join("assets", "ebooks"), path.join("assets", "ebooks"), new Set(["_work.pdf"]));
+}
 
 // Web fonts are NOT copied here: Vite fingerprints them out of
 // src/styles/fonts.css into dist/assets/app/ and rewrites the preload hrefs in

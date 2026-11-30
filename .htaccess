@@ -58,6 +58,12 @@ RewriteRule ^ - [R=404,L]
   <FilesMatch "\.(json|txt|md)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+  # Original textbook PDFs: immutable, and range requests so readers can stream
+  # a 30 MB book page by page instead of pulling it whole on mobile data.
+  <FilesMatch "\.pdf$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header set Accept-Ranges "bytes"
+  </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"

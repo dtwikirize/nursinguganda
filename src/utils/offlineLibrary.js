@@ -34,6 +34,9 @@ export function ebookOfflineUrls(ebook) {
     });
   });
 
+  // The original publisher PDF is deliberately left out: a 10-40 MB file would
+  // exhaust the origin's storage quota on a phone. Students who want the book
+  // offline download the PDF itself, which their device stores normally.
   return Array.from(new Set(urls));
 }
 

@@ -1,0 +1,639 @@
+{
+  "generatedFrom": "extracted/",
+  "total": 79,
+  "unresolved": [],
+  "mapping": [
+    {
+      "slug": "book-cardiovascular-pathophysiology-for-pre-clinical-students",
+      "title": "Cardiovascular Pathophysiology for Pre-Clinical Students",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Cardiovascular Pathophysiology for Pre-Clinical Students.pdf",
+      "sourceBytes": 2116896,
+      "statedPages": 79
+    },
+    {
+      "slug": "book-the-gross-physiology-of-the-cardiovascular-system",
+      "title": "The Gross Physiology of the Cardiovascular System",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/The Gross Physiology of the Cardiovascular System.pdf",
+      "sourceBytes": 2287607,
+      "statedPages": 71
+    },
+    {
+      "slug": "book-prevention-of-cardiovascular-disease",
+      "title": "Prevention of Cardiovascular Disease",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Prevention of Cardiovascular Disease.pdf",
+      "sourceBytes": 493833,
+      "statedPages": 92
+    },
+    {
+      "slug": "book-cardiothoracic-trauma",
+      "title": "Cardiothoracic Trauma",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Cardiothoracic Trauma.pdf",
+      "sourceBytes": 1852117,
+      "statedPages": 94
+    },
+    {
+      "slug": "book-pediatric-acute-care-cardiology-handbook",
+      "title": "Pediatric Acute Care Cardiology handbook",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Pediatric Acute Care Cardiology handbook.pdf",
+      "sourceBytes": 4931114,
+      "statedPages": 177
+    },
+    {
+      "slug": "book-clinical-methods-in-cardiology",
+      "title": "Clinical Methods in Cardiology",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Clinical Methods in Cardiology.pdf",
+      "sourceBytes": 13104896,
+      "statedPages": 522
+    },
+    {
+      "slug": "book-introduction-to-ecg-interpretation",
+      "title": "Introduction to ECG Interpretation",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Introduction to ECG Interpretation.pdf",
+      "sourceBytes": 14527147,
+      "statedPages": 101
+    },
+    {
+      "slug": "book-pocket-guide-to-ecg-interpretation",
+      "title": "Pocket Guide to ECG Interpretation",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Pocket Guide to ECG Interpretation.pdf",
+      "sourceBytes": 1115382,
+      "statedPages": 21
+    },
+    {
+      "slug": "book-basic-ecg-interpretation",
+      "title": "Basic ECG Interpretation",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Basic ECG Interpretation.pdf",
+      "sourceBytes": 1336011,
+      "statedPages": 33
+    },
+    {
+      "slug": "book-clinical-guidelines-for-the-management-of-coronary-heart-disease",
+      "title": "Clinical Guidelines for the Management of Coronary Heart Disease",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Clinical Guidelines for the Management of Coronary Heart Disease.pdf",
+      "sourceBytes": 365155,
+      "statedPages": 86
+    },
+    {
+      "slug": "book-cardiology-guidelines",
+      "title": "Cardiology Guidelines",
+      "category": "Cardiology & Acute Care",
+      "source": "extracted/cardiology-acute-care/Cardiology Guidelines.pdf",
+      "sourceBytes": 1821194,
+      "statedPages": 228
+    },
+    {
+      "slug": "book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Anatomy and Physiology 2e.pdf",
+      "sourceBytes": 35442168,
+      "statedPages": 1317
+    },
+    {
+      "slug": "book-epidemiology",
+      "title": "Epidemiology",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Epidemiology.pdf",
+      "sourceBytes": 4256278,
+      "statedPages": 166
+    },
+    {
+      "slug": "book-clinical-guidelines-diagnosis-and-treatment-manual",
+      "title": "Clinical Guidelines - Diagnosis and Treatment Manual",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Clinical Guidelines - Diagnosis and Treatment Manual.pdf",
+      "sourceBytes": 4280342,
+      "statedPages": 409
+    },
+    {
+      "slug": "book-essential-drugs-practical-guidelines",
+      "title": "Essential Drugs - Practical Guidelines",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Essential Drugs - Practical Guidelines.pdf",
+      "sourceBytes": 2884678,
+      "statedPages": 663
+    },
+    {
+      "slug": "book-surgical-care-at-the-district-hospital",
+      "title": "Surgical Care at the District Hospital",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Surgical Care at the District Hospital.pdf",
+      "sourceBytes": 6700103,
+      "statedPages": 514
+    },
+    {
+      "slug": "book-pharmacology-for-nurses",
+      "title": "Pharmacology for Nurses",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Pharmacology for Nurses.pdf",
+      "sourceBytes": 42260920,
+      "statedPages": 1217
+    },
+    {
+      "slug": "book-microbiology",
+      "title": "Microbiology",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Microbiology.pdf",
+      "sourceBytes": 63079719,
+      "statedPages": 1314
+    },
+    {
+      "slug": "book-textbook-of-patient-safety-and-clinical-risk-management",
+      "title": "Textbook of Patient Safety and Clinical Risk Management",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Textbook of Patient Safety and Clinical Risk Management.pdf",
+      "sourceBytes": 9017552,
+      "statedPages": 493
+    },
+    {
+      "slug": "book-general-pathology-made-easy",
+      "title": "General Pathology Made Easy",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/General Pathology Made Easy.pdf",
+      "sourceBytes": 2845270,
+      "statedPages": 202
+    },
+    {
+      "slug": "book-nursing-fundamentals-2e",
+      "title": "Nursing Fundamentals 2e",
+      "category": "Anatomy & Medical Reference",
+      "source": "extracted/anatomy-medical-reference/Nursing Fundamentals 2e.pdf",
+      "sourceBytes": 44443894,
+      "statedPages": 1493
+    },
+    {
+      "slug": "book-nursing-advanced-skills",
+      "title": "Nursing Advanced Skills",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Nursing Advanced Skills.pdf",
+      "sourceBytes": 6205297,
+      "statedPages": 420
+    },
+    {
+      "slug": "book-nursing-care-at-the-end-of-life",
+      "title": "Nursing Care at the End of Life",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Nursing Care at the End of Life.pdf",
+      "sourceBytes": 779787,
+      "statedPages": 122
+    },
+    {
+      "slug": "book-transition-to-general-practice-nursing",
+      "title": "Transition to General Practice Nursing",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Transition to General Practice Nursing.pdf",
+      "sourceBytes": 1973682,
+      "statedPages": 62
+    },
+    {
+      "slug": "book-art-of-communication-a-nurses-guide-to-implementing-best-practice-in-com",
+      "title": "Art of Communication. A Nurses Guide to Implementing Best Practice in Communication",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Art of Communication. A Nurses Guide to Implementing Best Practice in Communication.pdf",
+      "sourceBytes": 599398,
+      "statedPages": 50
+    },
+    {
+      "slug": "book-nutrition-for-nurses",
+      "title": "Nutrition for Nurses",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Nutrition for Nurses.pdf",
+      "sourceBytes": 9254960,
+      "statedPages": 507
+    },
+    {
+      "slug": "book-nursing-procedures-and-interventions",
+      "title": "Nursing Procedures and Interventions",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Nursing Procedures and Interventions.pdf",
+      "sourceBytes": 9930491,
+      "statedPages": 498
+    },
+    {
+      "slug": "book-basic-clinical-nursing-skills",
+      "title": "Basic Clinical Nursing Skills",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Basic Clinical Nursing Skills.pdf",
+      "sourceBytes": 1316940,
+      "statedPages": 384
+    },
+    {
+      "slug": "book-fundamental-of-nursing-procedure-manual",
+      "title": "Fundamental of Nursing Procedure Manual",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Fundamental of Nursing Procedure Manual.pdf",
+      "sourceBytes": 1496833,
+      "statedPages": 182
+    },
+    {
+      "slug": "book-notes-on-nursing-what-it-is-and-what-it-is-not",
+      "title": "Notes on Nursing. What It Is, and What It Is Not",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Notes on Nursing. What It Is, and What It Is Not.pdf",
+      "sourceBytes": 423477,
+      "statedPages": 121
+    },
+    {
+      "slug": "book-quality-improvement-theory-and-practice-in-healthcare",
+      "title": "Quality Improvement- Theory and Practice in Healthcare",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Quality Improvement- Theory and Practice in Healthcare.pdf",
+      "sourceBytes": 1113638,
+      "statedPages": 152
+    },
+    {
+      "slug": "book-quality-improvement-handbook",
+      "title": "Quality Improvement Handbook",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Quality Improvement Handbook.pdf",
+      "sourceBytes": 4309945,
+      "statedPages": 132
+    },
+    {
+      "slug": "book-the-icn-code-of-ethics-for-nurses",
+      "title": "The ICN Code of Ethics for Nurses",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/The ICN Code of Ethics for Nurses.pdf",
+      "sourceBytes": 761451,
+      "statedPages": 32
+    },
+    {
+      "slug": "book-code-of-professional-conduct-and-ethics-for-registered-nurses-and-regist",
+      "title": "Code of Professional Conduct and Ethics for Registered Nurses and Registered Midwives",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Code of Professional Conduct and Ethics for Registered Nurses and Registered Midwives.pdf",
+      "sourceBytes": 1191960,
+      "statedPages": 68
+    },
+    {
+      "slug": "book-ana-s-principles-for-nursing-documentation",
+      "title": "ANA's Principles for Nursing Documentation",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/ANA's Principles for Nursing Documentation.pdf",
+      "sourceBytes": 247756,
+      "statedPages": 33
+    },
+    {
+      "slug": "book-nursing-ethics-course-book-and-lecture-notes",
+      "title": "Nursing Ethics Course Book and Lecture Notes",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Nursing Ethics Course Book and Lecture Notes.pdf",
+      "sourceBytes": 458414,
+      "statedPages": 60
+    },
+    {
+      "slug": "book-ethics-for-nurses-theory-and-practice",
+      "title": "Ethics for Nurses- Theory and Practice",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Ethics for Nurses- Theory and Practice.pdf",
+      "sourceBytes": 2519890,
+      "statedPages": 218
+    },
+    {
+      "slug": "book-research-method-in-nursing",
+      "title": "Research Method in Nursing",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Research Method in Nursing.pdf",
+      "sourceBytes": 466232,
+      "statedPages": 85
+    },
+    {
+      "slug": "book-evidence-based-practice-a-practice-manual",
+      "title": "Evidence-Based Practice- A Practice Manual",
+      "category": "Nursing Skills & Foundations",
+      "source": "extracted/nursing-skills-foundations/Evidence-Based Practice- A Practice Manual.pdf",
+      "sourceBytes": 706376,
+      "statedPages": 52
+    },
+    {
+      "slug": "book-manual-of-standard-managements-in-obstetrics-and-gynaecology-for-doctors",
+      "title": "Manual of Standard Managements in Obstetrics and Gynaecology for Doctors H E O s and Nurses in Papua New Guinea",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Manual of Standard Managements in Obstetrics and Gynaecology for Doctors H E O s and Nurses in Papua New Guinea.pdf",
+      "sourceBytes": 2146997,
+      "statedPages": 189
+    },
+    {
+      "slug": "book-guidelines-for-consultation-with-obstetric-and-related-medical-services",
+      "title": "Guidelines for Consultation with Obstetric and Related Medical Services",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Guidelines for Consultation with Obstetric and Related Medical Services.pdf",
+      "sourceBytes": 572613,
+      "statedPages": 36
+    },
+    {
+      "slug": "book-caesarean-section-clinical-guideline",
+      "title": "Caesarean Section- Clinical Guideline",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Caesarean Section- Clinical Guideline.pdf",
+      "sourceBytes": 762709,
+      "statedPages": 161
+    },
+    {
+      "slug": "book-caesarean-section-birth-guideline",
+      "title": "Caesarean Section Birth Guideline",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Caesarean Section Birth Guideline.pdf",
+      "sourceBytes": 1197134,
+      "statedPages": 42
+    },
+    {
+      "slug": "book-ultrasound-in-obstetrics-and-gynecology-a-practical-approach",
+      "title": "Ultrasound in Obstetrics and Gynecology- A Practical Approach",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Ultrasound in Obstetrics and Gynecology- A Practical Approach.pdf",
+      "sourceBytes": 25899018,
+      "statedPages": 322
+    },
+    {
+      "slug": "book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "title": "Pocket Book of Hospital Care for Obstetric Emergencies",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Pocket Book of Hospital Care for Obstetric Emergencies.pdf",
+      "sourceBytes": 7045921,
+      "statedPages": 316
+    },
+    {
+      "slug": "book-obstetric-emergency-readiness-resource-kit",
+      "title": "Obstetric Emergency Readiness Resource Kit",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Obstetric Emergency Readiness Resource Kit.pdf",
+      "sourceBytes": 3086871,
+      "statedPages": 75
+    },
+    {
+      "slug": "book-pregnancy-childbirth-postpartum-and-newborn-care-a-guide-for-essential-p",
+      "title": "Pregnancy, Childbirth, Postpartum and Newborn Care- A Guide for Essential Practice",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Pregnancy, Childbirth, Postpartum and Newborn Care- A Guide for Essential Practice.pdf",
+      "sourceBytes": 1280637,
+      "statedPages": 178
+    },
+    {
+      "slug": "book-obstetrics-simplified",
+      "title": "Obstetrics Simplified",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Obstetrics Simplified.pdf",
+      "sourceBytes": 970333,
+      "statedPages": 516
+    },
+    {
+      "slug": "book-obstetrics-a-study-guide",
+      "title": "Obstetrics- A Study Guide",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Obstetrics- A Study Guide.pdf",
+      "sourceBytes": 2640551,
+      "statedPages": 49
+    },
+    {
+      "slug": "book-standard-operating-procedures-obstetrics-and-gynaecology",
+      "title": "Standard Operating Procedures- Obstetrics and Gynaecology",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Standard Operating Procedures- Obstetrics and Gynaecology.pdf",
+      "sourceBytes": 9236894,
+      "statedPages": 129
+    },
+    {
+      "slug": "book-standard-treatment-guidelines-obstetrics-and-gynaecology",
+      "title": "Standard Treatment Guidelines- Obstetrics and Gynaecology",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Standard Treatment Guidelines- Obstetrics and Gynaecology.pdf",
+      "sourceBytes": 857435,
+      "statedPages": 103
+    },
+    {
+      "slug": "book-drugs-used-in-obstetrics",
+      "title": "Drugs Used in Obstetrics",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Drugs Used in Obstetrics.pdf",
+      "sourceBytes": 319232,
+      "statedPages": 22
+    },
+    {
+      "slug": "book-obstetric-complications-and-treatment",
+      "title": "Obstetric Complications and Treatment",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Obstetric Complications and Treatment.pdf",
+      "sourceBytes": 2262981,
+      "statedPages": 43
+    },
+    {
+      "slug": "book-a-guideline-for-the-management-of-caesarean-section",
+      "title": "A Guideline for the Management of Caesarean Section",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/A Guideline for the Management of Caesarean Section.pdf",
+      "sourceBytes": 370899,
+      "statedPages": 25
+    },
+    {
+      "slug": "book-icm-essential-competencies-for-midwifery-practice-2024",
+      "title": "ICM Essential Competencies for Midwifery Practice 2024",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/ICM Essential Competencies for Midwifery Practice 2024.pdf",
+      "sourceBytes": 394881,
+      "statedPages": 47
+    },
+    {
+      "slug": "book-a-guide-for-midwifery-skills",
+      "title": "A Guide for Midwifery Skills",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/A Guide for Midwifery Skills.pdf",
+      "sourceBytes": 4059974,
+      "statedPages": 61
+    },
+    {
+      "slug": "book-obstetrics-clinical-practice-guidelines-for-nurses-in-primary-care",
+      "title": "Obstetrics- Clinical Practice Guidelines for Nurses in Primary Care",
+      "category": "Obstetrics & Midwifery",
+      "source": "extracted/obstetrics-midwifery/Obstetrics- Clinical Practice Guidelines for Nurses in Primary Care.pdf",
+      "sourceBytes": 381887,
+      "statedPages": 47
+    },
+    {
+      "slug": "book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Case Based Pediatrics For Medical Students and Residents.pdf",
+      "sourceBytes": 6507968,
+      "statedPages": 716
+    },
+    {
+      "slug": "book-child-growth-and-development",
+      "title": "Child Growth and Development",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Child Growth and Development.pdf",
+      "sourceBytes": 9147942,
+      "statedPages": 420
+    },
+    {
+      "slug": "book-who-recommendations-on-child-health",
+      "title": "WHO Recommendations on Child Health",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/WHO Recommendations on Child Health.pdf",
+      "sourceBytes": 496316,
+      "statedPages": 60
+    },
+    {
+      "slug": "book-quick-guide-to-common-childhood-diseases",
+      "title": "Quick Guide to Common Childhood Diseases",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Quick Guide to Common Childhood Diseases.pdf",
+      "sourceBytes": 431989,
+      "statedPages": 49
+    },
+    {
+      "slug": "book-ages-stages",
+      "title": "Ages & Stages",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Ages & Stages.pdf",
+      "sourceBytes": 1105222,
+      "statedPages": 32
+    },
+    {
+      "slug": "book-nursing-care-of-children-principles-practice",
+      "title": "Nursing Care of Children- Principles & Practice",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Nursing Care of Children- Principles & Practice.pdf",
+      "sourceBytes": 2213144,
+      "statedPages": 260
+    },
+    {
+      "slug": "book-a-guide-to-common-childhood-infections",
+      "title": "A Guide to Common Childhood Infections",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/A Guide to Common Childhood Infections.pdf",
+      "sourceBytes": 1625084,
+      "statedPages": 19
+    },
+    {
+      "slug": "book-bright-futures-health-supervision-pocket-guide",
+      "title": "Bright Futures- Health Supervision Pocket Guide",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Bright Futures- Health Supervision Pocket Guide.pdf",
+      "sourceBytes": 1866998,
+      "statedPages": 89
+    },
+    {
+      "slug": "book-pediatric-nursing-and-health-care",
+      "title": "Pediatric Nursing and Health Care",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Pediatric Nursing and Health Care.pdf",
+      "sourceBytes": 398679,
+      "statedPages": 203
+    },
+    {
+      "slug": "book-introduction-to-pediatrics",
+      "title": "Introduction to Pediatrics",
+      "category": "Paediatrics & Child Health",
+      "source": "extracted/paediatrics-child-health/Introduction to Pediatrics.pdf",
+      "sourceBytes": 18336715,
+      "statedPages": 496
+    },
+    {
+      "slug": "book-pharmacology",
+      "title": "Pharmacology",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Pharmacology.pdf",
+      "sourceBytes": 1314104,
+      "statedPages": 211
+    },
+    {
+      "slug": "book-pharmacology-pharmacology-luca-gallelli-267",
+      "title": "Pharmacology (pharmacology-luca-gallelli-267)",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Pharmacology (pharmacology-luca-gallelli-267).pdf",
+      "sourceBytes": 16805114,
+      "statedPages": 732
+    },
+    {
+      "slug": "book-pharmacology-for-nurses-part-ii",
+      "title": "Pharmacology for Nurses. Part II",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Pharmacology for Nurses. Part II.pdf",
+      "sourceBytes": 476195,
+      "statedPages": 118
+    },
+    {
+      "slug": "book-principles-of-pharmacology-study-guide",
+      "title": "Principles of Pharmacology - Study Guide",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Principles of Pharmacology - Study Guide.pdf",
+      "sourceBytes": 3268627,
+      "statedPages": 87
+    },
+    {
+      "slug": "book-cardiac-pharmacology",
+      "title": "Cardiac Pharmacology",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Cardiac Pharmacology.pdf",
+      "sourceBytes": 834287,
+      "statedPages": 139
+    },
+    {
+      "slug": "book-clinical-guide-to-ophthalmic-drugs",
+      "title": "Clinical Guide to Ophthalmic Drugs",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Clinical Guide to Ophthalmic Drugs.pdf",
+      "sourceBytes": 2699127,
+      "statedPages": 52
+    },
+    {
+      "slug": "book-general-pharmacology-and-pharmacology-of-drugs-affecting-the-nervous-sys",
+      "title": "General Pharmacology and Pharmacology of Drugs Affecting the Nervous System",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/General Pharmacology and Pharmacology of Drugs Affecting the Nervous System.pdf",
+      "sourceBytes": 4083516,
+      "statedPages": 332
+    },
+    {
+      "slug": "book-pharmacology-comprehensive-review-series",
+      "title": "Pharmacology- Comprehensive Review Series",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Pharmacology- Comprehensive Review Series.pdf",
+      "sourceBytes": 6055708,
+      "statedPages": 357
+    },
+    {
+      "slug": "book-nursing-pharmacology",
+      "title": "Nursing Pharmacology",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Nursing Pharmacology.pdf",
+      "sourceBytes": 1571900,
+      "statedPages": 49
+    },
+    {
+      "slug": "book-lecture-notes-in-clinical-pharmacology",
+      "title": "Lecture Notes in Clinical Pharmacology",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Lecture Notes in Clinical Pharmacology.pdf",
+      "sourceBytes": 3579747,
+      "statedPages": 400
+    },
+    {
+      "slug": "book-instant-clinical-pharmacology",
+      "title": "Instant Clinical Pharmacology",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Instant Clinical Pharmacology.pdf",
+      "sourceBytes": 804943,
+      "statedPages": 112
+    },
+    {
+      "slug": "book-clinical-pharmacology-in-health-care-teaching-and-research",
+      "title": "Clinical Pharmacology in Health Care, Teaching and Research",
+      "category": "Pharmacology & Prescribing",
+      "source": "extracted/pharmacology-prescribing/Clinical Pharmacology in Health Care, Teaching and Research.pdf",
+      "sourceBytes": 393116,
+      "statedPages": 80
+    }
+  ]
+}
