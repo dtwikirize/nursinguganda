@@ -57,7 +57,8 @@ const dataFiles = [
   "topic-visuals-manifest.json",
   "topic-quizzes.json",
   "unmeb-essay-papers.json",
-  "ebook-originals.json"
+  "ebook-originals.json",
+  "wikiversity-plates.json"
 ];
 for (const f of dataFiles) {
   copyFileSafe(path.join("assets", "data", f));
@@ -85,6 +86,9 @@ copyDirSafe(path.join("assets", "images", "brand"));
 copyDirSafe(path.join("assets", "images", "book-covers"));
 copyDirSafe(path.join("assets", "images", "book-figures"));
 copyDirSafe(path.join("assets", "images", "medical-illustrations"));
+// Imported Blausen/Wikiversity plates (~59 MB). Without this the atlas
+// silently falls back to the curated set, because the manifest fetch 404s.
+copyDirSafe(path.join("assets", "images", "wikiversity"));
 copyDirSafe(path.join("assets", "images", "udemy"));
 copyDirSafe(path.join("assets", "images", "pwa"));
 copyDirSafe(path.join("assets", "images", "medical-instruments"));
