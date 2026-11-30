@@ -14,21 +14,36 @@ downloadable note.
 - **Collection:** [Medical gallery of Blausen Medical 2014](https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Medical_gallery_of_Blausen_Medical_2014)
 - **Site:** <https://en.wikiversity.org/>
 - **Author:** Blausen Medical Communications, Inc. (Wikimedia user BruceBlaus)
-- **Licence:** Creative Commons Attribution 3.0 (`CC BY 3.0`)
 - **Files hosted on:** Wikimedia Commons
 - **Imported by:** `scripts/fetch_wikiversity_plates.js`
 - **Manifest:** `assets/data/wikiversity-plates.json`
 - **Images:** `assets/images/wikiversity/`
 
-Roughly 1,040 clinical illustrations, drawn from two Commons categories —
+1,012 clinical illustrations, drawn from two Commons categories —
 *Images from Blausen Medical Communications with labels in English* and
 *… (Language-neutral)*.
 
-**What CC BY 3.0 permits:** copying, redistribution, and adaptation, for any
-purpose **including commercial use**. These plates may therefore appear in paid
-course lessons and in downloadable notes, not only on free pages.
+#### The licence is mixed — check per plate, never assume
 
-**What it requires, every time the image is shown:**
+| Licence | Plates |
+| --- | --- |
+| CC BY-SA 4.0 | 634 |
+| CC BY 3.0 | 358 |
+| CC BY-SA 3.0 | 15 |
+| CC0 | 2 |
+| CC BY-SA 2.0 | 1 |
+| CC BY 4.0 | 1 |
+| Public domain | 1 |
+
+**About two thirds are share-alike (`BY-SA`), not plain `BY`.** The importer
+reads the licence from the Commons API for each file and stores it on the plate
+record, so the authoritative answer for any given image is its own `license`
+field — not this table, and not the collection as a whole.
+
+**All of them permit commercial use**, so any of these can appear in paid course
+lessons and downloadable notes.
+
+**What every one requires, each time the image is shown:**
 
 1. Credit the author.
 2. Name the licence and link to it.
@@ -37,6 +52,20 @@ course lessons and in downloadable notes, not only on free pages.
 
 Nothing else may be imposed on the recipient — in particular, no technical
 measure that restricts what the licence grants.
+
+**What share-alike adds, for the `BY-SA` majority:** if you create an *adaptation*
+of the plate, that adaptation must be released under the same licence.
+
+- Putting an unmodified plate into a lesson, PDF, or notes page is a
+  *collection*, not an adaptation. Your course does **not** become BY-SA.
+- Resizing and converting to WebP — what the importer does — is format-shifting
+  and is not generally treated as an adaptation.
+- **Redrawing, re-labelling, cropping, or compositing a BY-SA plate into a new
+  figure does create an adaptation.** That new figure must itself carry the same
+  BY-SA licence, and you cannot relicense it as proprietary. Check the plate's
+  `license` field before feeding it into `plate_factory.js`: the 358 `CC BY 3.0`
+  and the `CC0` / public-domain files carry no such condition, the `BY-SA` ones
+  do.
 
 ### OpenStax — Anatomy and Physiology 2e
 

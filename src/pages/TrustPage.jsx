@@ -39,7 +39,7 @@ const PAGES = {
       },
       {
         heading: "2. Medical Illustration Sources & Licensing",
-        body: "Clinical plates in the Medical Images Dictionary are either drawn in-house or reproduced from openly licensed collections — principally the Medical gallery of Blausen Medical 2014, published in the WikiJournal of Medicine on Wikiversity (en.wikiversity.org) under Creative Commons Attribution, alongside OpenStax Anatomy & Physiology 2e. Every reproduced plate displays its author, its licence, and a link to the original file wherever it appears, including inside course lessons and downloadable notes. Where a plate has been resized, converted, or re-captioned for web delivery, that change is declared with the credit."
+        body: "Clinical plates in the Medical Images Dictionary are either drawn in-house or reproduced from openly licensed collections — principally the Medical gallery of Blausen Medical 2014, published in the WikiJournal of Medicine on Wikiversity (en.wikiversity.org) under Creative Commons Attribution and Attribution-ShareAlike terms, alongside OpenStax Anatomy & Physiology 2e. Every reproduced plate displays its author, its licence, and a link to the original file wherever it appears, including inside course lessons and downloadable notes. Where a plate has been resized, converted, or re-captioned for web delivery, that change is declared with the credit."
       },
       {
         heading: "3. Hierarchy of National Clinical Guidelines",

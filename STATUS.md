@@ -8,9 +8,11 @@ Curriculum diagram regeneration is **paused on hold** after completing **8 major
 ### 📥 Wikiversity / Blausen Plate Import (Active)
 The atlas is no longer limited to in-house artwork. `scripts/fetch_wikiversity_plates.js` imports the **Medical gallery of Blausen Medical 2014** — published in the WikiJournal of Medicine on **Wikiversity** (`https://en.wikiversity.org/`) and hosted on Wikimedia Commons — into `assets/images/wikiversity/`, with the manifest at `assets/data/wikiversity-plates.json`.
 
-- Source set: ~`1,041` files (`802` English-labelled + `239` language-neutral).
-- Licence: **CC BY 3.0**, verified per file from the Commons API. The importer skips anything it cannot positively identify as free rather than guessing.
-- CC BY permits commercial reuse, so these plates may be redistributed through **course lessons and downloadable notes**, not just free pages — provided the credit travels with the image.
+- Source set: `1,041` files scanned (`802` English-labelled + `239` language-neutral); **`1,012` imported** after `1` unfree licence, `8` excluded by review, and format-variant de-duplication.
+- Licence is **mixed**, read per file from the Commons API: `634` CC BY-SA 4.0, `358` CC BY 3.0, `15` CC BY-SA 3.0, plus a handful of CC0/PD. Roughly **two thirds are share-alike.** Anything not positively identifiable as free is skipped.
+- All of them allow commercial reuse, so these plates may be redistributed through **course lessons and downloadable notes**, not just free pages — provided the credit travels with the image.
+- **Share-alike caveat:** redrawing, re-labelling, cropping or compositing a `BY-SA` plate creates an adaptation that must itself be released `BY-SA`. Dropping an unmodified plate into a lesson does not. Check the plate’s `license` before feeding it to `plate_factory.js`.
+- Review workflow: `assets/data/wikiversity-excluded.txt` (ids to drop) + `scripts/review_wikiversity_sheets.js` (labelled contact sheets).
 - `src/components/PlateAttribution.jsx` renders the required author / licence / source / changes line. Plates with no `license` field (all in-house work) render nothing.
 - Full terms and obligations: **`IMAGE-SOURCES.md`**.
 

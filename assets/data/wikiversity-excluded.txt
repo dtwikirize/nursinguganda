@@ -1,0 +1,38 @@
+# Wikiversity / Blausen plates to KEEP OUT of the atlas.
+#
+# One plate id per line. Blank lines and anything after a "#" are ignored, so
+# you can leave yourself notes while reviewing.
+#
+# Re-run the importer after editing and the excluded plates drop out of
+# assets/data/wikiversity-plates.json, and their .webp files are pruned so the
+# repo carries nothing it does not serve. To undo an exclusion, delete its line
+# and re-run -- the importer fetches the image again.
+#
+#   node scripts/review_wikiversity_sheets.js    # labelled contact sheets
+#   node scripts/fetch_wikiversity_plates.js     # re-apply this list
+#
+# Ids match the "id" field in the manifest and the .webp filename, e.g.
+# "wv-limbisches-system" is assets/images/wikiversity/wv-limbisches-system.webp
+#
+# ---------------------------------------------------------------------------
+# Non-English labels baked into the image
+#
+# Seeded from two signals: a language-code suffix on the Commons filename, and
+# a German title. Most of these have an English twin already in the set (e.g.
+# wv-adipose-tissue sits beside wv-adipose-tissue-ku), so nothing is lost.
+#
+# This is NOT exhaustive. Plates whose filename is English but whose artwork
+# carries foreign text can only be caught by eye -- use the contact sheets.
+# ---------------------------------------------------------------------------
+wv-adipose-tissue-ku             # Kurdish
+wv-brain-layers-ku               # Kurdish
+wv-neural-tissue-ku              # Kurdish
+wv-brain-motor-sensory-flipped-ja  # Japanese
+wv-otitis-media-he               # Hebrew
+wv-pacemaker-placement-es        # Spanish
+wv-pneumothorax-pl               # Polish
+wv-limbisches-system             # German -- "Das limbische System"
+
+# ---------------------------------------------------------------------------
+# Add your own below
+# ---------------------------------------------------------------------------

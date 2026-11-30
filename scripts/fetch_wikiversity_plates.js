@@ -38,9 +38,30 @@ const COLLECTION_URL =
 const OUT_IMAGE_DIR = path.join(process.cwd(), "assets", "images", "wikiversity");
 const OUT_MANIFEST = path.join(process.cwd(), "assets", "data", "wikiversity-plates.json");
 
+// Hand-maintained review list: plate ids that must not reach the atlas, e.g.
+// because the illustration carries non-English labels. Category metadata cannot
+// tell us that -- the text is inside the image -- so it is a human judgement.
+const EXCLUDE_FILE = path.join(process.cwd(), "assets", "data", "wikiversity-excluded.txt");
+
+function loadExclusions() {
+  if (!fs.existsSync(EXCLUDE_FILE)) return new Set();
+  return new Set(
+    fs
+      .readFileSync(EXCLUDE_FILE, "utf8")
+      .split(/\r?\n/)
+      .map((line) => line.split("#")[0].trim())
+      .filter(Boolean)
+  );
+}
+
 // Only these licences are redistributable on a commercial site with attribution.
 // Anything else (non-commercial, no-derivatives, fair use) is dropped.
 const ALLOWED_LICENCE = /^(cc-by-\d|cc-by-sa-\d|cc0|cc-pd|pd-|public domain)/i;
+
+// Parallel downloads. Wikimedia rate-limits bulk image fetches hard: at 5 the
+// vast majority of requests came back 429. Two is a sustainable rate, and
+// downloadImage() still backs off and retries when it is told to.
+const CONCURRENCY = 2;
 
 const MAX_WIDTH = 1400;
 const WEBP_QUALITY = 82;
@@ -144,11 +165,88 @@ function licenceOf(page) {
   return { short, code, terms, artist, restrictions };
 }
 
+/**
+ * Fetch one image, backing off when rate-limited.
+ *
+ * Commons answers bulk image requests with 429 far more readily than it does
+ * API queries, and a dropped 429 silently loses the file -- so this honours
+ * Retry-After when offered and falls back to exponential backoff when not.
+ */
+async function downloadImage(url) {
+  let delay = 2000;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+    if (res.ok) return Buffer.from(await res.arrayBuffer());
+    if (res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
+    const retryAfter = Number(res.headers.get("retry-after"));
+    const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : delay;
+    await new Promise((r) => setTimeout(r, wait));
+    delay = Math.min(delay * 2, 30000);
+  }
+  throw new Error("rate limited after retries");
+}
+
 function licenceUrlFor(code) {
   const m = /^cc-by(-sa)?-(\d(?:\.\d)?)/i.exec(code || "");
   if (m) return `https://creativecommons.org/licenses/by${m[1] ? "-sa" : ""}/${m[2]}/`;
   if (/^cc0/i.test(code || "")) return "https://creativecommons.org/publicdomain/zero/1.0/";
   return "";
+}
+
+/**
+ * Resolve filename collisions.
+ *
+ * Stripping the "Blausen NNNN" prefix and the trailing view number makes titles
+ * readable but can map two Commons files onto one slug. Two distinct cases hide
+ * in there, and they want opposite treatment:
+ *
+ *  - Format variants: the same artwork uploaded as both .png and .jpg. Keep one
+ *    (PNG, which is what these line drawings were authored as).
+ *  - Variant views: "..._01" and "..._02" are different illustrations of the
+ *    same subject. Keep both, but give them distinct ids -- otherwise they
+ *    collide on disk, the second overwrites the first, and the gallery renders
+ *    duplicate React keys.
+ */
+function dedupePlanned(planned, stats) {
+  const sorted = [...planned].sort((a, b) => a.pageTitle.localeCompare(b.pageTitle));
+
+  const byBase = new Map();
+  for (const job of sorted) {
+    const name = job.pageTitle.replace(/^File:/, "");
+    const ext = (name.match(/\.([a-z0-9]+)$/i) || [, ""])[1].toLowerCase();
+    const base = name.replace(/\.[a-z0-9]+$/i, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const prev = byBase.get(base);
+    if (!prev) {
+      byBase.set(base, { job, ext });
+      continue;
+    }
+    stats.variants++;
+    if (ext === "png" && prev.ext !== "png") byBase.set(base, { job, ext });
+  }
+
+  const kept = [...byBase.values()].map((v) => v.job);
+
+  // Suffix until the id is genuinely free. A plain counter is not enough:
+  // Commons really does hold "Cochlear_Implant_(2).png", which slugs to
+  // wv-cochlear-implant-2 and collides with the suffix we would mint for the
+  // second "Cochlear_Implant.png".
+  const taken = new Set();
+  for (const job of kept) {
+    const baseId = job.entry.id;
+    if (!taken.has(baseId)) {
+      taken.add(baseId);
+      continue;
+    }
+    let n = 2;
+    while (taken.has(`${baseId}-${n}`)) n++;
+    const id = `${baseId}-${n}`;
+    taken.add(id);
+    stats.renamed++;
+    job.entry.id = id;
+    job.entry.file = `/assets/images/wikiversity/${id}.webp`;
+    job.outPath = path.join(OUT_IMAGE_DIR, `${id}.webp`);
+  }
+  return kept;
 }
 
 async function main() {
@@ -160,13 +258,16 @@ async function main() {
   fs.mkdirSync(OUT_IMAGE_DIR, { recursive: true });
   fs.mkdirSync(path.dirname(OUT_MANIFEST), { recursive: true });
 
-  const entries = [];
-  const skipped = { licence: 0, restricted: 0, failed: 0 };
+  const excluded = loadExclusions();
+  const skipped = { licence: 0, restricted: 0, failed: 0, excluded: 0, variants: 0, renamed: 0 };
   let seen = 0;
 
+  // Pass 1 -- walk the categories and build the records. Metadata only, so this
+  // is just API paging and completes in seconds.
+  const planned = [];
   for (const category of SOURCE_CATEGORIES) {
     for await (const page of categoryFiles(category)) {
-      if (limit && entries.length >= limit) break;
+      if (limit && planned.length >= limit) break;
       seen++;
       const info = page?.imageinfo?.[0];
       if (!info?.url) { skipped.failed++; continue; }
@@ -181,48 +282,75 @@ async function main() {
       const title = readableTitle(page.title);
       const slug = slugify(title) || slugify(page.title);
       const outName = `wv-${slug}.webp`;
-      const outPath = path.join(OUT_IMAGE_DIR, outName);
 
-      if (!dryRun && !fs.existsSync(outPath)) {
+      // Reviewed out by hand. Checked before downloading so a rejected plate
+      // costs nothing on a fresh run, though its file may already exist from an
+      // earlier one -- that is fine, it simply stops being referenced.
+      if (excluded.has(`wv-${slug}`)) {
+        skipped.excluded++;
+        continue;
+      }
+
+      planned.push({
+        downloadUrl: info.url,
+        outPath: path.join(OUT_IMAGE_DIR, outName),
+        pageTitle: page.title,
+        entry: {
+          id: `wv-${slug}`,
+          title,
+          category: categorise(title),
+          file: `/assets/images/wikiversity/${outName}`,
+          alt: title,
+          summary: stripHtml(info?.extmetadata?.ImageDescription?.value).slice(0, 400) || title,
+          structures: [],
+          clinicalPearl: "",
+          relatedTopics: [],
+          // Attribution block -- required by CC BY, must be rendered with the image.
+          source: "Wikiversity / WikiJournal of Medicine",
+          sourceUrl: info.descriptionurl || COLLECTION_URL,
+          collectionUrl: COLLECTION_URL,
+          author: lic.artist,
+          license: lic.short || lic.code,
+          licenseUrl: licenceUrlFor(lic.code),
+          modified: "Resized and converted to WebP for web delivery."
+        }
+      });
+    }
+    if (limit && planned.length >= limit) break;
+  }
+  const jobs = dedupePlanned(planned, skipped);
+  console.log(`Planned ${jobs.length} plates (${skipped.variants} format variants dropped, ${skipped.renamed} ids disambiguated). Downloading…`);
+
+  // Pass 2 -- fetch and convert. A small worker pool: enough to not take hours,
+  // modest enough to stay a polite client of a donated-bandwidth service.
+  const entries = [];
+  let done = 0;
+  const queue = jobs.slice();
+
+  async function worker() {
+    for (;;) {
+      const job = queue.shift();
+      if (!job) return;
+      if (!dryRun && !fs.existsSync(job.outPath)) {
         try {
-          const res = await fetch(info.url, { headers: { "User-Agent": USER_AGENT } });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const buf = Buffer.from(await res.arrayBuffer());
+          const buf = await downloadImage(job.downloadUrl);
           await sharp(buf)
             .resize({ width: MAX_WIDTH, withoutEnlargement: true })
             .webp({ quality: WEBP_QUALITY })
-            .toFile(outPath);
+            .toFile(job.outPath);
         } catch (err) {
-          console.warn(`  ! ${page.title}: ${err.message}`);
+          console.warn(`  ! ${job.pageTitle}: ${err.message}`);
           skipped.failed++;
           continue;
         }
       }
-
-      entries.push({
-        id: `wv-${slug}`,
-        title,
-        category: categorise(title),
-        file: `/assets/images/wikiversity/${outName}`,
-        alt: title,
-        summary: stripHtml(page?.imageinfo?.[0]?.extmetadata?.ImageDescription?.value).slice(0, 400) || title,
-        structures: [],
-        clinicalPearl: "",
-        relatedTopics: [],
-        // Attribution block -- required by CC BY, must be rendered with the image.
-        source: "Wikiversity / WikiJournal of Medicine",
-        sourceUrl: info.descriptionurl || COLLECTION_URL,
-        collectionUrl: COLLECTION_URL,
-        author: lic.artist,
-        license: lic.short || lic.code,
-        licenseUrl: licenceUrlFor(lic.code),
-        modified: "Resized and converted to WebP for web delivery."
-      });
-
-      if (entries.length % 25 === 0) console.log(`  … ${entries.length} prepared`);
+      entries.push(job.entry);
+      if (++done % 50 === 0) console.log(`  … ${done}/${jobs.length}`);
     }
-    if (limit && entries.length >= limit) break;
   }
+
+  await Promise.all(Array.from({ length: dryRun ? 1 : CONCURRENCY }, worker));
+  entries.sort((a, b) => a.id.localeCompare(b.id));
 
   const manifest = {
     title: "Wikiversity / Blausen Medical Plates",
@@ -237,9 +365,24 @@ async function main() {
 
   fs.writeFileSync(OUT_MANIFEST, JSON.stringify(manifest, null, 2) + "\n", "utf8");
 
+  // Prune images the manifest no longer references -- plates excluded during
+  // review, and leftovers from an earlier naming scheme. Without this the repo
+  // would carry megabytes it never serves. Skipped on partial runs, where
+  // "unreferenced" would wrongly include everything not in the --limit slice.
+  if (!dryRun && !limit) {
+    let pruned = 0;
+    const referenced = new Set(entries.map((e) => path.basename(e.file)));
+    for (const file of fs.readdirSync(OUT_IMAGE_DIR)) {
+      if (!file.endsWith(".webp") || referenced.has(file)) continue;
+      fs.unlinkSync(path.join(OUT_IMAGE_DIR, file));
+      pruned++;
+    }
+    if (pruned) console.log(`Pruned   : ${pruned} unreferenced image(s)`);
+  }
+
   console.log(`\nScanned ${seen} files across ${SOURCE_CATEGORIES.length} categories.`);
   console.log(`Imported : ${entries.length}`);
-  console.log(`Skipped  : ${skipped.licence} unfree licence, ${skipped.restricted} restricted, ${skipped.failed} failed`);
+  console.log(`Skipped  : ${skipped.licence} unfree licence, ${skipped.restricted} restricted, ${skipped.excluded} excluded by review, ${skipped.failed} failed`);
   console.log(`Manifest : ${path.relative(process.cwd(), OUT_MANIFEST)}`);
   if (dryRun) console.log("(dry run -- no images written)");
 }
