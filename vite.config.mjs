@@ -20,7 +20,12 @@ function serveRootAssetsPlugin() {
     name: "serve-root-assets",
     configureServer(server) {
       server.middlewares.use("/assets", (req, res, next) => {
-        const cleanUrl = (req.url || "").split("?")[0];
+        const [cleanUrl, query = ""] = (req.url || "").split("?");
+        // Vite rewrites `import logo from "../../assets/.../logo.svg"` into a
+        // request for that path with `?import` and expects a JS module back.
+        // Piping the raw bytes with an image MIME type fails the module load,
+        // which takes down every page that renders Navbar or Footer.
+        if (/(^|&)(import|url|raw|worker|inline)(=|&|$)/.test(query)) return next();
         const filePath = path.join(process.cwd(), "assets", cleanUrl);
         if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
           const ext = path.extname(filePath).toLowerCase();
@@ -51,6 +56,15 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    // The app calls /api/* on its own origin; in production .htaccess hands
+    // those to server.js. In dev that backend is a separate process on 3000,
+    // so without this proxy every API call 404s and no data flow is testable.
+    proxy: {
+      // changeOrigin stays false: the API's CSRF guard compares the Origin
+      // header against Host, so rewriting Host to :3000 would make every
+      // proxied call look cross-origin and get a 403.
+      "/api": { target: "http://localhost:3000", changeOrigin: false }
+    },
     watch: {
       ignored: ["**/assets/**", "**/dist/**", "**/Nursing-ug Web_app/**"]
     }
