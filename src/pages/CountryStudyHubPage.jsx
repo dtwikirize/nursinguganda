@@ -778,7 +778,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         High-Yield Diagrams &amp; {country.examRequired.split("(")[0].trim()} Flowcharts
                       </h2>
                     </div>
-                    <Link to="/medical-atlas" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#7c3aed", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <Link to="/medical-images" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#7c3aed", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
                       Full Medical Atlas <ArrowRight size={14} />
                     </Link>
                   </div>

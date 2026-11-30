@@ -25,11 +25,14 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
+# Legacy alias: the atlas has only ever been served at /medical-images
+RewriteRule ^medical-atlas/?$ /medical-images [R=301,L]
+
 # Explicitly rewrite known interactive SPA routes to index.html (avoid swallowing genuine 404s)
 RewriteCond %{DOCUMENT_ROOT}/index.html -f
 RewriteRule ^$ /index.html [L,QSA]
 RewriteCond %{DOCUMENT_ROOT}/index.html -f
-RewriteRule ^(nclex-rn|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|instruments|clinical-tools|templates|global-nursing|nursing-uk|nursing-usa|nursing-canada|nursing-australia|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/.*)?$ /index.html [L,QSA]
+RewriteRule ^(nclex-rn|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|medical-images|instruments|clinical-tools|templates|global-nursing|nursing-uk|nursing-usa|nursing-canada|nursing-australia|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/.*)?$ /index.html [L,QSA]
 
 # Return real 404 for unknown paths or missing files
 RewriteRule ^ - [R=404,L]
