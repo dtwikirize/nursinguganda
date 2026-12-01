@@ -162,6 +162,13 @@ export function downloadPastPaperPdf(paper, { includeAnswers = true } = {}) {
             writeWrapped(`* ${pt}`, { fontSize: 9.3, color: [15, 41, 66], indent: 5, lineH: 4.5 });
           }
         }
+        if (q.subjectDefinition?.definition) {
+          ensureSpace(12);
+          writeWrapped(
+            `Definition (${q.subjectDefinition.term || q.topic || "Core Concept"}): ${q.subjectDefinition.definition}`,
+            { fontSize: 9.5, bold: false, color: [15, 41, 66], indent: 4, lineH: 4.6 }
+          );
+        }
         if (q.modelAnswer) {
           ensureSpace(14);
           writeWrapped(`Model Examiner Answer:`, { fontSize: 9.8, bold: true, color: [15, 41, 66], indent: 2 });

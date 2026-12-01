@@ -2,6 +2,23 @@ import React, { useMemo, useState } from "react";
 import { BookOpen, CheckCircle2, ClipboardCheck, Sparkles } from "lucide-react";
 
 /**
+ * Renders inline **bold** segments cleanly without exposing raw markdown asterisks.
+ */
+function InlineFormattedText({ text }) {
+  const parts = String(text || "").split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((seg, i) => {
+        if (seg.startsWith("**") && seg.endsWith("**") && seg.length > 4) {
+          return <strong key={i} style={{ color: "#0f172a" }}>{seg.slice(2, -2)}</strong>;
+        }
+        return <React.Fragment key={i}>{seg}</React.Fragment>;
+      })}
+    </>
+  );
+}
+
+/**
  * Formats plain-text model answers (paragraphs, numbered lines, "- " bullets)
  * into clean, scannable typography rather than a dense pre-line wall of text.
  */
@@ -65,11 +82,11 @@ function FormattedAnswerBody({ text }) {
                   <li key={ii} style={{ paddingLeft: 2 }}>
                     {hasLead ? (
                       <>
-                        <strong style={{ color: "#0f172a" }}>{item.slice(0, colonIdx + 1)}</strong>
-                        {item.slice(colonIdx + 1)}
+                        <strong style={{ color: "#0f172a" }}>{item.slice(0, colonIdx + 1).replace(/\*\*/g, "")}</strong>
+                        <InlineFormattedText text={item.slice(colonIdx + 1)} />
                       </>
                     ) : (
-                      item
+                      <InlineFormattedText text={item} />
                     )}
                   </li>
                 );
@@ -79,7 +96,7 @@ function FormattedAnswerBody({ text }) {
         }
         return (
           <p key={idx} style={{ margin: 0 }}>
-            {blk.text}
+            <InlineFormattedText text={blk.text} />
           </p>
         );
       })}
@@ -221,6 +238,59 @@ export default function EssayAnswerPanel({ question }) {
 
       {/* Part-by-Part Cards */}
       <div style={{ padding: 16, display: "grid", gap: 14 }}>
+        {/* Opening Definition of Subject Matter (UNMEB Essay Standard) */}
+        {viewMode !== "rubric" && question.subjectDefinition?.definition && (
+          <div
+            style={{
+              background: "#ffffff",
+              border: "1px solid #cbd5e1",
+              borderLeft: "4px solid #0F2942",
+              borderRadius: 10,
+              padding: "14px 18px"
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 8,
+                marginBottom: 6
+              }}
+            >
+              <span
+                style={{
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                  color: "#0F2942"
+                }}
+              >
+                Opening Definition · Start Your Essay Here
+              </span>
+              {question.subjectDefinition.term && (
+                <span
+                  style={{
+                    fontSize: "0.73rem",
+                    fontWeight: 700,
+                    padding: "2px 8px",
+                    borderRadius: 999,
+                    background: "#F1F5F9",
+                    color: "#334155"
+                  }}
+                >
+                  {question.subjectDefinition.term}
+                </span>
+              )}
+            </div>
+            <p style={{ margin: 0, fontSize: "0.94rem", lineHeight: 1.68, color: "#1e293b" }}>
+              <InlineFormattedText text={question.subjectDefinition.definition} />
+            </p>
+          </div>
+        )}
+
         {parts.map((part, pIdx) => (
           <div
             key={pIdx}
