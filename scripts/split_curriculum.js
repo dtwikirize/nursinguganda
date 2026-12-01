@@ -321,7 +321,7 @@ function main() {
             unitId: unit.id,
             code: cleanText(unit.code || ""),
             title: cleanText(unit.title),
-            subtitle: `${prog.label} · ${yearKey.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())} ${semKey.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())} — Complete syllabus notes, clinical references & UNMEB practice quizzes.`,
+            subtitle: `${prog.label} · ${yearKey.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())} ${semKey.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())}: Complete syllabus notes, clinical references & UNMEB practice quizzes.`,
             programmeId: prog.id,
             programmeLabel: prog.label,
             year: yearKey,

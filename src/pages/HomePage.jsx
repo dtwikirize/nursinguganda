@@ -352,7 +352,7 @@ export default function HomePage() {
                   One pass unlocks every Certificate, Diploma &amp; BScN unit, all clinical quizzes &amp; verified certificates for{" "}
                   <strong>{formatUsd(allAccessItem.priceUsd)}</strong>{" "}
                   <span style={{ opacity: 0.85 }}>
-                    — ${allAccessItem.separatelyUsd.toFixed(2)} if bought separately
+                    (${allAccessItem.separatelyUsd.toFixed(2)} if bought separately)
                   </span>
                 </p>
               </div>

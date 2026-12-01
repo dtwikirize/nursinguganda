@@ -77,7 +77,7 @@
           "prompt": "When using the NCSBN 6-Step Clinical Judgment Model (CJMM) for a client in Course Unit 12: Sensory System (Eye & Ear Disorders) & Perioperative Care, what directly follows 'Recognize Cues' and 'Analyze Cues'?",
           "options": [
             "Archive the admission chart without creating a care plan.",
-            "Prioritize Hypotheses — ranking immediate life-threatening complications first.",
+            "Prioritize Hypotheses, ranking immediate life-threatening complications first.",
             "Evaluate Outcomes prior to implementing any bedside intervention.",
             "Delegate hypothesis ranking to support staff before completing assessment."
           ],
@@ -355,10 +355,10 @@
             "Delay intervention and document Assess vs. Implement Rule at end of shift.",
             "Ignore abnormal trends in Assess vs. Implement Rule unless the client requests medication.",
             "Delegate initial assessment of Assess vs. Implement Rule to an unlicensed assistive personnel (UAP).",
-            "If the stem gives an incomplete assessment (e.g., client complains of calf pain), assess first (inspect/measure/vital signs) rather than intervening blindly — Exception: obvious life threat like choking, ventricular fibrillation, or blood transfusion reaction (stop infusion immediately)."
+            "If the stem gives an incomplete assessment (e.g., client complains of calf pain), assess first (inspect/measure/vital signs) rather than intervening blindly: Exception: obvious life threat like choking, ventricular fibrillation, or blood transfusion reaction (stop infusion immediately)."
           ],
           "answerIndex": 3,
-          "rationale": "Per Saunders 9th Ed. and Kaplan NCLEX-RN guidelines for High-Yield NCLEX Test-Taking Strategies (ABCs, Maslow & Safety), Assess vs. Implement Rule requires: If the stem gives an incomplete assessment (e.g., client complains of calf pain), assess first (inspect/measure/vital signs) rather than intervening blindly — Exception: obvious life threat like choking, ventricular fibrillation, or blood transfusion reaction (stop infusion immediately)."
+          "rationale": "Per Saunders 9th Ed. and Kaplan NCLEX-RN guidelines for High-Yield NCLEX Test-Taking Strategies (ABCs, Maslow & Safety), Assess vs. Implement Rule requires: If the stem gives an incomplete assessment (e.g., client complains of calf pain), assess first (inspect/measure/vital signs) rather than intervening blindly: Exception: obvious life threat like choking, ventricular fibrillation, or blood transfusion reaction (stop infusion immediately)."
         },
         {
           "id": "ex1-q30",
@@ -496,13 +496,13 @@
           "id": "ex1-q41",
           "prompt": "A nurse is reviewing clinical protocols for Abruptio Placentae under Antepartum Care, Preeclampsia (MgSO4), Placenta Previa vs. Abruption. Which nursing action is most accurate?",
           "options": [
-            "Painful dark red bleeding, rigid board-like abdomen, fetal distress — emergency delivery priority.",
+            "Painful dark red bleeding, rigid board-like abdomen, fetal distress, emergency delivery priority.",
             "Delegate initial assessment of Abruptio Placentae to an unlicensed assistive personnel (UAP).",
             "Ignore abnormal trends in Abruptio Placentae unless the client requests medication.",
             "Delay intervention and document Abruptio Placentae at end of shift."
           ],
           "answerIndex": 0,
-          "rationale": "Per Saunders 9th Ed. and Kaplan NCLEX-RN guidelines for Antepartum Care, Preeclampsia (MgSO4), Placenta Previa vs. Abruption, Abruptio Placentae requires: Painful dark red bleeding, rigid board-like abdomen, fetal distress — emergency delivery priority."
+          "rationale": "Per Saunders 9th Ed. and Kaplan NCLEX-RN guidelines for Antepartum Care, Preeclampsia (MgSO4), Placenta Previa vs. Abruption, Abruptio Placentae requires: Painful dark red bleeding, rigid board-like abdomen, fetal distress, emergency delivery priority."
         },
         {
           "id": "ex1-q42",
@@ -590,15 +590,15 @@
         },
         {
           "id": "ex1-q49",
-          "prompt": "Which statement reflects an unsafe error (or NCLEX trap) that the nurse must AVOID when managing RED (Immediate — Emergent)?",
+          "prompt": "Which statement reflects an unsafe error (or NCLEX trap) that the nurse must AVOID when managing RED (Immediate: Emergent)?",
           "options": [
             "Airway obstruction, tension pneumothorax, active arterial hemorrhage, shock.",
-            "Monitor vital signs, airway, and target labs closely during care of RED (Immediate — Emergent).",
+            "Monitor vital signs, airway, and target labs closely during care of RED (Immediate: Emergent).",
             "Use closed-loop SBAR communication when escalating abnormal clinical changes.",
-            "1st Priority — Life-threatening but salvageable within 1 hr."
+            "1st Priority: Life-threatening but salvageable within 1 hr."
           ],
           "answerIndex": 0,
-          "rationale": "When caring for RED (Immediate — Emergent), avoiding this unsafe action is critical: Airway obstruction, tension pneumothorax, active arterial hemorrhage, shock."
+          "rationale": "When caring for RED (Immediate: Emergent), avoiding this unsafe action is critical: Airway obstruction, tension pneumothorax, active arterial hemorrhage, shock."
         },
         {
           "id": "ex1-q50",
@@ -1191,7 +1191,7 @@
           "options": [
             "Evaluate Outcomes prior to implementing any bedside intervention.",
             "Archive the admission chart without creating a care plan.",
-            "Prioritize Hypotheses — ranking immediate life-threatening complications first.",
+            "Prioritize Hypotheses, ranking immediate life-threatening complications first.",
             "Delegate hypothesis ranking to support staff before completing assessment."
           ],
           "answerIndex": 2,
@@ -2039,7 +2039,7 @@
           "prompt": "When using the NCSBN 6-Step Clinical Judgment Model (CJMM) for a client in Course Unit 7: Oncology, Hematological Disorders & Oncological Emergencies, what directly follows 'Recognize Cues' and 'Analyze Cues'?",
           "options": [
             "Evaluate Outcomes prior to implementing any bedside intervention.",
-            "Prioritize Hypotheses — ranking immediate life-threatening complications first.",
+            "Prioritize Hypotheses, ranking immediate life-threatening complications first.",
             "Archive the admission chart without creating a care plan.",
             "Delegate hypothesis ranking to support staff before completing assessment."
           ],
@@ -2200,7 +2200,7 @@
             "Delegate acute clinical assessment and teaching to UAP/CNA."
           ],
           "answerIndex": 1,
-          "rationale": "For Epiglottitis vs. Croup, the priority intervention is: Epiglottitis: Tripod posture, drooling, dysphagia, high fever. Croup: Barking seal cough, stridor. Key exam watchpoint: Epiglottitis: NEVER examine throat with tongue blade (airway spasm!) — keep calm + prep intubation."
+          "rationale": "For Epiglottitis vs. Croup, the priority intervention is: Epiglottitis: Tripod posture, drooling, dysphagia, high fever. Croup: Barking seal cough, stridor. Key exam watchpoint: Epiglottitis: NEVER examine throat with tongue blade (airway spasm!), keep calm + prep intubation."
         },
         {
           "id": "ex3-q47",
@@ -2300,15 +2300,15 @@
         },
         {
           "id": "ex3-q55",
-          "prompt": "A nurse cares for a client presenting with RED (Immediate — Emergent) (Client Prioritization & Mass Casualty Disaster Triage). What is the priority nursing action?",
+          "prompt": "A nurse cares for a client presenting with RED (Immediate: Emergent) (Client Prioritization & Mass Casualty Disaster Triage). What is the priority nursing action?",
           "options": [
             "Administer sedatives or diuretics without reviewing baseline labs or vitals.",
-            "1st Priority — Life-threatening but salvageable within 1 hr.",
+            "1st Priority: Life-threatening but salvageable within 1 hr.",
             "Wait 4 hours to reassess before taking any action or documenting.",
             "Delegate acute clinical assessment and teaching to UAP/CNA."
           ],
           "answerIndex": 1,
-          "rationale": "For RED (Immediate — Emergent), the priority intervention is: 1st Priority — Life-threatening but salvageable within 1 hr. Key exam watchpoint: Airway obstruction, tension pneumothorax, active arterial hemorrhage, shock."
+          "rationale": "For RED (Immediate, Emergent), the priority intervention is: 1st Priority, Life-threatening but salvageable within 1 hr. Key exam watchpoint: Airway obstruction, tension pneumothorax, active arterial hemorrhage, shock."
         },
         {
           "id": "ex3-q56",
@@ -2745,7 +2745,7 @@
           "options": [
             "Archive the admission chart without creating a care plan.",
             "Evaluate Outcomes prior to implementing any bedside intervention.",
-            "Prioritize Hypotheses — ranking immediate life-threatening complications first.",
+            "Prioritize Hypotheses, ranking immediate life-threatening complications first.",
             "Delegate hypothesis ranking to support staff before completing assessment."
           ],
           "answerIndex": 2,

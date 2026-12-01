@@ -587,7 +587,7 @@ function runPrepareExtra(outDir) {
           targetFile: "nclex-rn-course.json",
           unitId: unit.slug,
           lessonSlug: `nclex::${unit.slug}::${topic.slug}`,
-          lessonTitle: `${unit.title} — ${topic.title}`,
+          lessonTitle: `${unit.title}: ${topic.title}`,
           category: "NCLEX-RN Academy",
           sections: topic.sections || []
         });
@@ -605,7 +605,7 @@ function runPrepareExtra(outDir) {
           targetFile: bf,
           unitId: book.slug,
           lessonSlug: `book::${bf}::${ch.slug || ch.chapterNumber}`,
-          lessonTitle: `${book.title} — Ch.${ch.chapterNumber}: ${ch.title}`,
+          lessonTitle: `${book.title} · Ch.${ch.chapterNumber}: ${ch.title}`,
           category: book.category || "eBooks",
           sections: ch.sections || []
         });

@@ -232,7 +232,7 @@ export default function CartPage() {
                       Unlock every paid unit across all 6 programmes + 109+ UNMEB past papers for{" "}
                       <strong style={{ color: "#ffffff" }}>{formatUsd(allAccessItem.priceUsd)}</strong>{" "}
                       <span style={{ color: "#cbd5e1" }}>
-                        — ${allAccessItem.separatelyUsd.toFixed(2)} if bought separately
+                        (${allAccessItem.separatelyUsd.toFixed(2)} if bought separately)
                       </span>
                     </small>
                   </div>

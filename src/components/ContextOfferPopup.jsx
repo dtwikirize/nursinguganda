@@ -174,7 +174,7 @@ export default function ContextOfferPopup() {
   let kicker = "INTERNATIONAL LICENSING TRACK";
   let headline = "NCLEX-RN Complete 16-Unit Academy ($99)";
   let body = "Prepare for US, Canadian & Australian licensure with NGN 6-step Clinical Judgment lessons, High-Yield Pharmacology, and 4 adaptive CAT exams.";
-  let priceMeta = "$99.00 — complete 16-unit academy";
+  let priceMeta = "$99.00 · complete 16-unit academy";
   let primaryLabel = "Open NCLEX-RN Academy";
   let primaryAction = () => { setOpen(false); navigate("/nclex-rn"); };
   let secondaryLabel = "Try CAT Mock Exams";
@@ -197,7 +197,7 @@ export default function ContextOfferPopup() {
     kicker = "FULL PLATFORM ALL-ACCESS";
     headline = "Units from $2.49, or unlock everything";
     body = "Paid units start at $2.49 each. The Full Platform All-Access Pass covers all 85 courses and 109+ mock papers in one purchase.";
-    priceMeta = `${formatUsd(allAccessItem.priceUsd)} — $${allAccessItem.separatelyUsd.toFixed(2)} if bought separately · ${formatUgxApprox(allAccessItem.priceUsd)}`;
+    priceMeta = `${formatUsd(allAccessItem.priceUsd)} ($${allAccessItem.separatelyUsd.toFixed(2)} if bought separately) · ${formatUgxApprox(allAccessItem.priceUsd)}`;
     primaryLabel = `Full All-Access · ${formatUsd(allAccessItem.priceUsd)}`;
     primaryAction = () => buyNow(allAccessItem);
     secondaryLabel = "Browse All Courses";

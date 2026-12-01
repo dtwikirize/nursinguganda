@@ -10,7 +10,7 @@ const ROUTE_META = {
   "/": {
     title: "Nursing Uganda | NCLEX-RN, UNMEB & UHPAB Past Papers, Courses & Free eBooks",
     description:
-      "NCLEX-RN Academy plus Certificate, Diploma & BScN nursing and midwifery in Uganda — 85 courses, 109 UHPAB/UNMEB past papers with Dark Navy PDF answers, 87 free eBooks, 1,079+ medical terms & OSCE tools.",
+      "NCLEX-RN Academy plus Certificate, Diploma & BScN nursing and midwifery in Uganda: 85 courses, 109 UHPAB/UNMEB past papers with Dark Navy PDF answers, 87 free eBooks, 1,079+ medical terms & OSCE tools.",
     type: "website"
   },
   "/courses": {

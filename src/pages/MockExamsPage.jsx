@@ -620,7 +620,7 @@ export default function MockExamsPage() {
                         <span>
                           {answeredSecA === 0
                             ? `Showing Answer Key for all ${secA.length} questions`
-                            : `Section A Score: ${correctSecA} / ${secA.length} (${pctSecA}%) — ${passedSecA ? "Pass" : "Needs Review"}`}
+                            : `Section A Score: ${correctSecA} / ${secA.length} (${pctSecA}%) · ${passedSecA ? "Pass" : "Needs Review"}`}
                         </span>
                       </div>
                       {answeredSecA > 0 && (
@@ -876,7 +876,7 @@ export default function MockExamsPage() {
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       {passed ? <CheckCircle2 size={20} color={CORRECT_BORDER} /> : <XCircle size={20} color={WRONG_BORDER} />}
                       <strong style={{ fontSize: "1.2rem" }}>
-                        Score: {score} / {examQuestions.length} ({pct}%) — {passed ? "Pass" : "Needs Review"}
+                        Score: {score} / {examQuestions.length} ({pct}%) · {passed ? "Pass" : "Needs Review"}
                       </strong>
                     </div>
                     <div style={{ fontSize: "0.88rem", marginTop: 4 }}>

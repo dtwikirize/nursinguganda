@@ -235,7 +235,7 @@ export default function EbookReaderPage() {
                   </span>
                   <h2 className="nu-ebook-panel__title">Download the complete textbook</h2>
                   <p className="nu-ebook-panel__note">
-                    The publisher&rsquo;s own file, exactly as printed &mdash; every figure,
+                    The publisher&rsquo;s own file, exactly as printed, with every figure,
                     table and plate intact.
                   </p>
                   <div className="nu-ebook-panel__chips">

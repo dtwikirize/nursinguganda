@@ -28,9 +28,18 @@
         "National ID / Passport & Current UNMC APL Receipt"
       ],
       "recommendedHubs": [
-        { "label": "109 UNMEB/UHPAB Past Papers (.pdf)", "to": "/mock-exams" },
-        { "label": "All 95 Certificate & Diploma Units", "to": "/courses" },
-        { "label": "146-Item Instrument OSCE Atlas", "to": "/instruments" }
+        {
+          "label": "109 UNMEB/UHPAB Past Papers (.pdf)",
+          "to": "/mock-exams"
+        },
+        {
+          "label": "All 95 Certificate & Diploma Units",
+          "to": "/courses"
+        },
+        {
+          "label": "146-Item Instrument OSCE Atlas",
+          "to": "/instruments"
+        }
       ]
     },
     {
@@ -59,9 +68,18 @@
         "Valid Passport, Clearance Certificate & Passport Photos"
       ],
       "recommendedHubs": [
-        { "label": "Medical-Surgical & Midwifery Courses", "to": "/courses" },
-        { "label": "270 Mixed Topic Practice Questions", "to": "/quizzes" },
-        { "label": "Clinical Dosage & SI Lab Ranges", "to": "/clinical-tools" }
+        {
+          "label": "Medical-Surgical & Midwifery Courses",
+          "to": "/courses"
+        },
+        {
+          "label": "270 Mixed Topic Practice Questions",
+          "to": "/quizzes"
+        },
+        {
+          "label": "Clinical Dosage & SI Lab Ranges",
+          "to": "/clinical-tools"
+        }
       ]
     },
     {
@@ -90,8 +108,14 @@
         "Work/Residence Permit (for non-citizens)"
       ],
       "recommendedHubs": [
-        { "label": "Community Health & PHC Notes", "to": "/courses" },
-        { "label": "Free Referenced Study eBooks (.pdf)", "to": "/ebooks" }
+        {
+          "label": "Community Health & PHC Notes",
+          "to": "/courses"
+        },
+        {
+          "label": "Free Referenced Study eBooks (.pdf)",
+          "to": "/ebooks"
+        }
       ]
     },
     {
@@ -108,7 +132,7 @@
       "summary": "Fastest international route for Ugandan & African Registered Nurses (Adult, Mental Health, Children's, Midwifery) joining the UK NHS via NMC CBT and practical OSCE.",
       "steps": [
         "Hold active home registration (e.g., UNMC Registered Nurse / Midwife + Certificate/Diploma/BScN qualification).",
-        "Pass English requirement (OET B/C+ or IELTS Academic 7.0 overall — clubbing two sittings within 12 months permitted).",
+        "Pass English requirement (OET B/C+ or IELTS Academic 7.0 overall, clubbing two sittings within 12 months permitted).",
         "Complete NMC Online Eligibility Application and verify UNMC registration & employer/health character declarations.",
         "Book and pass NMC Part 1 CBT (Numeracy drug calculations 15 Qs + Clinical 100 Qs) at an approved Pearson VUE centre (Kampala/Nairobi).",
         "Obtain UK Health & Care Worker Visa sponsorship, pass the Part 2 Practical OSCE (APIE care stations + clinical skills), and receive your NMC PIN."
@@ -120,9 +144,18 @@
         "Police Clearance & Tuberculosis Screening Certificate (UKVI)"
       ],
       "recommendedHubs": [
-        { "label": "IV Drip & Drug Calculations Tool", "to": "/clinical-tools" },
-        { "label": "NANDA Care Plans & OSCE Instruments", "to": "/instruments" },
-        { "label": "1,079+ Clinical Terms Dictionary", "to": "/dictionary" }
+        {
+          "label": "IV Drip & Drug Calculations Tool",
+          "to": "/clinical-tools"
+        },
+        {
+          "label": "NANDA Care Plans & OSCE Instruments",
+          "to": "/instruments"
+        },
+        {
+          "label": "1,079+ Clinical Terms Dictionary",
+          "to": "/dictionary"
+        }
       ]
     },
     {
@@ -150,9 +183,18 @@
         "English Proficiency Score (IELTS / OET / TOEFL as required by state/VisaScreen)"
       ],
       "recommendedHubs": [
-        { "label": "Switch to US Conventional Lab Units", "to": "/clinical-tools?tab=values" },
-        { "label": "Mixed Multi-Choice & Case Scenarios", "to": "/quizzes" },
-        { "label": "Med-Surg & Pharmacology Revision", "to": "/courses" }
+        {
+          "label": "Switch to US Conventional Lab Units",
+          "to": "/clinical-tools?tab=values"
+        },
+        {
+          "label": "Mixed Multi-Choice & Case Scenarios",
+          "to": "/quizzes"
+        },
+        {
+          "label": "Med-Surg & Pharmacology Revision",
+          "to": "/courses"
+        }
       ]
     },
     {
@@ -180,8 +222,14 @@
         "Police Vulnerable Sector Check"
       ],
       "recommendedHubs": [
-        { "label": "SI Units Lab Ranges & Calculations", "to": "/clinical-tools?tab=values" },
-        { "label": "Free Nursing & Pharmacology eBooks (.pdf)", "to": "/ebooks" }
+        {
+          "label": "SI Units Lab Ranges & Calculations",
+          "to": "/clinical-tools?tab=values"
+        },
+        {
+          "label": "Free Nursing & Pharmacology eBooks (.pdf)",
+          "to": "/ebooks"
+        }
       ]
     },
     {
@@ -209,8 +257,14 @@
         "NCLEX-RN + AHPRA OSCE Pass Confirmation"
       ],
       "recommendedHubs": [
-        { "label": "Mixed Quizzes (70% Single / Multi / T-F)", "to": "/quizzes" },
-        { "label": "OSCE Checklists & Instrument Guide", "to": "/instruments" }
+        {
+          "label": "Mixed Quizzes (70% Single / Multi / T-F)",
+          "to": "/quizzes"
+        },
+        {
+          "label": "OSCE Checklists & Instrument Guide",
+          "to": "/instruments"
+        }
       ]
     },
     {
@@ -227,7 +281,7 @@
       "summary": "Fast tax-free Middle East pathway for Registered Nurses with >= 2 years hospital experience via DataFlow Primary Source Verification and Prometric exam.",
       "steps": [
         "Confirm eligibility under PQR rules (typically Recognized Nursing Diploma/BScN + valid Home License + minimum 2 years continuous post-registration bedside experience).",
-        "Submit documents to DataFlow Primary Source Verification (PSV) — school degree, UNMC license, and hospital experience letters.",
+        "Submit documents to DataFlow Primary Source Verification (PSV), school degree, UNMC license, and hospital experience letters.",
         "Book and pass the Prometric CBT exam (~100–150 NCLEX-style MCQs on Med-Surg, Maternal, Paediatrics, Critical Care & Ethics).",
         "Obtain Eligibility Letter and convert to active professional license upon signed hospital offer."
       ],
@@ -238,8 +292,14 @@
         "Prometric Exam Pass Report & Valid Passport"
       ],
       "recommendedHubs": [
-        { "label": "109 UNMEB & Clinical Essay Papers", "to": "/mock-exams" },
-        { "label": "Acute Med-Surg & Emergency Tools", "to": "/clinical-tools" }
+        {
+          "label": "109 UNMEB & Clinical Essay Papers",
+          "to": "/mock-exams"
+        },
+        {
+          "label": "Acute Med-Surg & Emergency Tools",
+          "to": "/clinical-tools"
+        }
       ]
     }
   ]

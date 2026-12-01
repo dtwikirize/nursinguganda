@@ -302,7 +302,7 @@ export function computeAbg({ ph, paco2, hco3, pao2 }) {
       causes = ["Diabetic Ketoacidosis (DKA)", "Lactic acidosis (sepsis / tissue hypoxia)", "Severe acute diarrhea", "Renal failure (uremia)"];
       nursingActions = [
         "In DKA: Administer regular insulin IV infusion and 0.9% Normal Saline fluid bolus",
-        "Closely monitor serum potassium (K+) — insulin drives K+ into cells, causing rapid hypokalemia",
+        "Closely monitor serum potassium (K+): insulin drives K+ into cells, causing rapid hypokalemia",
         "Monitor for Kussmaul respirations and assess mental status"
       ];
     } else {
@@ -353,11 +353,11 @@ export function computeAbg({ ph, paco2, hco3, pao2 }) {
   // Oxygenation evaluation
   let oxygenationStatus = "";
   if (!isNaN(vPao2)) {
-    if (vPao2 >= 100) oxygenationStatus = "Hyperoxia (PaO2 > 100 mmHg) — Consider titrating supplemental O2 down to prevent oxygen toxicity.";
+    if (vPao2 >= 100) oxygenationStatus = "Hyperoxia (PaO2 > 100 mmHg): Consider titrating supplemental O2 down to prevent oxygen toxicity.";
     else if (vPao2 >= 80) oxygenationStatus = "Normal Oxygenation (PaO2 80–100 mmHg).";
-    else if (vPao2 >= 60) oxygenationStatus = "Mild Hypoxemia (PaO2 60–79 mmHg) — Apply nasal cannula O2 and assess airway.";
-    else if (vPao2 >= 45) oxygenationStatus = "Moderate Hypoxemia (PaO2 45–59 mmHg) — Urgent O2 escalation via non-rebreather mask.";
-    else oxygenationStatus = "Severe Critical Hypoxemia (PaO2 < 45 mmHg) — Emergency airway / intubation alert!";
+    else if (vPao2 >= 60) oxygenationStatus = "Mild Hypoxemia (PaO2 60–79 mmHg): Apply nasal cannula O2 and assess airway.";
+    else if (vPao2 >= 45) oxygenationStatus = "Moderate Hypoxemia (PaO2 45–59 mmHg): Urgent O2 escalation via non-rebreather mask.";
+    else oxygenationStatus = "Severe Critical Hypoxemia (PaO2 < 45 mmHg): Emergency airway / intubation alert!";
   }
 
   return {
@@ -447,7 +447,7 @@ export function computePaedEmergency({ weightKg, ageYears, ageMonths }) {
         rate: "Rectal: 0.5 mg/kg | Slow IV: 0.2 mg/kg",
         dose: `Rectal: ${diazRectalMg} mg | IV: ${diazIvMg} mg`,
         schedule: "Give slowly over 2–3 minutes. Repeat once in 10 minutes if convulsions continue.",
-        pearl: "Always have bag-valve-mask (Ambu bag) and suction ready — high risk of acute respiratory depression."
+        pearl: "Always have bag-valve-mask (Ambu bag) and suction ready: high risk of acute respiratory depression."
       },
       {
         name: "IMCI Plan B ORS (Some Dehydration)",

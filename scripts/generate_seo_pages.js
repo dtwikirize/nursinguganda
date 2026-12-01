@@ -124,7 +124,7 @@ function main() {
       .map(
         (g) =>
           `<h3>${esc(g.title)}</h3><ul>${(g.topics || [])
-            .map((t) => `<li>${esc(t.title)} (${t.readMinutes} min${t.isFreePreview ? " — Free Preview" : ""})</li>`)
+            .map((t) => `<li>${esc(t.title)} (${t.readMinutes} min${t.isFreePreview ? " (Free Preview)" : ""})</li>`)
             .join("")}</ul>`
       )
       .join("");

@@ -112,7 +112,7 @@ export default function CoursesCatalogPage() {
               <h3>Get Every Course ({courses.length} Units) + 109 UNMEB Past Papers</h3>
               <p>
                 Unlock all 6 programmes together for <strong>{formatUsd(allAccessItem.priceUsd)}</strong>{" "}
-                — ${allAccessItem.separatelyUsd.toFixed(2)} if bought separately.
+                (${allAccessItem.separatelyUsd.toFixed(2)} if bought separately).
               </p>
             </div>
             <div className="nu-allaccess-cta">

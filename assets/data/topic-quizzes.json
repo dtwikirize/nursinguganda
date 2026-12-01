@@ -651,10 +651,10 @@
           "type": "multi",
           "prompt": "Select ALL Priority ABCDE assessment actions:",
           "options": [
-            "A — Ensure patent airway",
-            "B — Check breathing rate & SpO2",
-            "C — Check pulse, capillary refill & hemorrhage",
-            "E — Skip exposure to save time"
+            "A: Ensure patent airway",
+            "B: Check breathing rate & SpO2",
+            "C: Check pulse, capillary refill & hemorrhage",
+            "E: Skip exposure to save time"
           ],
           "answerIndices": [
             0,
@@ -1290,9 +1290,9 @@
           "type": "multi",
           "prompt": "Select ALL valid routes for parenteral injection:",
           "options": [
-            "Intramuscular (IM — 90°)",
-            "Subcutaneous (SC — 45° or 90°)",
-            "Intradermal (ID — 10–15°)",
+            "Intramuscular (IM: 90°)",
+            "Subcutaneous (SC: 45° or 90°)",
+            "Intradermal (ID: 10–15°)",
             "Sublingual (SL)"
           ],
           "answerIndices": [
@@ -1633,7 +1633,7 @@
             "Balance loss / dizziness",
             "Eye vision changes",
             "Facial droop & Arm weakness",
-            "Speech slurring — Time to act fast"
+            "Speech slurring: Time to act fast"
           ],
           "answerIndices": [
             0,
@@ -2600,7 +2600,7 @@
           "prompt": "Which symptom is an acute Extrapyramidal Side Effect (EPS) caused by typical antipsychotics like Haloperidol?",
           "options": [
             "Hyperglycemia",
-            "Acute dystonia (neck/eye muscle spasm — torticollis / oculogyric crisis)",
+            "Acute dystonia (neck/eye muscle spasm, torticollis / oculogyric crisis)",
             "Bradycardia",
             "Polyuria"
           ],
@@ -2983,7 +2983,7 @@
           "options": [
             "Green (Minor)",
             "Yellow (Delayed)",
-            "Red (Immediate — Life-threatening but salvageable)",
+            "Red (Immediate: Life-threatening but salvageable)",
             "Black (Deceased)"
           ],
           "answerIndex": 2,
@@ -3105,7 +3105,7 @@
         {
           "id": "em-21",
           "type": "multi",
-          "prompt": "Select ALL items checked under 'D — Disability' in an Emergency Primary Survey:",
+          "prompt": "Select ALL items checked under 'D: Disability' in an Emergency Primary Survey:",
           "options": [
             "Level of consciousness (AVPU / GCS)",
             "Pupil size and reactivity to light (PERRLA)",

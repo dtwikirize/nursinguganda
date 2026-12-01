@@ -437,7 +437,7 @@ export default function LoginPage() {
                         />
                         <span>
                           Email me the weekly UNMEB &amp; clinical revision digest.{" "}
-                          <span className="nu-consent-opt">Optional</span> — unsubscribe from any email, any time.
+                          <span className="nu-consent-opt">Optional</span>: unsubscribe from any email, any time.
                         </span>
                       </label>
                     </div>

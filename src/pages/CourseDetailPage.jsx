@@ -333,7 +333,7 @@ export default function CourseDetailPage() {
                       Unlock every semester unit in {course.programmeLabel} + 109 UNMEB Papers for{" "}
                       <strong>{formatUsd(progBundleItem.priceUsd)}</strong>{" "}
                       <span style={{ color: "#64748b" }}>
-                        — ${progBundleItem.separatelyUsd.toFixed(2)} if bought separately
+                        (${progBundleItem.separatelyUsd.toFixed(2)} if bought separately)
                       </span>
                     </p>
                     <div style={{ display: "grid", gap: 6 }}>
