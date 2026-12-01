@@ -294,7 +294,12 @@ const DOMAIN_TABLES = {
 };
 
 function stripTrailingColon(str) {
-  return String(str || "").replace(/:\s*$/, "").trim();
+  return String(str || "")
+    .replace(/\*\*([^*]+?)\*\*/g, "$1")
+    .replace(/(^|\s)\*([^\s*][^*\n]*?[^\s*])\*(?=\s|$|[.,:;!?])/g, "$1$2")
+    .replace(/^\*{1,3}\s*|\s*\*{2,3}$/g, "")
+    .replace(/:\s*$/, "")
+    .trim();
 }
 
 function getInlineSectionRules() {
@@ -1388,7 +1393,7 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
                   const tone = TABLE_THEMES[hashVariant(`${topicSeed}::tbl${tableCounter++}`, TABLE_THEMES.length)];
                   return (
                     <div key={gIdx} className={`nu-inline-table-card nu-table-tone--${tone}`}>
-                      {g.title && <div className="nu-inline-table-title">{g.title}</div>}
+                      {g.title && <div className="nu-inline-table-title">{stripTrailingColon(g.title)}</div>}
                       <div className="nu-admin-table-wrap">
                         <table className={`nu-clinical-table nu-tbl--${tone}`}>
                           <thead>
@@ -1448,7 +1453,7 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
                 if (g.kind === "cards") {
                   return (
                     <div key={gIdx} style={{ margin: "14px 0" }}>
-                      {g.title && <h4 className="nu-note-subhead" style={{ marginBottom: 10 }}>{g.title}</h4>}
+                      {g.title && <h4 className="nu-note-subhead" style={{ marginBottom: 10 }}>{stripTrailingColon(g.title)}</h4>}
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
                         {g.items.map((card, ci) => (
                           <div
@@ -1513,15 +1518,16 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
                 }
                 const text = String(g.text || "").trim();
                 if (!text) return null;
+                const unwrapped = text.replace(/^\*\*|\*\*$/g, "").trim();
 
                 // Bold short standalone sub-topic titles or clean question subheadings
                 if (
-                  (text.length <= 72 && text.endsWith(":") && !text.includes(". ")) ||
-                  (text.length <= 82 && text.endsWith("?") && !text.includes(". "))
+                  (unwrapped.length <= 72 && unwrapped.endsWith(":") && !unwrapped.includes(". ")) ||
+                  (unwrapped.length <= 82 && unwrapped.endsWith("?") && !unwrapped.includes(". "))
                 ) {
                   return (
                     <h4 key={gIdx} className="nu-note-subhead">
-                      {stripTrailingColon(text)}
+                      {stripTrailingColon(unwrapped)}
                     </h4>
                   );
                 }
