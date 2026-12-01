@@ -638,7 +638,7 @@ export default function NclexRnAcademyPage() {
           </div>
 
           {/* Separate Course: NCLEX-RN Examinations */}
-          <div style={{ background: "#09090b", color: "#ffffff", borderRadius: 12, padding: 28, borderTop: "4px solid #2563eb" }}>
+          <div style={{ background: "#09090b", color: "#ffffff", borderRadius: 12, padding: 28 }}>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16, marginBottom: 18 }}>
               <div>
                 <div style={{ fontSize: "0.74rem", fontWeight: 800, color: "#60a5fa", letterSpacing: "0.06em", textTransform: "uppercase" }}>

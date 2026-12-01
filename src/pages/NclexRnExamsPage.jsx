@@ -176,7 +176,7 @@ export default function NclexRnExamsPage() {
           </div>
 
           {activeExam && (
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderTop: "4px solid #09090b", borderRadius: 12, padding: 24 }}>
+            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 24 }}>
               {/* Interactive Exam Toolbar: Progress, Timer, & US Lab Exhibit */}
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, paddingBottom: 16, borderBottom: "1px solid #e2e8f0", marginBottom: 20 }}>
                 <div>

@@ -19,8 +19,7 @@ export default function EbookCover({ ebook, presetId = "", compact = false }) {
       <div
         className={`nu-textbook-cover ${compact ? "is-compact" : ""}`}
         style={{
-          background: `linear-gradient(155deg, ${theme.primaryHex} 0%, ${theme.primaryHex} 62%, #0f172a 100%)`,
-          borderColor: theme.accentHex
+          background: `linear-gradient(155deg, ${theme.primaryHex} 0%, ${theme.primaryHex} 62%, #0f172a 100%)`
         }}
       >
         <span
@@ -61,7 +60,7 @@ export default function EbookCover({ ebook, presetId = "", compact = false }) {
     return (
       <div
         className={`nu-textbook-cover ${compact ? "is-compact" : ""}`}
-        style={{ background: "#0f172a", borderColor: "#cbd5e1", padding: 0, overflow: "hidden", position: "relative" }}
+        style={{ background: "#0f172a", padding: 0, overflow: "hidden", position: "relative" }}
       >
         <img
           src={coverThumb}
@@ -93,8 +92,7 @@ export default function EbookCover({ ebook, presetId = "", compact = false }) {
     <div
       className={`nu-textbook-cover ${compact ? "is-compact" : ""}`}
       style={{
-        background: `linear-gradient(155deg, ${theme.primaryHex} 0%, ${theme.primaryHex} 64%, #0f172a 100%)`,
-        borderColor: theme.accentHex
+        background: `linear-gradient(155deg, ${theme.primaryHex} 0%, ${theme.primaryHex} 64%, #0f172a 100%)`
       }}
     >
       {/* Book Spine Highlight */}

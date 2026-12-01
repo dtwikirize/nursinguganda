@@ -856,7 +856,6 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         style={{
                           background: "#ffffff",
                           border: "1px solid #cbd5e1",
-                          borderTop: `4px solid ${theme.heroBg}`,
                           borderRadius: 10,
                           padding: 16,
                           display: "flex",
@@ -998,7 +997,6 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     style={{
                       background: "#ffffff",
                       border: "1px solid #e2e8f0",
-                      borderTop: `4px solid ${theme.heroBg}`,
                       borderRadius: 10,
                       padding: 18,
                       display: "flex",
@@ -1436,7 +1434,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
 
           {/* Tab 5: Coursera-style Premium Exam Prep Offer */}
           {tab === "offers" && curriculum?.premiumOffer && (
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderTop: `4px solid ${theme.heroBg}`, borderRadius: 12, padding: 28, marginBottom: 28 }}>
+            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 28, marginBottom: 28 }}>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 20 }}>
                 <div style={{ flex: "1 1 360px" }}>
                   <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 999, background: theme.heroBg, color: "#ffffff", fontSize: "0.74rem", fontWeight: 800, marginBottom: 10 }}>
@@ -1482,7 +1480,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           {/* Tab 6: Registration Roadmap & Docs */}
           {tab === "roadmap" && (
             <div>
-              <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderTop: `4px solid ${theme.accent}`, borderRadius: 12, padding: 24, marginBottom: 20 }}>
+              <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 24, marginBottom: 20 }}>
                 <h2 style={{ marginTop: 0, color: "#0f172a", display: "flex", alignItems: "center", gap: 8 }}>
                   <MapPin size={18} color={theme.accent} /> Step-by-Step Registration Roadmap ({country.country})
                 </h2>

@@ -792,7 +792,6 @@ export default function ClinicalToolsPage({ initialTabOverride = "" }) {
                     key={tpl.id}
                     style={{
                       border: "1px solid var(--nu-border)",
-                      borderTop: `4px solid ${tpl.colorHex}`,
                       borderRadius: 10,
                       padding: 20,
                       background: "#ffffff",

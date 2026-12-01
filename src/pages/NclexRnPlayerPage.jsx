@@ -196,7 +196,7 @@ export default function NclexRnPlayerPage() {
       <div className="nu-container" style={{ maxWidth: 1280, padding: "24px 16px 48px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "316px minmax(0, 1fr)", gap: 24, alignItems: "start" }} className="nu-notes-two-col">
           {/* Master-Study 16-Week Sidebar Navigation (Obsidian Black + Clinical Blue) */}
-          <aside style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderTop: "4px solid #09090b", borderRadius: 12, padding: 14, maxHeight: "84vh", overflowY: "auto", position: "sticky", top: 76 }}>
+          <aside style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 14, maxHeight: "84vh", overflowY: "auto", position: "sticky", top: 76 }}>
             <div style={{ padding: "6px 6px 12px", borderBottom: "1px solid #e2e8f0", marginBottom: 10 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: "0.7rem", fontWeight: 800, color: "#1d4ed8", textTransform: "uppercase", letterSpacing: "0.05em" }}>
@@ -327,7 +327,7 @@ export default function NclexRnPlayerPage() {
           </aside>
 
           {/* Main Master-Study & Quiz Workspace */}
-          <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderTop: "4px solid #09090b", borderRadius: 12, padding: "22px 26px" }}>
+          <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: "22px 26px" }}>
             {/* Top Master-Study Utility Bar */}
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, paddingBottom: 14, borderBottom: "1px solid #e2e8f0", marginBottom: 16 }}>
               <div>
