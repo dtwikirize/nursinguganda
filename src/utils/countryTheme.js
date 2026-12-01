@@ -1,58 +1,49 @@
-import { COUNTRY_CURRICULA, COUNTRY_META } from "../data/countryCurricula";
+import { COUNTRY_CURRICULA, COUNTRY_META, SLUG_TO_COUNTRY_KEY } from "../data/countryCurricula";
+import { canonicalCountrySlug, getCountryTheme } from "../data/countryThemes";
+
+/**
+ * Resolves the active country from the URL so the navbar and footer can adopt
+ * that country's identity. Every country in COUNTRY_META participates; the
+ * route table is derived from the metadata rather than hand-listed, so adding a
+ * country needs no edit here.
+ */
+const ROUTE_INDEX = Object.values(COUNTRY_META).map((meta) => ({
+  key: meta.key,
+  slug: meta.slug,
+  prefixes: [meta.route.toLowerCase(), `/global-nursing/${meta.slug}`]
+}));
 
 export function getActiveCountryContext(pathname = "") {
   const path = pathname.toLowerCase();
-  let key = null;
-  if (path.startsWith("/nursing-uk") || path.startsWith("/global-nursing/united-kingdom-nmc")) key = "uk";
-  else if (path.startsWith("/nursing-usa") || path.startsWith("/global-nursing/united-states-nclex")) key = "usa";
-  else if (path.startsWith("/nursing-canada") || path.startsWith("/global-nursing/canada-nnas-nclex")) key = "canada";
-  else if (path.startsWith("/nursing-australia") || path.startsWith("/global-nursing/australia-ahpra-nmba")) key = "australia";
+  const canonicalPath = path.startsWith("/global-nursing/")
+    ? `/global-nursing/${canonicalCountrySlug(path.split("/")[2] || "")}`
+    : path;
 
-  if (!key) return null;
-  const meta = COUNTRY_META[key];
-  const curriculum = COUNTRY_CURRICULA[meta.slug];
+  const hit = ROUTE_INDEX.find((entry) =>
+    entry.prefixes.some((prefix) => canonicalPath === prefix || canonicalPath.startsWith(`${prefix}/`))
+  );
+  if (!hit) return null;
 
-  const palette =
-    key === "uk"
-      ? {
-          headerBg: "#FFFFFF",
-          headerBorder: "#0A0D14",
-          badgeBg: "#0A0D14",
-          badgeText: "#FFFFFF",
-          btnBg: "#0A0D14",
-          btnText: "#FFFFFF",
-          footerBg: "#0A0D14",
-          footerBorder: "#1E293B",
-          footerAccent: "#E2E8F0"
-        }
-      : key === "usa" || key === "canada"
-      ? {
-          headerBg: "#FFFFFF",
-          headerBorder: "#991B1B",
-          badgeBg: "#991B1B",
-          badgeText: "#FFFFFF",
-          btnBg: "#991B1B",
-          btnText: "#FFFFFF",
-          footerBg: "#450A0A",
-          footerBorder: "#991B1B",
-          footerAccent: "#FCA5A5"
-        }
-      : {
-          headerBg: "#FFFFFF",
-          headerBorder: "#064E3B",
-          badgeBg: "#064E3B",
-          badgeText: "#FFFFFF",
-          btnBg: "#064E3B",
-          btnText: "#FFFFFF",
-          footerBg: "#022C22",
-          footerBorder: "#064E3B",
-          footerAccent: "#6EE7B7"
-        };
+  const meta = COUNTRY_META[hit.key];
+  const theme = getCountryTheme(meta.slug);
 
   return {
-    key,
+    key: hit.key,
     meta,
-    curriculum,
-    palette
+    theme,
+    curriculum: COUNTRY_CURRICULA[meta.slug],
+    palette: {
+      headerBg: "#FFFFFF",
+      headerBorder: theme.rail,
+      badgeBg: theme.badgeBg,
+      badgeText: theme.badgeText,
+      btnBg: theme.accent,
+      btnText: "#FFFFFF",
+      footerBg: theme.heroBg,
+      footerBorder: theme.rail,
+      footerAccent: theme.rail
+    }
   };
 }
+
+export { SLUG_TO_COUNTRY_KEY };

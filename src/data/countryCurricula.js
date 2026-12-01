@@ -1,6 +1,10 @@
 /**
- * Coursera-style country curricula, courses, drug/lab localization, and premium offers
- * for UK, USA, Canada, and Australia nursing hubs + 779 localized country topic pages.
+ * Country curricula, courses, drug/lab localization, and premium offers for all
+ * 8 nursing hubs (UK, USA, Canada, Australia, Kenya, Uganda, Tanzania, Gulf)
+ * plus the 779 localized country topic pages.
+ *
+ * Colour lives in src/data/countryThemes.js; heroBg/accent here mirror that
+ * palette for consumers that only have COUNTRY_META in hand.
  */
 
 export const COUNTRY_META = {
@@ -17,9 +21,9 @@ export const COUNTRY_META = {
     unitLabel: "SI Units (mmol/L, g/L)",
     drugConvention: "UK BNF Approved Names (Paracetamol, Adrenaline, Salbutamol)",
     guidelineAuthority: "NMC Code (2018) · NICE Guidelines · NHS NEWS2",
-    themeKey: "coursera-black",
-    heroBg: "#0A0D14",
-    accent: "#111827"
+    themeKey: "uk-nhs-navy",
+    heroBg: "#0A1F44",
+    accent: "#005EB8"
   },
   usa: {
     key: "usa",
@@ -34,9 +38,9 @@ export const COUNTRY_META = {
     unitLabel: "US Conventional (mg/dL, mEq/L)",
     drugConvention: "USAN Generic Names (Acetaminophen, Epinephrine, Albuterol)",
     guidelineAuthority: "NCSBN 6-Step CJMM · AHA / CDC · State Boards",
-    themeKey: "red-black",
+    themeKey: "usa-crimson-navy",
     heroBg: "#991B1B",
-    accent: "#09090B"
+    accent: "#0A2342"
   },
   canada: {
     key: "canada",
@@ -51,9 +55,9 @@ export const COUNTRY_META = {
     unitLabel: "Canadian SI Units (mmol/L, µmol/L)",
     drugConvention: "Health Canada Generic Names (Acetaminophen / Epinephrine)",
     guidelineAuthority: "CNO / BCCNM / CRNA Entry-to-Practice Competencies",
-    themeKey: "red-black",
-    heroBg: "#991B1B",
-    accent: "#09090B"
+    themeKey: "canada-maple-ink",
+    heroBg: "#14181D",
+    accent: "#C8102E"
   },
   australia: {
     key: "australia",
@@ -68,9 +72,9 @@ export const COUNTRY_META = {
     unitLabel: "Australian SI Units (mmol/L, g/L)",
     drugConvention: "Australian Approved Names (Paracetamol, Adrenaline, Lignocaine)",
     guidelineAuthority: "NMBA RN Standards · ACSQHC NSQHS · Australian PBS",
-    themeKey: "green-black",
-    heroBg: "#064E3B",
-    accent: "#09090B"
+    themeKey: "australia-ochre-gold",
+    heroBg: "#8A3B12",
+    accent: "#FFB81C"
   },
   kenya: {
     key: "kenya",
@@ -85,9 +89,9 @@ export const COUNTRY_META = {
     unitLabel: "SI Units (mmol/L, g/dL, °C)",
     drugConvention: "WHO / Kenya Essential Medicines List (KEML)",
     guidelineAuthority: "Nursing Council of Kenya (NCK) · Ministry of Health Kenya",
-    themeKey: "blue-black",
-    heroBg: "#1E3A8A",
-    accent: "#09090B"
+    themeKey: "kenya-savanna-green",
+    heroBg: "#046A38",
+    accent: "#BB0000"
   },
   uganda: {
     key: "uganda",
@@ -102,9 +106,9 @@ export const COUNTRY_META = {
     unitLabel: "SI Units (mmol/L, g/dL, °C)",
     drugConvention: "Uganda Essential Medicines & WHO Generic Names",
     guidelineAuthority: "Uganda Clinical Guidelines 2023 · UNMC · UHPAB",
-    themeKey: "green-black",
-    heroBg: "#064E3B",
-    accent: "#09090B"
+    themeKey: "uganda-crane-gold",
+    heroBg: "#1A1208",
+    accent: "#F2C200"
   },
   tanzania: {
     key: "tanzania",
@@ -119,9 +123,9 @@ export const COUNTRY_META = {
     unitLabel: "SI Units (mmol/L, g/dL, °C)",
     drugConvention: "Tanzania STG & WHO Generic Names",
     guidelineAuthority: "Tanzania Nursing and Midwifery Council (TNMC) · EAC",
-    themeKey: "green-black",
-    heroBg: "#064E3B",
-    accent: "#09090B"
+    themeKey: "tanzania-ocean-blue",
+    heroBg: "#0C6291",
+    accent: "#FDC500"
   },
   gulf: {
     key: "gulf",
@@ -136,9 +140,9 @@ export const COUNTRY_META = {
     unitLabel: "SI & US Lab Values",
     drugConvention: "International Generic & Hospital Formulary",
     guidelineAuthority: "DHA / DOH / MOHAP / SCFHS · DataFlow PSV",
-    themeKey: "green-black",
-    heroBg: "#064E3B",
-    accent: "#09090B"
+    themeKey: "gulf-teal-sand",
+    heroBg: "#0E6E73",
+    accent: "#D9B45B"
   }
 };
 

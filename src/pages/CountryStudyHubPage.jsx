@@ -37,76 +37,7 @@ import {
   LAB_CONVERSIONS,
   SLUG_TO_COUNTRY_KEY
 } from "../data/countryCurricula";
-
-const THEME_CONFIG = {
-  "coursera-black": {
-    heroBg: "#0A0D14",
-    heroBorder: "#1E293B",
-    cardBg: "rgba(255, 255, 255, 0.06)",
-    cardBorder: "rgba(255, 255, 255, 0.14)",
-    cardTopBorder: "#FFFFFF",
-    switchActiveBg: "rgba(255, 255, 255, 0.18)",
-    switchIdleBg: "rgba(255, 255, 255, 0.06)",
-    accent: "#111827",
-    accentStrong: "#000000",
-    badgeBg: "#FFFFFF",
-    badgeText: "#0A0D14",
-    tintBg: "#F8FAFC",
-    tintBorder: "#E2E8F0"
-  },
-  "red-black": {
-    heroBg: "#991B1B",
-    heroBorder: "#09090B",
-    cardBg: "rgba(9, 9, 11, 0.42)",
-    cardBorder: "rgba(255, 255, 255, 0.16)",
-    cardTopBorder: "#09090B",
-    switchActiveBg: "#09090B",
-    switchIdleBg: "rgba(9, 9, 11, 0.28)",
-    accent: "#09090B",
-    accentStrong: "#000000",
-    badgeBg: "#09090B",
-    badgeText: "#FFFFFF",
-    tintBg: "#F8FAFC",
-    tintBorder: "#E2E8F0"
-  },
-  "green-black": {
-    heroBg: "#064E3B",
-    heroBorder: "#09090B",
-    cardBg: "rgba(9, 9, 11, 0.42)",
-    cardBorder: "rgba(255, 255, 255, 0.16)",
-    cardTopBorder: "#09090B",
-    switchActiveBg: "#09090B",
-    switchIdleBg: "rgba(9, 9, 11, 0.28)",
-    accent: "#09090B",
-    accentStrong: "#000000",
-    badgeBg: "#09090B",
-    badgeText: "#FFFFFF",
-    tintBg: "#F8FAFC",
-    tintBorder: "#E2E8F0"
-  },
-  "blue-black": {
-    heroBg: "#1E3A8A",
-    heroBorder: "#09090B",
-    cardBg: "rgba(9, 9, 11, 0.42)",
-    cardBorder: "rgba(255, 255, 255, 0.16)",
-    cardTopBorder: "#09090B",
-    switchActiveBg: "#09090B",
-    switchIdleBg: "rgba(9, 9, 11, 0.28)",
-    accent: "#09090B",
-    accentStrong: "#000000",
-    badgeBg: "#09090B",
-    badgeText: "#FFFFFF",
-    tintBg: "#F8FAFC",
-    tintBorder: "#E2E8F0"
-  }
-};
-
-function resolveThemeKey(slug) {
-  if (slug === "united-kingdom-nmc") return "coursera-black";
-  if (slug === "united-states-nclex" || slug === "canada-nnas-nclex") return "red-black";
-  if (slug === "kenya-nck") return "blue-black";
-  return "green-black";
-}
+import { canonicalCountrySlug, getCountryTheme } from "../data/countryThemes";
 
 const COUNTRY_HERO_IMAGES = {
   "united-kingdom-nmc": "/assets/images/nursing-uganda-home-hero-1.webp",
@@ -114,9 +45,9 @@ const COUNTRY_HERO_IMAGES = {
   "canada-nnas-nclex": "/assets/images/nursing-uganda-hero-nursing-student-skills-lab-01.webp",
   "australia-ahpra-nmba": "/assets/images/nursing-uganda-home-hero-2.webp",
   "kenya-nck": "/assets/images/nursing-uganda-disease-assessment-learning-01.webp",
-  "uganda-unmc": "/assets/images/nursing-uganda-curriculum-study-group-01.webp",
+  "uganda-unmc-uhpab": "/assets/images/nursing-uganda-curriculum-study-group-01.webp",
   "tanzania-tnmc": "/assets/images/nursing-uganda-midwifery-newborn-care-training-01.webp",
-  "gulf-dha-moh-scfhs": "/assets/images/nursing-uganda-medical-instruments-clinical-tray-01.webp"
+  "gulf-dha-doh-scfhs": "/assets/images/nursing-uganda-medical-instruments-clinical-tray-01.webp"
 };
 
 const COUNTRY_SWITCHER_LINKS = [
@@ -125,9 +56,9 @@ const COUNTRY_SWITCHER_LINKS = [
   { label: "Canada", code: "CA", to: "/nursing-canada" },
   { label: "Australia", code: "AU", to: "/nursing-australia" },
   { label: "Kenya", code: "KE", to: "/global-nursing/kenya-nck" },
-  { label: "Uganda", code: "UG", to: "/global-nursing/uganda-unmc" },
+  { label: "Uganda", code: "UG", to: "/global-nursing/uganda-unmc-uhpab" },
   { label: "Tanzania", code: "TZ", to: "/global-nursing/tanzania-tnmc" },
-  { label: "Gulf", code: "AE", to: "/global-nursing/gulf-dha-moh-scfhs" }
+  { label: "Gulf", code: "AE", to: "/global-nursing/gulf-dha-doh-scfhs" }
 ];
 
 const COUNTRY_FEATURED_PLATES = {
@@ -142,12 +73,6 @@ const COUNTRY_FEATURED_PLATES = {
     { src: "/assets/images/medical-illustrations/nclex-ngn-cat-question-formats.webp", title: "Next-Gen NCLEX CJMM & CAT Blueprint", tag: "NGN Exam Model" },
     { src: "/assets/images/medical-illustrations/medsurg-shock-haemorrhage-cpr.webp", title: "Critical Care Stabilization & ACLS Priorities", tag: "Physiological Integrity" },
     { src: "/assets/images/medical-illustrations/medsurg-cardiovascular-mi-hf.webp", title: "Acute Coronary Care & Haemodynamic Monitoring", tag: "Prioritization" }
-  ],
-  "canada-nnas-rexpn": [
-    { src: "/assets/images/medical-illustrations/hub-canada-nnas-rexpn.webp", title: "NNAS Advisory, CNO / BCCNM & NCLEX/REx-PN", tag: "Provincial Licensure" },
-    { src: "/assets/images/medical-illustrations/psych-therapeutic-nurse-patient-erikson.webp", title: "Therapeutic Communication & Trauma-Informed Care", tag: "Cultural Safety" },
-    { src: "/assets/images/medical-illustrations/pharmacology-iv-fluids-infusion.webp", title: "SI Medication Calculations & Electrolyte Safety", tag: "CNO Standard" },
-    { src: "/assets/images/medical-illustrations/leadership-research-ethics.webp", title: "Scope of Practice, Autonomy & MAiD Ethics", tag: "CNA Ethics" }
   ],
   "canada-nnas-nclex": [
     { src: "/assets/images/medical-illustrations/hub-canada-nnas-rexpn.webp", title: "NNAS Advisory, CNO / BCCNM & NCLEX/REx-PN", tag: "Provincial Licensure" },
@@ -168,13 +93,6 @@ const COUNTRY_FEATURED_PLATES = {
     { src: "/assets/images/medical-illustrations/paed-imci-dehydration-ors-plans.webp", title: "IMCI Paediatric Dehydration Plan A, B & C", tag: "Paediatric Paper" },
     { src: "/assets/images/medical-illustrations/immune-hiv-opportunistic-infections-pep.webp", title: "NASCOP HIV Care, Opportunistic Infections & PEP", tag: "Community Health" }
   ],
-  "uganda-unmc": [
-    { src: "/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp", title: "UNMC Registration, MoH 7-Tier Referral & UCG 2023", tag: "UNMC · UHPAB" },
-    { src: "/assets/images/medical-illustrations/leadership-hrm-uganda-health-policies.webp", title: "UNMC Regulation, MoH 7-Tier Referral & HRM", tag: "UCG 2023" },
-    { src: "/assets/images/medical-illustrations/paed-unepi-immunization-schedule.webp", title: "UNEPI Immunization Schedule & Cold Chain", tag: "MoH Uganda" },
-    { src: "/assets/images/medical-illustrations/community-phc-cbhc-home-visiting.webp", title: "VHTs, Primary Health Care & CBHC Home Visits", tag: "Community Paper" },
-    { src: "/assets/images/medical-illustrations/pharmacology-antiretrovirals-hiv-cycle.webp", title: "First-Line TLD, EMTCT & Paediatric ARV Dosing", tag: "UCG Pharmacology" }
-  ],
   "uganda-unmc-uhpab": [
     { src: "/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp", title: "UNMC Registration, MoH 7-Tier Referral & UCG 2023", tag: "UNMC · UHPAB" },
     { src: "/assets/images/medical-illustrations/leadership-hrm-uganda-health-policies.webp", title: "UNMC Regulation, MoH 7-Tier Referral & HRM", tag: "UCG 2023" },
@@ -189,13 +107,6 @@ const COUNTRY_FEATURED_PLATES = {
     { src: "/assets/images/medical-illustrations/condition-tb-pneumonia-xray.webp", title: "NTLP Tuberculosis DOTS & GeneXpert Screening", tag: "STG/NEMLIT" },
     { src: "/assets/images/medical-illustrations/micro-wash-sanitation-food-housing.webp", title: "Cholera Outbreak Control, WASH & Sanitation", tag: "Public Health" }
   ],
-  "gulf-dha-moh-scfhs": [
-    { src: "/assets/images/medical-illustrations/hub-gulf-dha-doh-scfhs.webp", title: "Gulf Licensing: DHA, DOH, SCFHS & JCI IPSG Standards", tag: "Gulf Licensure" },
-    { src: "/assets/images/medical-illustrations/hand-hygiene-who-11-steps.webp", title: "JCI IPSG Infection Control & Hand Hygiene Audit", tag: "JCI Hospital Prep" },
-    { src: "/assets/images/medical-illustrations/pharmacology-parenteral-injection-angles.webp", title: "High-Alert Medication Independent Double Check", tag: "IPSG Goal 3" },
-    { src: "/assets/images/medical-illustrations/safety-occupational-hazards-ppe-fire.webp", title: "OSHAD Fire Safety, Isolation & Hazardous PPE", tag: "DHA / SCFHS" },
-    { src: "/assets/images/medical-illustrations/blood-transfusion-clinical-procedure.webp", title: "2-Nurse Blood Transfusion Bedside Verification", tag: "IPSG Goal 1" }
-  ],
   "gulf-dha-doh-scfhs": [
     { src: "/assets/images/medical-illustrations/hub-gulf-dha-doh-scfhs.webp", title: "Gulf Licensing: DHA, DOH, SCFHS & JCI IPSG Standards", tag: "Gulf Licensure" },
     { src: "/assets/images/medical-illustrations/hand-hygiene-who-11-steps.webp", title: "JCI IPSG Infection Control & Hand Hygiene Audit", tag: "JCI Hospital Prep" },
@@ -208,7 +119,7 @@ const COUNTRY_FEATURED_PLATES = {
 export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const { countrySlug: paramSlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const targetSlug = forcedSlug || paramSlug || "united-kingdom-nmc";
+  const targetSlug = canonicalCountrySlug(forcedSlug || paramSlug || "united-kingdom-nmc");
   const countryKey = SLUG_TO_COUNTRY_KEY[targetSlug] || null;
   const countryMeta = countryKey ? COUNTRY_META[countryKey] : null;
   const curriculum = COUNTRY_CURRICULA[targetSlug] || null;
@@ -309,8 +220,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
     [countries, targetSlug]
   );
   const hub = hubsData?.hubs?.[targetSlug] || null;
-  const themeKey = hub?.theme || resolveThemeKey(targetSlug);
-  const theme = THEME_CONFIG[themeKey] || THEME_CONFIG["green-black"];
+  const theme = getCountryTheme(targetSlug);
+  const themeKey = theme.key;
   const featuredPlates = COUNTRY_FEATURED_PLATES[targetSlug] || [];
 
   const [offlineSaved, setOfflineSaved] = useState(false);
@@ -387,11 +298,13 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           position: "relative",
           overflow: "hidden",
           background: theme.heroBg,
-          backgroundImage: `linear-gradient(105deg, rgba(10, 13, 20, 0.94) 0%, ${theme.heroBg}E6 56%, rgba(10, 13, 20, 0.78) 100%), url('${COUNTRY_HERO_IMAGES[targetSlug] || "/assets/images/nursing-uganda-home-hero-1.webp"}')`,
+          // Country colour leads the reading edge; the ward photograph stays a texture on the right.
+          backgroundImage: `linear-gradient(105deg, ${theme.heroBg}F7 0%, ${theme.heroBg}DB 54%, rgba(9, 11, 16, 0.82) 100%), url('${COUNTRY_HERO_IMAGES[targetSlug] || "/assets/images/nursing-uganda-home-hero-1.webp"}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           color: "#ffffff",
-          borderBottom: `4px solid ${theme.heroBorder}`,
+          borderTop: `4px solid ${theme.rail}`,
+          borderBottom: `4px solid ${theme.rail}`,
           padding: "42px 0 36px"
         }}
       >
@@ -580,19 +493,19 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           }}
         >
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <ShieldCheck size={16} color={theme.heroBg === "#0A0D14" ? "#7c3aed" : theme.heroBg} />
+            <ShieldCheck size={16} color={theme.inkOnLight} />
             Aligned to {country.council}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <Sparkles size={16} color={theme.heroBg === "#0A0D14" ? "#7c3aed" : theme.heroBg} />
+            <Sparkles size={16} color={theme.inkOnLight} />
             Drug &amp; Lab Standard: {country.drugConvention} · {country.unitSystem}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <CheckCircle2 size={16} color={theme.heroBg === "#0A0D14" ? "#7c3aed" : theme.heroBg} />
+            <CheckCircle2 size={16} color={theme.inkOnLight} />
             779 Localized Clinical Notes Included
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <FileCheck2 size={16} color={theme.heroBg === "#0A0D14" ? "#7c3aed" : theme.heroBg} />
+            <FileCheck2 size={16} color={theme.inkOnLight} />
             {country.examRequired} Blueprint
           </span>
         </div>
@@ -1023,7 +936,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       <span>{course.level} · {course.topicsCount} topics</span>
                       <Link
                         to={`${countryMeta.topicsBase}/${course.sampleTopicSlug}`}
-                        style={{ color: theme.heroBg === "#0A0D14" ? "#0f172a" : theme.heroBg, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
+                        style={{ color: theme.inkOnLight, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
                       >
                         Start <ArrowRight size={13} />
                       </Link>
@@ -1213,7 +1126,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                             {t.excerpt}
                           </p>
                         </div>
-                        <div style={{ fontSize: "0.78rem", fontWeight: 700, color: theme.heroBg === "#0A0D14" ? "#0f172a" : theme.heroBg, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <div style={{ fontSize: "0.78rem", fontWeight: 700, color: theme.inkOnLight, display: "inline-flex", alignItems: "center", gap: 4 }}>
                           Open {countryMeta.shortName} Notes <ArrowRight size={13} />
                         </div>
                       </Link>
@@ -1505,7 +1418,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
 
                 <div style={{ background: theme.heroBg, borderRadius: 12, padding: 22, color: "#ffffff" }}>
                   <h3 style={{ marginTop: 0, color: "#ffffff", display: "flex", alignItems: "center", gap: 8 }}>
-                    <CheckCircle2 size={17} color={theme.accent === "#111827" ? "#ffffff" : theme.accent} /> Study Hubs to Prepare
+                    <CheckCircle2 size={17} color={theme.accent} /> Study Hubs to Prepare
                   </h3>
                   <div style={{ display: "grid", gap: 10 }}>
                     {(country.recommendedHubs || []).map((h) => (

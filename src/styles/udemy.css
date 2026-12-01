@@ -2710,52 +2710,238 @@ img {
   line-height: 1.35;
 }
 
-/* Unique Country Nursing Hub Themes (Plain bold section headers, subtle table accents) */
-.nu-hub-theme--coursera-black .nu-proc-flow-step,
-.nu-hub-theme--coursera-black .nu-inline-table-card .nu-clinical-table th {
-  background: #05070b;
+/* Country Nursing Hub note themes — one palette per country, generated from
+   src/data/countryThemes.js. Plain bold headers, flag-anchored table accents. */
+
+/* NHS Navy — united-kingdom-nmc */
+.nu-hub-theme--uk-nhs-navy .nu-proc-flow-step {
+  background: #0A1F44;
   color: #ffffff;
+  border-left: 3px solid #005EB8;
 }
-.nu-hub-theme--coursera-black .nu-table-lead {
-  color: #05070b !important;
+.nu-hub-theme--uk-nhs-navy .nu-proc-flow-arrow {
+  color: #005EB8;
+}
+.nu-hub-theme--uk-nhs-navy .nu-inline-table-card .nu-clinical-table th {
+  background: #0A1F44;
+  color: #ffffff;
+  border-bottom: 2px solid #005EB8;
+}
+.nu-hub-theme--uk-nhs-navy .nu-table-lead {
+  color: #005EB8 !important;
+}
+.nu-hub-theme--uk-nhs-navy .nu-table-bullet-list li::marker,
+.nu-hub-theme--uk-nhs-navy .nu-note-list li::marker {
+  color: #005EB8;
+}
+.nu-hub-theme--uk-nhs-navy .nu-note-callout--pearl {
+  background: #EEF4FC !important;
+  border-color: #C7DCF3 !important;
+  border-left: 5px solid #005EB8 !important;
+}
+.nu-hub-theme--uk-nhs-navy mark {
+  background: #EEF4FC;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
-.nu-hub-theme--red-black .nu-proc-flow-step {
-  background: #dc2626;
+/* Crimson & Federal Navy — united-states-nclex */
+.nu-hub-theme--usa-crimson-navy .nu-proc-flow-step {
+  background: #0A2342;
   color: #ffffff;
+  border-left: 3px solid #0A2342;
 }
-.nu-hub-theme--red-black .nu-proc-flow-arrow {
-  color: #dc2626;
+.nu-hub-theme--usa-crimson-navy .nu-proc-flow-arrow {
+  color: #991B1B;
 }
-.nu-hub-theme--red-black .nu-inline-table-card .nu-clinical-table th {
-  background: #09090b;
+.nu-hub-theme--usa-crimson-navy .nu-inline-table-card .nu-clinical-table th {
+  background: #0A2342;
   color: #ffffff;
-  border-bottom: 2px solid #dc2626;
+  border-bottom: 2px solid #0A2342;
 }
-.nu-hub-theme--red-black .nu-table-lead {
-  color: #b91c1c !important;
+.nu-hub-theme--usa-crimson-navy .nu-table-lead {
+  color: #991B1B !important;
 }
-.nu-hub-theme--red-black .nu-table-bullet-list li::marker {
-  color: #dc2626;
+.nu-hub-theme--usa-crimson-navy .nu-table-bullet-list li::marker,
+.nu-hub-theme--usa-crimson-navy .nu-note-list li::marker {
+  color: #991B1B;
+}
+.nu-hub-theme--usa-crimson-navy .nu-note-callout--pearl {
+  background: #FDF2F2 !important;
+  border-color: #F3C9C9 !important;
+  border-left: 5px solid #0A2342 !important;
+}
+.nu-hub-theme--usa-crimson-navy mark {
+  background: #FDF2F2;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
-.nu-hub-theme--green-black .nu-proc-flow-step {
-  background: #059669;
+/* Maple on Ink — canada-nnas-nclex */
+.nu-hub-theme--canada-maple-ink .nu-proc-flow-step {
+  background: #14181D;
   color: #ffffff;
+  border-left: 3px solid #C8102E;
 }
-.nu-hub-theme--green-black .nu-proc-flow-arrow {
-  color: #059669;
+.nu-hub-theme--canada-maple-ink .nu-proc-flow-arrow {
+  color: #C8102E;
 }
-.nu-hub-theme--green-black .nu-inline-table-card .nu-clinical-table th {
-  background: #09090b;
+.nu-hub-theme--canada-maple-ink .nu-inline-table-card .nu-clinical-table th {
+  background: #14181D;
   color: #ffffff;
-  border-bottom: 2px solid #059669;
+  border-bottom: 2px solid #C8102E;
 }
-.nu-hub-theme--green-black .nu-table-lead {
-  color: #047857 !important;
+.nu-hub-theme--canada-maple-ink .nu-table-lead {
+  color: #C8102E !important;
 }
-.nu-hub-theme--green-black .nu-table-bullet-list li::marker {
-  color: #059669;
+.nu-hub-theme--canada-maple-ink .nu-table-bullet-list li::marker,
+.nu-hub-theme--canada-maple-ink .nu-note-list li::marker {
+  color: #C8102E;
+}
+.nu-hub-theme--canada-maple-ink .nu-note-callout--pearl {
+  background: #FAF3F4 !important;
+  border-color: #E8C9CF !important;
+  border-left: 5px solid #C8102E !important;
+}
+.nu-hub-theme--canada-maple-ink mark {
+  background: #FAF3F4;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* Outback Ochre & Wattle — australia-ahpra-nmba */
+.nu-hub-theme--australia-ochre-gold .nu-proc-flow-step {
+  background: #6E2F0E;
+  color: #ffffff;
+  border-left: 3px solid #FFB81C;
+}
+.nu-hub-theme--australia-ochre-gold .nu-proc-flow-arrow {
+  color: #A14616;
+}
+.nu-hub-theme--australia-ochre-gold .nu-inline-table-card .nu-clinical-table th {
+  background: #6E2F0E;
+  color: #ffffff;
+  border-bottom: 2px solid #FFB81C;
+}
+.nu-hub-theme--australia-ochre-gold .nu-table-lead {
+  color: #A14616 !important;
+}
+.nu-hub-theme--australia-ochre-gold .nu-table-bullet-list li::marker,
+.nu-hub-theme--australia-ochre-gold .nu-note-list li::marker {
+  color: #A14616;
+}
+.nu-hub-theme--australia-ochre-gold .nu-note-callout--pearl {
+  background: #FDF4E8 !important;
+  border-color: #F0D9B4 !important;
+  border-left: 5px solid #FFB81C !important;
+}
+.nu-hub-theme--australia-ochre-gold mark {
+  background: #FDF4E8;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* Savanna Green & Maasai Red — kenya-nck */
+.nu-hub-theme--kenya-savanna-green .nu-proc-flow-step {
+  background: #04492A;
+  color: #ffffff;
+  border-left: 3px solid #BB0000;
+}
+.nu-hub-theme--kenya-savanna-green .nu-proc-flow-arrow {
+  color: #046A38;
+}
+.nu-hub-theme--kenya-savanna-green .nu-inline-table-card .nu-clinical-table th {
+  background: #04492A;
+  color: #ffffff;
+  border-bottom: 2px solid #BB0000;
+}
+.nu-hub-theme--kenya-savanna-green .nu-table-lead {
+  color: #046A38 !important;
+}
+.nu-hub-theme--kenya-savanna-green .nu-table-bullet-list li::marker,
+.nu-hub-theme--kenya-savanna-green .nu-note-list li::marker {
+  color: #046A38;
+}
+.nu-hub-theme--kenya-savanna-green .nu-note-callout--pearl {
+  background: #ECF7F1 !important;
+  border-color: #BFE3D1 !important;
+  border-left: 5px solid #BB0000 !important;
+}
+.nu-hub-theme--kenya-savanna-green mark {
+  background: #ECF7F1;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* Crested Crane Gold — uganda-unmc-uhpab */
+.nu-hub-theme--uganda-crane-gold .nu-proc-flow-step {
+  background: #1A1208;
+  color: #ffffff;
+  border-left: 3px solid #F2C200;
+}
+.nu-hub-theme--uganda-crane-gold .nu-proc-flow-arrow {
+  color: #8A6A00;
+}
+.nu-hub-theme--uganda-crane-gold .nu-inline-table-card .nu-clinical-table th {
+  background: #1A1208;
+  color: #ffffff;
+  border-bottom: 2px solid #F2C200;
+}
+.nu-hub-theme--uganda-crane-gold .nu-table-lead {
+  color: #8A6A00 !important;
+}
+.nu-hub-theme--uganda-crane-gold .nu-table-bullet-list li::marker,
+.nu-hub-theme--uganda-crane-gold .nu-note-list li::marker {
+  color: #8A6A00;
+}
+.nu-hub-theme--uganda-crane-gold .nu-note-callout--pearl {
+  background: #FDF7E6 !important;
+  border-color: #EBD79B !important;
+  border-left: 5px solid #F2C200 !important;
+}
+.nu-hub-theme--uganda-crane-gold mark {
+  background: #FDF7E6;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* Indian Ocean Blue — tanzania-tnmc */
+.nu-hub-theme--tanzania-ocean-blue .nu-proc-flow-step {
+  background: #084B6E;
+  color: #ffffff;
+  border-left: 3px solid #FDC500;
+}
+.nu-hub-theme--tanzania-ocean-blue .nu-proc-flow-arrow {
+  color: #0C6291;
+}
+.nu-hub-theme--tanzania-ocean-blue .nu-inline-table-card .nu-clinical-table th {
+  background: #084B6E;
+  color: #ffffff;
+  border-bottom: 2px solid #FDC500;
+}
+.nu-hub-theme--tanzania-ocean-blue .nu-table-lead {
+  color: #0C6291 !important;
+}
+.nu-hub-theme--tanzania-ocean-blue .nu-table-bullet-list li::marker,
+.nu-hub-theme--tanzania-ocean-blue .nu-note-list li::marker {
+  color: #0C6291;
+}
+.nu-hub-theme--tanzania-ocean-blue .nu-note-callout--pearl {
+  background: #EAF4FA !important;
+  border-color: #BBD9EA !important;
+  border-left: 5px solid #FDC500 !important;
+}
+.nu-hub-theme--tanzania-ocean-blue mark {
+  background: #EAF4FA;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
 /* Dedicated NCLEX-RN Academy Theme: Plain bold headers, Clinical Blue accents, ZERO Purple */
