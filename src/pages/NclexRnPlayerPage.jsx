@@ -22,7 +22,7 @@ import QuestionRationalePlate from "../components/QuestionRationalePlate";
 import { setPageSeo } from "../components/RouteSeo";
 import { LessonSections } from "../components/TopicVisuals";
 import { exportNclexUnitPdf } from "../utils/pdfExport";
-import { findQuestionVisualPlate } from "../utils/questionPlateMatcher";
+import { findQuestionVisualPlate, useQuestionPlateIndexReady } from "../utils/questionPlateMatcher";
 
 const NCLEX_COURSE_ITEM = {
   slug: "nclex-rn-preparation-course",
@@ -37,6 +37,7 @@ const NCLEX_COURSE_ITEM = {
 const MASTERED_KEY = "nu_nclex_mastered_v1";
 
 export default function NclexRnPlayerPage() {
+  useQuestionPlateIndexReady();
   const { unitSlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();

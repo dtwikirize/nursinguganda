@@ -2,7 +2,62 @@
  * Clinical Visual Rationale Plate Matcher
  * Maps exam & quiz questions to 1280x800 high-yield clinical plates
  * with clinical pearls, summaries, and full-screen modal zoom support.
+ *
+ * Imported Wikiversity/Blausen plates are loaded lazily from a generated
+ * side index (/assets/data/wikiversity-question-index.json) so the main
+ * matcher chunk stays lightweight. Curated HIGH_YIELD_PLATES always take
+ * priority on score ties, and imported plates never carry fabricated
+ * clinicalPearl text.
  */
+import { useEffect, useState } from "react";
+
+let importedPlatesCache = null;
+let importedPlatesPromise = null;
+
+export function loadImportedQuestionPlates() {
+  if (importedPlatesCache) return Promise.resolve(importedPlatesCache);
+  if (importedPlatesPromise) return importedPlatesPromise;
+  if (typeof fetch !== "function") return Promise.resolve([]);
+
+  importedPlatesPromise = fetch("/assets/data/wikiversity-question-index.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((json) => {
+      const list = Array.isArray(json?.plates) ? json.plates : [];
+      importedPlatesCache = list;
+      return list;
+    })
+    .catch(() => {
+      importedPlatesCache = [];
+      return [];
+    });
+
+  return importedPlatesPromise;
+}
+
+/**
+ * Allows test/Node scripts to inject the side index synchronously for auditing.
+ */
+export function setImportedQuestionPlatesForTest(plates = []) {
+  importedPlatesCache = Array.isArray(plates) ? plates : [];
+}
+
+export function useQuestionPlateIndexReady() {
+  const [ready, setReady] = useState(Boolean(importedPlatesCache));
+  useEffect(() => {
+    if (importedPlatesCache) {
+      setReady(true);
+      return;
+    }
+    let active = true;
+    loadImportedQuestionPlates().then(() => {
+      if (active) setReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return ready;
+}
 
 const HIGH_YIELD_PLATES = [
   {
@@ -189,43 +244,106 @@ const HIGH_YIELD_PLATES = [
   }
 ];
 
+function escapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasWordMatch(haystack, keyword) {
+  if (!haystack || !keyword) return false;
+  const re = new RegExp(`\\b${escapeRegex(keyword)}\\b`, "i");
+  return re.test(haystack);
+}
+
 /**
  * Searches the clinical plate database for the best matching visual diagram
  * based on the question prompt, rationale, and answer options.
+ *
+ * Curated HIGH_YIELD_PLATES are evaluated first; ties stay with curated plates.
  */
 export function findQuestionVisualPlate(question, context = {}) {
   if (!question) return null;
 
+  const promptLower = String(question.prompt || "").toLowerCase();
+  const rationaleLower = String(question.rationale || "").toLowerCase();
+  const optionsLower = (question.options || []).join(" ").toLowerCase();
+  const questionCoreLower = `${promptLower} ${rationaleLower}`;
   const textToSearch = [
-    question.prompt || "",
-    question.rationale || "",
-    ...(question.options || []),
-    context.unitTitle || "",
-    context.topicTitle || ""
-  ]
-    .join(" ")
-    .toLowerCase();
+    promptLower,
+    rationaleLower,
+    optionsLower,
+    String(context.unitTitle || "").toLowerCase(),
+    String(context.topicTitle || "").toLowerCase()
+  ].join(" ");
 
   let bestMatch = null;
   let highestScore = 0;
 
+  // 1. Curated in-house HIGH_YIELD_PLATES (always checked first; win ties)
   for (const plate of HIGH_YIELD_PLATES) {
     let score = 0;
     for (const kw of plate.keywords) {
       const lowerKw = kw.toLowerCase();
-      // Whole-word or sub-phrase match
       if (textToSearch.includes(lowerKw)) {
-        // Boost longer, specific keywords
         score += lowerKw.length >= 6 ? 3 : 2;
-        // High bonus if keyword is in prompt or rationale
-        if ((question.prompt || "").toLowerCase().includes(lowerKw)) score += 3;
-        if ((question.rationale || "").toLowerCase().includes(lowerKw)) score += 2;
+        if (promptLower.includes(lowerKw)) score += 3;
+        if (rationaleLower.includes(lowerKw)) score += 2;
       }
     }
 
     if (score > highestScore && score >= 4) {
       highestScore = score;
       bestMatch = { ...plate, matchScore: score };
+    }
+  }
+
+  // 2. Imported Wikiversity plates (loaded from side index; strict precision + no clinicalPearl)
+  const importedPlates = importedPlatesCache || [];
+  if (importedPlates.length > 0) {
+    // Match imported plates strictly against prompt + rationale (never distractor options)
+    // so incorrect options like "Sickle cell anemia" in a WASH question never trigger a plate.
+    for (const plate of importedPlates) {
+      let score = 0;
+      let coreHits = 0;
+      let uniqueWordHits = 0;
+      let phraseHit = false;
+
+      for (const kw of plate.keywords || []) {
+        const lowerKw = kw.toLowerCase();
+        const inPrompt = hasWordMatch(promptLower, lowerKw);
+        const inRationale = hasWordMatch(rationaleLower, lowerKw);
+        if (!inPrompt && !inRationale) continue;
+
+        coreHits++;
+        const isMultiWord = lowerKw.includes(" ");
+        if (isMultiWord) {
+          phraseHit = true;
+          score += 6;
+          if (inPrompt) score += 4;
+          if (inRationale) score += 3;
+        } else {
+          uniqueWordHits++;
+          score += 2;
+          if (inPrompt) score += 2;
+          if (inRationale) score += 2;
+        }
+      }
+
+      // Precision guard:
+      // - Multi-word plate titles must match either the full title phrase OR >= 2 distinct specific words.
+      // - Single-word plate titles must match in BOTH prompt & rationale or score >= 6.
+      const isMultiWordTitle = (plate.wordCount || 1) >= 2;
+      const meetsPrecision =
+        coreHits > 0 &&
+        (isMultiWordTitle ? phraseHit || (uniqueWordHits >= 2 && score >= 8) : score >= 6);
+
+      if (meetsPrecision && score > highestScore) {
+        highestScore = score;
+        bestMatch = {
+          ...plate,
+          clinicalPearl: "", // Never fabricate clinicalPearl for imported plates
+          matchScore: score
+        };
+      }
     }
   }
 

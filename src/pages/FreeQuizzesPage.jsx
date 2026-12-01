@@ -10,7 +10,9 @@ import {
   ShieldAlert
 } from "lucide-react";
 import NursingLoader from "../components/NursingLoader";
+import QuestionRationalePlate from "../components/QuestionRationalePlate";
 import { useApp } from "../context/AppContext";
+import { findQuestionVisualPlate, useQuestionPlateIndexReady } from "../utils/questionPlateMatcher";
 import { gradeQuizResponses } from "../utils/quizGenerator";
 
 function shuffleQuestionsMixed(questions = []) {
@@ -23,6 +25,7 @@ function shuffleQuestionsMixed(questions = []) {
 }
 
 export default function FreeQuizzesPage() {
+  useQuestionPlateIndexReady();
   const { user, quizAttempts, submitQuizResult } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const topicParam = searchParams.get("topic") || "";
@@ -399,6 +402,10 @@ export default function FreeQuizzesPage() {
                           <strong>Clinical Rationale:</strong> {q.rationale}
                         </div>
                       )}
+                      {result && (() => {
+                        const matchedPlate = findQuestionVisualPlate(q, { topicTitle: activeTopic?.title });
+                        return matchedPlate ? <QuestionRationalePlate plate={matchedPlate} /> : null;
+                      })()}
                     </div>
                   );
                 })}

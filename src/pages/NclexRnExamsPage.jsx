@@ -16,7 +16,7 @@ import NclexNavStrip from "../components/NclexNavStrip";
 import NursingLoader from "../components/NursingLoader";
 import QuestionRationalePlate from "../components/QuestionRationalePlate";
 import { setPageSeo } from "../components/RouteSeo";
-import { findQuestionVisualPlate } from "../utils/questionPlateMatcher";
+import { findQuestionVisualPlate, useQuestionPlateIndexReady } from "../utils/questionPlateMatcher";
 
 const NCLEX_COURSE_ITEM = {
   slug: "nclex-rn-preparation-course",
@@ -36,6 +36,7 @@ function formatSeconds(sec) {
 }
 
 export default function NclexRnExamsPage() {
+  useQuestionPlateIndexReady();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { isEnrolled, addToCart, cart, user } = useApp();

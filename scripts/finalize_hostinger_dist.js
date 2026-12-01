@@ -58,7 +58,8 @@ const dataFiles = [
   "topic-quizzes.json",
   "unmeb-essay-papers.json",
   "ebook-originals.json",
-  "wikiversity-plates.json"
+  "wikiversity-plates.json",
+  "wikiversity-question-index.json"
 ];
 for (const f of dataFiles) {
   copyFileSafe(path.join("assets", "data", f));
