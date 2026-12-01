@@ -121,7 +121,8 @@ blocks curated by `scripts/notes_image_curator.js`:
 - **Courses (`assets/data/courses/`):** `1,068` Wikiversity figures across `59` courses (`521` lesson instances / `231` unique lessons).
 - **eBooks (`assets/data/books/`):** `375` Wikiversity figures across `49` textbooks.
 - **NCLEX-RN Notes (`assets/data/nclex-rn-course.json`):** `6` Wikiversity figures.
-- **Exam plate matcher (`questionPlateMatcher.js`):** still `0` imported plates (curated in-house only).
+- **Exam plate matcher (`questionPlateMatcher.js`):** wired via side index (`assets/data/wikiversity-question-index.json`, `941` plates) across NCLEX & Topic Quizzes (`72` additional matched rationales, `0` fabricated `clinicalPearl` text).
+- **Foreign-language audit:** `999` verified English/neutral plates active after excluding `21` non-English plates in `assets/data/wikiversity-excluded.txt`.
 
 `PlateAttribution` is wired into the atlas inspector, `QuestionRationalePlate`,
 and `LessonSections` (`src/components/TopicVisuals.jsx`), so the credit renders

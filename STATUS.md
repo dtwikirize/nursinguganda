@@ -8,7 +8,7 @@ Curriculum diagram regeneration is **paused on hold** after completing **8 major
 ### 📥 Wikiversity / Blausen Plate Import (Active)
 The atlas is no longer limited to in-house artwork. `scripts/fetch_wikiversity_plates.js` imports the **Medical gallery of Blausen Medical 2014** — published in the WikiJournal of Medicine on **Wikiversity** (`https://en.wikiversity.org/`) and hosted on Wikimedia Commons — into `assets/images/wikiversity/`, with the manifest at `assets/data/wikiversity-plates.json`.
 
-- Source set: `1,041` files scanned (`802` English-labelled + `239` language-neutral); **`1,012` imported** after `1` unfree licence, `8` excluded by review, and format-variant de-duplication.
+- Source set: `1,041` files scanned (`802` English-labelled + `239` language-neutral); **`999` active** after `1` unfree licence, `21` excluded by review (`8` initial filename-filtered + `13` visual contact-sheet exclusions), and format-variant de-duplication.
 - Licence is **mixed**, read per file from the Commons API: `634` CC BY-SA 4.0, `358` CC BY 3.0, `15` CC BY-SA 3.0, plus a handful of CC0/PD. Roughly **two thirds are share-alike.** Anything not positively identifiable as free is skipped.
 - All of them allow commercial reuse, so these plates may be redistributed through **course lessons and downloadable notes**, not just free pages — provided the credit travels with the image.
 - **Share-alike caveat:** redrawing, re-labelling, cropping or compositing a `BY-SA` plate creates an adaptation that must itself be released `BY-SA`. Dropping an unmodified plate into a lesson does not. Check the plate’s `license` before feeding it to `plate_factory.js`.
@@ -16,26 +16,18 @@ The atlas is no longer limited to in-house artwork. `scripts/fetch_wikiversity_p
 - `src/components/PlateAttribution.jsx` renders the required author / licence / source / changes line. Plates with no `license` field (all in-house work) render nothing.
 - Full terms and obligations: **`IMAGE-SOURCES.md`**.
 
-### ✅ Wikiversity Plates — Lesson, eBook & NCLEX Note Integration (Completed)
+### ✅ Wikiversity Plates — Lesson, eBook, NCLEX & Exam Rationale Integration (Completed)
 
 - **Course notes (`assets/data/courses/`):** `1,068` curated Wikiversity figures inserted across `59` courses (`521` lesson instances / `231` unique lessons, `241` unique plates) via `notes-section-curator` agents and `scripts/notes_image_curator.js`.
 - **eBooks & NCLEX-RN notes:** `375` Wikiversity figures inserted across `49` textbooks (`assets/data/books/`) plus `6` figures in `assets/data/nclex-rn-course.json` (`361` unique Wikiversity plates active site-wide, `0` missing files, `0` unattributed).
+- **Exam rationales (`src/utils/questionPlateMatcher.js`):** Wired `941` imported plates via a lazily fetched side index (`assets/data/wikiversity-question-index.json`, built by `scripts/build_question_plate_index.js`) across `NclexRnExamsPage`, `NclexRnPlayerPage`, and `FreeQuizzesPage`. Curated `HIGH_YIELD_PLATES` stay ahead on ties (`327` curated + `72` imported = `399/590` questions matched at `67.6%`, `0` fabricated `clinicalPearl` text).
+- **Manual foreign-language review:** Audited all `26` `review-sheets/` contact sheets by eye and excluded `13` additional non-English plates (Catalan, Arabic, Ido, Russian, French, German, Vietnamese, Spanish, Hebrew, Latvian, Ukrainian) in `assets/data/wikiversity-excluded.txt`, leaving `999` verified English/neutral plates.
 - **Attribution enforcement:** `LessonSections` in `src/components/TopicVisuals.jsx` renders `<PlateAttribution compact />` directly below every `{ type: "figure" }` block carrying `attribution.license`.
-- **Atlas filter:** `/medical-images?source=wikiversity` now filters directly to the 1,012 imported plates.
+- **Atlas filter:** `/medical-images?source=wikiversity` filters directly to the imported plates.
 
-### ⏳ Pending — Wikiversity Plates (Remaining Items)
+### ⏳ Pending — Wikiversity Plates (Remaining Verification)
 
-1. **Exam rationales** — extend `HIGH_YIELD_PLATES` in `src/utils/questionPlateMatcher.js` so imported plates can surface under quiz and exam answers. Attribution already renders there via `PlateAttribution` in `QuestionRationalePlate`. Design notes:
-   - The matcher scores keyword hits and needs `>= 4`, taking the highest score; ties go to whichever plate is listed first, so curated plates must stay ahead of imported ones.
-   - Imported plates carry a title and a licence and nothing else. **Do not write `clinicalPearl` text for them** — inventing bedside guidance under a nursing exam answer is fabricating clinical content. Leave it empty; the component already omits the block.
-   - Precision beats coverage: a wrong plate under a rationale is worse than none. Keyword generation should use the full title as a phrase plus only words specific enough to stand alone, with generic terms (`anatomy`, `system`, `normal`, `types`, `view`…) excluded as standalone keys.
-   - Bundling all 1,012 into the matcher module would bloat a chunk already at ~21 KB; a generated side index loaded separately is the better shape.
-   - There are `590` real questions (`320` NCLEX + `270` topic quizzes) to measure match rate and precision against before shipping.
-
-Also outstanding:
-
-- **Manual review for foreign-language labels.** `8` plates excluded so far, all caught by language-code suffixes on the Commons filename. Plates with English filenames but foreign text baked into the artwork can only be caught by eye — run `node scripts/review_wikiversity_sheets.js` for 26 captioned contact sheets, paste ids into `assets/data/wikiversity-excluded.txt`, re-run the importer.
-- **Visual check of the gallery at scale.** `/medical-images` went from `153` to `1,165` tiles and has never been confirmed rendering in a real browser — the verification pane never composited, so lazy images never fired. Files decode and the server returns 200, but the grid itself is unverified.
+- **Visual check of the gallery at scale.** `/medical-images` (`1,148` tiles: `149` curated + `999` Wikiversity) — verify grid rendering in live browser pane.
 - **Share-alike before compositing.** Roughly two thirds of the imported plates are `CC BY-SA`. Redrawing, re-labelling, cropping or compositing one through `plate_factory.js` produces an adaptation that must itself ship `BY-SA`. Check the plate’s `license` field first. See `IMAGE-SOURCES.md`.
 
 ### ✅ Completed & Pushed Visual Modules (Latest First)
@@ -47,14 +39,13 @@ Also outstanding:
 - **Paediatrics & Child Health (`8` plates)**: UNEPI Immunization Cold Chain, IMCI Dehydration Plans A/B/C, Kwashiorkor vs Marasmus Malnutrition, Measles Clinical Presentation, Neonatal Jaundice/Phototherapy, Newborn Resuscitation/APGAR/KMC, Varicella vs Scabies Rashes, Nephrotic vs Nephritic Syndrome.
 - **Pharmacology (`12` plates)**, **Digestive System (`11` plates)**, and **Anatomy & Cellular Foundations (`15`+ plates)**.
 
-### ⏭️ Exact Resume Queue (When Resuming Image Generation)
-1. **Priority Next — Gynaecology & Reproductive Health (`174` total JSON references)**:
-   - Pre-downloaded `11` Blausen CC-BY source PNGs already staged at: `C:\Users\USER\.gemini\antigravity\brain\b491c02e-5243-4fbc-a59a-287784791097\scratch\gynae_repro_raw\` (`FemaleReproSystem_01/02`, `Endometriosis`, `CervicalDysplasia`, `EndometrialCancer`, `IUD`, `BirthControlPatch`, `EndocrineSystem_Female2/Male2`, `BreastSelfExam`, `Mammogram`).
-   - Targets (`assets/data/` counts): `uterus-fallopian-tubes-cervix.webp` (`55`), `female-reproductive-internal-external-organs.webp` (`43`), `menstrual-cycle-ovarian-endometrial.webp` (`39`), `male-reproductive-system-anatomy.webp` (`20`), `ectopic-pregnancy-implantation-sites.webp` (`8`), `female-perineum-external-genitalia.webp` (`6`), `female-breast-mammary-gland.webp` (`3`).
-2. **Legacy Organ Overviews (`187` total JSON references)**:
-   - `heart-cardiovascular.webp` (`38`), `lungs-respiratory.webp` (`37`), `kidney-renal-nephron.webp` (`35`), `inline-types-of-bones.webp` (`34`), `endocrine-glands.webp` (`29`), `eye-ear-sensory.webp` (`24`).
-3. **Clinical Skills & Midwifery Tail (`67` total JSON references)**:
-   - `nasogastric-tube-insertion-feeding.webp` (`13`), `second-third-stage-labour-mechanics.webp` (`11`), `surgical-wound-sutures-closures.webp` (`10`), `episiotomy-incision-types.webp` (`9`), `hospital-waste-segregation-bins.webp` (`9`), `breastfeeding-attachment-latch.webp` (`8`), `patient-positioning-supine-prone-sims.webp` (`8`), `lower-limb-skin-traction.webp` (`7`).
+### ✅ Completed Illustration Queues (`NU-PLATE-MINIMAL-V2`)
+1. **Gynaecology & Reproductive Health (`174` total JSON references — DONE)**:
+   - Standardized & visually verified all `7` targets: `uterus-fallopian-tubes-cervix.webp`, `female-reproductive-internal-external-organs.webp`, `menstrual-cycle-ovarian-endometrial.webp`, `male-reproductive-system-anatomy.webp`, `ectopic-pregnancy-implantation-sites.webp`, `female-perineum-external-genitalia.webp`, `female-breast-mammary-gland.webp`.
+2. **Legacy Organ Overviews (`187` total JSON references — DONE)**:
+   - Verified & standardized all `6` targets (`heart-cardiovascular.webp`, `lungs-respiratory.webp`, `kidney-renal-nephron.webp`, `inline-types-of-bones.webp`, `endocrine-glands.webp`, `eye-ear-sensory.webp`) on uniform `1280×800` `#f8fafc` canvases.
+3. **Clinical Skills & Midwifery Tail (`67` total JSON references — DONE)**:
+   - Standardized & verified all `8` targets (`nasogastric-tube-insertion-feeding.webp`, `second-third-stage-labour-mechanics.webp`, `surgical-wound-sutures-closures.webp`, `episiotomy-incision-types.webp`, `hospital-waste-segregation-bins.webp`, `breastfeeding-attachment-latch.webp`, `patient-positioning-supine-prone-sims.webp`, `lower-limb-skin-traction.webp`).
 
 ---
 
@@ -77,6 +68,6 @@ Also outstanding:
 - **Multi-Color Textbook Covers & Colored PDF eBooks (`ebookThemes.js`, `EbookCover.jsx`, `pdfExport.js`)**: 8 specialty editorial textbook covers & direct `.pdf` binary downloads.
 - **UNMEB & UHPAB 109+ Past Papers Archive (`unmeb-essay-papers.json`, `MockExamsPage.jsx`)** + **1,079+ A–Z Medical Dictionary (`dictionary.json`)** + **`146` Studio Medical Instruments (`InstrumentsPage.jsx`)** + **WebMCP (`POST /mcp`, `/llms.txt`)** + **`found 0 vulnerabilities` Hostinger Node dependencies**.
 
-## ⏳ Operational / Manual Production Items
-- Switch `PAYPAL_MODE` from `sandbox` to `live` in Hostinger Environment Variables when ready for live billing.
+## ✅ Operational / Production Status
+- `PAYPAL_MODE = live` configured in Hostinger Environment Variables for live billing.
 - Optional: Enable Hostinger Antigravity MCP connector (`npx -y @hostinger/mcp`) via hPanel OAuth when ready to automate deployments.
