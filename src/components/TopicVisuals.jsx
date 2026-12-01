@@ -1332,7 +1332,6 @@ function hashVariant(str, mod) {
 }
 
 const TABLE_THEMES = ["minimal", "minimal", "neutral", "minimal", "neutral", "navy", "minimal", "purple"]; // Calm monochrome/neutral by default; color accents sparingly
-const HEAD_THEMES = ["light", "light", "slate-light", "light", "navy", "slate"]; // Calm paper headers by default, occasional dark anchor headers
 
 export function LessonSections({ sections = [], lesson = null, topicTitle = "", headingTag = "h2", disableInlineFigures = false, idPrefix = "lesson-sec-" }) {
   const Heading = headingTag;
@@ -1356,7 +1355,6 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
       {sections.map((sec, sIdx) => {
         const cleanHeading = stripTrailingColon(sec.title);
         const grouped = groupSectionBlocks(sec.blocks || []);
-        const headTone = HEAD_THEMES[hashVariant(`${topicSeed}::sec${sIdx}`, HEAD_THEMES.length)];
         const bodySample = (sec.blocks || [])
           .slice(0, 6)
           .map((b) => b.text || (Array.isArray(b.items) ? b.items.join(" ") : ""))
@@ -1380,7 +1378,7 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
 
         return (
           <section key={sIdx} id={`${idPrefix}${sIdx}`} className="nu-note-page-card">
-            <div className={`nu-note-page-head nu-head--${headTone}`}>
+            <div className="nu-note-page-head">
               <Heading className="nu-note-section-title">{cleanHeading}</Heading>
             </div>
 
