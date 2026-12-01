@@ -16,23 +16,21 @@ The atlas is no longer limited to in-house artwork. `scripts/fetch_wikiversity_p
 - `src/components/PlateAttribution.jsx` renders the required author / licence / source / changes line. Plates with no `license` field (all in-house work) render nothing.
 - Full terms and obligations: **`IMAGE-SOURCES.md`**.
 
-### ⏳ Pending — Wikiversity Plates (Deferred, Not Started)
+### ✅ Wikiversity Plates — Lesson, eBook & NCLEX Note Integration (Completed)
 
-The 1,012 imported plates are live in the atlas at `/medical-images` but are
-**not yet used anywhere in teaching content**. Verified: `0` references from
-`assets/data/courses/`, `0` from book content, and `0` in the exam plate
-matcher, whose 26 plates are all in-house `medical-illustrations/`.
+- **Course notes (`assets/data/courses/`):** `1,068` curated Wikiversity figures inserted across `59` courses (`521` lesson instances / `231` unique lessons, `241` unique plates) via `notes-section-curator` agents and `scripts/notes_image_curator.js`.
+- **eBooks & NCLEX-RN notes:** `375` Wikiversity figures inserted across `49` textbooks (`assets/data/books/`) plus `6` figures in `assets/data/nclex-rn-course.json` (`361` unique Wikiversity plates active site-wide, `0` missing files, `0` unattributed).
+- **Attribution enforcement:** `LessonSections` in `src/components/TopicVisuals.jsx` renders `<PlateAttribution compact />` directly below every `{ type: "figure" }` block carrying `attribution.license`.
+- **Atlas filter:** `/medical-images?source=wikiversity` now filters directly to the 1,012 imported plates.
 
-Three routes were scoped, all deferred:
+### ⏳ Pending — Wikiversity Plates (Remaining Items)
 
-1. **Exam rationales** — extend `HIGH_YIELD_PLATES` in `src/utils/questionPlateMatcher.js` so imported plates can surface under quiz and exam answers. Smallest change; attribution already renders there via `PlateAttribution` in `QuestionRationalePlate`. Design notes for whoever picks this up:
+1. **Exam rationales** — extend `HIGH_YIELD_PLATES` in `src/utils/questionPlateMatcher.js` so imported plates can surface under quiz and exam answers. Attribution already renders there via `PlateAttribution` in `QuestionRationalePlate`. Design notes:
    - The matcher scores keyword hits and needs `>= 4`, taking the highest score; ties go to whichever plate is listed first, so curated plates must stay ahead of imported ones.
    - Imported plates carry a title and a licence and nothing else. **Do not write `clinicalPearl` text for them** — inventing bedside guidance under a nursing exam answer is fabricating clinical content. Leave it empty; the component already omits the block.
    - Precision beats coverage: a wrong plate under a rationale is worse than none. Keyword generation should use the full title as a phrase plus only words specific enough to stand alone, with generic terms (`anatomy`, `system`, `normal`, `types`, `view`…) excluded as standalone keys.
    - Bundling all 1,012 into the matcher module would bloat a chunk already at ~21 KB; a generated side index loaded separately is the better shape.
    - There are `590` real questions (`320` NCLEX + `270` topic quizzes) to measure match rate and precision against before shipping.
-2. **Lesson gap-fill** — find lessons with no figure, propose matches by title/keyword for human approval. Notes currently reference `medical-illustrations/` (`1,662`) and `udemy/` (`89`).
-3. **Targeted topics** — pick one domain (midwifery, paediatrics) and map plates to its lessons properly rather than broadly.
 
 Also outstanding:
 

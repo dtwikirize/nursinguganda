@@ -47,12 +47,14 @@ function imgUrlWithVersion(src) {
 export default function MedicalImagesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCat = searchParams.get("cat") || "All";
+  const initialSource = searchParams.get("source") || "all";
   const initialQ = searchParams.get("q") || "";
   const initialId = searchParams.get("img") || "";
 
   const [data, setData] = useState(null);
   const [q, setQ] = useState(initialQ);
   const [cat, setCat] = useState(initialCat);
+  const [sourceFilter, setSourceFilter] = useState(initialSource);
   const [selected, setSelected] = useState(null);
   const inspectorRef = useRef(null);
 
@@ -98,6 +100,8 @@ export default function MedicalImagesPage() {
   const filtered = useMemo(() => {
     const query = q.trim().toLowerCase();
     return images.filter((im) => {
+      if (sourceFilter === "wikiversity" && !im.license) return false;
+      if (sourceFilter === "curated" && im.license) return false;
       if (cat !== "All" && im.category !== cat) return false;
       if (!query) return true;
       const hay = [
@@ -111,7 +115,7 @@ export default function MedicalImagesPage() {
         .toLowerCase();
       return hay.includes(query);
     });
-  }, [images, cat, q]);
+  }, [images, sourceFilter, cat, q]);
 
   useEffect(() => {
     if (!data) return;
@@ -208,12 +212,13 @@ export default function MedicalImagesPage() {
 
             <div style={{ fontSize: "0.88rem", color: "var(--nu-ink-muted)", fontWeight: 600 }}>
               Showing <strong>{filtered.length}</strong> of {images.length} visual plates
-              {(q || cat !== "All") && (
+              {(q || cat !== "All" || sourceFilter !== "all") && (
                 <button
                   type="button"
                   onClick={() => {
                     setQ("");
                     setCat("All");
+                    setSourceFilter("all");
                   }}
                   style={{
                     marginLeft: 10,
@@ -229,6 +234,31 @@ export default function MedicalImagesPage() {
                 </button>
               )}
             </div>
+          </div>
+
+          {/* Source Filter Bar */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }} role="group" aria-label="Filter by plate source">
+            {[
+              { id: "all", label: `All Plates (${images.length})` },
+              { id: "curated", label: `Nursing Uganda Curated (${images.filter((im) => !im.license).length})` },
+              { id: "wikiversity", label: `Wikiversity Imported (${images.filter((im) => Boolean(im.license)).length})` }
+            ].map((srcTab) => {
+              const active = sourceFilter === srcTab.id;
+              return (
+                <button
+                  key={srcTab.id}
+                  type="button"
+                  className={`nu-inst-filter-btn ${active ? "active" : ""}`}
+                  aria-pressed={active}
+                  onClick={() => {
+                    setSourceFilter(srcTab.id);
+                    setSelected(null);
+                  }}
+                >
+                  <span>{srcTab.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Category Pill Filter Bar */}

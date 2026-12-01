@@ -153,6 +153,7 @@ function sanitizeLesson(lesson, imagesManifest, allRefs, contextText) {
       blocks: sec.blocks
         .filter((b) => b && (b.text || (Array.isArray(b.items) && b.items.length)))
         .map((b) => ({
+          ...b,
           type: b.type || "paragraph",
           text: b.text ? stripEmDashes(b.text) : undefined,
           items: Array.isArray(b.items) ? b.items.map((x) => stripEmDashes(x)) : undefined

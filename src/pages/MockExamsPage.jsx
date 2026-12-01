@@ -17,6 +17,7 @@ import {
   XCircle
 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
+import EssayAnswerPanel from "../components/EssayAnswerPanel";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
 import { useApp } from "../context/AppContext";
@@ -27,6 +28,16 @@ import { downloadPastPaperPdf, resolvePastPaper } from "../utils/pdfExport";
 const NAVY_TEXT = "#0F2942";
 const NAVY_BORDER = "#1E3A5F";
 const NAVY_BG = "#F0F5FA";
+
+const CORRECT_BORDER = "#16A34A";
+const CORRECT_BG = "#ECFDF5";
+const CORRECT_TEXT = "#14532D";
+const CORRECT_BADGE_BG = "#DCFCE7";
+
+const WRONG_BORDER = "#DC2626";
+const WRONG_BG = "#FEF2F2";
+const WRONG_TEXT = "#7F1D1D";
+const WRONG_BADGE_BG = "#FEE2E2";
 
 export default function MockExamsPage() {
   const { catalog, enrollments, addToCart, user } = useApp();
@@ -204,7 +215,7 @@ export default function MockExamsPage() {
           <p className="nu-cl-subtitle" style={{ maxWidth: 780 }}>
             Practice complete <strong>Section A (MCQs)</strong>, <strong>Section B (Short Essays)</strong>, and{" "}
             <strong>Section C (Clinical Scenario Essays)</strong> across 18 Certificate &amp; Diploma Nursing and Midwifery subjects (2019–2025).
-            View all examiner marking schemes &amp; model answers in <strong>Dark Navy</strong> or save any paper directly as a binary <strong>.pdf</strong> file.
+            Check answers with instant green/red grading, review structured model essays, or save any paper directly as a binary <strong>.pdf</strong> file.
           </p>
         </div>
       </section>
@@ -431,7 +442,7 @@ export default function MockExamsPage() {
                                 className="nu-btn nu-btn-outline"
                                 style={{ fontSize: "0.8rem", borderColor: NAVY_BORDER, color: NAVY_TEXT }}
                                 onClick={() => handleDownloadPdf(paper, true)}
-                                title="Download direct binary PDF with Dark Navy answers"
+                                title="Download direct binary PDF with full answers"
                               >
                                 <Download size={14} /> PDF
                               </button>
@@ -529,7 +540,7 @@ export default function MockExamsPage() {
                     style={{ background: NAVY_TEXT, borderColor: NAVY_TEXT }}
                     onClick={() => handleDownloadPdf(activeEssayPaper, true)}
                   >
-                    <Download size={14} /> Download Paper + Dark Navy Answers (.pdf)
+                    <Download size={14} /> Download Paper + Answers (.pdf)
                   </button>
                   <button
                     type="button"
@@ -551,31 +562,122 @@ export default function MockExamsPage() {
               </div>
 
               {/* Section A: Objective A-D Block */}
-              {(resolvedActivePaper.sectionA || []).length > 0 && (
+              {(resolvedActivePaper.sectionA || []).length > 0 && (() => {
+                const secA = resolvedActivePaper.sectionA;
+                const answeredSecA = secA.filter((q) => sectionAAnswers[q.id] !== undefined).length;
+                const correctSecA = secA.filter((q) => sectionAAnswers[q.id] === Number(q.answerIndex)).length;
+                const pctSecA = secA.length ? Math.round((correctSecA / secA.length) * 100) : 0;
+                const passedSecA = pctSecA >= 60;
+
+                return (
                 <section style={{ marginBottom: 28 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
-                    <h3 style={{ margin: 0, color: NAVY_TEXT }}>
-                      Section A | Objective Questions ({resolvedActivePaper.sectionA.length} Marks)
-                    </h3>
+                    <div>
+                      <h3 style={{ margin: 0, color: "#0f172a" }}>
+                        Section A | Objective Questions ({secA.length} Marks)
+                      </h3>
+                      {!showSectionAKey && (
+                        <small style={{ color: "#64748b" }}>
+                          Answered {answeredSecA} of {secA.length} · Select an option, then check answers to see green/red grading
+                        </small>
+                      )}
+                    </div>
                     <button
                       type="button"
-                      className="nu-btn nu-btn-outline"
-                      style={{ fontSize: "0.82rem", borderColor: NAVY_BORDER, color: NAVY_TEXT }}
+                      className={`nu-btn ${showSectionAKey ? "nu-btn-outline" : "nu-btn-primary"}`}
+                      style={{ fontSize: "0.82rem" }}
                       onClick={() => setShowSectionAKey((v) => !v)}
                     >
-                      {showSectionAKey ? <EyeOff size={14} /> : <Eye size={14} />}
-                      {showSectionAKey ? "Hide Section A Answers" : "Check & Reveal Section A Dark Navy Key"}
+                      {showSectionAKey ? <EyeOff size={14} /> : <CheckCircle2 size={14} />}
+                      {showSectionAKey ? "Hide Section A Answers" : "Check & Grade Section A"}
                     </button>
                   </div>
+
+                  {showSectionAKey && (
+                    <div
+                      style={{
+                        marginBottom: 14,
+                        padding: "12px 16px",
+                        borderRadius: 10,
+                        border: `1.5px solid ${answeredSecA === 0 ? "#cbd5e1" : passedSecA ? CORRECT_BORDER : WRONG_BORDER}`,
+                        background: answeredSecA === 0 ? "#f8fafc" : passedSecA ? CORRECT_BG : WRONG_BG,
+                        color: answeredSecA === 0 ? "#0f172a" : passedSecA ? CORRECT_TEXT : WRONG_TEXT,
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: 10
+                      }}
+                    >
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.9rem", fontWeight: 700 }}>
+                        {answeredSecA === 0 ? (
+                          <Eye size={16} color="#475569" />
+                        ) : passedSecA ? (
+                          <CheckCircle2 size={17} color={CORRECT_BORDER} />
+                        ) : (
+                          <XCircle size={17} color={WRONG_BORDER} />
+                        )}
+                        <span>
+                          {answeredSecA === 0
+                            ? `Showing Answer Key for all ${secA.length} questions`
+                            : `Section A Score: ${correctSecA} / ${secA.length} (${pctSecA}%) — ${passedSecA ? "Pass" : "Needs Review"}`}
+                        </span>
+                      </div>
+                      {answeredSecA > 0 && (
+                        <div style={{ display: "flex", gap: 8, fontSize: "0.78rem", fontWeight: 700 }}>
+                          <span style={{ padding: "2px 9px", borderRadius: 999, background: CORRECT_BADGE_BG, color: CORRECT_TEXT }}>
+                            {correctSecA} Correct
+                          </span>
+                          <span style={{ padding: "2px 9px", borderRadius: 999, background: WRONG_BADGE_BG, color: WRONG_TEXT }}>
+                            {answeredSecA - correctSecA} Incorrect
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div style={{ display: "grid", gap: 14 }}>
-                    {resolvedActivePaper.sectionA.map((q, qi) => {
+                    {secA.map((q, qi) => {
                       const chosen = sectionAAnswers[q.id];
+                      const hasChosen = chosen !== undefined;
+                      const userIsCorrect = showSectionAKey && hasChosen && chosen === Number(q.answerIndex);
+                      const userIsWrong = showSectionAKey && hasChosen && chosen !== Number(q.answerIndex);
+
                       return (
-                        <div key={q.id} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 16, background: "#fff" }}>
-                          <div style={{ fontWeight: 700, color: "#111827", marginBottom: 10, fontSize: "0.96rem" }}>
-                            {qi + 1}. {q.prompt}
+                        <div
+                          key={q.id}
+                          style={{
+                            border: `1.5px solid ${userIsCorrect ? "#86EFAC" : userIsWrong ? "#FCA5A5" : "#e2e8f0"}`,
+                            borderRadius: 10,
+                            padding: 16,
+                            background: "#fff"
+                          }}
+                        >
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, marginBottom: 10 }}>
+                            <div style={{ fontWeight: 700, color: "#111827", fontSize: "0.96rem", lineHeight: 1.5 }}>
+                              {qi + 1}. {q.prompt}
+                            </div>
+                            {showSectionAKey && hasChosen && (
+                              <span
+                                style={{
+                                  flexShrink: 0,
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: 4,
+                                  padding: "3px 9px",
+                                  borderRadius: 999,
+                                  fontSize: "0.74rem",
+                                  fontWeight: 700,
+                                  background: userIsCorrect ? CORRECT_BADGE_BG : WRONG_BADGE_BG,
+                                  color: userIsCorrect ? CORRECT_TEXT : WRONG_TEXT
+                                }}
+                              >
+                                {userIsCorrect ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
+                                {userIsCorrect ? "Correct" : "Incorrect"}
+                              </span>
+                            )}
                           </div>
-                          <div style={{ display: "grid", gap: 6 }}>
+                          <div style={{ display: "grid", gap: 7 }}>
                             {(q.options || []).map((opt, oi) => {
                               const isSel = chosen === oi;
                               const isRight = showSectionAKey && oi === Number(q.answerIndex);
@@ -587,25 +689,39 @@ export default function MockExamsPage() {
                                   onClick={() => setSectionAAnswers((prev) => ({ ...prev, [q.id]: oi }))}
                                   style={{
                                     textAlign: "left",
-                                    padding: "9px 12px",
-                                    borderRadius: 6,
+                                    padding: "10px 12px",
+                                    borderRadius: 8,
                                     border: isRight
-                                      ? `2px solid ${NAVY_BORDER}`
+                                      ? `2px solid ${CORRECT_BORDER}`
                                       : isWrong
-                                        ? "1.5px solid #dc2626"
+                                        ? `2px solid ${WRONG_BORDER}`
                                         : isSel
                                           ? "2px solid var(--nu-purple)"
                                           : "1px solid #e2e8f0",
-                                    background: isRight ? NAVY_BG : isWrong ? "#fee2e2" : "#fff",
-                                    color: isRight ? NAVY_TEXT : "#1f2937",
-                                    fontWeight: isRight ? 700 : 400,
+                                    background: isRight ? CORRECT_BG : isWrong ? WRONG_BG : isSel ? "#FAF5FF" : "#fff",
+                                    color: isRight ? CORRECT_TEXT : isWrong ? WRONG_TEXT : "#1f2937",
+                                    fontWeight: isRight || isWrong || isSel ? 600 : 400,
                                     display: "flex",
                                     alignItems: "center",
-                                    gap: 8
+                                    justifyContent: "space-between",
+                                    gap: 10,
+                                    cursor: "pointer"
                                   }}
                                 >
-                                  <strong>{String.fromCharCode(65 + oi)}.</strong>
-                                  <span>{opt}</span>
+                                  <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                                    <strong>{String.fromCharCode(65 + oi)}.</strong>
+                                    <span>{opt}</span>
+                                  </span>
+                                  {isRight && (
+                                    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.74rem", fontWeight: 700, color: CORRECT_TEXT, flexShrink: 0 }}>
+                                      <CheckCircle2 size={15} color={CORRECT_BORDER} /> Correct
+                                    </span>
+                                  )}
+                                  {isWrong && (
+                                    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.74rem", fontWeight: 700, color: WRONG_TEXT, flexShrink: 0 }}>
+                                      <XCircle size={15} color={WRONG_BORDER} /> Your Choice
+                                    </span>
+                                  )}
                                 </button>
                               );
                             })}
@@ -616,14 +732,25 @@ export default function MockExamsPage() {
                                 marginTop: 10,
                                 padding: "10px 14px",
                                 borderRadius: 8,
-                                background: NAVY_BG,
-                                borderLeft: `4px solid ${NAVY_TEXT}`,
-                                color: NAVY_TEXT,
+                                background: userIsWrong ? WRONG_BG : CORRECT_BG,
+                                borderLeft: `4px solid ${userIsWrong ? WRONG_BORDER : CORRECT_BORDER}`,
+                                color: userIsWrong ? WRONG_TEXT : CORRECT_TEXT,
                                 fontSize: "0.88rem",
-                                lineHeight: 1.55
+                                lineHeight: 1.55,
+                                display: "flex",
+                                alignItems: "flex-start",
+                                gap: 8
                               }}
                             >
-                              <strong>Answer ({String.fromCharCode(65 + Number(q.answerIndex))}):</strong> {q.explanation || q.options?.[Number(q.answerIndex)]}
+                              {userIsWrong ? (
+                                <XCircle size={16} color={WRONG_BORDER} style={{ marginTop: 2, flexShrink: 0 }} />
+                              ) : (
+                                <CheckCircle2 size={16} color={CORRECT_BORDER} style={{ marginTop: 2, flexShrink: 0 }} />
+                              )}
+                              <div>
+                                <strong>Answer ({String.fromCharCode(65 + Number(q.answerIndex))}):</strong>{" "}
+                                {q.explanation || q.options?.[Number(q.answerIndex)]}
+                              </div>
                             </div>
                           )}
                         </div>
@@ -631,7 +758,8 @@ export default function MockExamsPage() {
                     })}
                   </div>
                 </section>
-              )}
+                );
+              })()}
 
               {/* Sections B & C Essays */}
               <div style={{ display: "grid", gap: 22 }}>
@@ -702,55 +830,12 @@ export default function MockExamsPage() {
                           </>
                         ) : (
                           <>
-                            <Eye size={15} /> Show Marking Guide &amp; Dark Navy Model Answer
+                            <Eye size={15} /> Show Marking Guide &amp; Model Answer
                           </>
                         )}
                       </button>
 
-                      {isRevealed && (
-                        <div
-                          style={{
-                            marginTop: 18,
-                            padding: "18px 20px",
-                            borderRadius: 10,
-                            border: `1.5px solid ${NAVY_BORDER}`,
-                            borderLeft: `5px solid ${NAVY_TEXT}`,
-                            background: NAVY_BG,
-                            color: NAVY_TEXT,
-                            display: "grid",
-                            gap: 14
-                          }}
-                        >
-                          <div>
-                            <strong style={{ display: "block", fontSize: "0.86rem", textTransform: "uppercase", letterSpacing: "0.03em", color: NAVY_TEXT, marginBottom: 8 }}>
-                              Examiner Marking Scheme ({q.marks} Marks Breakdown)
-                            </strong>
-                            <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.65, fontSize: "0.91rem", color: NAVY_TEXT }}>
-                              {(q.markingPoints || []).map((pt, pi) => (
-                                <li key={pi} style={{ marginBottom: 6 }}>{pt}</li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div>
-                            <strong style={{ display: "block", fontSize: "0.93rem", color: NAVY_TEXT, marginBottom: 8 }}>
-                              Sample Full Model Answer
-                            </strong>
-                            <div style={{ fontSize: "0.94rem", lineHeight: 1.72, color: NAVY_TEXT, whiteSpace: "pre-line" }}>
-                              {q.modelAnswer}
-                            </div>
-                          </div>
-
-                          {q.examinerTip && (
-                            <div style={{ padding: "10px 14px", borderRadius: 8, background: "#ffffff", border: `1px solid ${NAVY_BORDER}`, color: NAVY_TEXT, fontSize: "0.88rem", lineHeight: 1.55, display: "flex", gap: 8, alignItems: "flex-start" }}>
-                              <Sparkles size={16} style={{ marginTop: 2, flexShrink: 0, color: NAVY_TEXT }} />
-                              <div>
-                                <strong>Examiner Tip:</strong> {q.examinerTip}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
+                      {isRevealed && <EssayAnswerPanel question={q} />}
                     </article>
                   );
                 })}
@@ -768,14 +853,34 @@ export default function MockExamsPage() {
                 </button>
               </div>
 
-              {submitted && (
-                <div style={{ padding: 20, background: NAVY_BG, border: `1.5px solid ${NAVY_BORDER}`, color: NAVY_TEXT, marginBottom: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, borderRadius: 10 }}>
+              {submitted && (() => {
+                const pct = examQuestions.length ? Math.round((score / examQuestions.length) * 100) : 0;
+                const passed = pct >= 60;
+                return (
+                <div
+                  style={{
+                    padding: 20,
+                    background: passed ? CORRECT_BG : WRONG_BG,
+                    border: `1.5px solid ${passed ? CORRECT_BORDER : WRONG_BORDER}`,
+                    color: passed ? CORRECT_TEXT : WRONG_TEXT,
+                    marginBottom: 24,
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 12,
+                    borderRadius: 10
+                  }}
+                >
                   <div>
-                    <strong style={{ fontSize: "1.2rem" }}>
-                      Score: {score} / {examQuestions.length} ({Math.round((score / examQuestions.length) * 100)}%)
-                    </strong>
-                    <div style={{ fontSize: "0.88rem", color: NAVY_TEXT }}>
-                      Review every Dark Navy clinical rationale below to lock in clinical memory.
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      {passed ? <CheckCircle2 size={20} color={CORRECT_BORDER} /> : <XCircle size={20} color={WRONG_BORDER} />}
+                      <strong style={{ fontSize: "1.2rem" }}>
+                        Score: {score} / {examQuestions.length} ({pct}%) — {passed ? "Pass" : "Needs Review"}
+                      </strong>
+                    </div>
+                    <div style={{ fontSize: "0.88rem", marginTop: 4 }}>
+                      {score} correct (green) · {examQuestions.length - score} incorrect/unanswered (red). Review each rationale below.
                     </div>
                   </div>
                   <button
@@ -789,16 +894,48 @@ export default function MockExamsPage() {
                     <RotateCcw size={15} /> Retry Paper
                   </button>
                 </div>
-              )}
+                );
+              })()}
 
               <div style={{ display: "grid", gap: 18 }}>
                 {examQuestions.map((q, qi) => {
                   const chosen = answers[qi];
+                  const userIsCorrect = submitted && chosen === q.answerIndex;
+                  const userIsWrong = submitted && chosen !== q.answerIndex;
                   return (
-                    <div key={q.id} style={{ border: "1px solid var(--nu-border)", padding: 18, background: "#fff", borderRadius: 10 }}>
-                      <strong style={{ display: "block", marginBottom: 12 }}>
-                        {qi + 1}. {q.prompt}
-                      </strong>
+                    <div
+                      key={q.id}
+                      style={{
+                        border: `1.5px solid ${userIsCorrect ? "#86EFAC" : userIsWrong ? "#FCA5A5" : "var(--nu-border)"}`,
+                        padding: 18,
+                        background: "#fff",
+                        borderRadius: 10
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, marginBottom: 12 }}>
+                        <strong style={{ display: "block", color: "#0f172a" }}>
+                          {qi + 1}. {q.prompt}
+                        </strong>
+                        {submitted && (
+                          <span
+                            style={{
+                              flexShrink: 0,
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 4,
+                              padding: "3px 9px",
+                              borderRadius: 999,
+                              fontSize: "0.74rem",
+                              fontWeight: 700,
+                              background: userIsCorrect ? CORRECT_BADGE_BG : WRONG_BADGE_BG,
+                              color: userIsCorrect ? CORRECT_TEXT : WRONG_TEXT
+                            }}
+                          >
+                            {userIsCorrect ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
+                            {userIsCorrect ? "Correct" : "Incorrect"}
+                          </span>
+                        )}
+                      </div>
                       <div style={{ display: "grid", gap: 8 }}>
                         {q.options.map((opt, oi) => {
                           const isSelected = chosen === oi;
@@ -813,26 +950,66 @@ export default function MockExamsPage() {
                               style={{
                                 textAlign: "left",
                                 padding: "10px 12px",
-                                borderRadius: 6,
-                                border: isRight ? `2px solid ${NAVY_BORDER}` : isSelected ? "2px solid var(--nu-purple)" : "1px solid var(--nu-border)",
-                                background: isRight ? NAVY_BG : isWrong ? "#fee2e2" : "#fff",
-                                color: isRight ? NAVY_TEXT : "#1f2937",
-                                fontWeight: isRight ? 700 : 400,
+                                borderRadius: 8,
+                                border: isRight
+                                  ? `2px solid ${CORRECT_BORDER}`
+                                  : isWrong
+                                    ? `2px solid ${WRONG_BORDER}`
+                                    : isSelected
+                                      ? "2px solid var(--nu-purple)"
+                                      : "1px solid var(--nu-border)",
+                                background: isRight ? CORRECT_BG : isWrong ? WRONG_BG : isSelected ? "#FAF5FF" : "#fff",
+                                color: isRight ? CORRECT_TEXT : isWrong ? WRONG_TEXT : "#1f2937",
+                                fontWeight: isRight || isWrong || isSelected ? 600 : 400,
                                 display: "flex",
                                 alignItems: "center",
-                                gap: 10
+                                justifyContent: "space-between",
+                                gap: 10,
+                                cursor: submitted ? "default" : "pointer"
                               }}
                             >
-                              <strong style={{ minWidth: 20 }}>{String.fromCharCode(65 + oi)}.</strong>
-                              <span>{opt}</span>
+                              <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                                <strong style={{ minWidth: 20 }}>{String.fromCharCode(65 + oi)}.</strong>
+                                <span>{opt}</span>
+                              </span>
+                              {isRight && (
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.74rem", fontWeight: 700, color: CORRECT_TEXT, flexShrink: 0 }}>
+                                  <CheckCircle2 size={15} color={CORRECT_BORDER} /> Correct
+                                </span>
+                              )}
+                              {isWrong && (
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.74rem", fontWeight: 700, color: WRONG_TEXT, flexShrink: 0 }}>
+                                  <XCircle size={15} color={WRONG_BORDER} /> Your Choice
+                                </span>
+                              )}
                             </button>
                           );
                         })}
                       </div>
                       {submitted && (
-                        <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: 6, background: NAVY_BG, color: NAVY_TEXT, borderLeft: `4px solid ${NAVY_TEXT}`, fontSize: "0.88rem", display: "flex", alignItems: "center", gap: 6 }}>
-                          {chosen === q.answerIndex ? <CheckCircle2 size={15} /> : <XCircle size={15} color="#dc2626" />}
-                          <span>{q.explanation}</span>
+                        <div
+                          style={{
+                            marginTop: 10,
+                            padding: "10px 12px",
+                            borderRadius: 8,
+                            background: userIsCorrect ? CORRECT_BG : WRONG_BG,
+                            color: userIsCorrect ? CORRECT_TEXT : WRONG_TEXT,
+                            borderLeft: `4px solid ${userIsCorrect ? CORRECT_BORDER : WRONG_BORDER}`,
+                            fontSize: "0.88rem",
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: 8,
+                            lineHeight: 1.5
+                          }}
+                        >
+                          {userIsCorrect ? (
+                            <CheckCircle2 size={16} color={CORRECT_BORDER} style={{ marginTop: 2, flexShrink: 0 }} />
+                          ) : (
+                            <XCircle size={16} color={WRONG_BORDER} style={{ marginTop: 2, flexShrink: 0 }} />
+                          )}
+                          <span>
+                            <strong>Answer ({String.fromCharCode(65 + Number(q.answerIndex))}):</strong> {q.explanation}
+                          </span>
                         </div>
                       )}
                     </div>

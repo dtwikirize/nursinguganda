@@ -1,6 +1,7 @@
 import React from "react";
 import { AlertTriangle, CheckCircle2, Layers, Sparkles, Table2 } from "lucide-react";
 import MedicalImageFrame from "./MedicalImageFrame";
+import PlateAttribution from "./PlateAttribution";
 import RichText from "./RichText";
 
 const IMAGE_VERSION = "20261126i";
@@ -1196,7 +1197,13 @@ function groupSectionBlocks(blocks = []) {
       } else if (b?.type === "diagram") {
         grouped.push({ kind: "diagram", block: b });
       } else if (b?.type === "figure" && b.src) {
-        grouped.push({ kind: "figure", src: b.src, alt: b.alt || b.caption || "", caption: b.caption || "" });
+        grouped.push({
+          kind: "figure",
+          src: b.src,
+          alt: b.alt || b.caption || "",
+          caption: b.caption || "",
+          attribution: b.attribution || null
+        });
       } else if (b?.type === "cards" && Array.isArray(b.items)) {
         grouped.push({ kind: "cards", title: b.title || "", items: b.items });
       } else if (b?.type === "callout") {
@@ -1332,6 +1339,13 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
   const usedSrcs = new Set(
     (lesson?.images || []).map((img) => String(img || "").split("?")[0]).filter(Boolean)
   );
+  for (const s of sections || []) {
+    for (const b of s?.blocks || []) {
+      if (b?.type === "figure" && b.src) {
+        usedSrcs.add(String(b.src).split("?")[0]);
+      }
+    }
+  }
   let inlineImagesAdded = 0;
   const maxInlineImages = sections.length >= 16 ? 12 : 4;
   let tableCounter = 0;
@@ -1348,9 +1362,11 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
           .map((b) => b.text || (Array.isArray(b.items) ? b.items.join(" ") : ""))
           .join(" ");
 
+        const hasSectionFigure = (sec.blocks || []).some((b) => b?.type === "figure" && b.src);
         let inlineFig = null;
         if (
           !disableInlineFigures &&
+          !hasSectionFigure &&
           inlineImagesAdded < maxInlineImages &&
           !/^(reference|learning outcome|nursing uganda clinical lens|nursing priorities|clinical safety|unmeb)/i.test(cleanHeading)
         ) {
@@ -1426,6 +1442,7 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
                         loading="lazy"
                       />
                       {g.caption && <figcaption>{g.caption}</figcaption>}
+                      {g.attribution?.license && <PlateAttribution plate={g.attribution} compact />}
                     </figure>
                   );
                 }

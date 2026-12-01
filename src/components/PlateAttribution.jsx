@@ -29,7 +29,8 @@ export default function PlateAttribution({ plate, compact = false }) {
         borderRadius: 8,
         fontSize: compact ? "0.72rem" : "0.76rem",
         color: "#475569",
-        lineHeight: 1.55
+        lineHeight: 1.55,
+        textAlign: "left"
       }}
     >
       <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 700, color: "#334155" }}>

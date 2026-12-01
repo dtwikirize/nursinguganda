@@ -114,18 +114,19 @@ that is baked into the source image.
 ## Current usage status
 
 The imported Wikiversity plates are browsable in the atlas at `/medical-images`
-and are **not yet embedded in any lesson, course, eBook, or exam rationale** —
-verified as `0` references from course data, book content, and the exam plate
-matcher.
+(with a dedicated **Wikiversity Imported** filter tab) and are now embedded
+inline inside lesson, eBook, and NCLEX-RN study sections via `{ type: "figure" }`
+blocks curated by `scripts/notes_image_curator.js`:
 
-`PlateAttribution` is already wired into both the atlas inspector and
-`QuestionRationalePlate`, so the credit renders automatically the moment an
-imported plate is used in an exam rationale. Nothing can ship uncredited by
-accident: the component keys off the plate’s `license` field, which only
-imported plates carry.
+- **Courses (`assets/data/courses/`):** `1,068` Wikiversity figures across `59` courses (`521` lesson instances / `231` unique lessons).
+- **eBooks (`assets/data/books/`):** `375` Wikiversity figures across `49` textbooks.
+- **NCLEX-RN Notes (`assets/data/nclex-rn-course.json`):** `6` Wikiversity figures.
+- **Exam plate matcher (`questionPlateMatcher.js`):** still `0` imported plates (curated in-house only).
 
-Planned integration routes and their constraints are tracked in `STATUS.md`
-under *Pending — Wikiversity Plates*.
+`PlateAttribution` is wired into the atlas inspector, `QuestionRationalePlate`,
+and `LessonSections` (`src/components/TopicVisuals.jsx`), so the credit renders
+automatically wherever an imported plate appears (`0` unattributed plates,
+verified by `node scripts/notes_image_curator.js --audit`).
 
 ## Re-running the import
 
