@@ -37,21 +37,19 @@ import {
   LAB_CONVERSIONS,
   SLUG_TO_COUNTRY_KEY
 } from "../data/countryCurricula";
-import { canonicalCountrySlug, getCountryTheme } from "../data/countryThemes";
+import { canonicalCountrySlug, COUNTRY_HERO_IMAGES, getCountryTheme } from "../data/countryThemes";
 
-/**
- * A hero photograph is used only where the imagery honestly depicts that setting:
- * Uganda (shot in Uganda), Kenya and Tanzania (East African clinical settings),
- * and the USA (its own NCLEX artwork). The UK, Canada, Australia and Gulf hubs
- * previously ran Uganda-shot stock, so they now take a flat hero in their own
- * colour and let the palette carry the identification instead.
- */
-const COUNTRY_HERO_IMAGES = {
-  "united-states-nclex": "/assets/images/nclex-rn-hero-bg.webp",
-  "kenya-nck": "/assets/images/nursing-uganda-disease-assessment-learning-01.webp",
-  "uganda-unmc-uhpab": "/assets/images/nursing-uganda-curriculum-study-group-01.webp",
-  "tanzania-tnmc": "/assets/images/nursing-uganda-midwifery-newborn-care-training-01.webp"
-};
+// Course card cover thumbnails using crisp Udemy specialty illustrations.
+function pickCountryCourseCover(title = "") {
+  const t = String(title || "").toLowerCase();
+  if (/pharm|drug|calc|dose|prescrib|iv/.test(t)) return "/assets/images/udemy/cover-pharmacology-vials.webp";
+  if (/midwif|obstet|matern|antenat|labour|gynae/.test(t)) return "/assets/images/udemy/cover-obstetric-pelvis.webp";
+  if (/paed|pediat|child|neonat|imci|unepi/.test(t)) return "/assets/images/udemy/cover-paediatrics-neonatal.webp";
+  if (/emerg|triage|acute|icu|sepsis|critical|cardio|ecg/.test(t)) return "/assets/images/udemy/cover-emergency-triage.webp";
+  if (/communit|public|wash|malaria|hiv|infect/.test(t)) return "/assets/images/udemy/cover-public-health-vaccines.webp";
+  if (/ethic|leader|law|code|osce|assess|handover|communicat|jci/.test(t)) return "/assets/images/udemy/cover-foundations-vitals.webp";
+  return "/assets/images/udemy/cover-surgical-tray.webp";
+}
 
 // Derived from COUNTRY_META so a route change can never leave a dead button here.
 const COUNTRY_SWITCHER_LINKS = Object.values(COUNTRY_META).map((m) => ({
@@ -289,354 +287,211 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const quizItems = hub?.quiz || [];
   const quizScore = quizItems.reduce((acc, q) => (answers[q.id] === q.answerIndex ? acc + 1 : acc), 0);
 
+  const heroImg = COUNTRY_HERO_IMAGES[targetSlug] || "/assets/images/countries/country-hero-uk.webp";
+  const heroStats = hub?.highlights || [
+    { label: "Regulatory Body", value: country.council },
+    { label: "Licensing Exam", value: country.examRequired },
+    { label: "Language Bar", value: country.languageTest },
+    { label: "Lab System", value: `${country.unitSystem} · ${country.timeline}` }
+  ];
+
   return (
-    <main className={`nu-country-hub nu-hub-theme--${themeKey}`} style={{ background: "var(--nuc-surface-sunken)", minHeight: "80vh" }}>
-      {/* Rich Editorial Country Academy Hero with Atmospheric Clinical Photography */}
-      <section
-        style={{
-          position: "relative",
-          overflow: "hidden",
-          backgroundColor: "var(--nuc-hero)",
-          // Country colour leads the reading edge; the ward photograph stays a texture on the right.
-          backgroundImage: COUNTRY_HERO_IMAGES[targetSlug]
-            ? `linear-gradient(105deg, var(--nuc-hero)F7 0%, var(--nuc-hero)DB 54%, rgba(9, 11, 16, 0.82) 100%), url('${COUNTRY_HERO_IMAGES[targetSlug]}')`
-            : `linear-gradient(105deg, var(--nuc-hero) 0%, var(--nuc-hero) 46%, rgba(9, 11, 16, 0.55) 100%)`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          color: "var(--nuc-on-hero)",
-          borderTop: `4px solid var(--nuc-rail)`,
-          borderBottom: `4px solid var(--nuc-rail)`,
-          padding: "42px 0 36px"
-        }}
-      >
-        <div className="nu-container" style={{ maxWidth: 1180, position: "relative", zIndex: 2 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 20 }}>
-            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-              <Link
-                to="/global-nursing"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  color: "rgba(255, 255, 255, 0.72)",
-                  fontSize: "0.82rem",
-                  fontWeight: 600,
-                  textDecoration: "none"
-                }}
-              >
-                <ArrowLeft size={14} /> Global Hub
-              </Link>
-              <span style={{ color: "rgba(255, 255, 255, 0.5)" }}>/</span>
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "4px 12px",
-                  borderRadius: 999,
-                  background: "var(--nuc-badge-bg)",
-                  color: "var(--nuc-badge-text)",
-                  fontSize: "0.72rem",
-                  fontWeight: 800,
-                  letterSpacing: "0.05em"
-                }}
-              >
-                {hub?.eyebrow || `${country.region.toUpperCase()} · ${country.flag}`}
-              </span>
-            </div>
+    <main className={`nu-country-hub nu-hub-theme--${themeKey}`}>
+      {/* Udemy-Style Clean Sub-Navigation Strip */}
+      <div className="nu-hub-subnav">
+        <div className="nu-hub-subnav-inner">
+          <nav className="nu-hub-breadcrumbs" aria-label="Breadcrumb">
+            <Link to="/global-nursing" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+              <ArrowLeft size={14} /> Global Nursing Hubs
+            </Link>
+            <span>›</span>
+            <span>{country.country}</span>
+          </nav>
 
-            {/* Complete 8-Country Switcher */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {COUNTRY_SWITCHER_LINKS.map((nav) => {
-                const isCurrent = countryMeta?.route === nav.to;
-                return (
-                  <Link
-                    key={nav.to}
-                    to={nav.to}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 5,
-                      padding: "5px 9px",
-                      borderRadius: 6,
-                      border: `1px solid ${isCurrent ? "var(--nuc-on-hero)" : "rgba(255,255,255,0.22)"}`,
-                      background: isCurrent ? "var(--nuc-switch-active)" : "var(--nuc-switch-idle)",
-                      color: "var(--nuc-on-hero)",
-                      fontSize: "0.74rem",
-                      fontWeight: 700,
-                      textDecoration: "none"
-                    }}
-                  >
-                    <CountryFlag code={nav.code} width={16} />
-                    {nav.label}
-                  </Link>
-                );
-              })}
-            </div>
+          <div className="nu-hub-switcher" aria-label="Switch country nursing hub">
+            {COUNTRY_SWITCHER_LINKS.map((nav) => {
+              const isCurrent = countryMeta?.route === nav.to;
+              return (
+                <Link
+                  key={nav.to}
+                  to={nav.to}
+                  className={`nu-hub-switch-pill ${isCurrent ? "is-active" : ""}`}
+                >
+                  <CountryFlag code={nav.code} width={15} />
+                  <span>{nav.label}</span>
+                </Link>
+              );
+            })}
           </div>
-
-          <h1 style={{ margin: "0 0 12px", fontSize: "clamp(1.65rem, 3vw, 2.45rem)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", color: "var(--nuc-on-hero)", lineHeight: 1.18 }}>
-            <CountryFlag code={country.flag} width={48} />
-            <span>{hub?.headline || `Becoming a Registered Nurse in ${country.country}`}</span>
-          </h1>
-          <p style={{ margin: "0 0 20px", maxWidth: 640, color: "rgba(255, 255, 255, 0.88)", fontSize: "0.98rem", lineHeight: 1.55 }}>
-            {hub?.subheadline || country.summary}
-          </p>
-
-          {/* Primary Hero CTAs matching HomePage clarity */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 24 }}>
-            {curriculum && (
-              <button
-                type="button"
-                onClick={() => switchTab("curriculum")}
-                className="nu-btn nu-btn-primary"
-                style={{ background: "var(--nuc-on-hero)", color: "var(--nuc-on-light-fill)", borderColor: "var(--nuc-on-hero)", fontWeight: 800 }}
-              >
-                <Layers size={16} /> Start {curriculum.courses.length} Courses <ArrowRight size={15} />
-              </button>
-            )}
-            {countryMeta && (
-              <button
-                type="button"
-                onClick={() => switchTab("topics")}
-                className="nu-btn nu-btn-outline"
-                style={{ background: "rgba(15, 23, 42, 0.55)", color: "var(--nuc-on-hero)", borderColor: "rgba(255,255,255,0.38)" }}
-              >
-                <BookOpen size={16} /> 779 Topics
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => switchTab("practice")}
-              className="nu-btn nu-btn-outline"
-              style={{ background: "rgba(15, 23, 42, 0.35)", color: "var(--nuc-on-hero)", borderColor: "rgba(255,255,255,0.28)" }}
-            >
-              <ClipboardCheck size={16} /> Quiz &amp; Lab Converter
-            </button>
-            <button
-              type="button"
-              onClick={handleToggleOfflinePack}
-              disabled={offlineSaving}
-              className="nu-btn nu-btn-outline"
-              style={{
-                background: offlineSaved ? "var(--nuc-ok-strong)" : "rgba(15, 23, 42, 0.55)",
-                color: "var(--nuc-on-hero)",
-                borderColor: offlineSaved ? "var(--nuc-ok)" : "rgba(255,255,255,0.38)",
-                fontWeight: 700
-              }}
-              title="Cache this hub's notes and diagrams for offline ward use"
-            >
-              {offlineSaved ? (
-                <>
-                  <CheckCircle2 size={16} color="var(--nuc-ok)" /> Offline Ready
-                </>
-              ) : (
-                <>
-                  <Download size={16} /> {offlineSaving ? "Caching..." : "Save Offline"}
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Unified Horizontal Stats Bar */}
-          <div
-            style={{
-              background: "var(--nuc-surface)",
-              color: "var(--nuc-ink)",
-              borderRadius: 10,
-              border: "1px solid var(--nuc-border-soft)",
-              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.18)",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(195px, 1fr))",
-              overflow: "hidden"
-            }}
-          >
-            {(hub?.highlights || [
-              { label: "Regulatory Body", value: country.council },
-              { label: "Licensing Exam", value: country.examRequired },
-              { label: "Language Bar", value: country.languageTest },
-              { label: "Lab System", value: `${country.unitSystem} · ${country.timeline}` }
-            ]).map((h, i, arr) => (
-              <div
-                key={i}
-                style={{
-                  padding: "14px 18px",
-                  borderRight: i < arr.length - 1 ? "1px solid var(--nuc-border-soft)" : "none",
-                  borderBottom: "1px solid var(--nuc-surface-soft)"
-                }}
-              >
-                <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--nuc-ink-faint)" }}>
-                  {h.label}
-                </div>
-                <div style={{ marginTop: 4, fontSize: "0.9rem", fontWeight: 700, color: "var(--nuc-ink)", lineHeight: 1.35 }}>
-                  {h.value}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Regulatory trust strip: two facts, not four claims */}
-      <div style={{ background: "var(--nuc-surface)", borderBottom: "1px solid var(--nuc-border-soft)", padding: "10px 0" }}>
-        <div
-          className="nu-container"
-          style={{
-            maxWidth: 1180,
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            gap: 20,
-            fontSize: "0.8rem",
-            color: "var(--nuc-ink-muted)",
-            fontWeight: 600
-          }}
-        >
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <ShieldCheck size={15} color={"var(--nuc-ink-on-light)"} />
-            {country.council}
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <Sparkles size={15} color={"var(--nuc-ink-on-light)"} />
-            {countryMeta?.drugConvention || country.unitSystem}
-          </span>
         </div>
       </div>
 
-      <section className="nu-section">
-        <div className="nu-container" style={{ maxWidth: 1180 }}>
-          {globalData?.disclaimer && (
-            <div style={{ padding: "11px 15px", borderRadius: 8, background: "var(--nuc-tint-bg)", border: `1px solid var(--nuc-tint-border)`, color: "var(--nuc-ink)", fontSize: "0.84rem", marginBottom: 20 }}>
-              <ShieldCheck size={15} style={{ display: "inline", marginRight: 6, verticalAlign: "text-bottom", color: "var(--nuc-accent)" }} />
-              {globalData.disclaimer}
+      {/* Udemy-Style Hero Banner with Real Country Nurse Photography & Floating White Card */}
+      <div className="nu-country-hero-band">
+        <section className="nu-country-hero">
+          <img
+            src={heroImg}
+            alt={`Registered nurse working in ${country.country}`}
+            width="1280"
+            height="720"
+            fetchPriority="high"
+            className="nu-country-hero-img"
+          />
+          <div className="nu-country-hero-card">
+            <div className="nu-country-hero-eyebrow">
+              <CountryFlag code={country.flag} width={18} />
+              <span>{hub?.eyebrow || `${country.region} · ${country.examRequired.split("(")[0].trim()}`}</span>
             </div>
-          )}
-
-          {/* Coursera-style Hub Navigation Tabs */}
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 22, paddingBottom: 14, borderBottom: "1px solid var(--nuc-border-soft)" }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {hub?.sections?.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => switchTab("notes")}
-                  style={{
-                    padding: "9px 15px",
-                    borderRadius: 8,
-                    border: `1.5px solid ${tab === "notes" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
-                    background: tab === "notes" ? "var(--nuc-accent)" : "var(--nuc-surface)",
-                    color: tab === "notes" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
-                    fontWeight: 700,
-                    fontSize: "0.84rem",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6
-                  }}
-                >
-                  <BookOpen size={15} /> About &amp; Blueprint
-                </button>
-              )}
-              {curriculum && (
+            <h1>{hub?.headline || `Becoming a Registered Nurse in ${country.country}`}</h1>
+            <p>{hub?.subheadline || country.summary}</p>
+            <div className="nu-hero-actions">
+              {curriculum ? (
                 <button
                   type="button"
                   onClick={() => switchTab("curriculum")}
-                  style={{
-                    padding: "9px 15px",
-                    borderRadius: 8,
-                    border: `1.5px solid ${tab === "curriculum" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
-                    background: tab === "curriculum" ? "var(--nuc-accent)" : "var(--nuc-surface)",
-                    color: tab === "curriculum" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
-                    fontWeight: 700,
-                    fontSize: "0.84rem",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6
-                  }}
+                  className="nu-btn nu-btn-primary"
                 >
-                  <Layers size={15} /> Courses &amp; Curriculum ({curriculum.modules.length})
+                  <Layers size={16} /> Explore {curriculum.courses.length} Courses
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => switchTab("roadmap")}
+                  className="nu-btn nu-btn-primary"
+                >
+                  <MapPin size={16} /> View Licensure Roadmap
                 </button>
               )}
               {countryMeta && (
                 <button
                   type="button"
                   onClick={() => switchTab("topics")}
-                  style={{
-                    padding: "9px 15px",
-                    borderRadius: 8,
-                    border: `1.5px solid ${tab === "topics" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
-                    background: tab === "topics" ? "var(--nuc-accent)" : "var(--nuc-surface)",
-                    color: tab === "topics" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
-                    fontWeight: 700,
-                    fontSize: "0.84rem",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6
-                  }}
+                  className="nu-btn nu-btn-outline"
                 >
                   <BookOpen size={15} /> 779 Study Topics
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleToggleOfflinePack}
+                disabled={offlineSaving}
+                className="nu-btn nu-btn-outline"
+                title="Cache this hub's notes and diagrams for offline ward use"
+              >
+                {offlineSaved ? (
+                  <>
+                    <CheckCircle2 size={15} color="#15803d" /> Saved Offline
+                  </>
+                ) : (
+                  <>
+                    <Download size={15} /> {offlineSaving ? "Saving..." : "Save Offline"}
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Quiet 4-Column Specification Strip */}
+      <div className="nu-hub-stats-bar">
+        <div className="nu-hub-stats-grid">
+          {heroStats.map((h, i) => (
+            <div key={i} className="nu-hub-stat-cell">
+              <div className="nu-hub-stat-label">{h.label}</div>
+              <div className="nu-hub-stat-value">{h.value}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section className="nu-section" style={{ background: "#ffffff", paddingTop: 22 }}>
+        <div className="nu-container" style={{ maxWidth: 1180 }}>
+          {globalData?.disclaimer && (
+            <div
+              style={{
+                padding: "11px 15px",
+                borderRadius: 6,
+                background: "#f7f9fa",
+                border: "1px solid #d1d7dc",
+                color: "#2d2f31",
+                fontSize: "0.84rem",
+                marginBottom: 18,
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 8
+              }}
+            >
+              <ShieldCheck size={16} color="#1c1d1f" style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>{globalData.disclaimer}</span>
+            </div>
+          )}
+
+          {/* Udemy Underlined Tab Navigation */}
+          <div className="nu-hub-tabs-row">
+            <div className="nu-hub-tabs-list" role="tablist" aria-label="Country hub sections">
+              {hub?.sections?.length > 0 && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "notes"}
+                  onClick={() => switchTab("notes")}
+                  className={`nu-hub-tab-btn ${tab === "notes" ? "is-active" : ""}`}
+                >
+                  Overview &amp; Blueprint
+                </button>
+              )}
+              {curriculum && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "curriculum"}
+                  onClick={() => switchTab("curriculum")}
+                  className={`nu-hub-tab-btn ${tab === "curriculum" ? "is-active" : ""}`}
+                >
+                  Courses &amp; Curriculum ({curriculum.modules.length})
+                </button>
+              )}
+              {countryMeta && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "topics"}
+                  onClick={() => switchTab("topics")}
+                  className={`nu-hub-tab-btn ${tab === "topics" ? "is-active" : ""}`}
+                >
+                  779 Study Topics
                 </button>
               )}
               {(quizItems.length > 0 || curriculum) && (
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={tab === "practice" || tab === "quiz"}
                   onClick={() => switchTab("practice")}
-                  style={{
-                    padding: "9px 15px",
-                    borderRadius: 8,
-                    border: `1.5px solid ${tab === "practice" || tab === "quiz" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
-                    background: tab === "practice" || tab === "quiz" ? "var(--nuc-accent)" : "var(--nuc-surface)",
-                    color: tab === "practice" || tab === "quiz" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
-                    fontWeight: 700,
-                    fontSize: "0.84rem",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6
-                  }}
+                  className={`nu-hub-tab-btn ${tab === "practice" || tab === "quiz" ? "is-active" : ""}`}
                 >
-                  <ClipboardCheck size={15} /> Practice &amp; Unit Tools
+                  Practice &amp; Lab Converter
                 </button>
               )}
               <button
                 type="button"
+                role="tab"
+                aria-selected={tab === "roadmap" || !hub}
                 onClick={() => switchTab("roadmap")}
-                style={{
-                  padding: "9px 15px",
-                  borderRadius: 8,
-                  border: `1.5px solid ${tab === "roadmap" || !hub ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
-                  background: tab === "roadmap" || !hub ? "var(--nuc-accent)" : "var(--nuc-surface)",
-                  color: tab === "roadmap" || !hub ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
-                  fontWeight: 700,
-                  fontSize: "0.84rem",
-                  cursor: "pointer",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6
-                }}
+                className={`nu-hub-tab-btn ${tab === "roadmap" || !hub ? "is-active" : ""}`}
               >
-                <MapPin size={15} /> Official Roadmap
+                Official Roadmap
               </button>
               {curriculum?.premiumOffer && (
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={tab === "offers"}
                   onClick={() => switchTab("offers")}
-                  style={{
-                    padding: "9px 15px",
-                    borderRadius: 8,
-                    border: `1.5px solid ${tab === "offers" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
-                    background: tab === "offers" ? "var(--nuc-accent)" : "var(--nuc-surface)",
-                    color: tab === "offers" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
-                    fontWeight: 700,
-                    fontSize: "0.84rem",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6
-                  }}
+                  className={`nu-hub-tab-btn ${tab === "offers" ? "is-active" : ""}`}
                 >
-                  <Award size={15} /> Prep Bundle
+                  Prep Bundle
                 </button>
               )}
             </div>
@@ -645,18 +500,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               href={country.officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                padding: "9px 14px",
-                borderRadius: 8,
-                background: "var(--nuc-hero)",
-                color: "var(--nuc-on-accent)",
-                fontWeight: 700,
-                fontSize: "0.82rem",
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6
-              }}
+              className="nu-btn nu-btn-outline"
+              style={{ height: 36, fontSize: "0.82rem", padding: "0 12px" }}
             >
               Official Portal: {country.council.split("(")[0].trim()} <ExternalLink size={13} />
             </a>
@@ -723,16 +568,16 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 </section>
               )}
 
-              {/* HomePage-style Country Specialization Courses Preview */}
+              {/* Featured Country Specialization Courses Preview */}
               {curriculum?.courses?.length > 0 && (
                 <section>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
                     <div>
-                      <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--nuc-ink-muted)" }}>
+                      <span style={{ fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--nu-ink-muted)" }}>
                         {curriculum.partnerLine}
                       </span>
-                      <h2 style={{ margin: "2px 0 0", fontSize: "1.35rem", color: "var(--nuc-ink)" }}>
-                        Featured {countryMeta?.shortName || country.country} Specialization Courses ({curriculum.courses.length})
+                      <h2 style={{ margin: "2px 0 0", fontSize: "1.35rem", color: "var(--nu-ink)" }}>
+                        Featured {countryMeta?.shortName || country.country} Courses ({curriculum.courses.length})
                       </h2>
                     </div>
                     <button
@@ -744,7 +589,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         padding: 0,
                         fontSize: "0.84rem",
                         fontWeight: 700,
-                        color: "var(--nuc-ink-on-light)",
+                        color: "var(--nu-purple-text)",
                         cursor: "pointer",
                         display: "inline-flex",
                         alignItems: "center",
@@ -754,45 +599,47 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       Open Full {curriculum.modules.length}-Module Syllabus <ArrowRight size={14} />
                     </button>
                   </div>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(255px, 1fr))", gap: 14 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(255px, 1fr))", gap: 16 }}>
                     {curriculum.courses.slice(0, 4).map((course) => (
-                      <div
+                      <Link
                         key={course.id}
+                        to={`${countryMeta.topicsBase}/${course.sampleTopicSlug}`}
+                        className="nu-udemy-card"
                         style={{
-                          background: "var(--nuc-surface)",
-                          border: "1px solid var(--nuc-border)",
-                          borderRadius: 10,
-                          padding: 16,
+                          textDecoration: "none",
                           display: "flex",
                           flexDirection: "column",
-                          justifyContent: "space-between",
-                          gap: 10
+                          justifyContent: "space-between"
                         }}
                       >
                         <div>
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                            <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--nuc-ink-muted)" }}>{course.provider}</span>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 700, color: "var(--nuc-ink)" }}>
-                              <Layers size={12} /> {course.topicsCount} topics
-                            </span>
+                          <div style={{ aspectRatio: "16 / 9", background: "#f7f9fa", borderBottom: "1px solid #e8ecef", overflow: "hidden" }}>
+                            <img
+                              src={pickCountryCourseCover(course.title)}
+                              alt={course.title}
+                              loading="lazy"
+                              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                            />
                           </div>
-                          <h3 style={{ margin: "0 0 6px", fontSize: "0.98rem", color: "var(--nuc-ink)", lineHeight: 1.35 }}>
-                            {course.title}
-                          </h3>
-                          <p style={{ margin: 0, fontSize: "0.83rem", color: "var(--nuc-ink-muted)", lineHeight: 1.5 }}>
-                            {course.summary}
-                          </p>
+                          <div style={{ padding: "14px 16px 10px" }}>
+                            <div style={{ fontSize: "0.74rem", fontWeight: 600, color: "var(--nu-ink-muted)", marginBottom: 4 }}>
+                              {course.provider}
+                            </div>
+                            <h3 style={{ margin: "0 0 6px", fontSize: "0.96rem", color: "var(--nu-ink)", lineHeight: 1.35, fontWeight: 700 }}>
+                              {course.title}
+                            </h3>
+                            <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--nu-ink-muted)", lineHeight: 1.48 }}>
+                              {course.summary}
+                            </p>
+                          </div>
                         </div>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px solid var(--nuc-surface-soft)", fontSize: "0.76rem", color: "var(--nuc-ink-soft)" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 16px", borderTop: "1px solid #e8ecef", fontSize: "0.78rem", color: "var(--nu-ink-muted)" }}>
                           <span>{course.level} · {course.topicsCount} topics</span>
-                          <Link
-                            to={`${countryMeta.topicsBase}/${course.sampleTopicSlug}`}
-                            style={{ color: "var(--nuc-ink-on-light)", fontWeight: 800, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
-                          >
+                          <span style={{ color: "var(--nu-purple-text)", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}>
                             Start <ArrowRight size={13} />
-                          </Link>
+                          </span>
                         </div>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 </section>
@@ -894,87 +741,79 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 </p>
               </div>
 
-              {/* Coursera Specialization Course Cards */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 16, marginBottom: 28 }}>
+              {/* Udemy Specialization Course Cards */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16, marginBottom: 28 }}>
                 {curriculum.courses.map((course) => (
-                  <div
+                  <Link
                     key={course.id}
+                    to={`${countryMeta.topicsBase}/${course.sampleTopicSlug}`}
+                    className="nu-udemy-card"
                     style={{
-                      background: "var(--nuc-surface)",
-                      border: "1px solid var(--nuc-border-soft)",
-                      borderRadius: 10,
-                      padding: 18,
+                      textDecoration: "none",
                       display: "flex",
                       flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: 12
+                      justifyContent: "space-between"
                     }}
                   >
                     <div>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                        <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--nuc-ink-muted)" }}>{course.provider}</span>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.76rem", fontWeight: 700, color: "var(--nuc-ink)" }}>
-                          <Layers size={13} /> {course.topicsCount} topics
-                        </span>
+                      <div style={{ aspectRatio: "16 / 9", background: "#f7f9fa", borderBottom: "1px solid #e8ecef", overflow: "hidden" }}>
+                        <img
+                          src={pickCountryCourseCover(course.title)}
+                          alt={course.title}
+                          loading="lazy"
+                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                        />
                       </div>
-                      <h3 style={{ margin: "0 0 8px", fontSize: "1.02rem", color: "var(--nuc-ink)", lineHeight: 1.35 }}>
-                        {course.title}
-                      </h3>
-                      <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--nuc-ink-muted)", lineHeight: 1.55 }}>
-                        {course.summary}
-                      </p>
+                      <div style={{ padding: "14px 16px 10px" }}>
+                        <div style={{ fontSize: "0.74rem", fontWeight: 600, color: "#6a6f73", marginBottom: 4 }}>
+                          {course.provider}
+                        </div>
+                        <h3 style={{ margin: "0 0 6px", fontSize: "0.98rem", color: "#1c1d1f", lineHeight: 1.35, fontWeight: 700 }}>
+                          {course.title}
+                        </h3>
+                        <p style={{ margin: 0, fontSize: "0.83rem", color: "#6a6f73", lineHeight: 1.5 }}>
+                          {course.summary}
+                        </p>
+                      </div>
                     </div>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px solid var(--nuc-surface-soft)", fontSize: "0.78rem", color: "var(--nuc-ink-soft)" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 16px", borderTop: "1px solid #e8ecef", fontSize: "0.78rem", color: "#6a6f73" }}>
                       <span>{course.level} · {course.topicsCount} topics</span>
-                      <Link
-                        to={`${countryMeta.topicsBase}/${course.sampleTopicSlug}`}
-                        style={{ color: "var(--nuc-ink-on-light)", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
-                      >
+                      <span style={{ color: "#8710d8", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}>
                         Start <ArrowRight size={13} />
-                      </Link>
+                      </span>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
 
-              {/* Coursera-style Expandable Syllabus Modules */}
-              <h3 style={{ margin: "0 0 12px", fontSize: "1.18rem", color: "var(--nuc-ink)" }}>
-                Full {countryMeta?.shortName} Syllabus | {curriculum.modules.length} Modules
+              {/* Udemy-style Expandable Syllabus Modules */}
+              <h3 style={{ margin: "0 0 12px", fontSize: "1.2rem", color: "#1c1d1f" }}>
+                Full {countryMeta?.shortName} Syllabus · {curriculum.modules.length} Modules
               </h3>
-              <div style={{ display: "grid", gap: 10 }}>
+              <div className="nu-accordion">
                 {curriculum.modules.map((mod) => {
                   const isOpen = openModule === mod.number;
                   return (
-                    <div key={mod.number} style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 10, overflow: "hidden" }}>
+                    <div key={mod.number} className="nu-acc-group">
                       <button
                         type="button"
                         onClick={() => setOpenModule(isOpen ? 0 : mod.number)}
-                        style={{
-                          width: "100%",
-                          padding: "16px 18px",
-                          background: isOpen ? "var(--nuc-surface-sunken)" : "var(--nuc-surface)",
-                          border: 0,
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 12,
-                          textAlign: "left",
-                          cursor: "pointer"
-                        }}
+                        className="nu-acc-head"
+                        style={{ cursor: "pointer" }}
                       >
                         <div>
-                          <div style={{ fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--nuc-ink-faint)" }}>
+                          <div style={{ fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "#6a6f73" }}>
                             Module {mod.number} · {mod.duration}
                           </div>
-                          <div style={{ fontSize: "1rem", fontWeight: 700, color: "var(--nuc-ink)", marginTop: 2 }}>
+                          <div style={{ fontSize: "1rem", fontWeight: 700, color: "#1c1d1f", marginTop: 2 }}>
                             {mod.title}
                           </div>
                         </div>
-                        {isOpen ? <ChevronUp size={18} color="var(--nuc-ink-soft)" /> : <ChevronDown size={18} color="var(--nuc-ink-soft)" />}
+                        {isOpen ? <ChevronUp size={18} color="#1c1d1f" /> : <ChevronDown size={18} color="#1c1d1f" />}
                       </button>
                       {isOpen && (
-                        <div style={{ padding: "0 18px 18px", borderTop: "1px solid var(--nuc-border-soft)" }}>
-                          <ul style={{ margin: "14px 0", paddingLeft: 18, color: "var(--nuc-ink-soft)", fontSize: "0.88rem", lineHeight: 1.65 }}>
+                        <div style={{ padding: "12px 20px 18px", background: "#ffffff", borderTop: "1px solid #e8ecef" }}>
+                          <ul style={{ margin: "0 0 14px", paddingLeft: 18, color: "#2d2f31", fontSize: "0.88rem", lineHeight: 1.65 }}>
                             {mod.outcomes.map((o, idx) => (
                               <li key={idx}>{o}</li>
                             ))}
@@ -989,16 +828,16 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                                   alignItems: "center",
                                   gap: 6,
                                   padding: "7px 12px",
-                                  borderRadius: 6,
-                                  background: "var(--nuc-surface-soft)",
-                                  border: "1px solid var(--nuc-border)",
-                                  color: "var(--nuc-ink)",
+                                  borderRadius: 4,
+                                  background: "#f7f9fa",
+                                  border: "1px solid #d1d7dc",
+                                  color: "#1c1d1f",
                                   fontSize: "0.8rem",
                                   fontWeight: 600,
                                   textDecoration: "none"
                                 }}
                               >
-                                <BookOpen size={13} />
+                                <BookOpen size={13} color="#8710d8" />
                                 {slug.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase())}
                               </Link>
                             ))}
@@ -1337,36 +1176,36 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             </div>
           )}
 
-          {/* Tab 5: Coursera-style Premium Exam Prep Offer */}
+          {/* Tab 5: Udemy-style Premium Exam Prep Offer */}
           {tab === "offers" && curriculum?.premiumOffer && (
-            <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 28, marginBottom: 28 }}>
+            <div className="nu-udemy-box" style={{ padding: 28, marginBottom: 28 }}>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 20 }}>
                 <div style={{ flex: "1 1 360px" }}>
-                  <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 999, background: "var(--nuc-hero)", color: "var(--nuc-on-accent)", fontSize: "0.74rem", fontWeight: 800, marginBottom: 10 }}>
+                  <span className="nu-badge-bestseller" style={{ display: "inline-block", marginBottom: 10 }}>
                     {curriculum.premiumOffer.badge}
                   </span>
-                  <h2 style={{ margin: "0 0 10px", fontSize: "1.45rem", color: "var(--nuc-ink)" }}>
+                  <h2 style={{ margin: "0 0 10px", fontSize: "1.45rem", color: "#1c1d1f" }}>
                     {curriculum.premiumOffer.title}
                   </h2>
-                  <p style={{ margin: "0 0 16px", color: "var(--nuc-ink-muted)", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                  <p style={{ margin: "0 0 16px", color: "#6a6f73", fontSize: "0.92rem", lineHeight: 1.6 }}>
                     Designed for internationally educated nurses preparing for {country.examRequired}. Includes full curriculum modules, localized unit/drug guides, and mock exam practice.
                   </p>
-                  <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, color: "var(--nuc-ink)", fontSize: "0.9rem" }}>
+                  <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, color: "#1c1d1f", fontSize: "0.9rem" }}>
                     {curriculum.premiumOffer.features.map((f) => (
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
                 </div>
-                <div style={{ flex: "0 1 280px", background: "var(--nuc-surface-sunken)", border: "1px solid var(--nuc-border-soft)", borderRadius: 10, padding: 20 }}>
-                  <div style={{ fontSize: "0.78rem", color: "var(--nuc-ink-faint)", fontWeight: 700 }}>Full Prep Access</div>
+                <div style={{ flex: "0 1 280px", background: "#f7f9fa", border: "1px solid #d1d7dc", borderRadius: 4, padding: 20 }}>
+                  <div style={{ fontSize: "0.78rem", color: "#6a6f73", fontWeight: 700 }}>Full Prep Access</div>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "6px 0 14px" }}>
-                    <strong style={{ fontSize: "2rem", color: "var(--nuc-ink)" }}>{curriculum.premiumOffer.price}</strong>
-                    <span style={{ textDecoration: "line-through", color: "var(--nuc-ink-faint)", fontSize: "0.95rem" }}>{curriculum.premiumOffer.compareAt}</span>
+                    <strong style={{ fontSize: "2rem", color: "#1c1d1f" }}>{curriculum.premiumOffer.price}</strong>
+                    <span style={{ textDecoration: "line-through", color: "#6a6f73", fontSize: "0.95rem" }}>{curriculum.premiumOffer.compareAt}</span>
                   </div>
                   <Link
                     to={curriculum.premiumOffer.ctaTo}
                     className="nu-btn nu-btn-primary"
-                    style={{ width: "100%", justifyContent: "center", background: "var(--nuc-hero)", borderColor: "var(--nuc-hero)", marginBottom: 10 }}
+                    style={{ width: "100%", justifyContent: "center", marginBottom: 10 }}
                   >
                     {curriculum.premiumOffer.ctaLabel} <ArrowRight size={15} />
                   </Link>
@@ -1385,32 +1224,32 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           {/* Tab 6: Registration Roadmap & Docs */}
           {tab === "roadmap" && (
             <div>
-              <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 24, marginBottom: 20 }}>
-                <h2 style={{ marginTop: 0, color: "var(--nuc-ink)", display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={18} color={"var(--nuc-accent)"} /> Step-by-Step Registration Roadmap ({country.country})
+              <div className="nu-udemy-box" style={{ padding: 24, marginBottom: 20 }}>
+                <h2 style={{ marginTop: 0, color: "#1c1d1f", display: "flex", alignItems: "center", gap: 8 }}>
+                  <MapPin size={18} color="#8710d8" /> Step-by-Step Registration Roadmap ({country.country})
                 </h2>
                 <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10, lineHeight: 1.65 }}>
                   {(country.steps || []).map((st, idx) => (
-                    <li key={idx} style={{ color: "var(--nuc-ink-soft)" }}>{st}</li>
+                    <li key={idx} style={{ color: "#2d2f31" }}>{st}</li>
                   ))}
                 </ol>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 20, marginBottom: 28 }}>
-                <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 22 }}>
-                  <h3 style={{ marginTop: 0, color: "var(--nuc-ink)", display: "flex", alignItems: "center", gap: 8 }}>
-                    <FileCheck2 size={17} color={"var(--nuc-accent)"} /> Required Document Checklist
+                <div className="nu-udemy-box" style={{ padding: 22 }}>
+                  <h3 style={{ marginTop: 0, color: "#1c1d1f", display: "flex", alignItems: "center", gap: 8 }}>
+                    <FileCheck2 size={17} color="#8710d8" /> Required Document Checklist
                   </h3>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, lineHeight: 1.55 }}>
                     {(country.documents || []).map((doc, i) => (
-                      <li key={i} style={{ color: "var(--nuc-ink-soft)" }}>{doc}</li>
+                      <li key={i} style={{ color: "#2d2f31" }}>{doc}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div style={{ background: "var(--nuc-hero)", borderRadius: 12, padding: 22, color: "var(--nuc-on-accent)" }}>
-                  <h3 style={{ marginTop: 0, color: "var(--nuc-on-accent)", display: "flex", alignItems: "center", gap: 8 }}>
-                    <CheckCircle2 size={17} color={"var(--nuc-accent)"} /> Study Hubs to Prepare
+                <div className="nu-udemy-box" style={{ background: "#f7f9fa" }}>
+                  <h3 style={{ marginTop: 0, color: "#1c1d1f", display: "flex", alignItems: "center", gap: 8 }}>
+                    <CheckCircle2 size={17} color="#8710d8" /> Study Hubs to Prepare
                   </h3>
                   <div style={{ display: "grid", gap: 10 }}>
                     {(country.recommendedHubs || []).map((h) => (
@@ -1421,18 +1260,18 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                           display: "flex",
                           justifyContent: "space-between",
                           alignItems: "center",
-                          padding: "10px 14px",
-                          borderRadius: 8,
-                          background: "rgba(255,255,255,0.08)",
-                          border: "1px solid rgba(255,255,255,0.16)",
-                          color: "var(--nuc-on-accent)",
+                          padding: "11px 14px",
+                          borderRadius: 6,
+                          background: "#ffffff",
+                          border: "1px solid #d1d7dc",
+                          color: "#1c1d1f",
                           fontWeight: 700,
                           fontSize: "0.86rem",
                           textDecoration: "none"
                         }}
                       >
                         <span>{h.label}</span>
-                        <ArrowRight size={15} />
+                        <ArrowRight size={15} color="#8710d8" />
                       </Link>
                     ))}
                   </div>

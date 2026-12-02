@@ -87,50 +87,50 @@ export default function NclexRnAcademyPage() {
   const exams = examsData?.exams || [];
 
   return (
-    <main style={{ background: "#f8fafc", minHeight: "85vh" }}>
+    <main className="nu-nclex-theme" style={{ background: "#ffffff", minHeight: "85vh" }}>
       <NclexNavStrip />
 
-      {/* Flagship NCLEX-RN Hero with Obsidian Black + Blue Clinical Monitor Backdrop */}
+      {/* Udemy-Style Dark Charcoal Hero + Crisp White Purchase Sidebar Card */}
       <section
         style={{
           backgroundImage:
-            'linear-gradient(95deg, rgba(9, 9, 11, 0.94) 0%, rgba(15, 23, 42, 0.86) 52%, rgba(29, 78, 216, 0.72) 100%), url("/assets/images/nclex-rn-hero-bg.webp")',
+            'linear-gradient(95deg, rgba(28, 29, 31, 0.96) 0%, rgba(28, 29, 31, 0.88) 56%, rgba(28, 29, 31, 0.72) 100%), url("/assets/images/countries/country-hero-usa.webp")',
           backgroundSize: "cover",
           backgroundPosition: "center",
-          backgroundColor: "#09090b",
+          backgroundColor: "#1c1d1f",
           color: "#ffffff",
-          padding: "42px 0 38px",
-          borderBottom: "4px solid #2563eb"
+          padding: "36px 0 42px",
+          borderBottom: "1px solid #d1d7dc"
         }}
       >
         <div className="nu-container" style={{ maxWidth: 1180 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.55fr) minmax(290px, 0.85fr)", gap: 28, alignItems: "center" }} className="nu-notes-two-col">
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.55fr) minmax(300px, 0.85fr)", gap: 32, alignItems: "center" }} className="nu-notes-two-col">
             <div>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "4px 12px", borderRadius: 999, background: "#1c1d1f", color: "#ffffff", fontSize: "0.74rem", fontWeight: 800, letterSpacing: "0.05em", marginBottom: 14 }}>
-                <CountryFlag code="US" width={15} />
-                <span>NEXT-GEN NCLEX-RN (NGN) · 16-UNIT COMPLETE ACADEMY</span>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: "0.78rem", fontWeight: 700, color: "#c0c4fc", letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 10 }}>
+                <CountryFlag code="US" width={16} />
+                <span>Next-Gen NCLEX-RN (NGN) · 16-Unit Complete Academy</span>
               </div>
-              <h1 style={{ margin: "0 0 12px", fontSize: "clamp(1.65rem, 3vw, 2.35rem)", color: "#ffffff", lineHeight: 1.2 }}>
+              <h1 style={{ margin: "0 0 12px", fontSize: "clamp(1.65rem, 2.8vw, 2.25rem)", color: "#ffffff", lineHeight: 1.2 }}>
                 NCLEX-RN Preparation Course
               </h1>
-              <p style={{ margin: "0 0 22px", color: "rgba(255,255,255,0.9)", fontSize: "1.02rem", lineHeight: 1.6, maxWidth: 720 }}>
-                16 structured Course Units with comprehensive clinical study notes aligned with <strong>Saunders Comprehensive Review (9th Ed.)</strong>, <strong>Kaplan NCLEX-RN Prep</strong>, and <strong>LaCharity PDA</strong> | complete with <strong>20-question topic quizzes</strong>, <strong>60-question mixed unit evaluations</strong>, and a dedicated <strong>NCLEX-RN Examinations</strong> simulation suite.
+              <p style={{ margin: "0 0 20px", color: "#e2e8f0", fontSize: "1rem", lineHeight: 1.55, maxWidth: 680 }}>
+                16 structured weekly units aligned with <strong>Saunders Comprehensive Review (9th Ed.)</strong>, <strong>Kaplan NCLEX-RN Prep</strong>, and <strong>LaCharity PDA</strong>, complete with 20-question topic quizzes, 60-question unit evaluations, and 4 full simulation exams.
               </p>
 
-              {/* Unified White Coursera Stats Strip */}
+              {/* Clean 4-Column White Spec Strip */}
               <div
                 style={{
                   background: "#ffffff",
-                  color: "#0f172a",
-                  borderRadius: 10,
+                  color: "#1c1d1f",
+                  borderRadius: 6,
+                  border: "1px solid #d1d7dc",
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(145px, 1fr))",
-                  overflow: "hidden",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.14)"
+                  overflow: "hidden"
                 }}
               >
                 {[
-                  { label: "Course Units", value: `${units.length} Course Units` },
+                  { label: "Course Units", value: `${units.length} Weekly Units` },
                   { label: "Study Topics", value: `${course?.totalTopics || 48} Detailed Topics` },
                   { label: "Topic Quizzes", value: `${course?.totalTopicQuestions || 960} Qs (20/Topic)` },
                   { label: "Unit Evaluations", value: `${course?.totalEvaluationQuestions || 960} Qs (60/Unit)` }
@@ -138,14 +138,14 @@ export default function NclexRnAcademyPage() {
                   <div
                     key={stat.label}
                     style={{
-                      padding: "13px 16px",
-                      borderRight: idx < arr.length - 1 ? "1px solid #e2e8f0" : "none"
+                      padding: "12px 16px",
+                      borderRight: idx < arr.length - 1 ? "1px solid #e8ecef" : "none"
                     }}
                   >
-                    <div style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "#64748b" }}>
+                    <div style={{ fontSize: "0.69rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "#6a6f73" }}>
                       {stat.label}
                     </div>
-                    <div style={{ marginTop: 3, fontSize: "0.88rem", fontWeight: 700, color: "#0f172a" }}>
+                    <div style={{ marginTop: 2, fontSize: "0.88rem", fontWeight: 700, color: "#1c1d1f" }}>
                       {stat.value}
                     </div>
                   </div>
@@ -153,144 +153,119 @@ export default function NclexRnAcademyPage() {
               </div>
             </div>
 
-            {/* $99 Enrollment Box */}
-            <div style={{ background: "#09090b", color: "#ffffff", borderRadius: 12, padding: 24, border: "1px solid rgba(59, 130, 246, 0.35)" }}>
-              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#60a5fa", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                Full 16-Unit Access + NCLEX Exams
+            {/* Udemy-Style Crisp White Enrollment Card */}
+            <div
+              style={{
+                background: "#ffffff",
+                color: "#1c1d1f",
+                borderRadius: 6,
+                border: "1px solid #d1d7dc",
+                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.22)",
+                overflow: "hidden"
+              }}
+            >
+              <div style={{ aspectRatio: "16 / 9", overflow: "hidden", borderBottom: "1px solid #e8ecef" }}>
+                <img
+                  src="/assets/images/countries/country-hero-usa.webp"
+                  alt="Registered nurse in US clinical setting"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%", display: "block" }}
+                />
               </div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "8px 0 14px" }}>
-                <strong style={{ fontSize: "2.3rem", color: "#ffffff" }}>$99</strong>
-                <span style={{ fontSize: "0.76rem", background: "#1d4ed8", color: "#fff", padding: "3px 8px", borderRadius: 999, fontWeight: 700 }}>
-                  60% OFF
-                </span>
+              <div style={{ padding: 20 }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 10 }}>
+                  <strong style={{ fontSize: "1.9rem", color: "#1c1d1f", fontWeight: 800 }}>$99</strong>
+                  <span style={{ textDecoration: "line-through", color: "#6a6f73", fontSize: "0.95rem" }}>$249</span>
+                  <span className="nu-badge nu-badge-bestseller">60% OFF</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleEnrollOrCart}
+                  className="nu-btn nu-btn-primary"
+                  style={{ width: "100%", marginBottom: 8 }}
+                >
+                  {enrolled ? (
+                    <>
+                      <Unlock size={16} /> Open 16-Week Course Player
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart size={16} /> {inCart ? "Go to Cart ($99)" : "Enroll Now | $99"}
+                    </>
+                  )}
+                </button>
+
+                <Link
+                  to="/nclex-rn/unit/unit-1-ngn-clinical-judgment-strategies"
+                  className="nu-btn nu-btn-outline"
+                  style={{ width: "100%", marginBottom: 14 }}
+                >
+                  <BookOpen size={15} /> Preview Course Unit 1 Free
+                </Link>
+
+                <ul style={{ margin: 0, padding: "12px 0 0", borderTop: "1px solid #e8ecef", listStyle: "none", display: "grid", gap: 7, fontSize: "0.83rem", color: "#2d2f31" }}>
+                  <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={14} color="#15803d" /> 16 Course Units (48 Topics)</li>
+                  <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={14} color="#15803d" /> 1,920+ Rationalized Practice Qs</li>
+                  <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={14} color="#15803d" /> 4 Timed CAT Simulation Exams</li>
+                  <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={14} color="#15803d" /> Full US Lab Exhibit &amp; Offline Notes</li>
+                </ul>
               </div>
-
-              <ul style={{ margin: "0 0 18px", padding: 0, listStyle: "none", display: "grid", gap: 8, fontSize: "0.85rem", color: "#e2e8f0" }}>
-                <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={15} color="#60a5fa" /> 16 Course Units (48 Topics)</li>
-                <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={15} color="#60a5fa" /> 20-Q Quiz per Topic + Rationales</li>
-                <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={15} color="#60a5fa" /> 60-Q Mixed Final Evaluation per Unit</li>
-                <li style={{ display: "flex", gap: 8, alignItems: "center" }}><CheckCircle2 size={15} color="#60a5fa" /> Includes NCLEX-RN Examinations Course</li>
-              </ul>
-
-              <button
-                type="button"
-                onClick={handleEnrollOrCart}
-                style={{
-                  width: "100%",
-                  padding: "12px 16px",
-                  borderRadius: 8,
-                  border: 0,
-                  background: "#ffffff",
-                  color: "#1c1d1f",
-                  fontWeight: 800,
-                  fontSize: "0.94rem",
-                  cursor: "pointer",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                  marginBottom: 10
-                }}
-              >
-                {enrolled ? (
-                  <>
-                    <Unlock size={16} /> Open 16-Week Course Player
-                  </>
-                ) : (
-                  <>
-                    <ShoppingCart size={16} /> {inCart ? "Go to Cart ($99)" : "Enroll Now | $99"}
-                  </>
-                )}
-              </button>
-
-              <Link
-                to="/nclex-rn/unit/unit-1-ngn-clinical-judgment-strategies"
-                style={{
-                  width: "100%",
-                  padding: "10px 14px",
-                  borderRadius: 8,
-                  border: "1px solid rgba(255,255,255,0.28)",
-                  background: "transparent",
-                  color: "#ffffff",
-                  fontWeight: 700,
-                  fontSize: "0.85rem",
-                  textDecoration: "none",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 6
-                }}
-              >
-                <BookOpen size={15} /> Preview Course Unit 1 Free
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Value-for-Money Advantage + Visuals + Foreign RN Roadmap + 24-Week Study Matrix */}
-      <section className="nu-section">
+      {/* Main Clean White Udemy Body */}
+      <section className="nu-section" style={{ background: "#ffffff", paddingTop: 32 }}>
         <div className="nu-container" style={{ maxWidth: 1180 }}>
-          {/* 1. Smart Value & Foreign RN Highlights Banner */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 16, marginBottom: 32 }}>
-            {[
-              {
-                badge: "BEST VALUE FOR MONEY",
-                title: "$99 Complete vs $160–$300+ Elsewhere",
-                text: "One-time access covers 16 structured units, 1,920+ rationalized questions, 4 timed mock CAT exams, and lifetime reference updates with zero monthly subscription traps.",
-                bg: "#09090b",
-                accent: "#60a5fa"
-              },
-              {
-                badge: "24-WEEK UNIFIED ROADMAP",
-                title: "Saunders 9th + Kaplan + LaCharity PDA",
-                text: "Weekly guided study progression maps Foundations, Systems, Paediatrics, Maternity, Psych & NGN Prioritization directly to official Saunders units and LaCharity cases.",
-                bg: "#1e3a8a",
-                accent: "#dbeafe"
-              },
-              {
-                badge: "FOREIGN NURSE USA PATHWAY",
-                title: "CGFNS -> State Board -> Visa & Jobs",
-                text: "Clear orientation on CGFNS CES document checks, TBON / compact State Board ATT, Pearson VUE scheduling, and EB-3 Green Card vs H-1B direct-hire pathways.",
-                bg: "#111827",
-                accent: "#93c5fd"
-              }
-            ].map((card) => (
-              <div
-                key={card.title}
-                style={{
-                  background: card.bg,
-                  color: "#ffffff",
-                  borderRadius: 12,
-                  padding: "20px 22px",
-                  boxShadow: "0 4px 16px rgba(15, 23, 42, 0.08)"
-                }}
-              >
-                <div style={{ fontSize: "0.7rem", fontWeight: 800, color: card.accent, letterSpacing: "0.06em", marginBottom: 6 }}>
-                  {card.badge}
+          {/* 1. Udemy "What this academy covers" Bordered Box (Zero loud dark/blue blocks) */}
+          <div className="nu-learn-box" style={{ borderRadius: 6, marginBottom: 28 }}>
+            <h2 style={{ fontSize: "1.35rem", margin: "0 0 14px", color: "#1c1d1f" }}>
+              Why study with Nursing Uganda NCLEX-RN Academy
+            </h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
+              {[
+                {
+                  eyebrow: "Best Value",
+                  title: "$99 One-Time vs $160–$300+ Monthly Plans",
+                  text: "Lifetime access to all 16 weekly units, 1,920+ rationalized questions, and 4 full CAT simulation exams with no recurring subscription fees."
+                },
+                {
+                  eyebrow: "24-Week Study Plan",
+                  title: "Saunders 9th + Kaplan + LaCharity PDA",
+                  text: "Structured progression maps Foundations, Med-Surg, Paediatrics, Maternity, Psych & NGN Prioritization directly to core textbooks."
+                },
+                {
+                  eyebrow: "International RN Track",
+                  title: "CGFNS to State Board ATT & Visas",
+                  text: "Step-by-step orientation covering CGFNS CES verification, compact State Board ATT, Pearson VUE booking, and EB-3 vs H-1B routes."
+                }
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  style={{
+                    background: "#f7f9fa",
+                    border: "1px solid #d1d7dc",
+                    borderRadius: 6,
+                    padding: "16px 18px"
+                  }}
+                >
+                  <div style={{ fontSize: "0.71rem", fontWeight: 700, color: "#8710d8", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 4 }}>
+                    {card.eyebrow}
+                  </div>
+                  <h3 style={{ margin: "0 0 6px", fontSize: "0.98rem", color: "#1c1d1f", lineHeight: 1.35 }}>
+                    {card.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: "0.84rem", color: "#6a6f73", lineHeight: 1.5 }}>
+                    {card.text}
+                  </p>
                 </div>
-                <h2 style={{ margin: "0 0 8px", fontSize: "1.06rem", color: "#ffffff", lineHeight: 1.35 }}>
-                  {card.title}
-                </h2>
-                <p style={{ margin: 0, fontSize: "0.86rem", color: "rgba(255,255,255,0.88)", lineHeight: 1.55 }}>
-                  {card.text}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
-          {/* 1B. Video Orientation Spotlight: Foreign-Trained RN USA Roadmap */}
-          <div
-            style={{
-              background: "#09090b",
-              color: "#ffffff",
-              border: "1.5px solid #2563eb",
-              borderRadius: 16,
-              padding: "24px 26px",
-              marginBottom: 34,
-              boxShadow: "0 12px 30px rgba(9, 9, 11, 0.2)"
-            }}
-          >
+          {/* 1B. Calm Light Video Orientation Card */}
+          <div className="nu-udemy-box" style={{ background: "#f7f9fa", marginBottom: 32 }}>
             <div
               className="nu-notes-two-col"
               style={{
@@ -307,9 +282,9 @@ export default function NclexRnAcademyPage() {
                   paddingBottom: "56.25%",
                   height: 0,
                   overflow: "hidden",
-                  borderRadius: 12,
-                  border: "1.5px solid rgba(96, 165, 250, 0.45)",
-                  background: "#000000"
+                  borderRadius: 6,
+                  border: "1px solid #d1d7dc",
+                  background: "#1c1d1f"
                 }}
               >
                 <iframe
@@ -331,57 +306,32 @@ export default function NclexRnAcademyPage() {
               </div>
 
               <div>
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "4px 10px",
-                    borderRadius: 999,
-                    background: "#1d4ed8",
-                    color: "#ffffff",
-                    fontSize: "0.72rem",
-                    fontWeight: 800,
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                    marginBottom: 10
-                  }}
-                >
-                  <PlayCircle size={14} /> Official Video Orientation
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.74rem", fontWeight: 700, color: "#8710d8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>
+                  <PlayCircle size={14} /> Video Orientation
                 </div>
-                <h2 style={{ margin: "0 0 10px", fontSize: "1.3rem", color: "#ffffff", lineHeight: 1.3 }}>
+                <h2 style={{ margin: "0 0 8px", fontSize: "1.28rem", color: "#1c1d1f", lineHeight: 1.3 }}>
                   How to Become a Registered Nurse in the USA
                 </h2>
-                <p style={{ margin: "0 0 14px", fontSize: "0.88rem", color: "#cbd5e1", lineHeight: 1.58 }}>
-                  Watch our step-by-step walkthrough for internationally educated nurses covering CGFNS verification, State Board ATT, NCLEX-RN exam booking, and U.S. sponsorship pathways.
+                <p style={{ margin: "0 0 12px", fontSize: "0.88rem", color: "#2d2f31", lineHeight: 1.55 }}>
+                  Watch our step-by-step walkthrough for internationally educated nurses covering CGFNS verification, State Board ATT, NCLEX-RN booking, and sponsorship routes.
                 </p>
-                <ul style={{ margin: "0 0 16px", padding: 0, listStyle: "none", display: "grid", gap: 7, fontSize: "0.84rem", color: "#e2e8f0" }}>
+                <ul style={{ margin: "0 0 14px", padding: 0, listStyle: "none", display: "grid", gap: 6, fontSize: "0.84rem", color: "#2d2f31" }}>
                   <li style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                    <CheckCircle2 size={15} color="#60a5fa" /> Baseline nursing license &amp; transcript checks
+                    <CheckCircle2 size={15} color="#15803d" /> Nursing license &amp; transcript checks
                   </li>
                   <li style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                    <CheckCircle2 size={15} color="#60a5fa" /> State Board application &amp; Pearson VUE CAT
+                    <CheckCircle2 size={15} color="#15803d" /> State Board application &amp; Pearson VUE CAT
                   </li>
                   <li style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                    <CheckCircle2 size={15} color="#60a5fa" /> EB-3 permanent residency vs H-1B pathways
+                    <CheckCircle2 size={15} color="#15803d" /> EB-3 permanent residency vs H-1B routes
                   </li>
                 </ul>
                 <a
                   href="https://www.youtube.com/watch?v=5EABM_CrXro"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "9px 15px",
-                    borderRadius: 8,
-                    background: "#ffffff",
-                    color: "#09090b",
-                    fontWeight: 800,
-                    fontSize: "0.83rem",
-                    textDecoration: "none"
-                  }}
+                  className="nu-btn nu-btn-outline"
+                  style={{ height: 38, fontSize: "0.83rem" }}
                 >
                   Watch on @nursinguganda <ArrowRight size={14} />
                 </a>
@@ -400,11 +350,11 @@ export default function NclexRnAcademyPage() {
                   Step-by-step visual guides covering Foreign RN licensure &amp; visas, NGN Clinical Judgment item styles, and the 24-week ROI plan.
                 </p>
               </div>
-              <Link to="/nursing-usa" style={{ fontSize: "0.85rem", fontWeight: 700, color: "#1d4ed8", textDecoration: "none" }}>
+              <Link to="/nursing-usa" style={{ fontSize: "0.85rem", fontWeight: 700, color: "#8710d8", textDecoration: "none" }}>
                 Open Full USA NCLEX &amp; Lab Converter Hub →
               </Link>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: 18 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: 16 }}>
               {[
                 {
                   src: "/assets/images/medical-illustrations/nclex-foreign-rn-licensure-roadmap.webp",
@@ -425,14 +375,10 @@ export default function NclexRnAcademyPage() {
               ].map((fig) => (
                 <figure
                   key={fig.src}
+                  className="nu-udemy-card"
                   style={{
                     margin: 0,
-                    gridColumn: fig.fullRow ? "1 / -1" : undefined,
-                    background: "#ffffff",
-                    border: "1.5px solid #cbd5e1",
-                    borderRadius: 14,
-                    overflow: "hidden",
-                    boxShadow: "0 4px 16px rgba(15,23,42,0.06)"
+                    gridColumn: fig.fullRow ? "1 / -1" : undefined
                   }}
                 >
                   <MedicalImageFrame
@@ -443,7 +389,7 @@ export default function NclexRnAcademyPage() {
                     allowFocus={true}
                     imgStyle={{ width: "100%", height: "auto", display: "block", background: "#f8fafc" }}
                   />
-                  <figcaption style={{ padding: "12px 16px", fontSize: "0.88rem", fontWeight: 700, color: "#09090b", borderTop: "1px solid #e2e8f0" }}>
+                  <figcaption style={{ padding: "12px 16px", fontSize: "0.86rem", fontWeight: 700, color: "#1c1d1f", borderTop: "1px solid #e8ecef" }}>
                     {fig.cap}
                   </figcaption>
                 </figure>
@@ -451,22 +397,22 @@ export default function NclexRnAcademyPage() {
             </div>
           </div>
 
-          {/* 3. Summarized 24-Week Syllabus Table (Solid 100% Blue) + Foreign RN Fee & Visa Guide (Solid 100% Black) */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 20, marginBottom: 38 }}>
-            <div style={{ background: "#1d4ed8", color: "#ffffff", border: "1.5px solid #1e40af", borderRadius: 14, padding: 22, boxShadow: "0 10px 28px rgba(29, 78, 216, 0.22)" }}>
-              <h3 style={{ margin: "0 0 6px", fontSize: "1.14rem", color: "#ffffff", fontWeight: 800 }}>
+          {/* 3. Calm White Udemy Tables: 24-Week Study Tracker + Foreign RN Fee & Visa Guide */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 20, marginBottom: 34 }}>
+            <div className="nu-udemy-box">
+              <h3 style={{ margin: "0 0 6px", fontSize: "1.12rem", color: "#1c1d1f", fontWeight: 700 }}>
                 24-Week Master Study Tracker (Saunders + Kaplan + LaCharity)
               </h3>
-              <p style={{ margin: "0 0 14px", fontSize: "0.84rem", color: "rgba(255,255,255,0.88)" }}>
-                Condenses the full 24-week US NCLEX syllabus into six focused clinical blocks paired with interactive evaluations below.
+              <p style={{ margin: "0 0 14px", fontSize: "0.85rem", color: "#6a6f73" }}>
+                Six focused clinical blocks paired directly with interactive topic quizzes and unit evaluations below.
               </p>
-              <div style={{ overflowX: "auto", borderRadius: 10, border: "1px solid rgba(255,255,255,0.18)" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.81rem" }}>
+              <div style={{ overflowX: "auto", borderRadius: 6, border: "1px solid #d1d7dc" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}>
                   <thead>
-                    <tr style={{ background: "#09090b", color: "#ffffff", textAlign: "left" }}>
-                      <th style={{ padding: "9px 10px", borderBottom: "2px solid #60a5fa" }}>Weeks</th>
-                      <th style={{ padding: "9px 10px", borderBottom: "2px solid #60a5fa" }}>Core Clinical Domain</th>
-                      <th style={{ padding: "9px 10px", borderBottom: "2px solid #60a5fa" }}>Mapped Texts</th>
+                    <tr style={{ background: "#f7f9fa", color: "#1c1d1f", textAlign: "left" }}>
+                      <th style={{ padding: "10px", borderBottom: "1px solid #d1d7dc" }}>Weeks</th>
+                      <th style={{ padding: "10px", borderBottom: "1px solid #d1d7dc" }}>Core Clinical Domain</th>
+                      <th style={{ padding: "10px", borderBottom: "1px solid #d1d7dc" }}>Mapped Texts</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -478,10 +424,10 @@ export default function NclexRnAcademyPage() {
                       ["Wks 19–22", "Client Needs: Safe Care, Health Promo, Pharm/IV, Risk Reduction", "Kaplan Ch.4–10 · HIPAA · CDC Schedule · Septic Shock"],
                       ["Wks 23–24", "Daily Timed CAT Mock Simulations & Weak-Area Remediation", "4 Full CAT Mock Exams · Detailed Rationales"]
                     ].map(([wk, dom, ref], idx) => (
-                      <tr key={wk} style={{ background: idx % 2 === 0 ? "rgba(9, 9, 11, 0.24)" : "rgba(255, 255, 255, 0.06)" }}>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid rgba(255,255,255,0.12)", fontWeight: 800, color: "#bfdbfe", whiteSpace: "nowrap" }}>{wk}</td>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid rgba(255,255,255,0.12)", fontWeight: 700, color: "#ffffff" }}>{dom}</td>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid rgba(255,255,255,0.12)", color: "#e2e8f0" }}>{ref}</td>
+                      <tr key={wk} style={{ background: idx % 2 === 0 ? "#ffffff" : "#f7f9fa" }}>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 700, color: "#8710d8", whiteSpace: "nowrap" }}>{wk}</td>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 600, color: "#1c1d1f" }}>{dom}</td>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", color: "#6a6f73" }}>{ref}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -489,98 +435,88 @@ export default function NclexRnAcademyPage() {
               </div>
             </div>
 
-            <div style={{ background: "#09090b", color: "#ffffff", border: "1.5px solid #27272a", borderRadius: 14, padding: 22, boxShadow: "0 10px 28px rgba(9, 9, 11, 0.25)" }}>
-              <h3 style={{ margin: "0 0 6px", fontSize: "1.14rem", color: "#ffffff", fontWeight: 800 }}>
-                Foreign-Trained RN Process, Regulatory Fees &amp; US Visas
+            <div className="nu-udemy-box">
+              <h3 style={{ margin: "0 0 6px", fontSize: "1.12rem", color: "#1c1d1f", fontWeight: 700 }}>
+                Foreign-Trained RN Process, Statutory Fees &amp; US Visas
               </h3>
-              <p style={{ margin: "0 0 14px", fontSize: "0.84rem", color: "#cbd5e1" }}>
-                Transparent breakdown of statutory licensing fees paid directly to US bodies plus post-pass employment &amp; visa routes.
+              <p style={{ margin: "0 0 14px", fontSize: "0.85rem", color: "#6a6f73" }}>
+                Transparent breakdown of fees paid to US credentialing &amp; exam bodies alongside post-pass visa pathways.
               </p>
-              <div style={{ overflowX: "auto", marginBottom: 14, borderRadius: 10, border: "1px solid #27272a" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.81rem" }}>
+              <div style={{ overflowX: "auto", marginBottom: 14, borderRadius: 6, border: "1px solid #d1d7dc" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}>
                   <thead>
-                    <tr style={{ background: "#1d4ed8", color: "#ffffff", textAlign: "left" }}>
-                      <th style={{ padding: "9px 10px", borderBottom: "2px solid #60a5fa" }}>Stage &amp; Authority</th>
-                      <th style={{ padding: "9px 10px", borderBottom: "2px solid #60a5fa" }}>Typical Fee</th>
-                      <th style={{ padding: "9px 10px", borderBottom: "2px solid #60a5fa" }}>Action Needed</th>
+                    <tr style={{ background: "#f7f9fa", color: "#1c1d1f", textAlign: "left" }}>
+                      <th style={{ padding: "10px", borderBottom: "1px solid #d1d7dc" }}>Stage &amp; Authority</th>
+                      <th style={{ padding: "10px", borderBottom: "1px solid #d1d7dc" }}>Typical Fee</th>
+                      <th style={{ padding: "10px", borderBottom: "1px solid #d1d7dc" }}>Action Needed</th>
                     </tr>
                   </thead>
                   <tbody>
                     {[
-                      ["1. CGFNS CES Evaluation", "~$485", "O/A-Level email + school & Council direct verifications"],
+                      ["1. CGFNS CES Evaluation", "~$485", "O/A-Level records + school & Council verifications"],
                       ["2. State Board (e.g. TBON)", "~$75 + $40 prints", "Board application + IdentoGO fingerprints"],
                       ["3. Pearson VUE (ATT & Exam)", "~$200 + $150 intl", "Obtain ATT & schedule at global Pearson center"],
                       ["4. Nursing Uganda Academy", "$99 One-Time", "16 Units, 1,920+ Qs, 4 Mocks (vs $160–$300 elsewhere)"]
                     ].map(([st, fee, act], idx) => (
-                      <tr key={st} style={{ background: idx % 2 === 0 ? "#111827" : "#18181b" }}>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid #27272a", fontWeight: 700, color: "#ffffff" }}>{st}</td>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid #27272a", fontWeight: 800, color: "#60a5fa", whiteSpace: "nowrap" }}>{fee}</td>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid #27272a", color: "#cbd5e1" }}>{act}</td>
+                      <tr key={st} style={{ background: idx % 2 === 0 ? "#ffffff" : "#f7f9fa" }}>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 600, color: "#1c1d1f" }}>{st}</td>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 700, color: "#8710d8", whiteSpace: "nowrap" }}>{fee}</td>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", color: "#6a6f73" }}>{act}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div style={{ background: "#111827", border: "1px solid #2563eb", borderRadius: 10, padding: "12px 14px", fontSize: "0.81rem", color: "#e2e8f0", lineHeight: 1.55 }}>
-                <strong style={{ color: "#60a5fa" }}>After Passing (Visas &amp; Placement):</strong> Compare direct hospital sponsorship vs staffing agency contracts.{" "}
-                <strong style={{ color: "#ffffff" }}>EB-3 Immigrant Visa</strong> grants permanent Green Card residency with spouse work authorization and children's schooling;{" "}
-                <strong style={{ color: "#ffffff" }}>H-1B Visa</strong> requires a bachelor's degree (BScN) tied to one contract employer.
+              <div style={{ background: "#f7f9fa", border: "1px solid #d1d7dc", borderLeft: "3px solid #8710d8", borderRadius: 4, padding: "12px 14px", fontSize: "0.82rem", color: "#2d2f31", lineHeight: 1.55 }}>
+                <strong>After Passing (Visas &amp; Placement):</strong> Compare direct hospital sponsorship vs staffing agency contracts.{" "}
+                <strong>EB-3 Immigrant Visa</strong> grants permanent Green Card residency with spouse work authorization and children's schooling;{" "}
+                <strong>H-1B Visa</strong> requires a BScN tied to one contract employer.
               </div>
             </div>
           </div>
 
-          {/* 4. 16 Course Units Curriculum */}
-          <div style={{ marginBottom: 24 }}>
-            <h2 style={{ margin: "0 0 6px", fontSize: "1.45rem", color: "#0f172a" }}>
-              16 Course Units Curriculum
+          {/* 4. Udemy-Style 16 Course Units Curriculum Accordion */}
+          <div style={{ marginBottom: 16 }}>
+            <h2 style={{ margin: "0 0 6px", fontSize: "1.4rem", color: "#1c1d1f" }}>
+              Course content · 16 Weekly Units
             </h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: "0.92rem" }}>
-              Every unit includes detailed clinical study topics, Saunders &amp; Kaplan references per lesson, a 20-question quiz per topic, and a 60-question mixed final evaluation.
+            <p style={{ margin: 0, color: "#6a6f73", fontSize: "0.9rem" }}>
+              Every unit includes detailed clinical study topics, Saunders &amp; Kaplan references, a 20-question topic quiz, and a 60-question mixed final evaluation.
             </p>
           </div>
 
-          <div style={{ display: "grid", gap: 10, marginBottom: 38 }}>
+          <div className="nu-accordion" style={{ marginBottom: 36 }}>
             {units.map((u) => {
               const isOpen = openUnit === u.unitNumber;
               const isFreePreview = u.unitNumber === 1 || enrolled;
               return (
-                <div key={u.slug} style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, overflow: "hidden" }}>
+                <div key={u.slug} className="nu-acc-group">
                   <button
                     type="button"
                     onClick={() => setOpenUnit(isOpen ? 0 : u.unitNumber)}
-                    style={{
-                      width: "100%",
-                      padding: "16px 20px",
-                      background: isOpen ? "#f8fafc" : "#ffffff",
-                      border: 0,
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: 12,
-                      textAlign: "left",
-                      cursor: "pointer"
-                    }}
+                    className="nu-acc-head"
+                    style={{ cursor: "pointer" }}
                   >
                     <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.74rem", fontWeight: 700, color: "#1d4ed8", textTransform: "uppercase" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.72rem", fontWeight: 700, color: "#6a6f73", textTransform: "uppercase" }}>
                         <span>{u.weekLabel}</span>
                         <span>·</span>
                         <span>{u.topics.length} Topics · 60-Q Mixed Evaluation</span>
                         {u.unitNumber === 1 && (
-                          <span style={{ background: "#1c1d1f", color: "#fff", padding: "2px 8px", borderRadius: 999, fontSize: "0.68rem" }}>
+                          <span className="nu-badge nu-badge-bestseller" style={{ fontSize: "0.66rem", padding: "2px 7px" }}>
                             FREE PREVIEW
                           </span>
                         )}
                       </div>
-                      <div style={{ fontSize: "1.02rem", fontWeight: 700, color: "#0f172a", marginTop: 3 }}>
+                      <div style={{ fontSize: "1rem", fontWeight: 700, color: "#1c1d1f", marginTop: 3 }}>
                         {u.title}
                       </div>
                     </div>
-                    {isOpen ? <ChevronUp size={18} color="#334155" /> : <ChevronDown size={18} color="#334155" />}
+                    {isOpen ? <ChevronUp size={18} color="#1c1d1f" /> : <ChevronDown size={18} color="#1c1d1f" />}
                   </button>
 
                   {isOpen && (
-                    <div style={{ padding: "16px 20px 20px", borderTop: "1px solid #e2e8f0" }}>
+                    <div style={{ padding: "14px 20px 18px", background: "#ffffff", borderTop: "1px solid #e8ecef" }}>
                       <div style={{ display: "grid", gap: 8, marginBottom: 14 }}>
                         {u.topics.map((t, tIdx) => (
                           <div
@@ -592,24 +528,24 @@ export default function NclexRnAcademyPage() {
                               alignItems: "center",
                               gap: 10,
                               padding: "10px 14px",
-                              borderRadius: 8,
-                              background: "#f8fafc",
-                              border: "1px solid #e2e8f0"
+                              borderRadius: 4,
+                              background: "#f7f9fa",
+                              border: "1px solid #e8ecef"
                             }}
                           >
                             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                              {isFreePreview ? <BookOpen size={15} color="#1d4ed8" /> : <Lock size={15} color="#64748b" />}
-                              <span style={{ fontWeight: 600, fontSize: "0.9rem", color: "#0f172a" }}>
+                              {isFreePreview ? <BookOpen size={15} color="#8710d8" /> : <Lock size={15} color="#6a6f73" />}
+                              <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "#1c1d1f" }}>
                                 {u.unitNumber}.{tIdx + 1} {t.title}
                               </span>
                             </div>
                             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                              <span style={{ fontSize: "0.76rem", color: "#475569", fontWeight: 600 }}>
+                              <span style={{ fontSize: "0.76rem", color: "#6a6f73", fontWeight: 600 }}>
                                 {t.quiz?.length || 20} Qs
                               </span>
                               <Link
                                 to={`/nclex-rn/unit/${u.slug}?topic=${t.slug}`}
-                                style={{ fontSize: "0.8rem", fontWeight: 700, color: "#1d4ed8", textDecoration: "none" }}
+                                style={{ fontSize: "0.8rem", fontWeight: 700, color: "#8710d8", textDecoration: "none" }}
                               >
                                 {isFreePreview ? "Open Lesson →" : "Preview →"}
                               </Link>
@@ -618,14 +554,14 @@ export default function NclexRnAcademyPage() {
                         ))}
                       </div>
 
-                      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, paddingTop: 12, borderTop: "1px solid #f1f5f9" }}>
-                        <div style={{ fontSize: "0.78rem", color: "#475569" }}>
+                      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, paddingTop: 12, borderTop: "1px solid #e8ecef" }}>
+                        <div style={{ fontSize: "0.78rem", color: "#6a6f73" }}>
                           <strong>References:</strong> Saunders 9th Ed. · Kaplan NCLEX-RN · LaCharity PDA · NCSBN
                         </div>
                         <Link
                           to={`/nclex-rn/unit/${u.slug}?mode=eval`}
-                          className="nu-btn nu-btn-primary"
-                          style={{ padding: "8px 14px", fontSize: "0.82rem", background: "#1c1d1f", borderColor: "#1c1d1f" }}
+                          className="nu-btn nu-btn-dark"
+                          style={{ height: 38, padding: "0 14px", fontSize: "0.82rem" }}
                         >
                           <ClipboardCheck size={14} /> Take {u.weekLabel} 60-Q Final Evaluation
                         </Link>
@@ -637,21 +573,21 @@ export default function NclexRnAcademyPage() {
             })}
           </div>
 
-          {/* Separate Course: NCLEX-RN Examinations */}
-          <div style={{ background: "#09090b", color: "#ffffff", borderRadius: 12, padding: 28 }}>
+          {/* Single Calm Udemy Dark Charcoal Companion Course Band (matching HomePage series band) */}
+          <div style={{ background: "#1c1d1f", color: "#ffffff", borderRadius: 12, padding: 28 }}>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16, marginBottom: 18 }}>
               <div>
-                <div style={{ fontSize: "0.74rem", fontWeight: 800, color: "#60a5fa", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-                  INCLUDED COMPANION COURSE
+                <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#c0c4fc", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+                  Included Companion Course
                 </div>
-                <h2 style={{ margin: "4px 0 6px", fontSize: "1.45rem", color: "#ffffff" }}>
+                <h2 style={{ margin: "4px 0 6px", fontSize: "1.4rem", color: "#ffffff" }}>
                   {examsData?.title || "NCLEX-RN Examinations (CAT & Next-Gen NGN Mock Suite)"}
                 </h2>
                 <p style={{ margin: 0, color: "#cbd5e1", fontSize: "0.9rem", maxWidth: 740 }}>
                   {examsData?.subtitle}
                 </p>
               </div>
-              <Link to="/nclex-rn/exams" className="nu-btn nu-btn-primary" style={{ background: "#2563eb", borderColor: "#2563eb" }}>
+              <Link to="/nclex-rn/exams" className="nu-btn nu-btn-primary">
                 Open NCLEX-RN Examinations <ArrowRight size={15} />
               </Link>
             </div>
@@ -662,21 +598,21 @@ export default function NclexRnAcademyPage() {
                   key={ex.id}
                   to={`/nclex-rn/exams?exam=${ex.id}`}
                   style={{
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(59, 130, 246, 0.25)",
-                    borderRadius: 10,
+                    background: "#ffffff",
+                    border: "1px solid #d1d7dc",
+                    borderRadius: 6,
                     padding: 16,
                     textDecoration: "none",
-                    color: "#ffffff"
+                    color: "#1c1d1f"
                   }}
                 >
-                  <div style={{ fontSize: "0.74rem", color: "#60a5fa", fontWeight: 700, marginBottom: 4 }}>
+                  <div style={{ fontSize: "0.74rem", color: "#8710d8", fontWeight: 700, marginBottom: 4 }}>
                     {ex.questions.length} Questions · {ex.durationMinutes} mins
                   </div>
-                  <div style={{ fontWeight: 700, fontSize: "0.94rem", lineHeight: 1.35, marginBottom: 6 }}>
+                  <div style={{ fontWeight: 700, fontSize: "0.94rem", lineHeight: 1.35, marginBottom: 6, color: "#1c1d1f" }}>
                     {ex.title}
                   </div>
-                  <div style={{ fontSize: "0.8rem", color: "#cbd5e1" }}>
+                  <div style={{ fontSize: "0.8rem", color: "#6a6f73" }}>
                     Pass bar: {ex.passScore}% · Instant Rationales
                   </div>
                 </Link>

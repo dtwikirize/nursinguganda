@@ -65,7 +65,7 @@ app.use((req, res, next) => {
       "font-src 'self' data:",
       "img-src 'self' data: blob: https://*.googleusercontent.com https://www.paypalobjects.com https://*.paypal.com https://pagead2.googlesyndication.com",
       "connect-src 'self' https://analytics.onebigfile.com https://accounts.google.com https://oauth2.googleapis.com https://www.paypal.com https://www.sandbox.paypal.com https://api-m.paypal.com https://api-m.sandbox.paypal.com",
-      "frame-src 'self' https://accounts.google.com https://www.paypal.com https://www.sandbox.paypal.com https://googleads.g.doubleclick.net",
+      "frame-src 'self' https://accounts.google.com https://www.paypal.com https://www.sandbox.paypal.com https://googleads.g.doubleclick.net https://www.youtube.com https://www.youtube-nocookie.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self' https://accounts.google.com https://www.paypal.com https://www.sandbox.paypal.com"
@@ -301,7 +301,7 @@ function isValidDynamicRoute(reqPath) {
 }
 
 const BOT_UA_RE = /(googlebot|adsbot-google|mediapartners-google|bingbot|slurp|duckduckbot|facebookexternalhit|twitterbot|whatsapp)/i;
-const SPA_ROUTE_RE = /^\/($|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|medical-images|instruments|clinical-tools|templates|global-nursing|nursing-uk|nursing-usa|nursing-canada|nursing-australia|nclex-rn|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/|$)/i;
+const SPA_ROUTE_RE = /^\/($|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|medical-images|instruments|clinical-tools|templates|global-nursing|nursing-gulf|nursing-uk|nursing-usa|nursing-canada|nursing-australia|nursing-uganda|nursing-kenya|nursing-tanzania|nclex-rn|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/|$)/i;
 
 // Markdown negotiation & `.md` routes
 app.get(["/index.md", "/courses.md", "/about.md", "/contact.md", "/terms.md", "/privacy-policy.md", "/editorial-policy.md"], (req, res) => {

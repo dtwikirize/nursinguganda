@@ -112,30 +112,30 @@ export default function NclexRnExamsPage() {
   }
 
   return (
-    <main className="nu-nclex-theme" style={{ background: "#f8fafc", minHeight: "86vh" }}>
+    <main className="nu-nclex-theme" style={{ background: "#ffffff", minHeight: "86vh" }}>
       <NclexNavStrip />
       <NclexLabDrawer open={labOpen} onClose={() => setLabOpen(false)} />
 
-      {/* Obsidian Black + Clinical Blue Hero Header */}
+      {/* Udemy-Style Clean Dark Charcoal Header with Realistic US RN Backdrop */}
       <section
         style={{
-          background: "#09090b",
-          backgroundImage: "linear-gradient(105deg, rgba(9, 9, 11, 0.94) 0%, rgba(15, 23, 42, 0.86) 55%, rgba(29, 78, 216, 0.72) 100%), url('/assets/images/nclex-rn-hero-bg.webp')",
+          background: "#1c1d1f",
+          backgroundImage: "linear-gradient(105deg, rgba(28, 29, 31, 0.96) 0%, rgba(28, 29, 31, 0.88) 58%, rgba(28, 29, 31, 0.72) 100%), url('/assets/images/countries/country-hero-usa.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           color: "#ffffff",
-          padding: "34px 0",
-          borderBottom: "4px solid #2563eb"
+          padding: "32px 0",
+          borderBottom: "1px solid #d1d7dc"
         }}
       >
         <div className="nu-container" style={{ maxWidth: 1180 }}>
-          <div style={{ fontSize: "0.74rem", fontWeight: 800, color: "#60a5fa", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 6 }}>
-            DEDICATED SIMULATION COURSE · INCLUDED WITH $99 ACADEMY
+          <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#c0c4fc", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 6 }}>
+            Dedicated Simulation Course · Included With $99 Academy
           </div>
-          <h1 style={{ margin: "0 0 8px", fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)", color: "#ffffff" }}>
+          <h1 style={{ margin: "0 0 8px", fontSize: "clamp(1.5rem, 2.5vw, 2.05rem)", color: "#ffffff" }}>
             {examsData?.title || "NCLEX-RN Examinations"}
           </h1>
-          <p style={{ margin: 0, color: "#cbd5e1", maxWidth: 780, fontSize: "0.96rem", lineHeight: 1.55 }}>
+          <p style={{ margin: 0, color: "#e2e8f0", maxWidth: 740, fontSize: "0.96rem", lineHeight: 1.55 }}>
             {examsData?.subtitle}
           </p>
         </div>
@@ -143,7 +143,7 @@ export default function NclexRnExamsPage() {
 
       <section className="nu-section">
         <div className="nu-container" style={{ maxWidth: 1180 }}>
-          {/* Exam Selector Grid */}
+          {/* Clean Udemy Exam Selector Grid */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12, marginBottom: 24 }}>
             {exams.map((ex) => {
               const isCurrent = ex.id === activeExam?.id;
@@ -156,15 +156,15 @@ export default function NclexRnExamsPage() {
                   style={{
                     textAlign: "left",
                     padding: 16,
-                    borderRadius: 10,
-                    border: `2px solid ${isCurrent ? "#09090b" : "#cbd5e1"}`,
-                    borderLeft: isCurrent ? "5px solid #2563eb" : "1px solid #cbd5e1",
-                    background: isCurrent ? "#09090b" : "#ffffff",
-                    color: isCurrent ? "#ffffff" : "#09090b",
+                    borderRadius: 6,
+                    border: `1px solid ${isCurrent ? "#1c1d1f" : "#d1d7dc"}`,
+                    borderBottom: isCurrent ? "3px solid #8710d8" : "1px solid #d1d7dc",
+                    background: isCurrent ? "#f7f9fa" : "#ffffff",
+                    color: "#1c1d1f",
                     cursor: "pointer"
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.74rem", fontWeight: 700, color: isCurrent ? "#60a5fa" : "#475569", marginBottom: 4 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.74rem", fontWeight: 700, color: isCurrent ? "#8710d8" : "#6a6f73", marginBottom: 4 }}>
                     <span>{ex.questions.length} Qs · {ex.durationMinutes} mins</span>
                     {!unlocked && <Lock size={13} />}
                   </div>
@@ -190,8 +190,8 @@ export default function NclexRnExamsPage() {
                 {isExamUnlocked && (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                     {/* Countdown Timer Widget */}
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "#09090b", color: "#ffffff", fontSize: "0.82rem", fontWeight: 800 }}>
-                      <Clock size={14} color="#60a5fa" />
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 6, background: "#f7f9fa", border: "1px solid #d1d7dc", color: "#1c1d1f", fontSize: "0.82rem", fontWeight: 700 }}>
+                      <Clock size={14} color="#8710d8" />
                       <span>{formatSeconds(secondsLeft)}</span>
                       {!submitted && (
                         <>
@@ -199,7 +199,7 @@ export default function NclexRnExamsPage() {
                             type="button"
                             onClick={() => setTimerRunning((v) => !v)}
                             title={timerRunning ? "Pause timer" : "Start countdown timer"}
-                            style={{ background: "#1d4ed8", border: 0, color: "#fff", borderRadius: 5, width: 24, height: 24, display: "grid", placeItems: "center", cursor: "pointer" }}
+                            style={{ background: "#1c1d1f", border: 0, color: "#fff", borderRadius: 4, width: 24, height: 24, display: "grid", placeItems: "center", cursor: "pointer" }}
                           >
                             {timerRunning ? <Pause size={12} /> : <Play size={12} />}
                           </button>
@@ -210,7 +210,7 @@ export default function NclexRnExamsPage() {
                               setSecondsLeft((activeExam.durationMinutes || 90) * 60);
                             }}
                             title="Reset timer"
-                            style={{ background: "#18181b", border: "1px solid #334155", color: "#cbd5e1", borderRadius: 5, width: 24, height: 24, display: "grid", placeItems: "center", cursor: "pointer" }}
+                            style={{ background: "#ffffff", border: "1px solid #d1d7dc", color: "#1c1d1f", borderRadius: 4, width: 24, height: 24, display: "grid", placeItems: "center", cursor: "pointer" }}
                           >
                             <RotateCcw size={12} />
                           </button>
@@ -222,21 +222,10 @@ export default function NclexRnExamsPage() {
                     <button
                       type="button"
                       onClick={() => setLabOpen(true)}
-                      style={{
-                        padding: "7px 12px",
-                        borderRadius: 8,
-                        border: "1.5px solid #09090b",
-                        background: "#ffffff",
-                        color: "#09090b",
-                        fontWeight: 700,
-                        fontSize: "0.8rem",
-                        cursor: "pointer",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 6
-                      }}
+                      className="nu-btn nu-btn-outline"
+                      style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
                     >
-                      <FlaskConical size={14} color="#1d4ed8" /> US Labs &amp; Antidotes
+                      <FlaskConical size={14} color="#8710d8" /> US Labs &amp; Antidotes
                     </button>
                   </div>
                 )}
@@ -244,15 +233,15 @@ export default function NclexRnExamsPage() {
 
               {/* Post-Submission Readiness Summary & Remediation Box */}
               {submitted && (
-                <div style={{ marginBottom: 20, padding: "16px 20px", borderRadius: 10, background: passed ? "#eff6ff" : "#09090b", color: passed ? "#09090b" : "#ffffff", border: `2px solid ${passed ? "#1d4ed8" : "#2563eb"}`, display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 14 }}>
+                <div style={{ marginBottom: 20, padding: "16px 20px", borderRadius: 6, background: passed ? "#f0fdf4" : "#fef2f2", color: "#1c1d1f", border: `1px solid ${passed ? "#86efac" : "#fecaca"}`, display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 14 }}>
                   <div>
-                    <div style={{ fontSize: "0.74rem", fontWeight: 800, color: passed ? "#1d4ed8" : "#60a5fa", textTransform: "uppercase" }}>
-                      {passed ? "PASS-PREDICT READINESS ACHIEVED" : "REMEDIATION RECOMMENDED"}
+                    <div style={{ fontSize: "0.74rem", fontWeight: 700, color: passed ? "#15803d" : "#b91c1c", textTransform: "uppercase" }}>
+                      {passed ? "Pass-Predict Readiness Achieved" : "Remediation Recommended"}
                     </div>
-                    <div style={{ fontSize: "1.2rem", fontWeight: 800, marginTop: 2 }}>
+                    <div style={{ fontSize: "1.2rem", fontWeight: 700, marginTop: 2, color: "#1c1d1f" }}>
                       Score: {score} / {questions.length} ({pctScore}%) · {questions.length - score} Missed
                     </div>
-                    <div style={{ fontSize: "0.82rem", opacity: 0.9, marginTop: 2 }}>
+                    <div style={{ fontSize: "0.83rem", color: "#6a6f73", marginTop: 2 }}>
                       Review incorrect rationales below or reinforce weak clinical systems in the 16-Unit Study Player.
                     </div>
                   </div>
@@ -260,13 +249,15 @@ export default function NclexRnExamsPage() {
                     <button
                       type="button"
                       onClick={() => setFilterMissed((v) => !v)}
-                      style={{ padding: "8px 13px", borderRadius: 8, border: "1.5px solid #1d4ed8", background: filterMissed ? "#1d4ed8" : "#ffffff", color: filterMissed ? "#ffffff" : "#09090b", fontWeight: 700, fontSize: "0.8rem", cursor: "pointer" }}
+                      className={filterMissed ? "nu-btn nu-btn-dark" : "nu-btn nu-btn-outline"}
+                      style={{ height: 36, fontSize: "0.8rem" }}
                     >
                       {filterMissed ? `Showing Missed (${questions.length - score})` : `Filter Missed Only (${questions.length - score})`}
                     </button>
                     <Link
                       to="/nclex-rn/learn"
-                      style={{ padding: "8px 13px", borderRadius: 8, background: "#1d4ed8", color: "#ffffff", fontWeight: 700, fontSize: "0.8rem", textDecoration: "none" }}
+                      className="nu-btn nu-btn-primary"
+                      style={{ height: 36, fontSize: "0.8rem" }}
                     >
                       Review Unit Notes →
                     </Link>
@@ -275,10 +266,10 @@ export default function NclexRnExamsPage() {
               )}
 
               {!isExamUnlocked ? (
-                <div style={{ padding: "36px 20px", textAlign: "center", background: "#f8fafc", borderRadius: 10 }}>
-                  <Lock size={34} color="#1d4ed8" style={{ marginBottom: 10 }} />
-                  <h3 style={{ margin: "0 0 8px", color: "#09090b" }}>Included with NCLEX-RN Preparation Course ($99)</h3>
-                  <p style={{ margin: "0 auto 18px", maxWidth: 500, color: "#475569", fontSize: "0.92rem" }}>
+                <div style={{ padding: "36px 20px", textAlign: "center", background: "#f7f9fa", borderRadius: 6, border: "1px solid #d1d7dc" }}>
+                  <Lock size={34} color="#8710d8" style={{ marginBottom: 10 }} />
+                  <h3 style={{ margin: "0 0 8px", color: "#1c1d1f" }}>Included with NCLEX-RN Preparation Course ($99)</h3>
+                  <p style={{ margin: "0 auto 18px", maxWidth: 500, color: "#6a6f73", fontSize: "0.92rem" }}>
                     Exam 1 (75 Questions) is open as a free diagnostic preview. Enroll for $99 to unlock Exams 2, 3, and 4 plus all 16 weekly study units.
                   </p>
                   <button
@@ -288,7 +279,6 @@ export default function NclexRnExamsPage() {
                       navigate("/cart");
                     }}
                     className="nu-btn nu-btn-primary"
-                    style={{ background: "#09090b", borderColor: "#09090b" }}
                   >
                     <ShoppingCart size={15} /> {inCart ? "Go to Cart ($99)" : "Unlock Full Academy ($99)"}
                   </button>
@@ -299,8 +289,8 @@ export default function NclexRnExamsPage() {
                     {visibleQuestions.map((q) => {
                       const qNum = questions.indexOf(q) + 1;
                       return (
-                        <div key={q.id} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
-                          <strong style={{ display: "block", marginBottom: 10, color: "#09090b" }}>
+                        <div key={q.id} style={{ border: "1px solid #d1d7dc", borderRadius: 6, padding: 16 }}>
+                          <strong style={{ display: "block", marginBottom: 10, color: "#1c1d1f" }}>
                             {qNum}. {q.prompt}
                           </strong>
                           <div style={{ display: "grid", gap: 8 }}>
@@ -317,10 +307,10 @@ export default function NclexRnExamsPage() {
                                   style={{
                                     textAlign: "left",
                                     padding: "10px 12px",
-                                    borderRadius: 8,
-                                    border: `1.5px solid ${isRight ? "#059669" : isWrong ? "#dc2626" : chosen ? "#09090b" : "#cbd5e1"}`,
-                                    background: isRight ? "#ECFDF5" : isWrong ? "#FEF2F2" : chosen ? "#eff6ff" : "#ffffff",
-                                    color: "#09090b",
+                                    borderRadius: 6,
+                                    border: `1.5px solid ${isRight ? "#15803d" : isWrong ? "#b91c1c" : chosen ? "#1c1d1f" : "#d1d7dc"}`,
+                                    background: isRight ? "#f0fdf4" : isWrong ? "#fef2f2" : chosen ? "#f7f9fa" : "#ffffff",
+                                    color: "#1c1d1f",
                                     fontWeight: chosen || isRight ? 700 : 500,
                                     cursor: submitted ? "default" : "pointer"
                                   }}
@@ -331,7 +321,7 @@ export default function NclexRnExamsPage() {
                             })}
                           </div>
                           {submitted && q.rationale && (
-                            <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 6, background: "#f8fafc", borderLeft: "3px solid #1d4ed8", fontSize: "0.84rem", color: "#334155" }}>
+                            <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 4, background: "#f7f9fa", borderLeft: "3px solid #8710d8", fontSize: "0.84rem", color: "#2d2f31" }}>
                               <strong>Rationale:</strong> {q.rationale}
                             </div>
                           )}
@@ -353,7 +343,6 @@ export default function NclexRnExamsPage() {
                           setTimerRunning(false);
                         }}
                         className="nu-btn nu-btn-primary"
-                        style={{ background: "#09090b", borderColor: "#09090b" }}
                       >
                         <CheckCircle2 size={16} /> Submit Examination &amp; Score
                       </button>

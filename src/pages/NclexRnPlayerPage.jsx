@@ -190,25 +190,25 @@ export default function NclexRnPlayerPage() {
   const isCurrentMastered = activeTopic ? masteredSlugs.includes(activeTopic.slug) : false;
 
   return (
-    <main className="nu-nclex-theme" style={{ background: "#f8fafc", minHeight: "86vh" }}>
+    <main className="nu-nclex-theme" style={{ background: "#ffffff", minHeight: "86vh" }}>
       <NclexNavStrip />
       <NclexLabDrawer open={labOpen} onClose={() => setLabOpen(false)} />
 
       <div className="nu-container" style={{ maxWidth: 1280, padding: "24px 16px 48px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "316px minmax(0, 1fr)", gap: 24, alignItems: "start" }} className="nu-notes-two-col">
-          {/* Master-Study 16-Week Sidebar Navigation (Obsidian Black + Clinical Blue) */}
-          <aside style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 14, maxHeight: "84vh", overflowY: "auto", position: "sticky", top: 76 }}>
-            <div style={{ padding: "6px 6px 12px", borderBottom: "1px solid #e2e8f0", marginBottom: 10 }}>
+          {/* Calm Udemy-Aligned 16-Week Sidebar */}
+          <aside style={{ background: "#ffffff", border: "1px solid #d1d7dc", borderRadius: 6, padding: 14, maxHeight: "84vh", overflowY: "auto", position: "sticky", top: 76 }}>
+            <div style={{ padding: "6px 6px 12px", borderBottom: "1px solid #e8ecef", marginBottom: 10 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "0.7rem", fontWeight: 800, color: "#1d4ed8", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                  MASTER STUDY TRACKER
+                <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "#8710d8", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  Master Study Tracker
                 </span>
-                <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#09090b" }}>
+                <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "#1c1d1f" }}>
                   {masteredCount}/{totalTopicsCount} ({masteryPct}%)
                 </span>
               </div>
-              <div style={{ marginTop: 6, height: 6, background: "#e2e8f0", borderRadius: 999, overflow: "hidden" }}>
-                <div style={{ width: `${masteryPct}%`, height: "100%", background: "#1d4ed8", transition: "width 0.25s ease" }} />
+              <div style={{ marginTop: 6, height: 6, background: "#e8ecef", borderRadius: 999, overflow: "hidden" }}>
+                <div style={{ width: `${masteryPct}%`, height: "100%", background: "#8710d8", transition: "width 0.25s ease" }} />
               </div>
 
               {/* Instant Topic Search */}
@@ -239,7 +239,7 @@ export default function NclexRnPlayerPage() {
                 const unitFree = u.unitNumber === 1 || enrolled;
                 const showTopics = isCurrentUnit || sidebarQuery.trim().length > 0;
                 return (
-                  <div key={u.slug} style={{ border: `1.5px solid ${isCurrentUnit ? "#09090b" : "#e2e8f0"}`, borderRadius: 8, overflow: "hidden" }}>
+                  <div key={u.slug} style={{ border: `1px solid ${isCurrentUnit ? "#1c1d1f" : "#d1d7dc"}`, borderRadius: 6, overflow: "hidden" }}>
                     <Link
                       to={`/nclex-rn/unit/${u.slug}`}
                       style={{
@@ -248,9 +248,8 @@ export default function NclexRnPlayerPage() {
                         alignItems: "center",
                         gap: 8,
                         padding: "9px 10px",
-                        background: isCurrentUnit ? "#09090b" : "#f8fafc",
-                        color: isCurrentUnit ? "#ffffff" : "#09090b",
-                        borderLeft: isCurrentUnit ? "4px solid #2563eb" : "none",
+                        background: isCurrentUnit ? "#1c1d1f" : "#f7f9fa",
+                        color: isCurrentUnit ? "#ffffff" : "#1c1d1f",
                         fontSize: "0.79rem",
                         fontWeight: 700,
                         textDecoration: "none"
@@ -279,12 +278,11 @@ export default function NclexRnPlayerPage() {
                               style={{
                                 textAlign: "left",
                                 padding: "7px 8px",
-                                borderRadius: 6,
+                                borderRadius: 4,
                                 border: 0,
-                                borderLeft: isCurrentTopic ? "3px solid #1d4ed8" : "3px solid transparent",
-                                background: isCurrentTopic ? "#eff6ff" : "transparent",
-                                color: isCurrentTopic ? "#09090b" : "#334155",
-                                fontWeight: isCurrentTopic ? 800 : 500,
+                                background: isCurrentTopic ? "#f7edff" : "transparent",
+                                color: isCurrentTopic ? "#1c1d1f" : "#2d2f31",
+                                fontWeight: isCurrentTopic ? 700 : 500,
                                 fontSize: "0.77rem",
                                 cursor: "pointer",
                                 display: "flex",
@@ -294,7 +292,7 @@ export default function NclexRnPlayerPage() {
                               }}
                             >
                               <span>{u.unitNumber}.{idx + 1} {t.title}</span>
-                              {done && <Check size={13} color="#1d4ed8" style={{ flexShrink: 0, marginTop: 2 }} />}
+                              {done && <Check size={13} color="#15803d" style={{ flexShrink: 0, marginTop: 2 }} />}
                             </button>
                           );
                         })}
@@ -307,10 +305,10 @@ export default function NclexRnPlayerPage() {
                           style={{
                             textAlign: "left",
                             padding: "7px 8px",
-                            borderRadius: 6,
-                            border: "1px dashed #1d4ed8",
-                            background: isCurrentUnit && mode === "eval" ? "#09090b" : "#ffffff",
-                            color: isCurrentUnit && mode === "eval" ? "#ffffff" : "#1d4ed8",
+                            borderRadius: 4,
+                            border: "1px dashed #d1d7dc",
+                            background: isCurrentUnit && mode === "eval" ? "#1c1d1f" : "#ffffff",
+                            color: isCurrentUnit && mode === "eval" ? "#ffffff" : "#8710d8",
                             fontWeight: 700,
                             fontSize: "0.76rem",
                             cursor: "pointer",
@@ -328,14 +326,14 @@ export default function NclexRnPlayerPage() {
           </aside>
 
           {/* Main Master-Study & Quiz Workspace */}
-          <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: "22px 26px" }}>
+          <div style={{ background: "#ffffff", border: "1px solid #d1d7dc", borderRadius: 6, padding: "22px 26px" }}>
             {/* Top Master-Study Utility Bar */}
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, paddingBottom: 14, borderBottom: "1px solid #e2e8f0", marginBottom: 16 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, paddingBottom: 14, borderBottom: "1px solid #e8ecef", marginBottom: 16 }}>
               <div>
-                <div style={{ fontSize: "0.74rem", fontWeight: 800, color: "#1d4ed8", textTransform: "uppercase" }}>
+                <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#8710d8", textTransform: "uppercase" }}>
                   {activeUnit.title}
                 </div>
-                <h1 style={{ margin: "4px 0 0", fontSize: "clamp(1.25rem, 2.2vw, 1.55rem)", color: "#09090b" }}>
+                <h1 style={{ margin: "4px 0 0", fontSize: "clamp(1.25rem, 2.2vw, 1.55rem)", color: "#1c1d1f" }}>
                   {mode === "eval" ? activeUnit.finalEvaluation.title : activeTopic?.title}
                 </h1>
               </div>
@@ -344,42 +342,20 @@ export default function NclexRnPlayerPage() {
                 <button
                   type="button"
                   onClick={() => setLabOpen(true)}
-                  style={{
-                    padding: "8px 12px",
-                    borderRadius: 8,
-                    border: "1.5px solid #09090b",
-                    background: "#ffffff",
-                    color: "#09090b",
-                    fontWeight: 700,
-                    fontSize: "0.8rem",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6
-                  }}
+                  className="nu-btn nu-btn-outline"
+                  style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
                 >
-                  <FlaskConical size={14} color="#1d4ed8" /> US Labs &amp; Antidotes
+                  <FlaskConical size={14} color="#8710d8" /> US Labs &amp; Antidotes
                 </button>
 
                 {isUnlocked && (
                   <button
                     type="button"
                     onClick={() => exportNclexUnitPdf(activeUnit)}
-                    style={{
-                      padding: "8px 12px",
-                      borderRadius: 8,
-                      border: "1.5px solid #cbd5e1",
-                      background: "#f8fafc",
-                      color: "#09090b",
-                      fontWeight: 700,
-                      fontSize: "0.8rem",
-                      cursor: "pointer",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6
-                    }}
+                    className="nu-btn nu-btn-outline"
+                    style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
                   >
-                    <Download size={14} color="#1d4ed8" /> Export Unit PDF
+                    <Download size={14} color="#1c1d1f" /> Export Unit PDF
                   </button>
                 )}
 
@@ -388,36 +364,18 @@ export default function NclexRnPlayerPage() {
                     <button
                       type="button"
                       onClick={() => setSearchParams({ topic: activeTopic.slug })}
-                      style={{
-                        padding: "8px 13px",
-                        borderRadius: 8,
-                        border: `1.5px solid ${mode === "notes" ? "#09090b" : "#cbd5e1"}`,
-                        background: mode === "notes" ? "#09090b" : "#ffffff",
-                        color: mode === "notes" ? "#ffffff" : "#09090b",
-                        fontWeight: 700,
-                        fontSize: "0.8rem",
-                        cursor: "pointer"
-                      }}
+                      className={mode === "notes" ? "nu-btn nu-btn-dark" : "nu-btn nu-btn-outline"}
+                      style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
                     >
-                      <BookOpen size={14} style={{ display: "inline", marginRight: 5, verticalAlign: "text-bottom" }} />
-                      Notes
+                      <BookOpen size={14} /> Notes
                     </button>
                     <button
                       type="button"
                       onClick={() => setSearchParams({ topic: activeTopic.slug, mode: "quiz" })}
-                      style={{
-                        padding: "8px 13px",
-                        borderRadius: 8,
-                        border: `1.5px solid ${mode === "quiz" ? "#1d4ed8" : "#cbd5e1"}`,
-                        background: mode === "quiz" ? "#1d4ed8" : "#ffffff",
-                        color: mode === "quiz" ? "#ffffff" : "#09090b",
-                        fontWeight: 700,
-                        fontSize: "0.8rem",
-                        cursor: "pointer"
-                      }}
+                      className={mode === "quiz" ? "nu-btn nu-btn-primary" : "nu-btn nu-btn-outline"}
+                      style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
                     >
-                      <ClipboardCheck size={14} style={{ display: "inline", marginRight: 5, verticalAlign: "text-bottom" }} />
-                      Quiz ({activeTopic.quiz?.length || 20})
+                      <ClipboardCheck size={14} /> Quiz ({activeTopic.quiz?.length || 20})
                     </button>
                   </>
                 )}
@@ -426,21 +384,21 @@ export default function NclexRnPlayerPage() {
 
             {/* Section Outline & Topic Prev/Next Master Navigation Strip */}
             {isUnlocked && mode === "notes" && activeTopic && (
-              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "10px 14px", background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, marginBottom: 20 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "10px 14px", background: "#f7f9fa", border: "1px solid #d1d7dc", borderRadius: 6, marginBottom: 20 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-                  <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#475569", textTransform: "uppercase" }}>Jump:</span>
+                  <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#6a6f73", textTransform: "uppercase" }}>Jump:</span>
                   {(activeTopic.sections || []).map((sec, sIdx) => (
                     <a
                       key={sIdx}
                       href={`#lesson-sec-${sIdx}`}
                       style={{
                         padding: "4px 9px",
-                        borderRadius: 6,
+                        borderRadius: 4,
                         background: "#ffffff",
-                        border: "1px solid #cbd5e1",
+                        border: "1px solid #d1d7dc",
                         fontSize: "0.74rem",
                         fontWeight: 700,
-                        color: "#09090b",
+                        color: "#1c1d1f",
                         textDecoration: "none"
                       }}
                     >
@@ -455,10 +413,10 @@ export default function NclexRnPlayerPage() {
                     onClick={() => toggleMastered(activeTopic.slug)}
                     style={{
                       padding: "6px 11px",
-                      borderRadius: 7,
-                      border: `1.5px solid ${isCurrentMastered ? "#1d4ed8" : "#cbd5e1"}`,
-                      background: isCurrentMastered ? "#1d4ed8" : "#ffffff",
-                      color: isCurrentMastered ? "#ffffff" : "#09090b",
+                      borderRadius: 4,
+                      border: `1.5px solid ${isCurrentMastered ? "#8710d8" : "#d1d7dc"}`,
+                      background: isCurrentMastered ? "#8710d8" : "#ffffff",
+                      color: isCurrentMastered ? "#ffffff" : "#1c1d1f",
                       fontSize: "0.76rem",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -474,7 +432,7 @@ export default function NclexRnPlayerPage() {
                     <button
                       type="button"
                       onClick={() => goToTopicEntry(prevEntry)}
-                      style={{ padding: "6px 10px", borderRadius: 7, border: "1px solid #cbd5e1", background: "#ffffff", color: "#09090b", fontSize: "0.76rem", fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}
+                      style={{ padding: "6px 10px", borderRadius: 4, border: "1px solid #d1d7dc", background: "#ffffff", color: "#1c1d1f", fontSize: "0.76rem", fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}
                     >
                       <ArrowLeft size={13} /> Prev
                     </button>
@@ -483,7 +441,7 @@ export default function NclexRnPlayerPage() {
                     <button
                       type="button"
                       onClick={() => goToTopicEntry(nextEntry)}
-                      style={{ padding: "6px 10px", borderRadius: 7, border: "1px solid #09090b", background: "#09090b", color: "#ffffff", fontSize: "0.76rem", fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}
+                      style={{ padding: "6px 10px", borderRadius: 4, border: "1px solid #1c1d1f", background: "#1c1d1f", color: "#ffffff", fontSize: "0.76rem", fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}
                     >
                       Next <ArrowRight size={13} />
                     </button>
@@ -493,17 +451,17 @@ export default function NclexRnPlayerPage() {
             )}
 
             {!isUnlocked ? (
-              <div style={{ padding: "36px 20px", textAlign: "center", background: "#f8fafc", borderRadius: 10, border: "1px solid #e2e8f0" }}>
-                <Lock size={34} color="#1d4ed8" style={{ marginBottom: 10 }} />
-                <h2 style={{ margin: "0 0 8px", color: "#09090b" }}>Unlock All 16 Course Units &amp; 1,920+ Questions</h2>
-                <p style={{ margin: "0 auto 20px", maxWidth: 520, color: "#475569", fontSize: "0.94rem" }}>
+              <div style={{ padding: "36px 20px", textAlign: "center", background: "#f7f9fa", borderRadius: 6, border: "1px solid #d1d7dc" }}>
+                <Lock size={34} color="#8710d8" style={{ marginBottom: 10 }} />
+                <h2 style={{ margin: "0 0 8px", color: "#1c1d1f" }}>Unlock All 16 Course Units &amp; 1,920+ Questions</h2>
+                <p style={{ margin: "0 auto 20px", maxWidth: 520, color: "#6a6f73", fontSize: "0.94rem" }}>
                   Week 1 is available as a free preview. Enroll in the <strong>NCLEX-RN Preparation Course ($99)</strong> to unlock Weeks 2–16, all 48 topics, 20-Q topic quizzes, 60-Q unit evaluations, and the NCLEX-RN Examinations suite.
                 </p>
                 <button
                   type="button"
                   onClick={handleEnroll}
                   className="nu-btn nu-btn-primary"
-                  style={{ background: "#09090b", borderColor: "#09090b", padding: "12px 24px" }}
+                  style={{ padding: "12px 24px" }}
                 >
                   <ShoppingCart size={16} /> {inCart ? "Go to Cart ($99)" : "Enroll Now | $99"}
                 </button>
@@ -519,11 +477,11 @@ export default function NclexRnPlayerPage() {
                 />
 
                 {/* Per-Lesson Clinical References */}
-                <div style={{ marginTop: 28, padding: 18, borderRadius: 10, background: "#f8fafc", border: "1px solid #cbd5e1", borderLeft: "4px solid #1d4ed8" }}>
-                  <h3 style={{ margin: "0 0 10px", fontSize: "0.96rem", color: "#09090b", display: "flex", alignItems: "center", gap: 6 }}>
-                    <ShieldCheck size={16} color="#1d4ed8" /> Lesson References (Saunders · Kaplan · LaCharity · NCSBN)
+                <div style={{ marginTop: 28, padding: 18, borderRadius: 6, background: "#f7f9fa", border: "1px solid #d1d7dc", borderLeft: "3px solid #8710d8" }}>
+                  <h3 style={{ margin: "0 0 10px", fontSize: "0.96rem", color: "#1c1d1f", display: "flex", alignItems: "center", gap: 6 }}>
+                    <ShieldCheck size={16} color="#8710d8" /> Lesson References (Saunders · Kaplan · LaCharity · NCSBN)
                   </h3>
-                  <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 6, fontSize: "0.84rem", color: "#334155" }}>
+                  <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 6, fontSize: "0.84rem", color: "#2d2f31" }}>
                     {(activeTopic.references || activeUnit.references || []).map((r) => (
                       <li key={r.id}>
                         <strong>[{r.type}]</strong> {r.citation}
@@ -538,7 +496,6 @@ export default function NclexRnPlayerPage() {
                       type="button"
                       onClick={() => setSearchParams({ topic: activeTopic.slug, mode: "quiz" })}
                       className="nu-btn nu-btn-primary"
-                      style={{ background: "#09090b", borderColor: "#09090b" }}
                     >
                       <ClipboardCheck size={15} /> Start 20-Q Topic Quiz
                     </button>
@@ -546,7 +503,6 @@ export default function NclexRnPlayerPage() {
                       type="button"
                       onClick={() => setSearchParams({ mode: "eval" })}
                       className="nu-btn nu-btn-outline"
-                      style={{ borderColor: "#1d4ed8", color: "#1d4ed8" }}
                     >
                       {activeUnit.weekLabel} 60-Q Eval
                     </button>
@@ -566,8 +522,7 @@ export default function NclexRnPlayerPage() {
                       <button
                         type="button"
                         onClick={() => goToTopicEntry(nextEntry)}
-                        className="nu-btn nu-btn-primary"
-                        style={{ background: "#1d4ed8", borderColor: "#1d4ed8" }}
+                        className="nu-btn nu-btn-dark"
                       >
                         Next: {nextEntry.label.slice(0, 32)}... <ArrowRight size={15} />
                       </button>
@@ -578,14 +533,14 @@ export default function NclexRnPlayerPage() {
             ) : (
               /* 20-Q Topic Quiz or 60-Q Mixed Unit Evaluation */
               <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 18, padding: "12px 16px", background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-                  <div style={{ fontSize: "0.88rem", color: "#334155", fontWeight: 600 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 18, padding: "12px 16px", background: "#f7f9fa", borderRadius: 6, border: "1px solid #d1d7dc" }}>
+                  <div style={{ fontSize: "0.88rem", color: "#2d2f31", fontWeight: 600 }}>
                     {mode === "eval"
                       ? `Mixed Final Evaluation | ${activeQuestions.length} Questions across ${activeUnit.weekLabel}`
                       : `Topic Quiz | ${activeQuestions.length} Questions (${activeTopic?.title})`}
                   </div>
                   {submitted && (
-                    <span style={{ padding: "5px 12px", borderRadius: 999, background: "#09090b", color: "#ffffff", fontWeight: 800, fontSize: "0.84rem" }}>
+                    <span style={{ padding: "5px 12px", borderRadius: 4, background: "#1c1d1f", color: "#ffffff", fontWeight: 800, fontSize: "0.84rem" }}>
                       Score: {score} / {activeQuestions.length} ({Math.round((score / Math.max(1, activeQuestions.length)) * 100)}%)
                     </span>
                   )}
@@ -593,8 +548,8 @@ export default function NclexRnPlayerPage() {
 
                 <div style={{ display: "grid", gap: 16 }}>
                   {activeQuestions.map((q, qi) => (
-                    <div key={q.id} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
-                      <strong style={{ display: "block", marginBottom: 10, color: "#09090b", lineHeight: 1.45 }}>
+                    <div key={q.id} style={{ border: "1px solid #d1d7dc", borderRadius: 6, padding: 16, background: "#ffffff" }}>
+                      <strong style={{ display: "block", marginBottom: 10, color: "#1c1d1f", lineHeight: 1.45 }}>
                         {qi + 1}. {q.prompt}
                       </strong>
                       <div style={{ display: "grid", gap: 8 }}>
@@ -611,10 +566,10 @@ export default function NclexRnPlayerPage() {
                               style={{
                                 textAlign: "left",
                                 padding: "10px 12px",
-                                borderRadius: 8,
-                                border: `1.5px solid ${isRight ? "#059669" : isWrong ? "#dc2626" : chosen ? "#09090b" : "#cbd5e1"}`,
-                                background: isRight ? "#ECFDF5" : isWrong ? "#FEF2F2" : chosen ? "#eff6ff" : "#ffffff",
-                                color: "#09090b",
+                                borderRadius: 4,
+                                border: `1.5px solid ${isRight ? "#15803d" : isWrong ? "#b91c1c" : chosen ? "#8710d8" : "#d1d7dc"}`,
+                                background: isRight ? "#f0fdf4" : isWrong ? "#fef2f2" : chosen ? "#f7f9fa" : "#ffffff",
+                                color: "#1c1d1f",
                                 fontWeight: chosen || isRight ? 700 : 500,
                                 cursor: submitted ? "default" : "pointer"
                               }}
@@ -625,7 +580,7 @@ export default function NclexRnPlayerPage() {
                         })}
                       </div>
                       {submitted && q.rationale && (
-                        <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 6, background: "#f8fafc", borderLeft: "3px solid #1d4ed8", fontSize: "0.84rem", color: "#334155" }}>
+                        <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 4, background: "#f7f9fa", borderLeft: "3px solid #8710d8", fontSize: "0.84rem", color: "#2d2f31" }}>
                           <strong>Rationale:</strong> {q.rationale}
                         </div>
                       )}
@@ -646,7 +601,6 @@ export default function NclexRnPlayerPage() {
                       type="button"
                       onClick={() => setSubmitted(true)}
                       className="nu-btn nu-btn-primary"
-                      style={{ background: "#09090b", borderColor: "#09090b" }}
                     >
                       <CheckCircle2 size={16} /> Submit &amp; View Rationales
                     </button>

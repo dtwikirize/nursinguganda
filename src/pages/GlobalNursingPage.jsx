@@ -16,7 +16,7 @@ import AdSlot from "../components/AdSlot";
 import CountryFlag from "../components/CountryFlag";
 import NursingLoader from "../components/NursingLoader";
 import { setPageSeo } from "../components/RouteSeo";
-import { getCountryTheme } from "../data/countryThemes";
+import { COUNTRY_HERO_IMAGES } from "../data/countryThemes";
 import { COUNTRY_META } from "../data/countryCurricula";
 
 // Every country hub route, derived from COUNTRY_META rather than restated here.
@@ -158,7 +158,7 @@ export default function GlobalNursingPage() {
 
               <div style={{ background: "#fff", border: "1px solid var(--nu-border)", borderRadius: 12, padding: 24, marginBottom: 20 }}>
                 <h2 style={{ marginTop: 0, color: "#0F2942", display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={18} color={getCountryTheme(activeCountry.slug).inkOnLight} /> Step-by-Step Registration Roadmap
+                  <MapPin size={18} color="#8710d8" /> Step-by-Step Registration Roadmap
                 </h2>
                 <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10, lineHeight: 1.65 }}>
                   {(activeCountry.steps || []).map((st, idx) => (
@@ -215,52 +215,56 @@ export default function GlobalNursingPage() {
                 ))}
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20, marginBottom: 28 }}>
-                {visibleCountries.map((c) => (
-                  <article
-                    key={c.slug}
-                    style={{
-                      border: "1px solid var(--nu-border)",
-                      borderTop: `4px solid ${getCountryTheme(c.slug).rail}`,
-                      borderRadius: 12,
-                      padding: 22,
-                      background: "#fff",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 10
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                      <span className="nu-badge nu-badge-free" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                        <CountryFlag code={c.flag} width={20} /> {c.region} &middot; {c.flag}
-                      </span>
-                      <span style={{ fontSize: "0.78rem", color: "#0F2942", fontWeight: 700 }}>{c.unitSystem.split("(")[0].trim()}</span>
-                    </div>
-                    <h2 style={{ margin: 0, fontSize: "1.18rem", color: "#0F2942", display: "flex", alignItems: "center", gap: 10 }}>
-                      <CountryFlag code={c.flag} width={28} />
-                      <span>{c.country}</span>
-                    </h2>
-                    <div style={{ fontSize: "0.8rem", fontWeight: 700, color: getCountryTheme(c.slug).inkOnLight }}>{c.council}</div>
-                    <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--nu-ink-muted)", flex: 1 }}>{c.summary}</p>
-                    <div style={{ fontSize: "0.8rem", color: "#334155", background: "#f8fafc", padding: "8px 10px", borderRadius: 6 }}>
-                      <div><strong>Exam:</strong> {c.examRequired}</div>
-                      <div style={{ marginTop: 3 }}><Languages size={12} style={{ display: "inline", marginRight: 4 }} /><strong>English:</strong> {c.languageTest}</div>
-                    </div>
-                    <Link
-                      to={HUB_ROUTES[c.slug]?.to || `/global-nursing/${c.slug}`}
-                      className="nu-btn"
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 18, marginBottom: 28 }}>
+                {visibleCountries.map((c) => {
+                  const thumb = COUNTRY_HERO_IMAGES[c.slug] || "/assets/images/countries/country-hero-uk.webp";
+                  return (
+                    <article
+                      key={c.slug}
+                      className="nu-udemy-card"
                       style={{
-                        width: "100%",
-                        marginTop: 4,
-                        background: getCountryTheme(c.slug).accent,
-                        color: "#ffffff",
-                        border: 0
+                        display: "flex",
+                        flexDirection: "column"
                       }}
                     >
-                      <CheckCircle2 size={15} /> Open {c.country} Hub
-                    </Link>
-                  </article>
-                ))}
+                      <div style={{ aspectRatio: "16 / 9", background: "#f7f9fa", borderBottom: "1px solid #e8ecef", overflow: "hidden" }}>
+                        <img
+                          src={thumb}
+                          alt={`Nurse working in ${c.country}`}
+                          loading="lazy"
+                          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", display: "block" }}
+                        />
+                      </div>
+                      <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                          <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "#6a6f73", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                            {c.region}
+                          </span>
+                          <span style={{ fontSize: "0.76rem", color: "#1c1d1f", fontWeight: 600 }}>
+                            {c.unitSystem.split("(")[0].trim()}
+                          </span>
+                        </div>
+                        <h2 style={{ margin: 0, fontSize: "1.14rem", color: "#1c1d1f", display: "flex", alignItems: "center", gap: 10 }}>
+                          <CountryFlag code={c.flag} width={24} />
+                          <span>{c.country}</span>
+                        </h2>
+                        <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#8710d8" }}>{c.council}</div>
+                        <p style={{ margin: 0, fontSize: "0.85rem", color: "#6a6f73", flex: 1, lineHeight: 1.5 }}>{c.summary}</p>
+                        <div style={{ fontSize: "0.8rem", color: "#2d2f31", background: "#f7f9fa", border: "1px solid #e8ecef", padding: "9px 11px", borderRadius: 4 }}>
+                          <div><strong>Exam:</strong> {c.examRequired}</div>
+                          <div style={{ marginTop: 3 }}><Languages size={12} style={{ display: "inline", marginRight: 4 }} /><strong>English:</strong> {c.languageTest}</div>
+                        </div>
+                        <Link
+                          to={HUB_ROUTES[c.slug]?.to || `/global-nursing/${c.slug}`}
+                          className="nu-btn nu-btn-dark"
+                          style={{ width: "100%", marginTop: 4, padding: "10px 14px", height: "auto", minHeight: 40, whiteSpace: "normal", textAlign: "center", lineHeight: 1.25 }}
+                        >
+                          <CheckCircle2 size={15} style={{ flexShrink: 0 }} /> Open {c.country} Hub
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </>
           )}

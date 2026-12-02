@@ -34,14 +34,14 @@ export function getActiveCountryContext(pathname = "") {
     curriculum: COUNTRY_CURRICULA[meta.slug],
     palette: {
       headerBg: "#FFFFFF",
-      headerBorder: theme.rail,
-      badgeBg: theme.badgeBg,
-      badgeText: theme.badgeText,
-      btnBg: theme.accent,
+      headerBorder: "#d1d7dc",
+      badgeBg: "#f7f9fa",
+      badgeText: "#1c1d1f",
+      btnBg: "#1c1d1f",
       btnText: "#FFFFFF",
-      footerBg: theme.heroBg,
-      footerBorder: theme.rail,
-      footerAccent: theme.rail
+      footerBg: "#1c1d1f",
+      footerBorder: "#3e4143",
+      footerAccent: "#c0c4fc"
     }
   };
 }

@@ -2712,618 +2712,325 @@ img {
 
 
 /* ---------------------------------------------------------------------------
-   Country hub design tokens.
+   Udemy-Aligned Country Hub & NCLEX Calm Visual System
 
-   Colour used to live in ~200 inline hex literals inside CountryStudyHubPage,
-   which is why hard-coded comparisons like theme.heroBg === "#0A0D14" existed
-   and why these pages could not carry a dark mode. The page now styles through
-   these variables, so the palette is swappable in one place and the dark block
-   below is the only definition of the dark treatment.
-
-   Per-country values are generated from src/data/countryThemes.js.
+   95% monochrome daylight surfaces (#ffffff, #f7f9fa, #1c1d1f ink, #d1d7dc
+   1px hairlines) with a restrained primary brand purple accent (--nu-purple /
+   --nu-purple-text). Zero saturated full-width country slabs or dark overrides.
    --------------------------------------------------------------------------- */
 
 .nu-country-hub {
-  /* Neutral surfaces and ink, light theme */
   --nuc-surface: #ffffff;
-  --nuc-surface-soft: #f1f5f9;
-  --nuc-surface-sunken: #f8fafc;
-  --nuc-border: #cbd5e1;
-  --nuc-border-soft: #e2e8f0;
-  --nuc-ink: #0f172a;
-  --nuc-ink-soft: #334155;
-  --nuc-ink-muted: #475569;
-  --nuc-ink-faint: #64748b;
-
-  /* Always white, in both themes: text and rules sitting on a filled country
-     surface (the hero, an active tab, a solid accent button). These must not
-     follow --nuc-surface, or they go dark-on-dark when the dark palette loads. */
+  --nuc-surface-soft: #f7f9fa;
+  --nuc-surface-sunken: #f7f9fa;
+  --nuc-border: #d1d7dc;
+  --nuc-border-soft: #e8ecef;
+  --nuc-ink: #1c1d1f;
+  --nuc-ink-soft: #2d2f31;
+  --nuc-ink-muted: #6a6f73;
+  --nuc-ink-faint: #6a6f73;
   --nuc-on-hero: #ffffff;
   --nuc-on-accent: #ffffff;
-  /* Fixed dark, for text on a white-filled control that stays white in both
-     themes (the hero's primary button). */
-  --nuc-on-light-fill: #0f172a;
-
-  /* Semantic feedback, kept separate from the country accent */
-  --nuc-ok: #059669;
+  --nuc-on-light-fill: #1c1d1f;
+  --nuc-hero: #1c1d1f;
+  --nuc-rail: #d1d7dc;
+  --nuc-accent: #1c1d1f;
+  --nuc-ink-on-light: #8710d8;
+  --nuc-tint-bg: #f7f9fa;
+  --nuc-tint-border: #d1d7dc;
+  --nuc-ok: #15803d;
   --nuc-ok-strong: #065f46;
-  --nuc-ok-bg: #ECFDF5;
-  --nuc-bad: #dc2626;
-  --nuc-bad-bg: #FEF2F2;
-
-  background: var(--nuc-surface-sunken);
-  color: var(--nuc-ink);
-}
-
-.nu-hub-theme--uk-nhs-navy {
-  --nuc-hero: #0A1F44;
-  --nuc-rail: #005EB8;
-  --nuc-accent: #0A1F44;
-  --nuc-ink-on-light: #005EB8;
-  --nuc-ink-dark: #6FB3F2;
-  --nuc-badge-bg: #005EB8;
-  --nuc-badge-text: #FFFFFF;
-  --nuc-switch-active: #005EB8;
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #EEF4FC;
-  --nuc-tint-border: #C7DCF3;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-.nu-hub-theme--usa-crimson-navy {
-  --nuc-hero: #991B1B;
-  --nuc-rail: #0A2342;
-  --nuc-accent: #7F1521;
-  --nuc-ink-on-light: #991B1B;
-  --nuc-ink-dark: #F08C8C;
-  --nuc-badge-bg: #0A2342;
-  --nuc-badge-text: #FFFFFF;
-  --nuc-switch-active: #0A2342;
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #FDF2F2;
-  --nuc-tint-border: #F3C9C9;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-.nu-hub-theme--canada-maple-ink {
-  --nuc-hero: #14181D;
-  --nuc-rail: #C8102E;
-  --nuc-accent: #14181D;
-  --nuc-ink-on-light: #C8102E;
-  --nuc-ink-dark: #FF8A94;
-  --nuc-badge-bg: #C8102E;
-  --nuc-badge-text: #FFFFFF;
-  --nuc-switch-active: #C8102E;
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #FAF3F4;
-  --nuc-tint-border: #E8C9CF;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-.nu-hub-theme--australia-ochre-gold {
-  --nuc-hero: #8A3B12;
-  --nuc-rail: #FFB81C;
-  --nuc-accent: #6E2F0E;
-  --nuc-ink-on-light: #A14616;
-  --nuc-ink-dark: #F0A878;
-  --nuc-badge-bg: #6E2F0E;
-  --nuc-badge-text: #FFFFFF;
-  --nuc-switch-active: #6E2F0E;
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #FDF4E8;
-  --nuc-tint-border: #F0D9B4;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-.nu-hub-theme--kenya-savanna-green {
-  --nuc-hero: #046A38;
-  --nuc-rail: #BB0000;
-  --nuc-accent: #04492A;
-  --nuc-ink-on-light: #046A38;
-  --nuc-ink-dark: #5FD39B;
-  --nuc-badge-bg: #04492A;
-  --nuc-badge-text: #FFFFFF;
-  --nuc-switch-active: #04492A;
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #ECF7F1;
-  --nuc-tint-border: #BFE3D1;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-.nu-hub-theme--uganda-crane-gold {
-  --nuc-hero: #1A1208;
-  --nuc-rail: #F2C200;
-  --nuc-accent: #1A1208;
-  --nuc-ink-on-light: #8A6A00;
-  --nuc-ink-dark: #F2C200;
-  --nuc-badge-bg: #F2C200;
-  --nuc-badge-text: #1A1208;
-  --nuc-switch-active: rgba(242, 194, 0, 0.26);
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #FDF7E6;
-  --nuc-tint-border: #EBD79B;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-.nu-hub-theme--tanzania-ocean-blue {
-  --nuc-hero: #0C6291;
-  --nuc-rail: #FDC500;
-  --nuc-accent: #084B6E;
-  --nuc-ink-on-light: #0C6291;
-  --nuc-ink-dark: #6FC2EE;
-  --nuc-badge-bg: #084B6E;
-  --nuc-badge-text: #FFFFFF;
-  --nuc-switch-active: #084B6E;
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #EAF4FA;
-  --nuc-tint-border: #BBD9EA;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-.nu-hub-theme--gulf-teal-sand {
-  --nuc-hero: #0E6E73;
-  --nuc-rail: #D9B45B;
-  --nuc-accent: #0A5155;
-  --nuc-ink-on-light: #0E6E73;
-  --nuc-ink-dark: #6FD1D6;
-  --nuc-badge-bg: #0A5155;
-  --nuc-badge-text: #FFFFFF;
-  --nuc-switch-active: #0A5155;
-  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
-  --nuc-tint-bg: #EAF5F5;
-  --nuc-tint-border: #BBDCDE;
-  --nuc-card-bg: rgba(9, 9, 11, 0.42);
-  --nuc-card-border: rgba(255, 255, 255, 0.16);
-}
-
-/* Dark theme. Only the neutrals move: every country keeps its hue, and the
-   bright rail is left alone so identity survives the swap. */
-@media (prefers-color-scheme: dark) {
-  .nu-country-hub {
-    --nuc-surface: #141922;
-    --nuc-surface-soft: #1b2130;
-    --nuc-surface-sunken: #0d1117;
-    --nuc-border: #2b3444;
-    --nuc-border-soft: #222a38;
-    --nuc-ink: #e8edf5;
-    --nuc-ink-soft: #c3ccd9;
-    --nuc-ink-muted: #9aa5b5;
-    --nuc-ink-faint: #7d8899;
-
-    --nuc-ok: #34d399;
-    --nuc-ok-strong: #065f46;
-    --nuc-ok-bg: #0d2a1f;
-    --nuc-bad: #f87171;
-    --nuc-bad-bg: #2c1717;
-
-    /* Tints are light washes by design; in dark they become low-lift surfaces.
-       The country ink switches to its lifted counterpart: aliasing to the rail
-       only cleared contrast for countries whose rail is already bright. */
-    --nuc-tint-bg: #1b2130;
-    --nuc-tint-border: #2b3444;
-    --nuc-ink-on-light: var(--nuc-ink-dark);
-  }
-}
-
-
-/* Note surfaces inside a country hub follow the hub's dark palette. These
-   classes are shared with other pages, so the overrides are scoped to
-   .nu-country-hub and only redefine surface and ink, never the country hue. */
-@media (prefers-color-scheme: dark) {
-  .nu-country-hub .nu-note-page-card,
-  .nu-country-hub .nu-inline-table-card {
-    background: var(--nuc-surface);
-    border-color: var(--nuc-border);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  }
-  .nu-country-hub .nu-clinical-table td {
-    color: var(--nuc-ink);
-    border-bottom-color: var(--nuc-border-soft);
-  }
-  /* Row and title fills are set by the light-theme tone variants at a higher
-     specificity (.nu-inline-table-card.nu-table-tone--minimal ...), so the dark
-     overrides have to match that weight to win. */
-  .nu-country-hub .nu-inline-table-card .nu-clinical-table td {
-    background-color: transparent;
-    color: var(--nuc-ink);
-  }
-  .nu-country-hub .nu-inline-table-card .nu-clinical-table tr:nth-child(even) td {
-    background-color: var(--nuc-surface-soft);
-  }
-  .nu-country-hub .nu-inline-table-card .nu-inline-table-title {
-    background-color: var(--nuc-surface);
-    color: var(--nuc-ink);
-    border-bottom-color: var(--nuc-border-soft);
-  }
-  .nu-country-hub .nu-inline-table-card.nu-table-tone--minimal .nu-clinical-table th {
-    background-color: var(--nuc-surface-soft);
-    color: var(--nuc-ink);
-    border-bottom-color: var(--nuc-border);
-  }
-  .nu-country-hub .nu-inline-table-card .nu-table-lead {
-    color: var(--nuc-ink-on-light) !important;
-  }
-  .nu-country-hub .nu-note-clean-list li,
-  .nu-country-hub .nu-note-clean-list li * {
-    color: var(--nuc-ink);
-  }
-  .nu-country-hub .nu-note-card {
-    background: var(--nuc-surface);
-    border-color: var(--nuc-border);
-  }
-  .nu-country-hub .nu-note-card-title {
-    color: var(--nuc-ink);
-  }
-  .nu-country-hub .nu-note-card-text {
-    color: var(--nuc-ink-soft);
-  }
-  .nu-country-hub .nu-note-section-title,
-  .nu-country-hub .nu-note-subhead,
-  .nu-country-hub .nu-inline-table-title {
-    color: var(--nuc-ink);
-  }
-  .nu-country-hub .nu-clinical-table td,
-  .nu-country-hub .nu-clinical-table td * {
-    color: var(--nuc-ink);
-  }
-  .nu-country-hub .nu-proc-flow-node {
-    background: var(--nuc-surface);
-    border-color: var(--nuc-border);
-  }
-  .nu-country-hub .nu-proc-flow-title {
-    color: var(--nuc-ink);
-  }
-  .nu-country-hub .nu-proc-flow-detail {
-    color: var(--nuc-ink-muted);
-  }
-  .nu-country-hub .nu-note-callout--pearl {
-    background: var(--nuc-tint-bg) !important;
-    border-color: var(--nuc-tint-border) !important;
-    color: var(--nuc-ink) !important;
-  }
-  .nu-country-hub .nu-note-callout--pearl strong,
-  .nu-country-hub .nu-note-callout--pearl .nu-note-subtopic {
-    color: var(--nuc-ink);
-  }
-  .nu-country-hub .nu-note-figure figcaption,
-  .nu-country-hub .nu-note-page-card p,
-  .nu-country-hub .nu-note-list li {
-    color: var(--nuc-ink-soft);
-  }
-  .nu-country-hub mark {
-    background: var(--nuc-surface-soft);
-    color: var(--nuc-ink);
-  }
-}
-
-/* Country Nursing Hub note themes — one palette per country, generated from
-   src/data/countryThemes.js. Plain bold headers, flag-anchored table accents. */
-
-/* NHS Navy — united-kingdom-nmc */
-.nu-hub-theme--uk-nhs-navy .nu-proc-flow-step {
-  background: #0A1F44;
-  color: #ffffff;
-  border-left: 3px solid #005EB8;
-}
-.nu-hub-theme--uk-nhs-navy .nu-proc-flow-arrow {
-  color: #005EB8;
-}
-.nu-hub-theme--uk-nhs-navy .nu-inline-table-card .nu-clinical-table th {
-  background: #0A1F44;
-  color: #ffffff;
-  border-bottom: 2px solid #005EB8;
-}
-.nu-hub-theme--uk-nhs-navy .nu-table-lead {
-  color: #005EB8 !important;
-}
-.nu-hub-theme--uk-nhs-navy .nu-table-bullet-list li::marker,
-.nu-hub-theme--uk-nhs-navy .nu-note-list li::marker {
-  color: #005EB8;
-}
-.nu-hub-theme--uk-nhs-navy .nu-note-callout--pearl {
-  background: #EEF4FC !important;
-  border-color: #C7DCF3 !important;
-  border-left: 5px solid #005EB8 !important;
-}
-.nu-hub-theme--uk-nhs-navy mark {
-  background: #EEF4FC;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* Crimson & Federal Navy — united-states-nclex */
-.nu-hub-theme--usa-crimson-navy .nu-proc-flow-step {
-  background: #7F1521;
-  color: #ffffff;
-  border-left: 3px solid #0A2342;
-}
-.nu-hub-theme--usa-crimson-navy .nu-proc-flow-arrow {
-  color: #991B1B;
-}
-.nu-hub-theme--usa-crimson-navy .nu-inline-table-card .nu-clinical-table th {
-  background: #0A2342;
-  color: #ffffff;
-  border-bottom: 2px solid #0A2342;
-}
-.nu-hub-theme--usa-crimson-navy .nu-table-lead {
-  color: #991B1B !important;
-}
-.nu-hub-theme--usa-crimson-navy .nu-table-bullet-list li::marker,
-.nu-hub-theme--usa-crimson-navy .nu-note-list li::marker {
-  color: #991B1B;
-}
-.nu-hub-theme--usa-crimson-navy .nu-note-callout--pearl {
-  background: #FDF2F2 !important;
-  border-color: #F3C9C9 !important;
-  border-left: 5px solid #0A2342 !important;
-}
-.nu-hub-theme--usa-crimson-navy mark {
-  background: #FDF2F2;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* Maple on Ink — canada-nnas-nclex */
-.nu-hub-theme--canada-maple-ink .nu-proc-flow-step {
-  background: #14181D;
-  color: #ffffff;
-  border-left: 3px solid #C8102E;
-}
-.nu-hub-theme--canada-maple-ink .nu-proc-flow-arrow {
-  color: #C8102E;
-}
-.nu-hub-theme--canada-maple-ink .nu-inline-table-card .nu-clinical-table th {
-  background: #14181D;
-  color: #ffffff;
-  border-bottom: 2px solid #C8102E;
-}
-.nu-hub-theme--canada-maple-ink .nu-table-lead {
-  color: #C8102E !important;
-}
-.nu-hub-theme--canada-maple-ink .nu-table-bullet-list li::marker,
-.nu-hub-theme--canada-maple-ink .nu-note-list li::marker {
-  color: #C8102E;
-}
-.nu-hub-theme--canada-maple-ink .nu-note-callout--pearl {
-  background: #FAF3F4 !important;
-  border-color: #E8C9CF !important;
-  border-left: 5px solid #C8102E !important;
-}
-.nu-hub-theme--canada-maple-ink mark {
-  background: #FAF3F4;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* Outback Ochre & Wattle — australia-ahpra-nmba */
-.nu-hub-theme--australia-ochre-gold .nu-proc-flow-step {
-  background: #6E2F0E;
-  color: #ffffff;
-  border-left: 3px solid #FFB81C;
-}
-.nu-hub-theme--australia-ochre-gold .nu-proc-flow-arrow {
-  color: #A14616;
-}
-.nu-hub-theme--australia-ochre-gold .nu-inline-table-card .nu-clinical-table th {
-  background: #6E2F0E;
-  color: #ffffff;
-  border-bottom: 2px solid #FFB81C;
-}
-.nu-hub-theme--australia-ochre-gold .nu-table-lead {
-  color: #A14616 !important;
-}
-.nu-hub-theme--australia-ochre-gold .nu-table-bullet-list li::marker,
-.nu-hub-theme--australia-ochre-gold .nu-note-list li::marker {
-  color: #A14616;
-}
-.nu-hub-theme--australia-ochre-gold .nu-note-callout--pearl {
-  background: #FDF4E8 !important;
-  border-color: #F0D9B4 !important;
-  border-left: 5px solid #FFB81C !important;
-}
-.nu-hub-theme--australia-ochre-gold mark {
-  background: #FDF4E8;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* Savanna Green & Maasai Red — kenya-nck */
-.nu-hub-theme--kenya-savanna-green .nu-proc-flow-step {
-  background: #04492A;
-  color: #ffffff;
-  border-left: 3px solid #BB0000;
-}
-.nu-hub-theme--kenya-savanna-green .nu-proc-flow-arrow {
-  color: #046A38;
-}
-.nu-hub-theme--kenya-savanna-green .nu-inline-table-card .nu-clinical-table th {
-  background: #04492A;
-  color: #ffffff;
-  border-bottom: 2px solid #BB0000;
-}
-.nu-hub-theme--kenya-savanna-green .nu-table-lead {
-  color: #046A38 !important;
-}
-.nu-hub-theme--kenya-savanna-green .nu-table-bullet-list li::marker,
-.nu-hub-theme--kenya-savanna-green .nu-note-list li::marker {
-  color: #046A38;
-}
-.nu-hub-theme--kenya-savanna-green .nu-note-callout--pearl {
-  background: #ECF7F1 !important;
-  border-color: #BFE3D1 !important;
-  border-left: 5px solid #BB0000 !important;
-}
-.nu-hub-theme--kenya-savanna-green mark {
-  background: #ECF7F1;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* Crested Crane Gold — uganda-unmc-uhpab */
-.nu-hub-theme--uganda-crane-gold .nu-proc-flow-step {
-  background: #1A1208;
-  color: #ffffff;
-  border-left: 3px solid #F2C200;
-}
-.nu-hub-theme--uganda-crane-gold .nu-proc-flow-arrow {
-  color: #8A6A00;
-}
-.nu-hub-theme--uganda-crane-gold .nu-inline-table-card .nu-clinical-table th {
-  background: #1A1208;
-  color: #ffffff;
-  border-bottom: 2px solid #F2C200;
-}
-.nu-hub-theme--uganda-crane-gold .nu-table-lead {
-  color: #8A6A00 !important;
-}
-.nu-hub-theme--uganda-crane-gold .nu-table-bullet-list li::marker,
-.nu-hub-theme--uganda-crane-gold .nu-note-list li::marker {
-  color: #8A6A00;
-}
-.nu-hub-theme--uganda-crane-gold .nu-note-callout--pearl {
-  background: #FDF7E6 !important;
-  border-color: #EBD79B !important;
-  border-left: 5px solid #F2C200 !important;
-}
-.nu-hub-theme--uganda-crane-gold mark {
-  background: #FDF7E6;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* Indian Ocean Blue — tanzania-tnmc */
-.nu-hub-theme--tanzania-ocean-blue .nu-proc-flow-step {
-  background: #084B6E;
-  color: #ffffff;
-  border-left: 3px solid #FDC500;
-}
-.nu-hub-theme--tanzania-ocean-blue .nu-proc-flow-arrow {
-  color: #0C6291;
-}
-.nu-hub-theme--tanzania-ocean-blue .nu-inline-table-card .nu-clinical-table th {
-  background: #084B6E;
-  color: #ffffff;
-  border-bottom: 2px solid #FDC500;
-}
-.nu-hub-theme--tanzania-ocean-blue .nu-table-lead {
-  color: #0C6291 !important;
-}
-.nu-hub-theme--tanzania-ocean-blue .nu-table-bullet-list li::marker,
-.nu-hub-theme--tanzania-ocean-blue .nu-note-list li::marker {
-  color: #0C6291;
-}
-.nu-hub-theme--tanzania-ocean-blue .nu-note-callout--pearl {
-  background: #EAF4FA !important;
-  border-color: #BBD9EA !important;
-  border-left: 5px solid #FDC500 !important;
-}
-.nu-hub-theme--tanzania-ocean-blue mark {
-  background: #EAF4FA;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-
-/* Gulf Teal & Desert Sand — gulf-dha-doh-scfhs */
-.nu-hub-theme--gulf-teal-sand .nu-proc-flow-step {
-  background: #0A5155;
-  color: #ffffff;
-  border-left: 3px solid #D9B45B;
-}
-.nu-hub-theme--gulf-teal-sand .nu-proc-flow-arrow {
-  color: #0E6E73;
-}
-.nu-hub-theme--gulf-teal-sand .nu-inline-table-card .nu-clinical-table th {
-  background: #0A5155;
-  color: #ffffff;
-  border-bottom: 2px solid #D9B45B;
-}
-.nu-hub-theme--gulf-teal-sand .nu-table-lead {
-  color: #0E6E73 !important;
-}
-.nu-hub-theme--gulf-teal-sand .nu-table-bullet-list li::marker,
-.nu-hub-theme--gulf-teal-sand .nu-note-list li::marker {
-  color: #0E6E73;
-}
-.nu-hub-theme--gulf-teal-sand .nu-note-callout--pearl {
-  background: #EAF5F5 !important;
-  border-color: #BBDCDE !important;
-  border-left: 5px solid #D9B45B !important;
-}
-.nu-hub-theme--gulf-teal-sand mark {
-  background: #EAF5F5;
-  color: #09090b;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-
-/* Dedicated NCLEX-RN Academy Theme: Plain bold headers, Clinical Blue accents, ZERO Purple */
-.nu-nclex-theme .nu-note-page-card {
-  border-color: #cbd5e1;
-  box-shadow: 0 2px 10px rgba(9, 9, 11, 0.04);
-}
-.nu-nclex-theme .nu-inline-table-card {
-  border-color: #cbd5e1;
-}
-.nu-nclex-theme .nu-inline-table-card .nu-clinical-table th {
-  background: #09090b !important;
-  color: #ffffff !important;
-  border-bottom: 2px solid #2563eb !important;
-}
-.nu-nclex-theme .nu-table-lead {
-  color: #09090b !important;
-  font-weight: 800;
-}
-.nu-nclex-theme .nu-table-bullet-list li::marker {
-  color: #1d4ed8;
-}
-.nu-nclex-theme .nu-proc-flow-node {
-  border: 1.5px solid #cbd5e1;
+  --nuc-ok-bg: #f0fdf4;
+  --nuc-bad: #b91c1c;
+  --nuc-bad-bg: #fef2f2;
   background: #ffffff;
+  color: #1c1d1f;
 }
+
+/* Udemy Category Sub-Navigation Bar */
+.nu-hub-subnav {
+  background: #ffffff;
+  border-bottom: 1px solid var(--nu-border);
+}
+.nu-hub-subnav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nu-hub-breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--nu-ink-muted);
+}
+.nu-hub-breadcrumbs a {
+  color: var(--nu-ink);
+  text-decoration: none;
+}
+.nu-hub-breadcrumbs a:hover {
+  color: var(--nu-purple-text);
+}
+.nu-hub-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.nu-hub-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--nu-border);
+  background: #ffffff;
+  color: var(--nu-ink-elevated);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.nu-hub-switch-pill:hover {
+  border-color: var(--nu-ink);
+  background: var(--nu-bg-subtle);
+}
+.nu-hub-switch-pill.is-active {
+  background: var(--nu-ink);
+  border-color: var(--nu-ink);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Udemy Editorial Nurse Photo Hero with Calm Floating White Card */
+.nu-country-hero-band {
+  background: #f7f9fa;
+  border-bottom: 1px solid var(--nu-border-light);
+}
+.nu-country-hero {
+  position: relative;
+  max-width: var(--nu-max);
+  margin: 0 auto;
+  min-height: 410px;
+  background: #f5f3f7;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.nu-country-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.nu-country-hero-card {
+  position: relative;
+  z-index: 2;
+  margin: 34px 48px;
+  max-width: 500px;
+  background: #ffffff;
+  border: 1px solid var(--nu-border-light);
+  border-radius: 6px;
+  padding: 28px 32px;
+  box-shadow: var(--nu-shadow-md);
+}
+.nu-country-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nu-purple-text);
+  margin-bottom: 8px;
+}
+.nu-country-hero-card h1 {
+  font-family: var(--nu-font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  line-height: 1.22;
+  margin: 0 0 10px;
+  color: var(--nu-ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nu-country-hero-card p {
+  margin: 0 0 18px;
+  color: var(--nu-ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+@media (max-width: 820px) {
+  .nu-country-hero {
+    display: block;
+    min-height: auto;
+    background: #ffffff;
+  }
+  .nu-country-hero-img {
+    position: relative;
+    height: 240px;
+    object-position: center 25%;
+  }
+  .nu-country-hero-card {
+    margin: 0;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 22px 16px;
+  }
+}
+
+/* Clean Horizontal Stats Strip */
+.nu-hub-stats-bar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--nu-border);
+}
+.nu-hub-stats-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.nu-hub-stat-cell {
+  padding: 14px 20px;
+  border-right: 1px solid var(--nu-border-light);
+}
+.nu-hub-stat-cell:last-child {
+  border-right: 0;
+}
+.nu-hub-stat-label {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nu-ink-muted);
+}
+.nu-hub-stat-value {
+  margin-top: 3px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--nu-ink);
+  line-height: 1.35;
+}
+
+/* Udemy Underlined Tab Navigation */
+.nu-hub-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--nu-border);
+  margin-bottom: 26px;
+}
+.nu-hub-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nu-hub-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--nu-ink-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nu-hub-tab-btn:hover {
+  color: var(--nu-ink);
+}
+.nu-hub-tab-btn.is-active {
+  color: var(--nu-ink);
+  font-weight: 700;
+  border-bottom-color: var(--nu-ink);
+}
+
+/* Calm Note & Table Surfaces inside Hubs & NCLEX */
+.nu-country-hub .nu-inline-table-card .nu-clinical-table th,
+.nu-nclex-theme .nu-inline-table-card .nu-clinical-table th {
+  background: var(--nu-bg-subtle) !important;
+  color: var(--nu-ink) !important;
+  border-bottom: 1px solid var(--nu-border) !important;
+}
+.nu-country-hub .nu-table-lead,
+.nu-nclex-theme .nu-table-lead {
+  color: var(--nu-ink) !important;
+  font-weight: 700;
+}
+.nu-country-hub .nu-proc-flow-step,
 .nu-nclex-theme .nu-proc-flow-step {
-  background: #09090b !important;
+  background: var(--nu-ink) !important;
   color: #ffffff !important;
-  border-left: 3px solid #2563eb;
+  border: 0 !important;
 }
+.nu-country-hub .nu-proc-flow-arrow,
 .nu-nclex-theme .nu-proc-flow-arrow {
-  color: #1d4ed8 !important;
+  color: var(--nu-ink-muted) !important;
 }
+.nu-country-hub .nu-note-callout--pearl,
 .nu-nclex-theme .nu-note-callout--pearl {
-  background: #eff6ff !important;
-  border-color: #93c5fd !important;
-  border-left: 5px solid #1d4ed8 !important;
-  color: #09090b !important;
+  background: var(--nu-bg-subtle) !important;
+  border: 1px solid var(--nu-border) !important;
+  border-left: 3px solid var(--nu-purple-text) !important;
+  color: var(--nu-ink) !important;
 }
+.nu-country-hub .nu-note-callout--pearl strong,
+.nu-country-hub .nu-note-callout--pearl .nu-note-subtopic,
+.nu-nclex-theme .nu-note-callout--pearl strong,
+.nu-nclex-theme .nu-note-callout--pearl .nu-note-subtopic {
+  color: var(--nu-ink) !important;
+}
+.nu-country-hub mark,
 .nu-nclex-theme mark {
-  background: #dbeafe;
-  color: #09090b;
+  background: var(--nu-purple-soft);
+  color: var(--nu-ink);
   padding: 1px 4px;
   border-radius: 3px;
 }
-.nu-nclex-theme .nu-note-list li::marker {
-  color: #1d4ed8;
+
+.nu-udemy-card {
+  background: #ffffff;
+  border: 1px solid var(--nu-border);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nu-udemy-card:hover {
+  border-color: #94a3b8;
+  box-shadow: var(--nu-shadow-sm);
+}
+.nu-udemy-box {
+  background: #ffffff;
+  border: 1px solid var(--nu-border);
+  border-radius: 6px;
+  padding: 24px;
 }
 .nu-proc-flow-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  color: #7c3aed;
+  color: var(--nu-ink-muted);
   font-size: 1.1rem;
 }
 @media (max-width: 640px) {

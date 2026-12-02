@@ -22,8 +22,8 @@ export const COUNTRY_META = {
     drugConvention: "UK BNF Approved Names (Paracetamol, Adrenaline, Salbutamol)",
     guidelineAuthority: "NMC Code (2018) · NICE Guidelines · NHS NEWS2",
     themeKey: "uk-nhs-navy",
-    heroBg: "#0A1F44",
-    accent: "#005EB8"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   },
   usa: {
     key: "usa",
@@ -39,8 +39,8 @@ export const COUNTRY_META = {
     drugConvention: "USAN Generic Names (Acetaminophen, Epinephrine, Albuterol)",
     guidelineAuthority: "NCSBN 6-Step CJMM · AHA / CDC · State Boards",
     themeKey: "usa-crimson-navy",
-    heroBg: "#991B1B",
-    accent: "#0A2342"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   },
   canada: {
     key: "canada",
@@ -56,8 +56,8 @@ export const COUNTRY_META = {
     drugConvention: "Health Canada Generic Names (Acetaminophen / Epinephrine)",
     guidelineAuthority: "CNO / BCCNM / CRNA Entry-to-Practice Competencies",
     themeKey: "canada-maple-ink",
-    heroBg: "#14181D",
-    accent: "#C8102E"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   },
   australia: {
     key: "australia",
@@ -73,8 +73,8 @@ export const COUNTRY_META = {
     drugConvention: "Australian Approved Names (Paracetamol, Adrenaline, Lignocaine)",
     guidelineAuthority: "NMBA RN Standards · ACSQHC NSQHS · Australian PBS",
     themeKey: "australia-ochre-gold",
-    heroBg: "#8A3B12",
-    accent: "#FFB81C"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   },
   kenya: {
     key: "kenya",
@@ -90,8 +90,8 @@ export const COUNTRY_META = {
     drugConvention: "WHO / Kenya Essential Medicines List (KEML)",
     guidelineAuthority: "Nursing Council of Kenya (NCK) · Ministry of Health Kenya",
     themeKey: "kenya-savanna-green",
-    heroBg: "#046A38",
-    accent: "#BB0000"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   },
   uganda: {
     key: "uganda",
@@ -107,8 +107,8 @@ export const COUNTRY_META = {
     drugConvention: "Uganda Essential Medicines & WHO Generic Names",
     guidelineAuthority: "Uganda Clinical Guidelines 2023 · UNMC · UHPAB",
     themeKey: "uganda-crane-gold",
-    heroBg: "#1A1208",
-    accent: "#F2C200"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   },
   tanzania: {
     key: "tanzania",
@@ -124,8 +124,8 @@ export const COUNTRY_META = {
     drugConvention: "Tanzania STG & WHO Generic Names",
     guidelineAuthority: "Tanzania Nursing and Midwifery Council (TNMC) · EAC",
     themeKey: "tanzania-ocean-blue",
-    heroBg: "#0C6291",
-    accent: "#FDC500"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   },
   gulf: {
     key: "gulf",
@@ -141,8 +141,8 @@ export const COUNTRY_META = {
     drugConvention: "International Generic & Hospital Formulary",
     guidelineAuthority: "DHA / DOH / MOHAP / SCFHS · DataFlow PSV",
     themeKey: "gulf-teal-sand",
-    heroBg: "#0E6E73",
-    accent: "#D9B45B"
+    heroBg: "#1c1d1f",
+    accent: "#8710d8"
   }
 };
 

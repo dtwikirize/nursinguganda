@@ -159,53 +159,36 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
 
   return (
     <main style={{ background: "#f8fafc", minHeight: "82vh" }}>
-      {/* Country Sub-Header Banner */}
-      <section style={{ background: meta.heroBg, color: "#ffffff", padding: "20px 0", borderBottom: "3px solid #09090B" }}>
-        <div className="nu-container" style={{ maxWidth: 1160 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, fontSize: "0.82rem" }}>
-              <Link to={meta.route} style={{ color: "#ffffff", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <ArrowLeft size={14} /> {meta.academy}
-              </Link>
-              <span style={{ opacity: 0.6 }}>/</span>
-              <Link to={`${meta.route}?tab=topics`} style={{ color: "rgba(255,255,255,0.85)", textDecoration: "none" }}>
-                779 Study Topics
-              </Link>
-              <span style={{ opacity: 0.6 }}>/</span>
-              <span style={{ color: "rgba(255,255,255,0.9)" }}>{indexEntry.category}</span>
-            </div>
+      {/* Clean Udemy-Style Category Sub-Header */}
+      <div className="nu-hub-subnav">
+        <div className="nu-hub-subnav-inner">
+          <div className="nu-hub-breadcrumbs">
+            <Link to={meta.route} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <ArrowLeft size={14} /> {meta.academy}
+            </Link>
+            <span>›</span>
+            <Link to={`${meta.route}?tab=topics`}>779 Study Topics</Link>
+            <span>›</span>
+            <span>{indexEntry.category}</span>
+          </div>
 
-            {/* Read the same topic adapted for a country */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {Object.values(COUNTRY_META).map((c) => {
-                const active = c.key === meta.key;
-                return (
-                  <Link
-                    key={c.key}
-                    to={`${c.topicsBase}/${topicSlug}`}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 5,
-                      padding: "4px 9px",
-                      borderRadius: 6,
-                      border: `1px solid ${active ? "#FFFFFF" : "rgba(255,255,255,0.22)"}`,
-                      background: active ? "#09090B" : "rgba(0,0,0,0.25)",
-                      color: "#ffffff",
-                      fontSize: "0.75rem",
-                      fontWeight: 700,
-                      textDecoration: "none"
-                    }}
-                  >
-                    <CountryFlag code={c.flag} width={15} />
-                    {c.shortName}
-                  </Link>
-                );
-              })}
-            </div>
+          <div className="nu-hub-switcher">
+            {Object.values(COUNTRY_META).map((c) => {
+              const active = c.key === meta.key;
+              return (
+                <Link
+                  key={c.key}
+                  to={`${c.topicsBase}/${topicSlug}`}
+                  className={`nu-hub-switch-pill ${active ? "is-active" : ""}`}
+                >
+                  <CountryFlag code={c.flag} width={15} />
+                  <span>{c.shortName}</span>
+                </Link>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* NursingNotes.com 2-Column Study Layout */}
       <section className="nu-section">
