@@ -1,0 +1,105 @@
+{
+  "slug": "fractures",
+  "category": "Orthopaedic & Trauma Nursing",
+  "title": "Orthopaedic Trauma, Cast/Traction Care & Compartment Syndrome: DHA/SCFHS",
+  "excerpt": "Gulf Prometric orthopaedic nursing guide covering open fracture antibiotics/tetanus, skeletal traction weights, 5P/6P neurovascular checks, fat embolism, and IPSG 4 surgical site marking.",
+  "visualDomain": "skeletal",
+  "sections": [
+    {
+      "title": "JCI IPSG 4 Pre-Op Site Marking & Neurovascular Monitoring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Orthopaedic nursing in **DHA / DOH / SCFHS** facilities integrates **JCI IPSG 4 (Ensure Safe Surgery)**â€”verifying patient identity (IPSG 1), indelible **surgical site marking** with patient involvement prior to anaesthesia, and formal surgical Time-Outâ€”with hourly **neurovascular assessments** distal to fractures, casts, or external fixators: colour, warmth, capillary refill (< 2â€“3 s), palpable pulses, sensation, active movement, and passive stretch pain."
+        }
+      ]
+    },
+    {
+      "title": "Traction Integrity, Compartment Syndrome & Fat Embolism Table",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Gulf Prometric Orthopaedic Safety & Complication Reference",
+          "headers": [
+            "Intervention / Crisis",
+            "Classic Prometric Cues",
+            "Priority Gulf Nursing Action"
+          ],
+          "rows": [
+            [
+              "Skeletal Traction (e.g., Thomas splint / Steinmann pin)",
+              "Continuous aligned traction weights",
+              "Weights MUST hang freely off the floor; NEVER lift or remove weights without physician order; perform pin-site aseptic care per policy"
+            ],
+            [
+              "Compartment Syndrome",
+              "Unrelenting pain despite morphine, worsened by passive toe/finger extension; paresthesia",
+              "Keep limb at heart level (avoid excessive elevation or ice), bivalve/loosen cast immediately, notify orthopaedic surgeon urgently"
+            ],
+            [
+              "Fat Embolism Syndrome (FES)",
+              "Acute tachypnea, SpO2 drop, agitation/confusion, chest/axillary petechial rash 24â€“72 h post femur fracture",
+              "Administer high-flow oxygen, keep fracture immobilized, call Rapid Response / ICU"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Initial Immobilisation, Open Fracture Sepsis Care & VTE Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Assess airway, breathing, circulation, and haemorrhage before splinting injured extremities in alignment, incorporating the joint above and joint below the fracture line. For **open (compound) fractures**, cover protruding bone or wounds gently with **sterile 0.9% Sodium Chloride-moistened dressings** without pushing bone back inside, give timely **IV Cefazolin** (plus Gentamicin if heavily contaminated) and **Tetanus** booster per SFDA/hospital protocol, and keep patient NPO for surgical debridement. Administer ordered low-molecular-weight heparin (**Enoxaparin**) and mechanical VTE prophylaxis for immobilised hip, pelvic, and lower-limb fractures."
+        }
+      ]
+    },
+    {
+      "title": "Patient Education, Cast/Pin-Site Home Care & ISBAR Handover",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Verify **JCI IPSG 1** two patient identifiers and **IPSG 4** pre-operative surgical site marking before transfer to theatre. Teach patients how to safely use crutches/walkers with proper weight-bearing precautions, keep casts completely dry, watch for urgent numbness, pallor, escalating pain, or foul smell under casts, and escalate acute limb deterioration concisely via **ISBAR**."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Vignette: Open Fracture Infection Prevention",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "SCFHS / HAAD Prometric Alert: Buck's vs Skeletal Traction Weights",
+          "text": "During morning rounds, a nurse finds a trauma patient's **skeletal traction weights resting gently on a chair** placed there by a family member because the patient felt discomfort. **Immediate Action:** Restore free-hanging alignment carefully without dropping the weights abruptly, assess limb neurovascular status and alignment, educate patient/family on continuous traction mechanics, and administer ordered **Paracetamol** / analgesia."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1â€“6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Prometric Blueprint & Clinical Safety Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "gulf-doh-mohap-sfda",
+      "citation": "Department of Health â€“ Abu Dhabi (DOH), MOHAP UAE & SFDA. Healthcare Quality Standards & Generic Drug Formularies. Abu Dhabi/Riyadh; 2024.",
+      "type": "UAE & Saudi Regulatory Standard"
+    }
+  ],
+  "countryKey": "gulf",
+  "headings": [
+    "JCI IPSG 4 Pre-Op Site Marking & Neurovascular Monitoring",
+    "Traction Integrity, Compartment Syndrome & Fat Embolism Table",
+    "Initial Immobilisation, Open Fracture Sepsis Care & VTE Prevention",
+    "Patient Education, Cast/Pin-Site Home Care & ISBAR Handover",
+    "Clinical Vignette: Open Fracture Infection Prevention"
+  ],
+  "wordCount": 251,
+  "readMinutes": 5
+}

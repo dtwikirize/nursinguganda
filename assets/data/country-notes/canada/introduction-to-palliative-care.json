@@ -1,0 +1,129 @@
+{
+  "slug": "introduction-to-palliative-care",
+  "category": "Palliative & End-of-Life Care",
+  "title": "Palliative Care, Comfort Medications & MAID Boundaries: CHPCA & CNA (Canada)",
+  "excerpt": "Canadian Hospice Palliative Care Association (CHPCA) principles covering total pain management, opioid/dyspnea/secretion comfort protocols, Advance Care Planning, and CNO/CNA ethical obligations around MAID.",
+  "visualDomain": "paediatrics",
+  "sections": [
+    {
+      "title": "CHPCA Square of Care: Holistic Relief of Suffering",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grounded in **WHO** and the **Canadian Hospice Palliative Care Association (CHPCA) Model**, palliative nursing affirms life and regards dying as a normal process, supporting physical, psychological, social, spiritual, and cultural dignity from diagnosis through bereavementâ€”for adults, children, and Indigenous families honouring sacred end-of-life ceremonies. **Total pain** integrates nociceptive/neuropathic discomfort with existential grief, financial stress, and caregiver fatigue."
+        }
+      ]
+    },
+    {
+      "title": "End-of-Life Symptom Protocols & Canadian Nursing Ethics (CNA / MAID)",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Canadian Palliative Comfort Symptom Protocols & Scope",
+          "headers": [
+            "Distressing Symptom",
+            "Canadian Comfort Care Intervention",
+            "Nursing Assessment & Family Teaching"
+          ],
+          "rows": [
+            [
+              "Terminal Dyspnea & Pain",
+              "Scheduled + breakthrough Hydromorphone or Morphine SC; cool fan/open window; upright positioning",
+              "Titrate to respiratory comfort, NOT respiratory rate alone; explain opioid relieves air hunger without hastening death"
+            ],
+            [
+              "Noisy Terminal Secretions ('Death Rattle')",
+              "Reposition laterally + Glycopyrrolate or Scopolamine (Hyoscine) SC; gentle oral moisture",
+              "Avoid aggressive deep tracheal suctioning (causes discomfort without clearing lower secretions); reassure family patient is not choking"
+            ],
+            [
+              "Terminal Delirium / Restlessness",
+              "Rule out urinary retention or constipation first; Haloperidol or Methotrimeprazine SC; calm lighting",
+              "Maintain gentle orientation without arguing; preserve family bedside presence"
+            ],
+            [
+              "MAID Requests (Bill C-7)",
+              "Explore unmet physical/existential distress first; provide objective information neutrally; refer per institutional pathway",
+              "Nurses who hold conscientious objection must ensure timely safe transfer of care without abandoning or judgement (CNA Code)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Caregiver Support, Grief Anticipation & Non-Pharmacological Comfort",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Holistic end-of-life care nurtures family caregivers experiencing anticipatory grief and physical exhaustion. Encourage quiet bedside rituals, music, warm blankets, gentle lip moisturising swabs, repositioning strictly for comfort rather than rigid schedules, and suspending unnecessary fingerstick glucometers, daily weights, or frequent BP cuffs once comfort-focused goals are agreed. Reassure relatives that decreased appetite and reduced oral fluid intake are natural physiological slowing as dying approaches, whereas forced IV fluids worsen peripheral oedema and bronchial secretions."
+        }
+      ]
+    },
+    {
+      "title": "Interprofessional Handover, Pronouncement & Post-Mortem Respect",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Collaborate seamlessly with physicians, nurse practitioners, chaplains, social workers, and Indigenous Elders across home hospice and acute palliative units. After death, verify statutory pronouncement per provincial RN scope, perform respectful post-mortem body care honoring religious and cultural washing traditions, allow unhurried private family farewell time, and offer formal **bereavement follow-up referrals**."
+        }
+      ]
+    },
+    {
+      "title": "Advance Care Planning & Clinical Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Canadian REx-PN / NCLEX Palliative Priority",
+          "text": "A hospice patient with end-stage pulmonary fibrosis exhibits **Cheyne-Stokes respirations**, cool mottled extremities, and gurgling secretions; family members tearfully ask the nurse to 'suction his throat deeply so he stops suffocating.' **Compassionate Action:** Gently turn the patient onto his side to aid drainage, administer ordered **subcutaneous Glycopyrrolate**, explain calmly that gurgling reflects relaxed throat muscles during unconsciousness rather than distress, and decline invasive deep suctioning while reassuring family of continuous comfort."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "ca-cno-rnao-competencies",
+      "citation": "College of Nurses of Ontario (CNO) & Registered Nurses' Association of Ontario (RNAO). Best Practice Guidelines & Provincial Regulatory Standards. Toronto: CNO / RNAO; 2024.",
+      "type": "Canadian Practice Guideline"
+    },
+    {
+      "id": "ca-phac-naci",
+      "citation": "Public Health Agency of Canada (PHAC) & National Advisory Committee on Immunization (NACI). Canadian Immunization Guide & Infection Prevention Standards. Ottawa: PHAC; 2024.",
+      "type": "Canadian Public Health Guideline"
+    },
+    {
+      "id": "src-book-cardiology-guidelines",
+      "title": "Cardiology Guidelines",
+      "citation": "University Hospitals of Leicester NHS. Cardiology Guidelines (228 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-care-at-the-end-of-life",
+      "title": "Nursing Care at the End of Life",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Care at the End of Life (122 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-fundamentals-2e",
+      "title": "Nursing Fundamentals 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Fundamentals 2e (1493 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "canada",
+  "headings": [
+    "CHPCA Square of Care: Holistic Relief of Suffering",
+    "End-of-Life Symptom Protocols & Canadian Nursing Ethics (CNA / MAID)",
+    "Caregiver Support, Grief Anticipation & Non-Pharmacological Comfort",
+    "Interprofessional Handover, Pronouncement & Post-Mortem Respect",
+    "Advance Care Planning & Clinical Vignette"
+  ],
+  "wordCount": 253,
+  "readMinutes": 5
+}

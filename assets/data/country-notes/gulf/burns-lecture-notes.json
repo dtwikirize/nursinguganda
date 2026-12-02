@@ -1,0 +1,127 @@
+{
+  "slug": "burns-lecture-notes",
+  "category": "Acute Trauma & JCI Care",
+  "title": "Major Burn Care, Inhalation Injury & Parkland Resuscitation: DHA/SCFHS & JCI",
+  "excerpt": "Gulf Prometric (DHA/DOH/MOHAP/SCFHS) burn unit nursing: Rule of Nines %TBSA, Parkland Ringer's Lactate resuscitation, airway inhalation alerts, JCI infection isolation, and curling/hypermetabolic care.",
+  "visualDomain": "skin",
+  "sections": [
+    {
+      "title": "JCI Emergency Airway Survey, Chemical Decontamination & Depth Classification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In Gulf tertiary trauma and JCI-accredited burn units, immediate ABCDE trauma assessment precedes local wound dressing. **Inhalation injury red flags**â€”facial burns, singed nasal hairs, hoarseness, stridor, carbonaceous sputum, or flame exposure in confined roomsâ€”mandate **early elective intubation** before oedema obstructs the glottis. Remove rings, watches, and constrictive clothing early. For chemical burns (alkali or acid prevalent in industrial exposures), brush off dry powders first and irrigate copiously with lukewarm water for â‰¥ 20â€“30 minutes while protecting nursing staff with PPE."
+        },
+        {
+          "type": "table",
+          "title": "Gulf Burns Depth, %TBSA & Parkland Resuscitation Matrix",
+          "headers": [
+            "Burn Depth / Phase",
+            "Clinical Features",
+            "DHA / SCFHS Nursing Action"
+          ],
+          "rows": [
+            [
+              "Superficial Dermal (Partial)",
+              "Blisters, red/moist base, blanching, intensely painful",
+              "Include in %TBSA; clean gently, aseptic non-adherent silver dressing (e.g., Silver sulfadiazine / Mepilex Ag), IV opioids"
+            ],
+            [
+              "Full-Thickness (Third Degree)",
+              "Painless/insensate, leathery eschar (waxy white, brown, charred)",
+              "Watch circumferential torso/limb burns for compartment compromise or restricted chest expansion -> urgent escharotomy"
+            ],
+            [
+              "Parkland Resuscitation (Adults â‰¥ 20% TBSA)",
+              "4 mL Ã, weight (kg) Ã, %TBSA Ringer's Lactate over 24 h from time of injury",
+              "Give 50% in first 8 h from burn time, 50% in remaining 16 h; target urine output 0.5â€“1.0 mL/kg/hr"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABCDE Stabilization, Thermoregulation & Escharotomy Surveillance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Upon ED burn arrival under **DHA / DOH / SCFHS** trauma pathways, protect cervical spine if blast or fall mechanism exists, insert two large-bore IV cannulae through unburnt skin wherever possible, pass a nasogastric tube for burns > 20% TBSA to prevent acute gastric ileus/aspiration, and maintain ambient room warmth (**28°C to 32°C**) with warmed **Ringer's Lactate** infusions. Monitor distal pulses, capillary refill, and pain hourly across **circumferential extremity or chest burns**, escalating immediately if progressive tissue oedema threatens vascular compromise or restricts chest wall ventilation, requiring bedside surgical **escharotomy**."
+        }
+      ]
+    },
+    {
+      "title": "Pain Control, Hypermetabolic Nutrition & JCI IPSG 1–6 Compliance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Administer titrated **IV Morphine or Fentanyl** + **IV Paracetamol** safely prior to wound debridement (following **JCI IPSG 3** high-alert double checks, avoiding IM/SC routes in hypovolaemic shock due to erratic absorption). Initiate high-protein enteral nutrition within 24 hours, provide **PPI** prophylaxis against stress ulcers, enforce **JCI IPSG 5** protective isolation hand hygiene, and engage physiotherapy early for joint splinting."
+        }
+      ]
+    },
+    {
+      "title": "JCI IPSG 5 Hand Hygiene, Curling's Ulcer Prophylaxis & Prometric Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Strict **JCI IPSG 5 (Reduce Healthcare-Associated Infections)** reverse/protective isolation, sterile gowning/gloving during dressing changes, **Pantoprazole/Omeprazole IV** stress-ulcer prophylaxis against **Curling's ulcer**, hypercaloric high-protein enteral nutrition, and tetanus prophylaxis reduce late septic mortality."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "DHA / SCFHS Prometric Calculation & Priority Alert",
+          "text": "A **70 kg** industrial worker sustains partial- and full-thickness burns across the entire anterior trunk (**18%**) and entire right upper limb (**9%**) â€” **27% TBSA**. Using Parkland (**4 mL/kg/%TBSA**): **24 h total = 4 Ã, 70 Ã, 27 = 7,560 mL Ringer's Lactate**, with **3,780 mL due in the first 8 hours** (~472.5 mL/hr if arriving immediately). **Most reliable adequacy indicator:** Hourly urine output via Foley catheter maintained at **35â€“70 mL/hr** (â‰¥ 0.5 mL/kg/hr), NOT skin turgor."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1â€“6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Prometric Blueprint & Clinical Safety Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "gulf-doh-mohap-sfda",
+      "citation": "Department of Health â€“ Abu Dhabi (DOH), MOHAP UAE & SFDA. Healthcare Quality Standards & Generic Drug Formularies. Abu Dhabi/Riyadh; 2024.",
+      "type": "UAE & Saudi Regulatory Standard"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-art-of-communication-a-nurses-guide-to-implementing-best-practice-in-com",
+      "title": "Art of Communication. A Nurses Guide to Implementing Best Practice in Communication",
+      "citation": "Open Clinical / Medical Educational Authors. Art of Communication. A Nurses Guide to Implementing Best Practice in Communication (50 pp.). Free Reference Library; 2017.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-basic-clinical-nursing-skills",
+      "title": "Basic Clinical Nursing Skills",
+      "citation": "Michelle. Basic Clinical Nursing Skills (384 pp.). Free Reference Library; 2007.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-pharmacology-in-health-care-teaching-and-research",
+      "title": "Clinical Pharmacology in Health Care, Teaching and Research",
+      "citation": "WHO/IUPHAR/CIOMS. Clinical Pharmacology in Health Care, Teaching and Research (80 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "gulf",
+  "headings": [
+    "JCI Emergency Airway Survey, Chemical Decontamination & Depth Classification",
+    "ABCDE Stabilization, Thermoregulation & Escharotomy Surveillance",
+    "Pain Control, Hypermetabolic Nutrition & JCI IPSG 1–6 Compliance",
+    "JCI IPSG 5 Hand Hygiene, Curling's Ulcer Prophylaxis & Prometric Vignette"
+  ],
+  "wordCount": 338,
+  "readMinutes": 5
+}

@@ -1,0 +1,138 @@
+{
+  "slug": "diploma-nursing-direct-mental-health-nursing-i-and-pharmacology-ii-suicide-and-suicidal-behavior",
+  "category": "Mental Health & Psychology",
+  "title": "Suicide Risk Assessment, Crisis De-escalation & Safety Planning: RNAO & CNO (Canada)",
+  "excerpt": "Canadian registered nursing guide to psychiatric suicide screening (C-SSRS, SAD PERSONS), RNAO Best Practice Guideline therapeutic engagement, environmental ligature safety, involuntary Mental Health Act provisions, and post-crisis follow-up.",
+  "visualDomain": "mental",
+  "sections": [
+    {
+      "title": "Therapeutic Engagement, Direct Inquiry & RNAO Risk Stratification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Aligned with the **RNAO Best Practice Guideline: Assessment and Care of Adults at Risk for Suicidal Ideation and Behaviour**, nurses conduct direct, calm, non-judgemental assessment in a private, quiet setting. **Asking directly about suicidal thoughts, plans, means, and intent does NOT plant the idea**â€”it builds trust and clarifies immediate risk. Screen systematically for ideation frequency, lethality and availability of a **specific plan** (firearms, hanging, stockpiled **Acetaminophen**, opioids, TCA pills), recent losses, hopelessness, command hallucinations, substance intoxication, and prior attempts, balanced against protective factors (family ties, future goals, cultural/community connection)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Highest Imminent Alert Cues:** Giving away prized possessions, writing farewell notes, sudden unexplained calm or euphoria after severe depression (decision made to end life), and access to lethal means."
+        }
+      ]
+    },
+    {
+      "title": "Least-Restrictive Safety Environment, Observation & Legal Accountability",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Canadian Nursing Crisis Intervention & Environmental Safety Levels",
+          "headers": [
+            "Risk Tier",
+            "Behavioral Indicators",
+            "CNO / RNAO Nursing Action"
+          ],
+          "rows": [
+            [
+              "High / Imminent Risk",
+              "Active intent, specific lethal plan, access to means, severe agitation or recent attempt",
+              "1:1 continuous direct line-of-sight observation; remove ligature hazards (belts, cords, shoelaces, sharps); ensure unobstructed exit for nurse; collaborative safety planning"
+            ],
+            [
+              "Moderate Risk",
+              "Ideation present without immediate plan or access; supportive outpatient network",
+              "Close intermittent observation; lethal means counseling; crisis hotline (988 Canada Suicide Crisis Helpline); warm family engagement with consent"
+            ],
+            [
+              "Confidentiality Boundary",
+              "Client discloses imminent intention to harm self or identifiable others",
+              "Under CNA Code of Ethics and provincial Mental Health Acts, disclose minimum necessary information immediately to protect life; explain limits honestly"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Collaborative Safety Planning, Crisis Hotlines & Post-Discharge Continuity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before discharge from an inpatient psychiatric unit or ED, co-create a personalized **Stanley-Brown Safety Plan** identifying early personal warning signs, internal calming strategies, trusted social contacts, removal/safe-locking of lethal means (firearms, excess prescription pills), and 24/7 crisis resources including **988 Suicide Crisis Helpline (Canada)** and provincial crisis mobile teams. Bridge hospital discharge with confirmed outpatient psychiatry or primary care follow-up within **24 to 72 hours**, because the first 7 days after inpatient discharge carry peak suicide recurrence risk."
+        }
+      ]
+    },
+    {
+      "title": "Trauma-Informed Documentation, Cultural Safety & SBAR Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Document direct patient quotes objectively without stigma (never write 'manipulative gesture'), record completed **C-SSRS** or hospital risk scores clearly alongside protective factors and observation level, apply **Indigenous cultural safety and trauma-informed humility** recognizing intergenerational trauma impacts, and hand over high-risk behavioural transitions concisely via **SBAR**."
+        }
+      ]
+    },
+    {
+      "title": "Pharmacology Safety, Lithium/SSRI Black-Box Monitoring & Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When initiating **SSRIs** (e.g., **Sertraline**, **Fluoxetine**) in adolescents or young adults, monitor closely during the first **2â€“4 weeks** because energy often returns before depressed mood liftsâ€”transiently increasing suicide attempt capability. In acute poisoning emergencies involving **Acetaminophen overdose**, obtain serum level at 4 hours post-ingestion and prepare **IV N-acetylcysteine (NAC)**. Support culturally safe, trauma-informed recovery plans connected to **988 Suicide Crisis Helpline**."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Canadian Licensing Exam Catch: Sudden Calm in Major Depression",
+          "text": "An inpatient admitted after a serious suicide attempt who has been tearful and withdrawn for 5 days suddenly smiles, hands her silver necklace to her roommate saying 'I finally feel completely at peace and won't need this,' and asks to be left alone. **Priority Action:** Recognise high imminent suicide risk (behavioral resolution after making a plan), stay with the client on **1:1 observation**, explore thoughts directly, notify the psychiatric team immediately, and inspect room belongings for concealed means."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "ca-cno-rnao-competencies",
+      "citation": "College of Nurses of Ontario (CNO) & Registered Nurses' Association of Ontario (RNAO). Best Practice Guidelines & Provincial Regulatory Standards. Toronto: CNO / RNAO; 2024.",
+      "type": "Canadian Practice Guideline"
+    },
+    {
+      "id": "ca-phac-naci",
+      "citation": "Public Health Agency of Canada (PHAC) & National Advisory Committee on Immunization (NACI). Canadian Immunization Guide & Infection Prevention Standards. Ottawa: PHAC; 2024.",
+      "type": "Canadian Public Health Guideline"
+    },
+    {
+      "id": "src-book-nursing-ethics-course-book-and-lecture-notes",
+      "title": "Nursing Ethics Course Book and Lecture Notes",
+      "citation": "Dr. Hoshyar Amin Ahmed. Nursing Ethics Course Book and Lecture Notes (60 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-for-nurses",
+      "title": "Pharmacology for Nurses",
+      "citation": "Open Clinical / Medical Educational Authors. Pharmacology for Nurses (1217 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-care-of-children-principles-practice",
+      "title": "Nursing Care of Children- Principles & Practice",
+      "citation": "Susan Rowen James, Kristine Ann Nelson, Jean Weiler Ashwill. Nursing Care of Children- Principles & Practice (260 pp.). Free Reference Library; 2011.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "canada",
+  "headings": [
+    "Therapeutic Engagement, Direct Inquiry & RNAO Risk Stratification",
+    "Least-Restrictive Safety Environment, Observation & Legal Accountability",
+    "Collaborative Safety Planning, Crisis Hotlines & Post-Discharge Continuity",
+    "Trauma-Informed Documentation, Cultural Safety & SBAR Escalation",
+    "Pharmacology Safety, Lithium/SSRI Black-Box Monitoring & Vignette"
+  ],
+  "wordCount": 380,
+  "readMinutes": 5
+}

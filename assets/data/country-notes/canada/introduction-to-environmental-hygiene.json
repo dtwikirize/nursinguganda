@@ -1,0 +1,138 @@
+{
+  "slug": "introduction-to-environmental-hygiene",
+  "category": "Community & Public Health",
+  "title": "Environmental Hygiene, IPAC & High-Touch Disinfection: PHAC & PIDAC (Canada)",
+  "excerpt": "Canadian Infection Prevention and Control (IPAC) standards from PHAC and PIDAC covering the chain of infection, Spaulding classification, high-touch hospital environmental persistence, and Routine Practices.",
+  "visualDomain": "cell",
+  "sections": [
+    {
+      "title": "PHAC Routine Practices & Epidemiological Chain of Transmission",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **Public Health Agency of Canada (PHAC)** and **PIDAC** (Provincial Infectious Diseases Advisory Committee) standards, environmental hygiene controls physical, chemical, and biological hazards within healthcare and community settings to interrupt Healthcare-Associated Infections (HAIs). Pathogens such as **MRSA**, **Vancomycin-Resistant Enterococci (VRE)**, and ***Clostridioides difficile*** (*C. difficile*) persist for weeks to months on dry hospital surfaces (bed rails, call bells, over-bed tables, IV poles, blood pressure cuffs) and drive cross-transmission when **Routine Practices**â€”including Point-of-Care Risk Assessment (PCRA) and alcohol-based hand rub (70%â€“90% ABHR)â€”are breached."
+        },
+        {
+          "type": "bullet",
+          "text": "**Soap-and-Water Mandatory Trigger:** Alcohol-based hand rub does NOT kill bacterial spores or non-enveloped norovirus. Wash visibly soiled hands and care for **C. difficile** patients strictly with **soap and running water**, paired with **sporicidal** environmental disinfectants (e.g., accelerated hydrogen peroxide or sodium hypochlorite)."
+        }
+      ]
+    },
+    {
+      "title": "Spaulding Classification & Hospital High-Touch Cleaning Hierarchy",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Canadian CSA / PIDAC Medical Device Reprocessing & Environmental Matrix",
+          "headers": [
+            "Spaulding Category",
+            "Tissue Contact Risk",
+            "Required Disinfection / Sterilization Level"
+          ],
+          "rows": [
+            [
+              "Critical Items",
+              "Enters sterile tissue or vascular system (scalpels, central line kits, biopsy forceps)",
+              "Sterilization (steam autoclave, ethylene oxide, hydrogen peroxide gas plasma)"
+            ],
+            [
+              "Semi-Critical Items",
+              "Contacts mucous membranes or non-intact skin (endoscopes, laryngoscope blades, respiratory tubing)",
+              "High-Level Disinfection (HLD) minimum (glutaraldehyde, ortho-phthalaldehyde, peracetic acid)"
+            ],
+            [
+              "Non-Critical Surfaces & Devices",
+              "Contacts intact skin only (BP cuffs, bed rails, IV pumps, stethoscopes)",
+              "Low- to Intermediate-Level hospital-grade disinfectant respecting wet contact time"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Biomedical Waste Segregation, Safe Water & Air Ventilation Standards",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Canadian hospital infection prevention teams enforce strict waste stream separation to protect housekeeping staff and ecosystems: rigid puncture-resistant **sharps containers** filled no more than **three-quarters (3/4) full**, yellow **biomedical infectious waste bags** for blood-saturated dressings or pathological materials, cytotoxic bins for antineoplastic waste, and locked pharmaceutical returns. Maintain negative-pressure **Airborne Infection Isolation Rooms (AIIR)** with ≥ 12 air changes/hour for pulmonary TB, measles, and varicella, verifying door pressure gauges at every shift start."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation, Outbreak Auditing & Nurse IPAC Leadership",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Regular environmental UV/fluorescent marker audits, surface ATP testing, and unit hand-hygiene compliance monitoring (**Your 4 Moments for Hand Hygiene** in Ontario / PHAC) drive sustained HAI reduction. Report persistent boil-water advisories, sewage contamination, or nosocomial outbreaks promptly to hospital **IPAC** and regional **Public Health** authorities while practicing culturally safe education with families and community health workers."
+        }
+      ]
+    },
+    {
+      "title": "Community Sanitation, Safe Water Advisories & Indigenous Health Equity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Canadian public health nursing extends environmental hygiene beyond acute hospitals to **safe drinking water monitoring**, boil-water advisories, safe medical waste segregation (sharps, cytotoxic, biomedical containers), and **Indigenous Services Canada (ISC)** community partnerships addressing disproportionate housing overcrowding and water insecurity in First Nations, Inuit, and MÃ©tis communities in alignment with **TRC Calls to Action**."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Canadian NCLEX / REx-PN IPAC Priority Check",
+          "text": "A patient in a multi-bed medical ward develops 5 loose watery stools over 12 hours and tests positive for ***C. difficile* toxin**. **Priority Canadian Nursing Action:** Place the patient on **Contact Precautions** (ideally private room with dedicated toilet), switch staff and visitor hand hygiene at room exit to **soap and water**, replace standard quaternary ammonium wipes with **sporicidal bleach/AHP disinfectant**, dedicate non-critical equipment (stethoscope/BP cuff) to that room, and report via hospital IPAC."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "ca-cno-rnao-competencies",
+      "citation": "College of Nurses of Ontario (CNO) & Registered Nurses' Association of Ontario (RNAO). Best Practice Guidelines & Provincial Regulatory Standards. Toronto: CNO / RNAO; 2024.",
+      "type": "Canadian Practice Guideline"
+    },
+    {
+      "id": "ca-phac-naci",
+      "citation": "Public Health Agency of Canada (PHAC) & National Advisory Committee on Immunization (NACI). Canadian Immunization Guide & Infection Prevention Standards. Ottawa: PHAC; 2024.",
+      "type": "Canadian Public Health Guideline"
+    },
+    {
+      "id": "src-book-caesarean-section-clinical-guideline",
+      "title": "Caesarean Section- Clinical Guideline",
+      "citation": "National Collaborating Centre for Women and Children Health. Caesarean Section- Clinical Guideline (161 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-guidelines-for-the-management-of-coronary-heart-disease",
+      "title": "Clinical Guidelines for the Management of Coronary Heart Disease",
+      "citation": "WHO / Ministry of Health Mauritius. Clinical Guidelines for the Management of Coronary Heart Disease (86 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-epidemiology",
+      "title": "Epidemiology",
+      "citation": "Open Clinical / Medical Educational Authors. Epidemiology (166 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-icm-essential-competencies-for-midwifery-practice-2024",
+      "title": "ICM Essential Competencies for Midwifery Practice 2024",
+      "citation": "International Confederation of Midwives. ICM Essential Competencies for Midwifery Practice 2024 (47 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "canada",
+  "headings": [
+    "PHAC Routine Practices & Epidemiological Chain of Transmission",
+    "Spaulding Classification & Hospital High-Touch Cleaning Hierarchy",
+    "Biomedical Waste Segregation, Safe Water & Air Ventilation Standards",
+    "Evaluation, Outbreak Auditing & Nurse IPAC Leadership",
+    "Community Sanitation, Safe Water Advisories & Indigenous Health Equity"
+  ],
+  "wordCount": 379,
+  "readMinutes": 5
+}

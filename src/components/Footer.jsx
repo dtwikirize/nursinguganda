@@ -124,7 +124,7 @@ export default function Footer() {
               <ul>
                 <li><Link to={countryCtx.meta.route}>{countryCtx.meta.academy} Overview</Link></li>
                 <li><Link to={`${countryCtx.meta.route}?tab=curriculum`}>Full {countryCtx.meta.shortName} Syllabus</Link></li>
-                <li><Link to={`${countryCtx.meta.route}?tab=topics`}>779 {countryCtx.meta.shortName} Study Topics</Link></li>
+                <li><Link to={`${countryCtx.meta.route}?tab=topics`}>{countryCtx.meta.shortName} Study Topics</Link></li>
                 {(countryCtx.curriculum?.courses || []).map((c) => (
                   <li key={c.id}>
                     <Link to={`${countryCtx.meta.topicsBase}/${c.sampleTopicSlug}`}>{c.title}</Link>

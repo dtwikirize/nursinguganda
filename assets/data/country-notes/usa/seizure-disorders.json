@@ -1,0 +1,123 @@
+{
+  "slug": "seizure-disorders",
+  "category": "Neurological & Pediatric Nursing",
+  "title": "Seizure Precautions & Status Epilepticus: US NCLEX-RN & AES Guidelines",
+  "excerpt": "Comprehensive US NCLEX-RN guide to focal vs generalized seizures, acute bedside seizure safety, status epilepticus IV benzodiazepine and AED rescue protocols, phenytoin toxicity, and caregiver teaching.",
+  "visualDomain": "neurology",
+  "sections": [
+    {
+      "title": "Seizure Classification, Aura Cues & Bedside Safety Precautions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A seizure is sudden, abnormal, excessive electrical discharge of cortical neurons causing transient motor, sensory, autonomic, or behavioral disruption; **epilepsy** denotes recurrent unprovoked seizures. Focal (partial) seizures originate in one hemisphere (with retained or impaired awareness), whereas generalized seizures engage both hemispheres simultaneously (tonic-clonic, absence, myoclonic, atonic). On inpatient units, initiate **Seizure Precautions** for high-risk clients: pad side rails, keep **bed in lowest position**, place working **suction and oxygen setup** at the bedside, maintain patent peripheral **IV access**, and never leave glass thermometers or tongue blades near the airway."
+        }
+      ]
+    },
+    {
+      "title": "Emergency Nursing Actions During Active Tonic-Clonic Seizure & Status Epilepticus",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "US American Epilepsy Society (AES) Status Epilepticus & Bedside Response",
+          "headers": [
+            "Time / Phase",
+            "DO (Safe US Nursing Actions)",
+            "DO NOT (Contraindicated Actions)"
+          ],
+          "rows": [
+            [
+              "Active Seizure (0â€“5 min)",
+              "Turn client gently to left/lateral recovery position; protect head; loosen tight collar; time duration accurately; observe onset & postictal state",
+              "NEVER insert padded tongue blades, fingers, or objects into mouth; NEVER restrain convulsing limbs"
+            ],
+            [
+              "Status Epilepticus (â‰¥ 5 min continuous)",
+              "Support airway/100% O2; check capillary glucose in mg/dL (< 60 mg/dL -> D50W IV); give IV Lorazepam 0.1 mg/kg (max 4 mg) or IM Midazolam 10 mg if no IV",
+              "Do not delay benzodiazepines waiting for oral loading or MRI"
+            ],
+            [
+              "Urgent Second-Line (20â€“40 min)",
+              "Infuse IV Fosphenytoin, Levetiracetam (Keppra), or Valproate; continuous ECG and BP monitoring",
+              "Never infuse IV Phenytoin faster than 50 mg/min (cardiac arrhythmia/Purple Glove Syndrome risk) or mix in Dextrose"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Evaluate Postictal Recovery, Safety Precautions & Client Education",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After convulsions cease, remain with the client throughout the **postictal period** (confusion, deep somnolence, muscle soreness, aspiration risk). Maintain the side-lying recovery position, check airway patency, perform focused neurological pupil and orientation rechecks, measure **blood glucose (mg/dL)**, and document seizure onset time, body movements (focal vs bilateral), incontinence, oxygen saturation, and exact duration accurately in the EHR. Teach clients never to discontinue **Levetiracetam** or **Phenytoin** abruptly, avoid sleep deprivation and excessive alcohol, avoid unsupervised swimming/tub baths (prefer showers), wear medical alert identification, and follow state DMV driving restriction laws."
+        },
+        {
+          "type": "bullet",
+          "text": "**When to Call 911 (Family Plan):** Seizure lasting **> 5 minutes**, repeated seizures without regaining consciousness between episodes, difficulty breathing afterward, pregnancy, diabetes, or acute water/head injury."
+        }
+      ]
+    },
+    {
+      "title": "Pharmacology & Client Teaching: AED Adherence & Pregnancy Warning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Abrupt discontinuation of antiepileptic drugs (AEDs) is the leading preventable cause of **status epilepticus**. Monitor **Phenytoin** therapeutic serum levels (**10â€“20 mcg/mL**), inspect gums for **gingival hyperplasia** (emphasize soft toothbrushing and flossing), assess nystagmus/ataxia toxicity cues, and note that phenytoin induces hepatic enzymesâ€”reducing effectiveness of **oral contraceptives**. Warn reproductive-age women that **Valproic acid** carries major teratogenic risks (neural tube defects) and requires strict contraception or safer alternatives like **Levetiracetam** or **Lamotrigine**."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCLEX-RN Safety Trap: Status Epilepticus & Hyponatremia",
+          "text": "A patient with no prior epilepsy history has a witnessed 6-minute generalized tonic-clonic seizure. Labs return **Serum Sodium 116 mEq/L** and **Glucose 52 mg/dL**. **Clinical Insight:** Acute severe **hyponatremia (< 120 mEq/L)** and **hypoglycemia** cause provoked non-epileptic seizures. Alongside **IV Lorazepam** for active convulsions and airway protection in side-lying position, give **IV D50W** immediately and prepare hypertonic **3% NaCl** cautiously (raising Na+ â‰¤ 8â€“10 mEq/L per 24 h to avoid osmotic demyelination syndrome)."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC), American Heart Association (AHA/ASA) & GINA/IDSA Clinical Practice Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-guidelines-diagnosis-and-treatment-manual",
+      "title": "Clinical Guidelines - Diagnosis and Treatment Manual",
+      "citation": "Médecins Sans Frontières. Clinical Guidelines - Diagnosis and Treatment Manual (409 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "usa",
+  "headings": [
+    "Seizure Classification, Aura Cues & Bedside Safety Precautions",
+    "Emergency Nursing Actions During Active Tonic-Clonic Seizure & Status Epilepticus",
+    "Evaluate Postictal Recovery, Safety Precautions & Client Education",
+    "Pharmacology & Client Teaching: AED Adherence & Pregnancy Warning"
+  ],
+  "wordCount": 348,
+  "readMinutes": 5
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-asthma",
+  "category": "Medical-Surgical Nursing",
+  "title": "Asthma Exacerbation & Status Asthmaticus: NGN NCLEX-RN & GINA Standards (USA)",
+  "excerpt": "Next Generation NCLEX-RN study guide covering US emergency asthma pharmacology (Albuterol, Ipratropium, Magnesium sulfate), arterial blood gas interpretation, metered-dose spacer teaching, and CJMM prioritization.",
+  "visualDomain": "respiratory",
+  "sections": [
+    {
+      "title": "Recognize & Analyze Cues (CJMM): Airway Obstruction vs Impending Arrest",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In **US NCLEX-RN (NCSBN CJMM)** clinical judgment, acute asthma involves reversible airway bronchospasm, mucosal edema, and thick mucus plugging. **Recognize Cues:** Audible expiratory/inspiratory wheezing, prolonged expiration, retractions, tachypnea, anxiety, and **pulse oximetry** (< 92% indicates hypoxemia). Crucially, a sudden **silent chest** coupled with lethargy or confusion and a **normal or rising PaCO2 (â‰¥ 42 mmHg)** signals **ventilatory muscle fatigue and impending respiratory arrest (Status Asthmaticus)** requiring immediate Rapid Response activation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Pulsus Paradoxus Alert:** A drop in systolic BP **> 10â€“12 mmHg during inspiration** reflects severe intrathoracic pressure swings from hyperinflation in acute severe asthma."
+        }
+      ]
+    },
+    {
+      "title": "Prioritize Hypotheses & Generate Solutions: US Rescue Medications",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "US Emergency & Maintenance Asthma Pharmacology (USAN Names)",
+          "headers": [
+            "Medication Class",
+            "US Prototype Agent & Route",
+            "NCLEX-RN Mechanism & Nursing Safety Checks"
+          ],
+          "rows": [
+            [
+              "Short-Acting Beta-2 Agonist (SABA)",
+              "Albuterol nebulizer or HFA MDI with spacer",
+              "Rapid bronchodilation (rescue). Assess heart rate/tremors and watch for hypokalemia (< 3.5 mEq/L)"
+            ],
+            [
+              "Anticholinergic Bronchodilator",
+              "Ipratropium bromide (or DuoNeb with Albuterol)",
+              "Blocks muscarinic bronchoconstriction; assess urinary retention/glaucoma risk; verify peanut allergy? No longer contraindicated for ipratropium, check atropine sensitivity"
+            ],
+            [
+              "Systemic Corticosteroid",
+              "Prednisone PO or Methylprednisolone IV",
+              "Reduces airway edema (takes 4â€“6 h to peak; give early!). Monitor blood glucose in mg/dL & infection signs"
+            ],
+            [
+              "Smooth Muscle Relaxant (Severe)",
+              "Magnesium sulfate 2 g IV over 20 min",
+              "Refractory status asthmaticus; monitor DTRs, RR, and hypotension during infusion"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Take Actions & Educate Patients: Inhaler Sequencing & Trigger Control",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When a patient is prescribed both **Albuterol (SABA)** and an **inhaled corticosteroid (Fluticasone or Budesonide)** via separate inhalers, administer **Albuterol first** (wait 1â€“5 minutes) so bronchodilation opens distal airways for steroid deposition, then have the patient **rinse and spit** with water after corticosteroid use to prevent **oropharyngeal candidiasis (thrush)**. Avoid **non-selective beta-blockers** (e.g., Propranolol) and aspirin/NSAIDs in aspirin-exacerbated respiratory disease. Remember: **SABA + ICS or ICS-Formoterol** per updated GINA/NAEPP is preferred over Albuterol monotherapy for chronic control."
+        }
+      ]
+    },
+    {
+      "title": "Interprofessional Care, Trigger Avoidance & Discharge Teaching",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before discharge under **NAEPP / GINA** US guidelines, observe the client using their **Albuterol** HFA rescue inhaler and **valved holding chamber (spacer)**, verify ability to shake canisters well, inhale slowly over 3 to 5 seconds, and hold breath for 10 seconds. Reinforce rinsing and spitting after **Fluticasone** or **Budesonide** inhaled corticosteroid use to prevent oral thrush, keeping a spare rescue canister at school or work, monitoring home **Peak Expiratory Flow (PEF)** personal best zones, and eliminating household triggers (tobacco smoke, dust mites, mold, pet dander, and NSAID sensitivity)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Chronic Red Flag Teaching:** Escalating SABA rescue use (> 2 days per week excluding exercise prophylaxis) indicates poor underlying inflammatory control requiring urgent provider controller adjustment rather than refilling Albuterol alone."
+        }
+      ]
+    },
+    {
+      "title": "Evaluate Outcomes & NGN Prioritization Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NGN NCLEX-RN Priority Question Pattern",
+          "text": "Four patients arrive in the ED simultaneously with asthma exacerbations. **Which client must the RN assess FIRST?** A client sitting upright leaning forward (tripod) with temperature **99.8Â°F**, silent breath sounds bilaterally, lethargic affect, and ABG **pH 7.31, PaCO2 48 mmHg, SpO2 88%**. **Rationale:** Quiet chest + rising PaCO2 (uncompensated respiratory acidosis) indicates exhausted respiratory muscles and imminent respiratory failureâ€”far more urgent than loud wheezing with respiratory alkalosis (PaCO2 30 mmHg)."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC), American Heart Association (AHA/ASA) & GINA/IDSA Clinical Practice Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    }
+  ],
+  "countryKey": "usa",
+  "headings": [
+    "Recognize & Analyze Cues (CJMM): Airway Obstruction vs Impending Arrest",
+    "Prioritize Hypotheses & Generate Solutions: US Rescue Medications",
+    "Take Actions & Educate Patients: Inhaler Sequencing & Trigger Control",
+    "Interprofessional Care, Trigger Avoidance & Discharge Teaching",
+    "Evaluate Outcomes & NGN Prioritization Vignette"
+  ],
+  "wordCount": 360,
+  "readMinutes": 5
+}

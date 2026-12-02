@@ -33,7 +33,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Kenyan clinical pharmacology uses **SI metric units** exclusively. Always convert the prescribed dose and the stock strength on the **KEMSA** ampoule or tablet pack into identical units before dividing. Remember: **1 kg = 1,000 g**; **1 g = 1,000 mg**; **1 mg = 1,000 micrograms**; and **1 L = 1,000 mL**. Never abbreviate micrograms as 'ug' or 'mcg' on handwritten charts where misreading risks a 1,000-fold overdose—write **micrograms** in full."
+          "text": "Kenyan clinical pharmacology uses **SI metric units** exclusively. Always convert the prescribed dose and the stock strength on the **KEMSA** ampoule or tablet pack into identical units before dividing. Remember: **1 kg = 1,000 g**; **1 g = 1,000 mg**; **1 mg = 1,000 micrograms**; and **1 L = 1,000 mL**. Never abbreviate micrograms as 'ug' or 'mcg' on handwritten charts where misreading risks a 1,000-fold overdose, write **micrograms** in full."
         },
         {
           "type": "table",
@@ -82,7 +82,7 @@
         },
         {
           "type": "bullet",
-          "text": "**Check clinical plausibility:** After calculating, perform a common-sense check. If a calculation yields 12 tablets or 18 mL IM into a deltoid muscle, stop immediately—re-check your decimal point and unit conversion."
+          "text": "**Check clinical plausibility:** After calculating, perform a common-sense check. If a calculation yields 12 tablets or 18 mL IM into a deltoid muscle, stop immediately, re-check your decimal point and unit conversion."
         }
       ]
     },

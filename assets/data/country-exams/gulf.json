@@ -137,7 +137,7 @@
           "options": [
             "+850 mL net balance; urine output 0.58 mL/kg/h (adequate renal perfusion; continue current plan)",
             "-700 mL net balance; urine output 0.29 mL/kg/h (normal post-operative diuresis)",
-            "+700 mL net balance; urine output 0.29 mL/kg/h (oliguria < 0.5 mL/kg/h with doubled serum creatinine indicating Acute Kidney Injury — escalate urgently via ISBAR)",
+            "+700 mL net balance; urine output 0.29 mL/kg/h (oliguria < 0.5 mL/kg/h with doubled serum creatinine indicating Acute Kidney Injury, escalate urgently via ISBAR)",
             "+500 mL net balance; urine output 1.75 mL/kg/h (polyuria requiring fluid restriction)"
           ],
           "answerIndex": 2,
@@ -150,7 +150,7 @@
           "marksLabel": "Prometric Structured Case 1 · JCI IPSG 1–6 & ICU Safety (15 Marks)",
           "prompt": "You are the ICU nurse caring for **Mr Tariq Al-Mansoori (MRN 409821, DOB 11/04/1962, weight 80 kg)**, Day 1 post-emergency laparotomy for perforated diverticulitis. Allergies: **Penicillin (anaphylaxis)**. At 09:30 his vitals deteriorate: **Temp 38.9 °C**, **HR 124 bpm**, **BP 84/50 mmHg (MAP 61 mmHg)**, **RR 26 breaths/min**, **SpO2 91%** on room air, and urine output **20 mL** over the past 1 hour. STAT Gulf SI labs show: **lactate 3.9 mmol/L**, **K+ 3.0 mmol/L**, **creatinine 162 µmol/L**, and **haemoglobin 9.2 g/dL**. The physician gives a verbal order for: (1) **Piperacillin-Tazobactam 4.5 g IV**, (2) **Noradrenaline (Norepinephrine) 4 mg in 50 mL** at **0.05 micrograms/kg/min**, and (3) **KCl 20 mmol in 250 mL 0.9% Sodium Chloride** over 2 hours.\n\n1. Identify the **JCI IPSG 1, 2, 3, and 5** safeguards and the **critical prescribing hazard** in the verbal orders.\n2. Calculate the exact **Noradrenaline** rate (**mL/h**) and **KCl** infusion rate (**mL/h** and **mmol/h**).\n3. Present a concise **ISBAR** escalation to the ICU intensivist.",
           "rubricPoints": [
-            "JCI IPSG 1 & 2 Verification: Confirms two identifiers (Tariq Al-Mansoori, MRN 409821 / DOB 11/04/1962), writes down and performs verbatim read-back of verbal emergency orders, and flags documented Penicillin anaphylaxis—halting Piperacillin-Tazobactam immediately before administration.",
+            "JCI IPSG 1 & 2 Verification: Confirms two identifiers (Tariq Al-Mansoori, MRN 409821 / DOB 11/04/1962), writes down and performs verbatim read-back of verbal emergency orders, and flags documented Penicillin anaphylaxis, halting Piperacillin-Tazobactam immediately before administration.",
             "Noradrenaline Calculation (IPSG 3 High-Alert): 0.05 micrograms/kg/min × 80 kg = 4 micrograms/min = 240 micrograms/h; stock = 4,000 micrograms ÷ 50 mL = 80 micrograms/mL; pump rate = 240 ÷ 80 = 3.0 mL/h, verified independently by two RNs on a smart pump.",
             "Potassium Calculation & Safety Check: Pump rate = 250 mL ÷ 2 h = 125 mL/h; K+ rate = 20 mmol ÷ 2 h = 10 mmol/h; uses pre-mixed bag with two-RN check and notes oliguria (20 mL/h = 0.25 mL/kg/h, below 0.5 mL/kg/h) and rising creatinine (162 µmol/L) requiring close telemetry and prescriber confirmation.",
             "IPSG 5 & ISBAR Escalation: Applies supplemental O2 (SpO2 >= 94%), draws paired blood cultures via ANTT/chlorhexidine hub scrub prior to a safe non-penicillin broad-spectrum antibiotic, and delivers a structured ISBAR requesting immediate bedside review, fluid challenge, and safe antibiotic substitution."
@@ -290,7 +290,7 @@
             "Instruct her firmly that all pregnant patients must fast from dawn to sunset regardless of insulin requirements.",
             "Advise her to stop all basal and bolus insulin during Ramadan to prevent daytime hypoglycaemia.",
             "Encourage her to skip capillary blood glucose checks during fasting hours and drink sweetened juices at Suhoor.",
-            "Explain empathetically that insulin-treated pregnancy carries high maternal hypoglycaemia, ketosis, and fetal risks during prolonged fasting—noting Islamic medical exemptions apply—and coordinate with her obstetrician, endocrinologist, and diabetes educator for an individualised nutrition and Gulf SI monitoring plan."
+            "Explain empathetically that insulin-treated pregnancy carries high maternal hypoglycaemia, ketosis, and fetal risks during prolonged fasting, noting Islamic medical exemptions apply, and coordinate with her obstetrician, endocrinologist, and diabetes educator for an individualised nutrition and Gulf SI monitoring plan."
           ],
           "answerIndex": 3,
           "rationale": "Under SCFHS and Gulf diabetes-in-Ramadan clinical guidance, pregnant women on insulin are classified as **high risk** for severe hypoglycaemia, ketosis, and fetal compromise during prolonged fasting. Nurses provide non-judgmental education on medical exemptions and collaborate with the multidisciplinary team to optimise glycaemic targets (**fasting < 5.3 mmol/L**, **1-h postprandial < 7.8 mmol/L**)."
@@ -306,7 +306,7 @@
             "Administer nebulised Salbutamol (Albuterol) 5 mg and IV Hydrocortisone 200 mg."
           ],
           "answerIndex": 1,
-          "rationale": "Hypotension, distended neck veins, unilateral absent breath sounds with hyperresonance, and contralateral tracheal deviation define **tension pneumothorax**—an obstructive shock emergency diagnosed clinically. Never delay decompression for a chest X-ray; prepare immediately for **needle decompression / finger thoracostomy** and **tube thoracostomy** connected to underwater-seal drainage."
+          "rationale": "Hypotension, distended neck veins, unilateral absent breath sounds with hyperresonance, and contralateral tracheal deviation define **tension pneumothorax**, an obstructive shock emergency diagnosed clinically. Never delay decompression for a chest X-ray; prepare immediately for **needle decompression / finger thoracostomy** and **tube thoracostomy** connected to underwater-seal drainage."
         }
       ],
       "structuredPrompts": [
@@ -330,6 +330,169 @@
             "Sepsis Resuscitation Calculation & Bundle: 30 mL/kg × 72 kg = 2,160 mL IV 0.9% Sodium Chloride infused via rapid reassessment boluses; applies high-flow oxygen targeting SpO2 >= 94%, inserts two large-bore IV lines, draws paired blood cultures and respiratory viral swabs before broad-spectrum IV antibiotics within 1 hour, and monitors hourly urine output (>= 0.5 mL/kg/h = 36 mL/h).",
             "Shock Differentiation: Distinguishes distributive septic shock (high fever 39.3 °C, warm/flushed early phase progressing to vasoplegia, lactate 4.4 mmol/L) from cardiogenic shock (raised JVP, basal pulmonary crackles, peripheral oedema where large fluid boluses worsen pulmonary oedema).",
             "IPSG 3 Vasopressor Safety: If hypotension persists after fluids (MAP < 65 mmHg), prepares Noradrenaline (Norepinephrine) via central line (or temporary large proximal peripheral line per protocol) using an independent two-RN calculation check, smart-pump DERS limits, continuous ECG/arterial BP monitoring, and serial lactate clearance checks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gulf-paper-3",
+      "paperCode": "GULF-PROMETRIC-3",
+      "title": "DHA / MOHAP / SCFHS Prometric: Trauma, Burns, Eye Emergencies & JCI IPSG",
+      "examFormat": "Gulf Specialist CBT + JCI",
+      "durationMinutes": 60,
+      "passMarkPct": 65,
+      "instructions": "Follow Gulf SI units (mmol/L, µmol/L, g/dL, °C), SFDA/UAE generic medicines (Paracetamol, Salbutamol, Adrenaline, Ringer's Lactate), and Joint Commission International IPSG 1 to 6 standards.",
+      "mcqs": [
+        {
+          "id": "gulf-p3-q1",
+          "domain": "Ophthalmic Chemical Burn Triage",
+          "prompt": "A construction worker splashes **wet Portland cement (strong alkali)** into both eyes and arrives in a Dubai ED screaming in pain. What is the **FIRST** immediate nursing action?",
+          "options": [
+            "Measure Snellen chart visual acuity in both eyes carefully first.",
+            "Begin **immediate copious irrigation with Normal Saline / Ringer's Lactate** from inner to outer canthus continuously until conjunctival pH reaches **7.0 to 7.4**.",
+            "Patch both eyes firmly with tight sterile pressure dressings and await ophthalmology.",
+            "Instill sterile steroid eye drops without washing."
+          ],
+          "answerIndex": 1,
+          "rationale": "Alkalis cause liquefactive necrosis and destroy deep ocular structures within seconds; immediate continuous saline/RL irrigation BEFORE visual acuity testing is mandatory until pH normalizes (7.0 to 7.4)."
+        },
+        {
+          "id": "gulf-p3-q2",
+          "domain": "Gulf ICU Burns Parkland Calculation",
+          "prompt": "A **60 kg** adult with **30% TBSA** partial- and full-thickness burns arrives in Riyadh ED **2 hours after injury**, having received **800 mL Ringer's Lactate** in the ambulance. Using **4 mL/kg/%TBSA**, what hourly infusion rate (rounded to nearest whole number) is needed over the remaining **6 hours** of the first 8-hour window?",
+          "options": [
+            "300 mL/hr",
+            "450 mL/hr",
+            "**467 mL/hr**",
+            "600 mL/hr"
+          ],
+          "answerIndex": 2,
+          "rationale": "24 h total = 4 × 60 × 30 = 7,200 mL. First 8 h half = 3,600 mL. Subtract 800 mL already given = 2,800 mL remaining over 6 hours = 2,800 ÷ 6 = 466.67 mL/hr -> 467 mL/hr."
+        },
+        {
+          "id": "gulf-p3-q3",
+          "domain": "Penetrating Globe Trauma Contraindication",
+          "prompt": "A carpenter presents with a thin metal wire protruding through his left cornea following hammering without goggles. Which nursing intervention is **STRICTLY CONTRAINDICATED**?",
+          "options": [
+            "Applying a cupped rigid Fox shield resting on the orbital bone",
+            "Applying a firm pressure eye pad or attempting to gently pull the wire free",
+            "Keeping the patient NPO with HOB elevated 30°",
+            "Administering ordered IV Ondansetron to prevent vomiting"
+          ],
+          "answerIndex": 1,
+          "rationale": "In open-globe penetrating trauma (BETTS), NEVER apply pressure over the eye, NEVER instill drops/ointments, and NEVER remove an embedded foreign body, doing so extrudes intraocular contents and causes irreversible blindness."
+        },
+        {
+          "id": "gulf-p3-q4",
+          "domain": "Orthopaedic Skeletal Traction Safety",
+          "prompt": "Caring for an Abu Dhabi trauma patient in balanced skeletal traction for a comminuted femur fracture, the nurse notes the **8 kg traction weights are resting on the floor** because the rope stretched slightly. What should the nurse do?",
+          "options": [
+            "Leave weights resting on the floor so the patient experiences less pull.",
+            "Adjust/rehang the rope cleanly with physician/orthopaedic check so weights **hang freely off the floor**, maintaining continuous aligned traction while assessing distal neurovascular checks.",
+            "Lift and drop the weights abruptly to reset bone alignment.",
+            "Remove the weights completely during bed baths."
+          ],
+          "answerIndex": 1,
+          "rationale": "Skeletal traction only aligns fracture fragments while weights hang completely freely without touching the bed frame or floor; never lift or remove skeletal weights abruptly without explicit medical direction."
+        },
+        {
+          "id": "gulf-p3-q5",
+          "domain": "JCI IPSG 4 Safe Surgery Time-Out",
+          "prompt": "Before transferring a patient from the surgical ward to the operating theatre for right total knee arthroplasty, which **JCI International Patient Safety Goal (IPSG 4)** actions must be completed?",
+          "options": [
+            "Surgical site marking completed by an awake involved patient/surgeon with an indelible mark + IPSG 1 two-identifier verification + pre-incision Time-Out.",
+            "Mark the opposite healthy left knee with a red 'X' to avoid confusion.",
+            "Ask only the family member which knee hurts after anaesthesia induction.",
+            "Skip site marking on unilateral orthopaedic cases if X-ray is uploaded."
+          ],
+          "answerIndex": 0,
+          "rationale": "JCI IPSG 4 prevents wrong-site/wrong-patient/wrong-procedure surgery via verifiable site marking (avoiding ambiguous 'X' marks; mark the exact operative site with patient involvement), complete pre-op checklist, and mandatory surgical Time-Out."
+        },
+        {
+          "id": "gulf-p3-q6",
+          "domain": "Acute Asthma Life-Threatening Signs",
+          "prompt": "An adult admitted for status asthmaticus receives continuous **Salbutamol** nebulisers. Which serum electrolyte abnormality must the Gulf ICU nurse check closely alongside tachycardia?",
+          "options": [
+            "Hypernatraemia (> 150 mmol/L)",
+            "**Hypokalaemia (< 3.5 mmol/L)** due to beta-2 adrenergic intracellular potassium shift",
+            "Hypercalcaemia (> 2.9 mmol/L)",
+            "Hypoglycaemia (< 2.5 mmol/L)"
+          ],
+          "answerIndex": 1,
+          "rationale": "High-dose beta-2 agonists like Salbutamol stimulate Na+/K+-ATPase pumps, driving extracellular potassium into skeletal muscle cells and precipitating hypokalaemia (< 3.5 mmol/L) and dysrhythmias."
+        },
+        {
+          "id": "gulf-p3-q7",
+          "domain": "Severe Pneumonia & Sepsis Culture Timing",
+          "prompt": "A 69-year-old patient with severe CAP has fever **39.0°C**, BP **86/52 mmHg**, lactate **3.4 mmol/L**, and ordered **IV Piperacillin–tazobactam**. What is the safest sequence under **JCI sepsis quality** indicators?",
+          "options": [
+            "Give oral Paracetamol and wait 3 hours for urine culture before starting IV lines.",
+            "Insert large-bore IV, obtain **two sets of peripheral blood cultures immediately**, then start IV antibiotics & balanced crystalloid bolus within 1 hour.",
+            "Administer Piperacillin–tazobactam first and skip blood cultures.",
+            "Give IM Ceftriaxone instead of IV in septic shock."
+          ],
+          "answerIndex": 1,
+          "rationale": "Draw blood cultures prior to first IV antimicrobial administration so pathogens remain viable for identification, without delaying empiric broad-spectrum IV antibiotic and fluid delivery beyond the 1-hour sepsis bundle."
+        },
+        {
+          "id": "gulf-p3-q8",
+          "domain": "Burns Stress Ulcer & Urine Target",
+          "prompt": "During the first 24 hours after a 40% TBSA burn, which parameter is the **single best bedside measure** that **Ringer's Lactate** resuscitation is adequately perfusing vital organs?",
+          "options": [
+            "Heart rate below 65 bpm",
+            "Hourly Foley catheter urine output consistently **0.5 to 1.0 mL/kg/hr** (35 to 70 mL/hr in a 70 kg adult)",
+            "Absence of blister formation on the extremities",
+            "Normal haemoglobin value (14.0 g/dL) alone"
+          ],
+          "answerIndex": 1,
+          "rationale": "Hourly urine output (0.5 mL/kg/hr adults; 1.0 mL/kg/hr children < 30 kg) directly tracks renal and end-organ perfusion during capillary leak shock better than BP or heart rate alone; watch closely for haemoconcentration early."
+        },
+        {
+          "id": "gulf-p3-q9",
+          "domain": "JCI IPSG 2 & 3 High-Alert Handover",
+          "prompt": "Under **JCI IPSG 2 & IPSG 3**, when receiving a telephone verbal critical lab order (**serum K+ 2.8 mmol/L** -> give IV Potassium chloride 20 mmol/100 mL over 2 hours via central line), what safety actions are mandatory?",
+          "options": [
+            "Write the order, read back verbatim to the physician for confirmation (IPSG 2), perform an **independent two-nurse check** of concentrated potassium (IPSG 3), and infuse via volumetric pump.",
+            "Draw up concentrated 20 mL KCl vial directly as an IV push over 2 minutes.",
+            "Ask a nursing assistant to verify the syringe label.",
+            "Store loose undiluted KCl ampoules inside bedside medication drawers."
+          ],
+          "answerIndex": 0,
+          "rationale": "JCI IPSG 2 requires Write-Down & Read-Back for verbal/telephone orders and critical results; IPSG 3 bans concentrated electrolytes from general ward stock and requires high-alert independent double checks + pump infusion."
+        },
+        {
+          "id": "gulf-p3-q10",
+          "domain": "Traumatic Hyphema Positioning",
+          "prompt": "A squash player develops **traumatic hyphema** (visible layering of blood in the anterior chamber of the right eye) after a blunt ball impact. Which inpatient order should the nurse question?",
+          "options": [
+            "Elevate head of bed 30° to 45° and strict bedrest.",
+            "Apply protective rigid eye shield without pressure.",
+            "Administer **Aspirin 300 mg PO** every 6 hours for orbital pain.",
+            "Administer Paracetamol 1 g PO for mild headache."
+          ],
+          "answerIndex": 2,
+          "rationale": "Aspirin and NSAIDs inhibit platelet aggregation and sharply raise the risk of devastating secondary re-bleeding and acute glaucoma inside the anterior chamber; use Paracetamol for pain instead."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "gulf-p3-s1",
+          "marksLabel": "Prometric Scenario 1 · Multi-Injury Burn + Compartment Risk & JCI IPSG",
+          "prompt": "A **70 kg** refinery worker is rushed to an Abu Dhabi trauma centre after a flash steam explosion: **32% TBSA burns** (including circumferential right forearm burn) + possible blunt femoral shaft fracture. **Observations:** SpO2 **91%** on room air, **BP 90/56 mmHg**, **Pulse 124 bpm**, **Temp 35.8°C**, voice slightly hoarse.\n\n1. Prioritize the **first 3 emergency ABCDE interventions**.\n2. Calculate total 24-hour **Parkland Ringer's Lactate** and first-8-hour hourly rate (arriving at T0).\n3. Explain what vascular threat a **circumferential forearm burn** creates and what surgical bedside procedure relieves it.",
+          "rubricPoints": [
+            "Prioritizes airway evaluation immediately for inhalation injury (hoarse voice) with high-flow O2; stabilizes C-spine/hemodynamics with two large-bore IVs, warmed fluids, and hypothermia protection (Temp 35.8°C already cold!); immobilizes femur.",
+            "Calculates Parkland accurately: 4 × 70 × 32 = 8,960 mL total over 24 h; first 8 h half = 4,480 mL ÷ 8 = 560 mL/hr titrated to urine output ≥ 35 mL/hr.",
+            "Identifies inelastic eschar compression acting like a tourniquet across swelling tissues causing acute compartment syndrome/distal ischaemia -> performs hourly Doppler/pulse checks and prepares urgently for surgical escharotomy."
+          ]
+        },
+        {
+          "id": "gulf-p3-s2",
+          "marksLabel": "Prometric Scenario 2 · Ocular Emergency Triage & JCI IPSG Communication",
+          "prompt": "Two workers present simultaneously to an industrial medical clinic: **Patient A** splashed concentrated sodium hydroxide (drain alkali) into both eyes 3 minutes ago; **Patient B** has a suspected penetrating nail-gun injury to the left globe.\n\n1. Compare immediate triage priority and exact bedside care for **Patient A vs Patient B**.\n2. Give a concise **ISBAR** transfer call for Patient B to the tertiary ophthalmology centre.",
+          "rubricPoints": [
+            "Treats Patient A immediately at eye-wash/ED sink: continuous copious Normal Saline/RL irrigation (topic anaesthetic PRN, lid eversion, inner-to-outer canthus) until pH strips confirm 7.0 to 7.4, never delaying for acuity testing.",
+            "Protects Patient B strictly: rigid cupped Fox shield without ocular compression, NPO, HOB 30°, IV Ondansetron antiemetic + IV antibiotic/tetanus verification, zero eye drops/tonometry/manipulation of foreign body.",
+            "Delivers complete JCI IPSG 1 & 2 ISBAR (Patient two identifiers, penetrating left open-globe trauma mechanism, NPO + shield + vitals, urgent ophthalmic surgery transfer request)."
           ]
         }
       ]

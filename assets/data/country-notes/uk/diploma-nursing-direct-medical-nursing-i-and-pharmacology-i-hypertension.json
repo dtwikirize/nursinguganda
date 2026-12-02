@@ -1,0 +1,130 @@
+{
+  "slug": "diploma-nursing-direct-medical-nursing-i-and-pharmacology-i-hypertension",
+  "category": "Medical-Surgical Nursing",
+  "title": "Hypertension Diagnosis & Crisis Care: NICE NG136 & ABPM Standards (UK NMC)",
+  "excerpt": "UK primary and secondary nursing care of essential and accelerated hypertension under NICE NG136, QRISK3 cardiovascular scoring, ABPM diagnostic staging, and BNF step-by-step antihypertensive therapy.",
+  "visualDomain": "cardiovascular",
+  "sections": [
+    {
+      "title": "APIE Assessment: Accurate Cuff Sizing, ABPM & Target-Organ Screening",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NICE Guideline NG136 (Hypertension in adults)**, systemic arterial hypertension is sustained elevated arterial pressure that drives myocardial infarction, stroke, chronic kidney disease, and heart failure. During **APIE Assessment**, measure BP in both arms initially using an appropriately sized cuff (bladder covering 80% of arm circumference) supported at heart level after 5 minutes of quiet rest. If clinic BP is **â‰¥ 140/90 mmHg**, repeat the reading twice during the consultation and record the lower of the last two readings; confirm diagnosis using **24-hour Ambulatory Blood Pressure Monitoring (ABPM)** or 7-day Home BP Monitoring (HBPM) to exclude white-coat hypertension."
+        },
+        {
+          "type": "bullet",
+          "text": "**Accelerated / Malignant Hypertension Red Flags:** Severe elevation (**â‰¥ 180/120 mmHg**) accompanied by **retinal haemorrhages/papilloedema** (fundoscopy), acute chest pain, breathlessness (pulmonary oedema), papilloedema/blurred vision, acute confusion, or AKI/haematuria requires **same-day emergency hospital referral**."
+        }
+      ]
+    },
+    {
+      "title": "Planning: NICE NG136 Diagnostic Stages & Stepwise BNF Pathway",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "NICE NG136 Hypertension Diagnostic Thresholds & First-Line BNF Therapy",
+          "headers": [
+            "Stage",
+            "Clinic BP / ABPM Daytime Average",
+            "UK Management & BNF First-Line Choice"
+          ],
+          "rows": [
+            [
+              "Stage 1",
+              "Clinic 140/90â€“159/99 mmHg | ABPM 135/85â€“149/94 mmHg",
+              "Lifestyle changes + offer drug therapy if aged < 80 with target organ damage, CVD, diabetes, CKD, or QRISK3 â‰¥ 10%"
+            ],
+            [
+              "Stage 2",
+              "Clinic 160/100â€“179/119 mmHg | ABPM â‰¥ 150/95 mmHg",
+              "Offer antihypertensive therapy regardless of age alongside diet/exercise support"
+            ],
+            [
+              "Step 1 Prescribing",
+              "Aged < 55 & non-Black African/Caribbean origin vs â‰¥ 55 or Black African/Caribbean",
+              "< 55 (no T2DM): ACE inhibitor (Ramipril) or ARB (Losartan). â‰¥ 55 or Black African/Caribbean origin: CCB (Amlodipine)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: Lifestyle Coaching, Orthostatic Safety & Drug Monitoring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before initiating **Ramipril** (Step 1A) or thiazide-like diuretics (**Indapamide**), measure baseline **U&Es** (serum creatinine, eGFR, potassium) and recheck 1â€“2 weeks after starting or titrating ACE inhibitors/ARBs to detect hyperkalaemia or > 25% eGFR drop. Assess for **postural hypotension** (drop â‰¥ 20 mmHg systolic or â‰¥ 10 mmHg diastolic on standing at 1 and 3 minutes) in older adults, frailty, or diabetes before ambulating. Teach non-pharmacological adherence: dietary sodium **< 6 g salt/day** (2.4 g sodium), DASH/Mediterranean diet, BMI 18.5â€“24.9 kg/m2, smoking cessation, and limiting alcohol to â‰¤ 14 units/week."
+        },
+        {
+          "type": "bullet",
+          "text": "**Never combine an ACE inhibitor with an ARB** (e.g., Ramipril + Candesartan) because dual RAAS blockade markedly increases hyperkalaemia and acute kidney injury."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation & Clinical Safety Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "UK NMC CBT Alert: Ramipril Cough vs Angioedema",
+          "text": "A 52-year-old woman started **Ramipril 2.5 mg** daily 4 weeks ago and develops a persistent dry hacking cough (without tongue swelling or stridor). **Action:** Bradykinin accumulation from ACE inhibition is benign but poorly toleratedâ€”arrange GP/prescriber switch to an **Angiotensin-II Receptor Blocker (ARB)** such as **Losartan** or **Candesartan**. By contrast, lip or tongue swelling constitutes life-threatening **angioedema** demanding immediate **Adrenaline 500 micrograms IM**, high-flow oxygen, and emergency discontinuation."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Clinical Guidelines (CG191, NG17, NG136, NG80, NG148). London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "src-book-the-gross-physiology-of-the-cardiovascular-system",
+      "title": "The Gross Physiology of the Cardiovascular System",
+      "citation": "Open Clinical / Medical Educational Authors. The Gross Physiology of the Cardiovascular System (71 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-guidelines-for-consultation-with-obstetric-and-related-medical-services",
+      "title": "Guidelines for Consultation with Obstetric and Related Medical Services",
+      "citation": "Ministry of Health. Guidelines for Consultation with Obstetric and Related Medical Services (36 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-standard-operating-procedures-obstetrics-and-gynaecology",
+      "title": "Standard Operating Procedures- Obstetrics and Gynaecology",
+      "citation": "Uzma Hussain, Ibtsam Ijaz. Standard Operating Procedures- Obstetrics and Gynaecology (129 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "uk",
+  "headings": [
+    "APIE Assessment: Accurate Cuff Sizing, ABPM & Target-Organ Screening",
+    "Planning: NICE NG136 Diagnostic Stages & Stepwise BNF Pathway",
+    "Implementation: Lifestyle Coaching, Orthostatic Safety & Drug Monitoring",
+    "Evaluation & Clinical Safety Vignette"
+  ],
+  "wordCount": 491,
+  "readMinutes": 5
+}

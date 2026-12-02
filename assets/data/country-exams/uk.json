@@ -310,6 +310,170 @@
           ]
         }
       ]
+    },
+    {
+      "id": "uk-paper-3",
+      "paperCode": "UK-OSCE-SAFE",
+      "title": "NMC OSCE & Clinical Safety: Pneumonia, Diabetes (JBDS), Hypertension & AKI",
+      "examFormat": "NMC CBT + OSCE Integrated",
+      "durationMinutes": 60,
+      "passMarkPct": 70,
+      "instructions": "Apply UK SI units (mmol/L, µmol/L, kPa, °C), BNF drug names, RCP NEWS2 escalation, NICE guidelines, and The NMC Code (2018) across all 10 clinical MCQs and 2 APIE/SBAR OSCE prompts.",
+      "mcqs": [
+        {
+          "id": "uk-p3-q1",
+          "domain": "NICE NG191 Pneumonia & CURB-65",
+          "prompt": "An 81-year-old inpatient with newly diagnosed community-acquired pneumonia has new confusion (AMT 6/10), serum urea **9.2 mmol/L**, respiratory rate **31 breaths/min**, and BP **92/64 mmHg**. What is his **CURB-65** score and priority UK nursing/prescribing pathway?",
+          "options": [
+            "CURB-65 = 1; manage at home with oral Amoxicillin 500 mg TDS.",
+            "CURB-65 = 2; withhold oxygen unless SpO2 falls below 85%.",
+            "CURB-65 = 4 (Confusion, Urea > 7 mmol/L, RR ≥ 30, Age ≥ 65); manage as high-severity pneumonia with IV Co-amoxiclav + Clarithromycin, Sepsis Six screening, and critical care review.",
+            "CURB-65 = 5; give immediate IV Morphine 10 mg bolus and delay antibiotics until chest X-ray is reported."
+          ],
+          "answerIndex": 2,
+          "rationale": "Under NICE NG191/CG191, CURB-65 awards 1 point each for Confusion, Urea > 7 mmol/L, RR ≥ 30/min, BP (< 90 systolic or ≤ 60 diastolic: here BP 92/64 scores 0), and Age ≥ 65 years, totalling 4 (high mortality risk). Treat urgently as high-severity CAP with BNF IV Co-amoxiclav + Clarithromycin and senior critical care review."
+        },
+        {
+          "id": "uk-p3-q2",
+          "domain": "BNF Weight-Based IV Calculation",
+          "prompt": "An adult weighing **72 kg** with severe Gram-negative pneumonia is prescribed **Gentamicin 5 mg/kg** IV once daily. Ward stock ampoules contain **Gentamicin 80 mg in 2 mL**. What total volume in **mL** must you draw up?",
+          "options": [
+            "4.5 mL",
+            "7.2 mL",
+            "9.0 mL",
+            "18.0 mL"
+          ],
+          "answerIndex": 2,
+          "rationale": "Calculate dose: 5 mg/kg × 72 kg = 360 mg. Stock concentration is 80 mg/2 mL = 40 mg/mL. Volume = 360 mg ÷ 40 mg/mL = 9.0 mL. Check baseline serum creatinine (µmol/L) and eGFR prior to aminoglycoside administration."
+        },
+        {
+          "id": "uk-p3-q3",
+          "domain": "JBDS Hypoglycaemia Rescue",
+          "prompt": "At 03:00, a conscious Type 1 diabetes patient with intact swallowing reports sweating and tremor; capillary blood glucose is **3.1 mmol/L**. Under **UK JBDS** inpatient guidelines, what is the immediate first-line rescue?",
+          "options": [
+            "Give 15 to 20 g fast-acting carbohydrate orally (e.g. 150 to 200 mL pure orange juice or 4 to 5 Glucotabs), recheck CBG after 10 to 15 minutes, then give a 20 g long-acting starch snack once ≥ 4.0 mmol/L.",
+            "Administer Glucagon 1 mg IM and withhold all food for 2 hours.",
+            "Give a black tea with semi-skimmed milk and recheck CBG before breakfast.",
+            "Give 10 units of rapid-acting Insulin aspart subcutaneously to clear circulating glucose."
+          ],
+          "answerIndex": 0,
+          "rationale": "JBDS inpatient guidance defines hypoglycaemia as CBG < 4.0 mmol/L. For an alert patient with a safe swallow, give 15 to 20 g rapid-acting glucose immediately, retest in 10 to 15 minutes, and follow with longer-acting carbohydrate (e.g. two biscuits or toast) once restored ≥ 4.0 mmol/L."
+        },
+        {
+          "id": "uk-p3-q4",
+          "domain": "Type 1 Diabetes Sick-Day Rules",
+          "prompt": "A patient with Type 1 diabetes has viral gastroenteritis with reduced appetite and phones the NHS diabetes helpline. Blood ketones are **0.9 mmol/L** and CBG is **11.4 mmol/L**. Which statement reflects safe **UK BNF / NICE NG17** sick-day advice?",
+          "options": [
+            "Stop long-acting basal insulin (Insulin glargine) completely while eating less to prevent hypoglycaemia.",
+            "NEVER stop basal insulin in Type 1 diabetes; hydrate with sugar-free fluids, test CBG and blood ketones every 2 to 4 hours, and adjust rapid insulin per sick-day plan.",
+            "Take extra Metformin 500 mg tablets every 4 hours instead of insulin.",
+            "Ignore blood ketones unless they exceed 6.0 mmol/L."
+          ],
+          "answerIndex": 1,
+          "rationale": "In Type 1 diabetes, omitting basal insulin during acute illness triggers absolute insulin deficiency, unrestrained lipolysis, and rapid Diabetic Ketoacidosis (DKA). Continue basal insulin, monitor ketones (≥ 1.5 mmol/L needs extra correction/medical advice; ≥ 3.0 mmol/L requires urgent A&E care), and keep hydrated."
+        },
+        {
+          "id": "uk-p3-q5",
+          "domain": "IV Fluid & Potassium Infusion Calculation",
+          "prompt": "A post-operative patient with hypokalaemia (serum K+ **3.1 mmol/L**, urine output **50 mL/hr**) is prescribed **0.9% Sodium Chloride 500 mL + Potassium chloride 20 mmol** IV over **4 hours** via volumetric pump. Calculate both the pump rate (**mL/hr**) and potassium delivery rate (**mmol/hr**).",
+          "options": [
+            "100 mL/hr and 4 mmol/hr",
+            "125 mL/hr and 5 mmol/hr",
+            "150 mL/hr and 10 mmol/hr",
+            "250 mL/hr and 20 mmol/hr"
+          ],
+          "answerIndex": 1,
+          "rationale": "Pump rate = 500 mL ÷ 4 hr = 125 mL/hr. Potassium delivery rate = 20 mmol ÷ 4 hr = 5 mmol/hr (concentration 40 mmol/L), safely within BNF peripheral vein limits (≤ 40 mmol/L and ≤ 10 to 20 mmol/hr) when adequate urine output is verified."
+        },
+        {
+          "id": "uk-p3-q6",
+          "domain": "NICE NG136 Hypertension Stepwise Therapy",
+          "prompt": "A 46-year-old man of White British ethnicity (no diabetes; eGFR 84 mL/min) is diagnosed with Stage 2 hypertension after 24-hour ABPM averages **156/96 mmHg**. Under **NICE NG136**, what is the first-line Step 1 UK antihypertensive and essential early blood test?",
+          "options": [
+            "Amlodipine 5 mg OD; no baseline bloods needed.",
+            "Ramipril (ACE inhibitor); check baseline U&Es (creatinine/potassium) and repeat 1 to 2 weeks after initiation or titration.",
+            "Bendroflumethiazide 5 mg OD + Losartan 50 mg OD combined immediately.",
+            "Propranolol 40 mg TDS as first-line monotherapy."
+          ],
+          "answerIndex": 1,
+          "rationale": "NICE NG136 recommends Step 1 ACE inhibitor (e.g. Ramipril) or ARB for adults aged < 55 without Type 2 diabetes who are not of Black African/Caribbean family origin. Check serum creatinine (µmol/L), eGFR, and K+ before starting and 1 to 2 weeks post-titration."
+        },
+        {
+          "id": "uk-p3-q7",
+          "domain": "BTS Acute Asthma Deterioration",
+          "prompt": "An adult admitted with acute severe asthma initially had bilateral polyphonic wheeze and PaCO2 **3.9 kPa**. One hour later he looks exhausted, breath sounds are quiet (**silent chest**), SpO2 is **89%**, and repeat ABG shows **PaCO2 5.2 kPa**. How should the nurse interpret and escalate this?",
+          "options": [
+            "Asthma is resolving because wheeze stopped and PaCO2 returned inside 4.7 to 6.0 kPa.",
+            "Critical life-threatening deterioration (ventilatory muscle fatigue and impending respiratory arrest); stay with patient, apply high-flow oxygen, trigger 2222 / critical care immediately.",
+            "Stop Salbutamol nebulisers and switch to oral antihistamines.",
+            "Encourage the patient to lie flat and sleep."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under BTS/SIGN acute asthma guidelines, a 'silent chest' with normal or rising PaCO2 (≥ 4.6 kPa) signifies severe muscle exhaustion and impending hypercapnic respiratory arrest, requiring urgent 2222 critical care intervention."
+        },
+        {
+          "id": "uk-p3-q8",
+          "domain": "NICE NG148 Acute Kidney Injury Stewardship",
+          "prompt": "A 78-year-old inpatient with diarrhoea and vomiting has a morning serum creatinine of **215 µmol/L** (baseline **92 µmol/L**) and BP **94/58 mmHg**. Which combination of regular medicines should the nurse highlight and withhold pending urgent prescriber review?",
+          "options": [
+            "Paracetamol 1 g and Vitamin D3",
+            "Ramipril, Metformin, Bendroflumethiazide, and Naproxen ('DAMN' sick-day risk drugs)",
+            "Salbutamol inhaler and Carbocisteine",
+            "Senna and Lactulose"
+          ],
+          "answerIndex": 1,
+          "rationale": "During dehydration and Stage 2 AKI (creatinine > 2.0× baseline under NICE NG148), Diuretics, ACE inhibitors/ARBs, Metformin (lactic acidosis risk), and NSAIDs ('DAMN') sharply worsen renal ischaemia and toxicity and require immediate medical hold/review."
+        },
+        {
+          "id": "uk-p3-q9",
+          "domain": "NEWS2 Scale 2 COPD Oxygen Target",
+          "prompt": "A patient with documented chronic hypercapnic COPD (**NEWS2 Scale 2** applies) arrives acutely breathless with SpO2 **96%** while receiving 15 L/min oxygen via a non-rebreathe mask from an ambulance crew, and appears increasingly drowsy. What is the immediate UK nursing priority?",
+          "options": [
+            "Keep 15 L/min oxygen because SpO2 96% scores 0 on NEWS2.",
+            "Assess ABCDE, obtain urgent ABG for pH/PaCO2, and step down carefully to controlled Venturi oxygen targeting Scale 2 SpO2 88% to 92% per senior medical direction.",
+            "Remove oxygen completely onto room air without monitoring.",
+            "Administer oral Diamorphine to reduce respiratory effort."
+          ],
+          "answerIndex": 1,
+          "rationale": "On NEWS2 Scale 2 (chronic hypercapnic respiratory failure), SpO2 ≥ 97% on supplemental O2 scores +3 and risks worsening hypercapnic acidosis. Assess via ABG and titrate safely down (typically via 24% to 28% Venturi mask) toward 88% to 92% with urgent medical review."
+        },
+        {
+          "id": "uk-p3-q10",
+          "domain": "UK Renal Urine Output & Retention Check",
+          "prompt": "Six hours post hip replacement, a **68 kg** patient has an indwelling urinary catheter draining only **25 mL total over the last 3 hours** (~8.3 mL/hr). What is your FIRST bedside action before administering IV Furosemide?",
+          "options": [
+            "Give Furosemide 40 mg IV immediately to force diuresis.",
+            "Check catheter tubing for kinks/clamps/bypass, perform a bedside bladder scan to rule out blocked retention, assess vitals/hydration, and escalate via SBAR.",
+            "Restrict oral fluid intake to 200 mL/24 h.",
+            "Wait another 6 hours to observe trend."
+          ],
+          "answerIndex": 1,
+          "rationale": "Minimum adult urine output is 0.5 mL/kg/hr (34 mL/hr for 68 kg). Always rule out post-renal mechanical catheter obstruction (kink, clot, bladder scan) and assess volume status before giving loop diuretics that worsen hypovolaemic AKI."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "uk-p3-s1",
+          "marksLabel": "OSCE Station 1 · JBDS DKA Crisis, Potassium Safety & SBAR (10 mins)",
+          "prompt": "You are caring for **Chloe Evans, aged 23** (weight **60 kg**), admitted with **Diabetic Ketoacidosis (DKA)**. Admission biochemistry: **Capillary blood glucose 22.4 mmol/L**, **Blood ketones 4.8 mmol/L**, **Venous pH 7.18**, **HCO3- 11.0 mmol/L**, **Serum K+ 3.3 mmol/L**. Regular home basal insulin is **Insulin glargine 18 units SC** at 22:00.\n\n1. State the exact **Fixed-Rate IV Insulin Infusion (FRIII)** dose in units/hr and explain why her home **Insulin glargine** must NOT be stopped.\n2. Identify the immediate potassium safety rule before starting the FRIII infusion.\n3. Specify when **10% Glucose** IV must be added alongside saline and deliver your structured **SBAR** summary.",
+          "rubricPoints": [
+            "Calculates FRIII accurately as 0.1 units/kg/hr × 60 kg = 6.0 units/hr via syringe pump using soluble insulin (e.g. Actrapid 50 units in 50 mL 0.9% Sodium Chloride) and continues subcutaneous Insulin glargine 18 units at 22:00 to prevent rebound ketoacidosis when FRIII steps down.",
+            "Flags K+ 3.3 mmol/L (below 3.5 mmol/L): delays/holds insulin infusion briefly while ensuring immediate fluid resuscitation (0.9% NaCl) PLUS potassium chloride 40 mmol/L replacement and urgent medical escalation so insulin does not drive fatal hypokalaemic arrhythmia.",
+            "States JBDS DKA targets: monitor hourly CBG & ketones (expected ketone drop ≥ 0.5 mmol/L/hr), add 10% Glucose IV at 125 mL/hr alongside saline once CBG falls below 14.0 mmol/L, and maintain hourly fluid balance/renal monitoring.",
+            "Presents clear SBAR covering diagnosis, admission pH/ketones/K+ 3.3 mmol/L, immediate fluid + potassium action, and request for prescriber IV potassium confirmation before FRIII start."
+          ]
+        },
+        {
+          "id": "uk-p3-s2",
+          "marksLabel": "OSCE Station 2 · NICE NG80 Asthma Inhaler Teaching & Discharge APIE (10 mins)",
+          "prompt": "You are preparing **Mr Tariq Mahmood, aged 34**, for ward discharge after an acute asthma flare treated with **Salbutamol** nebulisers and **Prednisolone 40 mg PO**. Discharge prescription: **Beclometasone/Formoterol** combination inhaler + **Salbutamol 100 micrograms pMDI** with large-volume spacer.\n\n1. Explain why a **large-volume spacer** improves drug delivery and list 4 steps of proper spacer technique.\n2. Explain two side-effect prevention measures for inhaled corticosteroids and oral **Prednisolone**.\n3. Outline the **48-hour GP/asthma nurse** review and Red-Zone emergency return cues.",
+          "rubricPoints": [
+            "Explains spacer benefits: reduces large droplet oropharyngeal impaction, overcomes hand-breath coordination errors, increases lower airway lung deposition, and lowers oral candidiasis risk; describes shaking inhaler, single actuation into spacer, slow deep breath (or 5 tidal breaths), 10-second breath hold, and weekly detergent washing/air-drying (never towel-dry inside).",
+            "Covers ICS mouth-rinsing/spitting after each dose to prevent oral thrush/dysphonia, and Prednisolone morning dosing with food to minimize gastric irritation/insomnia plus completing the short 5-day course.",
+            "Confirms PAAP (Personalised Asthma Action Plan) with PEF zones, trigger avoidance (no NSAIDs/beta-blockers if sensitive, smoke avoidance), 48-hour primary care follow-up, and calling 999 if reliever fails or unable to complete sentences."
+          ]
+        }
+      ]
     }
   ],
   "references": [

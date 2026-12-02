@@ -78,7 +78,7 @@ export function downloadPastPaperPdf(paper, { includeAnswers = true } = {}) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
   doc.setTextColor(255, 255, 255);
-  doc.text("NURSING UGANDA  |  UHPAB & UNMEB REVISION ARCHIVE", marginX, 11);
+  doc.text(cleanPdfText(paper.archiveBanner || "NURSING UGANDA  |  UHPAB & UNMEB REVISION ARCHIVE"), marginX, 11);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(219, 234, 254);

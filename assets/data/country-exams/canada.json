@@ -283,7 +283,7 @@
             "Advise stopping all three medications permanently without notifying the prescriber."
           ],
           "answerIndex": 2,
-          "rationale": "The client exhibits significant orthostatic hypotension (systolic drop >= 20 mmHg), mild hypokalemia (3.3 mmol/L) from Furosemide, and high fall risk compounded by Lorazepam sedation. Fall-prevention safety, hydration assessment, and prompt interprofessional medication reconciliation—without unsafe abrupt unilateral cessation—protect client safety."
+          "rationale": "The client exhibits significant orthostatic hypotension (systolic drop >= 20 mmHg), mild hypokalemia (3.3 mmol/L) from Furosemide, and high fall risk compounded by Lorazepam sedation. Fall-prevention safety, hydration assessment, and prompt interprofessional medication reconciliation, without unsafe abrupt unilateral cessation, protect client safety."
         }
       ],
       "structuredPrompts": [
@@ -307,6 +307,169 @@
             "Identifies acute Lithium toxicity in Canadian SI units (1.7 mmol/L with ataxia, GI distress, hyponatremia 131 mmol/L, and elevated creatinine 132 µmol/L): advises holding Lithium and Acetaminophen immediately and arranges urgent medical evaluation for hydration and hepatic/renal monitoring.",
             "Conducts immediate trauma-informed suicide risk screening in response to passive/active suicidal ideation: stays with client, asks directly about plan/intent and lethal means, avoids false reassurance or secrecy promises, and initiates crisis/emergency psychiatric referral.",
             "Upholds CNA Code of Ethics and relational care: explains safety steps in plain language, preserves dignity without judgment, documents objective findings and calculations accurately, and coordinates safe interprofessional handover."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada-paper-3",
+      "paperCode": "CA-REXPN-3",
+      "title": "Canada NCLEX-RN / REx-PN: Suicide Safety, IPAC, NACI & Palliative Care",
+      "examFormat": "REx-PN / NCLEX-RN Ethics & Clinical",
+      "durationMinutes": 60,
+      "passMarkPct": 74,
+      "instructions": "Apply Canadian SI units (mmol/L, µmol/L, g/L, °C), Canadian generic medicines (Acetaminophen, Salbutamol, Epinephrine), RNAO/CNO/PHAC standards, and CNA Code of Ethics.",
+      "mcqs": [
+        {
+          "id": "canada-p3-q1",
+          "domain": "RNAO Suicide Risk Assessment",
+          "prompt": "An outpatient clinic client who has cried through the last three visits arrives calmly smiling today, hands the nurse her house keys saying, 'Everything hurts too much no more, I want my sister to have my dog,' and refuses future appointments. What is the nurse's **highest immediate priority**?",
+          "options": [
+            "Congratulate her on improved mood and reschedule in 4 weeks.",
+            "Recognize high imminent suicide risk (warning cues & sudden calm resolution), remain with her continuously (1:1 safety), ask directly about lethal plan/means, and arrange urgent psychiatric crisis evaluation.",
+            "Promise total confidentiality before hearing her disclosure.",
+            "Recommend over-the-counter sleep supplements."
+          ],
+          "answerIndex": 1,
+          "rationale": "Per RNAO Best Practice Guidelines, sudden unexpected calm after prolonged depression paired with giving away valued possessions/pets and farewell statements signals high imminent suicide risk. Maintain continuous observation, ask directly without hesitation, and disclose strictly as needed to preserve life (CNA Code)."
+        },
+        {
+          "id": "canada-p3-q2",
+          "domain": "PHAC IPAC Clostridioides difficile",
+          "prompt": "A hospitalized older adult develops **Clostridioides difficile** (*C. difficile*) colitis with profuse watery diarrhoea. Which IPAC pair is mandatory for healthcare workers exiting this room in Canada?",
+          "options": [
+            "N95 respirator + 70% alcohol hand rub only",
+            "Contact Precautions (gown + gloves) + hand washing strictly with **soap and running water** + sporicidal room disinfection",
+            "Droplet Precautions + plain soap without gloves",
+            "No special precautions beyond routine surgical mask"
+          ],
+          "answerIndex": 1,
+          "rationale": "Alcohol-based hand rub (ABHR) does NOT eradicate C. difficile bacterial spores. Canadian PHAC/PIDAC guidelines require Contact Precautions, mechanical removal via soap-and-water handwashing, dedicated room equipment, and sporicidal disinfectants."
+        },
+        {
+          "id": "canada-p3-q3",
+          "domain": "NACI Cold Chain & Anaphylaxis Rescue",
+          "prompt": "Ten minutes after receiving **MMR** booster vaccine, a **30 kg** child develops urticaria, hoarse cough, wheezing, and dizziness. What is the immediate **NACI Canadian Immunization Guide** emergency drug, dose, and route?",
+          "options": [
+            "Diphenhydramine 25 mg PO once calm.",
+            "Epinephrine 1 mg/mL (1:1,000) **0.3 mg (0.3 mL)** IM immediately into the **anterolateral thigh (vastus lateralis)** while laying child supine with legs elevated.",
+            "Salbutamol 2 puffs orally only.",
+            "Epinephrine 1 mg IV bolus over 5 seconds."
+          ],
+          "answerIndex": 1,
+          "rationale": "NACI pediatric anaphylaxis dosing is 0.01 mg/kg (0.01 mL/kg) of 1:1,000 Epinephrine IM into mid-outer thigh (30 kg × 0.01 = 0.30 mg / 0.3 mL). IM thigh delivers peak plasma levels fastest; antihistamines never treat airway oedema or shock."
+        },
+        {
+          "id": "canada-p3-q4",
+          "domain": "Canadian Pediatric Magnesium Sulfate Math",
+          "prompt": "A child weighing **14 kg** in status asthmaticus unresponsive to Salbutamol/Ipratropium and Prednisone is ordered **Magnesium sulfate 40 mg/kg** IV over 20 minutes. Vial concentration is **100 mg/mL**. What volume of stock Magnesium sulfate must be drawn up before further dilution?",
+          "options": [
+            "2.8 mL",
+            "5.6 mL",
+            "11.2 mL",
+            "14.0 mL"
+          ],
+          "answerIndex": 1,
+          "rationale": "Dose = 40 mg/kg × 14 kg = 560 mg. Volume = 560 mg ÷ 100 mg/mL = 5.6 mL. Perform an ISMP Canada independent double check before diluting and monitor ECG, BP, and deep tendon reflexes."
+        },
+        {
+          "id": "canada-p3-q5",
+          "domain": "NACI Cold Chain Excursion Response",
+          "prompt": "Arriving at 07:30, a public health nurse discovers the clinic vaccine refrigerator digital thermometer reads **-1.5°C** minimum overnight due to a door seal fault affecting **Pentavalent** and **Hepatitis B** vials. What is the priority action?",
+          "options": [
+            "Wait 2 hours for vials to thaw and administer normally.",
+            "Quarantine affected vials in an insulated monitored fridge/cooler labeled 'Do Not Use', document duration/min-max temperatures, and report immediately to regional public health before administering or discarding.",
+            "Discard only vaccines that changed colour.",
+            "Move affected vials immediately onto room-temperature counter for 24 hours."
+          ],
+          "answerIndex": 1,
+          "rationale": "Aluminium-adjuvanted vaccines (DTaP/Penta, Hep B, Td, IPV) lose potency permanently if frozen (< 2°C). Under PHAC cold-chain standards, immediately quarantine exposed stock ('Do Not Use') and notify public health cold-chain coordinators."
+        },
+        {
+          "id": "canada-p3-q6",
+          "domain": "CHPCA Palliative Symptom Care",
+          "prompt": "An end-of-life hospice client has noisy audible pharyngeal secretions ('death rattle') while resting peacefully unconscious. Tearful family members ask for deep tracheal suctioning. What is the best compassionate Canadian nursing response?",
+          "options": [
+            "Perform repeated deep nasotracheal suctioning every 15 minutes to satisfy the family.",
+            "Turn the client gently onto their side, administer ordered anticholinergic (**Glycopyrrolate** or **Scopolamine** SC), explain gently that fluid noise comes from relaxed muscles during deep rest rather than choking, and avoid painful deep suctioning.",
+            "Infuse 1,000 mL 0.9% NaCl IV bolus to thin secretions.",
+            "Ask family members to leave the hospice room permanently."
+          ],
+          "answerIndex": 1,
+          "rationale": "In terminal care, aggressive deep suctioning causes distress and gagging without clearing pooled secretions. Gentle lateral positioning, SC anticholinergics (Glycopyrrolate/Scopolamine), and empathetic family reassurance preserve dignity."
+        },
+        {
+          "id": "canada-p3-q7",
+          "domain": "CNA Ethics & MAID Boundaries",
+          "prompt": "A capacitous client with metastatic pancreatic cancer asks an Ontario RN how to request Medical Assistance in Dying (MAID). The RN holds a conscientious personal objection to MAID. Under **CNA Code of Ethics** and **CNO** standards, what must the RN do?",
+          "options": [
+            "Refuse to speak to the client and walk out of the room.",
+            "Tell the client MAID is unethical and encourage enduring pain.",
+            "Acknowledge the request respectfully without imposing personal beliefs, ensure pain/symptom comfort, notify the manager/clinical lead promptly, and arrange timely safe transfer of information/care to another provider.",
+            "Prescribe extra Hydromorphone doses independently."
+          ],
+          "answerIndex": 2,
+          "rationale": "Under CNA Code of Ethics and provincial college rules, nurses with conscientious objection must treat clients with dignity, avoid abandonment or moral lecturing, and promptly connect the client/arrange safe transfer to an objective team pathway."
+        },
+        {
+          "id": "canada-p3-q8",
+          "domain": "Canadian Thoracic Society Asthma Care",
+          "prompt": "A client prescribed **Budesonide–Formoterol** as a combined Maintenance and Reliever Therapy (SMART) asks whether she still needs Salbutamol at work. Which explanation is accurate?",
+          "options": [
+            "Yes, Budesonide–Formoterol cannot act as a reliever because Formoterol takes 4 hours to start.",
+            "Formoterol acts rapidly within minutes alongside anti-inflammatory Budesonide, so CTS recommends Budesonide–Formoterol as both controller and acute reliever to cut severe exacerbation risk.",
+            "Stop Budesonide–Formoterol during chest tightness and inhale Fluticasone instead.",
+            "Rinsing the mouth after inhalation is unnecessary with combination inhalers."
+          ],
+          "answerIndex": 1,
+          "rationale": "Canadian Thoracic Society (CTS) guidelines strongly favour Budesonide–Formoterol (ICS–formoterol) as preferred anti-inflammatory reliever/maintenance therapy because Formoterol provides fast bronchodilation while simultaneous ICS suppresses airway inflammation; always rinse/spit to prevent thrush."
+        },
+        {
+          "id": "canada-p3-q9",
+          "domain": "Suicide Psychopharmacology Alert",
+          "prompt": "Two weeks after starting **Sertraline 50 mg PO daily** for major depressive disorder, an adolescent sleeps better and has markedly more physical energy yet still expresses hopelessness. Why must the RN and family increase vigilance?",
+          "options": [
+            "Higher energy prior to full mood remission gives the client capability to act on lingering suicidal ideation.",
+            "Increased energy proves Sertraline overdose toxicity.",
+            "Weight gain eliminates all suicide risk after week 2.",
+            "Sertraline causes complete amnesia for mood history."
+          ],
+          "answerIndex": 0,
+          "rationale": "Early SSRI activation lifts psychomotor retardation before depressed mood improves (weeks 2 to 4), creating a critical safety window requiring close monitoring, safe storage of medicines, and follow-up."
+        },
+        {
+          "id": "canada-p3-q10",
+          "domain": "CNO Immunization Injection Site & Live Spacing",
+          "prompt": "An immunocompetent 12-month-old child attends well-baby clinic needing **MMR** and **Varicella** vaccines, but only **MMR** is given today due to parent hesitation. When can **Varicella** (also live attenuated parenteral) be administered safely if not given today?",
+          "options": [
+            "Tomorrow morning (24 hours later).",
+            "At least **28 days (4 weeks)** later so host interferon from MMR does not blunt Varicella replication.",
+            "Wait until age 12 years.",
+            "Administer into the gluteal muscle 3 days later."
+          ],
+          "answerIndex": 1,
+          "rationale": "NACI states live parenteral vaccines not given on the same visit must be spaced by at least 28 days to prevent immunological interference; non-live vaccines require no spacing interval."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "canada-p3-s1",
+          "marksLabel": "REx-PN / CNO Case 1 · Indigenous Cultural Safety, Suicide Risk & 988 Planning",
+          "prompt": "A **29-year-old First Nations adult** presents to a northern Canadian ED with superficial forearm lacerations, stating: 'Nobody listens at the clinic and I just want everything to stop.' Blood alcohol is **18 mmol/L** (approx. 83 mg/dL); Acetaminophen screen is negative.\n\n1. Apply **Trauma-Informed Care & Indigenous Cultural Safety** (TRC principles) to your opening therapeutic nursing approach.\n2. Outline **4 immediate environmental & observation safety steps** per RNAO suicide guidelines.\n3. Specify safe discharge coordination and crisis continuity before release.",
+          "rubricPoints": [
+            "Uses calm private non-judgemental listening acknowledging systemic barriers/trauma without stereotyping, invites culturally safe supports (e.g. Indigenous Patient Navigator/Elder with client consent), and avoids blaming language.",
+            "Conducts direct empathetic inquiry into current ideation, plan, and lethal means; initiates 1:1 continuous line-of-sight observation until acute intoxication/risk resolves; removes ligature/sharp hazards and checks belongings respectfully.",
+            "Co-develops collaborative Stanley-Brown Safety Plan, engages trusted family/community support with consent, provides Canada 988 Suicide Crisis Helpline & local mobile crisis contacts, and secures verified 24 to 72-hour psychiatric/primary follow-up."
+          ]
+        },
+        {
+          "id": "canada-p3-s2",
+          "marksLabel": "CNO IPAC Station 2 · Spaulding Reprocessing & Outbreak Control",
+          "prompt": "During a busy endoscopy & surgical unit audit in Ontario, you observe: (A) reusable flexible bronchoscopes rinsed briefly in alcohol wipes between patients; (B) blood pressure cuffs shared directly across a **VRE-positive** room and a clean room without wiping; (C) a sharps bin overflowing past its fill line.\n\n1. Classify bronchoscopes and BP cuffs under **Spaulding Criteria** and specify exact CSA/PIDAC corrective processing.\n2. Outline the IPAC corrective actions for VRE cross-transmission risk and biomedical sharps safety.",
+          "rubricPoints": [
+            "Correctly classifies flexible bronchoscopes as Semi-Critical (contact mucous membranes -> mandatory meticulous leak test, manual enzymatic cleaning, and High-Level Disinfection [HLD] / sterilization per manufacturer/CSA, NEVER quick alcohol wipes!).",
+            "Classifies BP cuffs as Non-Critical (intact skin -> dedicate disposable/single-patient cuff to VRE isolation room and disinfect cleanly with approved hospital low/intermediate wipe respecting wet contact time).",
+            "Locks and replaces sharps container immediately when 3/4 full without pushing sharps down, logs incident in unit safety reporting system, notifies IPAC coordinator, and reinforces Routine Practices + Point-of-Care Risk Assessment."
           ]
         }
       ]

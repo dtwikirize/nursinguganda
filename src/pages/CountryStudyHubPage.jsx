@@ -40,7 +40,7 @@ import {
 } from "../data/countryCurricula";
 import { canonicalCountrySlug, COUNTRY_HERO_IMAGES, getCountryTheme } from "../data/countryThemes";
 
-// Course card cover thumbnails using crisp Udemy specialty illustrations.
+// Course card cover thumbnails using distinct studio 3D & specialty clinical illustrations.
 function pickCountryCourseCover(title = "") {
   const t = String(title || "").toLowerCase();
   if (/pharm|drug|calc|dose|prescrib|iv/.test(t)) return "/assets/images/udemy/cover-pharmacology-vials.webp";
@@ -48,7 +48,7 @@ function pickCountryCourseCover(title = "") {
   if (/paed|pediat|child|neonat|imci|unepi/.test(t)) return "/assets/images/udemy/cover-paediatrics-neonatal.webp";
   if (/emerg|triage|acute|icu|sepsis|critical|cardio|ecg/.test(t)) return "/assets/images/udemy/cover-emergency-triage.webp";
   if (/communit|public|wash|malaria|hiv|infect/.test(t)) return "/assets/images/udemy/cover-public-health-vaccines.webp";
-  if (/ethic|leader|law|code|osce|assess|handover|communicat|jci/.test(t)) return "/assets/images/udemy/cover-foundations-vitals.webp";
+  if (/ethic|leader|law|code|osce|assess|handover|communicat|jci/.test(t)) return "/assets/images/udemy/course-vitals-equipment-3d.webp";
   return "/assets/images/udemy/cover-surgical-tray.webp";
 }
 
@@ -723,7 +723,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         <div>
                           <div style={{ aspectRatio: "16 / 9", background: "#f7f9fa", borderBottom: "1px solid #e8ecef", overflow: "hidden" }}>
                             <img
-                              src={pickCountryCourseCover(course.title)}
+                              src={course.image || pickCountryCourseCover(course.title)}
                               alt={course.title}
                               loading="lazy"
                               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
@@ -866,7 +866,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     <div>
                       <div style={{ aspectRatio: "16 / 9", background: "#f7f9fa", borderBottom: "1px solid #e8ecef", overflow: "hidden" }}>
                         <img
-                          src={pickCountryCourseCover(course.title)}
+                          src={course.image || pickCountryCourseCover(course.title)}
                           alt={course.title}
                           loading="lazy"
                           style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}

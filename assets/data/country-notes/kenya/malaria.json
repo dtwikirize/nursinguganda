@@ -1,0 +1,105 @@
+{
+  "slug": "malaria",
+  "category": "Community & Tropical Nursing",
+  "title": "Malaria Case Management: Kenya MoH Test-Treat-Track & Artesunate IV (NCK)",
+  "excerpt": "Kenya Nursing Council (NCK) and MoH Kenya Malaria Control Guidelines covering RDT/microscopy confirmation, weight-based Artemether-Lumefantrine (AL), severe malaria IV Artesunate, pregnancy IPTp-SP, and LLINs.",
+  "visualDomain": "malaria",
+  "sections": [
+    {
+      "title": "Diagnosis First ('Test, Treat, Track') & Plasmodium falciparum Danger Signs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **Ministry of Health (MoH) Kenya Malaria Guidelines** and **NCK Paper I/III**, ***Plasmodium falciparum*** accounts for > 95% of malaria cases in Kenya. Every suspected fever patient MUST undergo parasitological confirmation via **Malaria Rapid Diagnostic Test (mRDT)** or **microscopy blood slide (BS for MPS)** before prescribing antimalarials (except where urgent severe malaria resuscitation cannot wait for delayed microscopy). Assess rigorously for **Severe Malaria** signs: impaired consciousness (**cerebral malaria**), repeated convulsions, severe anaemia (**Hb < 5 g/dL** in children), hypoglycaemia (**< 2.2 mmol/L**), acute respiratory distress/pulmonary oedema, haemoglobinuria, or shock."
+        }
+      ]
+    },
+    {
+      "title": "Kenya MoH Weight-Based Antimalarial Regimens (AL & Parenteral Artesunate)",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Kenya National Malaria Treatment Guidelines (KCG / DNMP)",
+          "headers": [
+            "Clinical Classification",
+            "First-Line MoH Kenya Regimen",
+            "Essential Kenyan Nursing Safety & Teaching"
+          ],
+          "rows": [
+            [
+              "Uncomplicated P. falciparum",
+              "Artemetherâ€“Lumefantrine (AL / Coartem) weight-banded 6-dose course over 3 days (0, 8, 24, 36, 48, 60 h)",
+              "Administer with milk or fatty meal to maximize Lumefantrine absorption; repeat dose if vomited within 30 minutes"
+            ],
+            [
+              "Uncomplicated Malaria in First Trimester Pregnancy",
+              "AL is now aligned with WHO/MoH OR oral Quinine if directed by latest KCG updateâ€”verify facility protocol",
+              "In 2nd & 3rd trimesters give standard AL safely + resume Sulfadoxineâ€“Pyrimethamine (IPTp-SP) monthly from 13 weeks"
+            ],
+            [
+              "Severe / Complicated Malaria (All Ages)",
+              "IV Artesunate 2.4 mg/kg (or 3.0 mg/kg if child < 20 kg) at 0, 12, 24 h then once daily until oral tolerance, followed by full 3-day AL course",
+              "Check random blood glucose q4h (target â‰¥ 2.2 mmol/L; treat < 2.2 mmol/L with 10% Dextrose 5 mL/kg); monitor post-artesunate haemolysis and urine output"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nursing Management of Severe Malaria Complications (Fluid, Temperature & Hb)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hospitalised Kenyan patients with severe malaria need intense bedside surveillance for life-threatening organ complications. Monitor vital signs, Glasgow/Blantyre coma score, respiratory rate (watch closely for pulmonary oedema or Kussmaul acidotic breathing), and urine output every 2 to 4 hours. Avoid over-aggressive IV fluid boluses in adults with severe malaria because impaired capillary integrity predisposes to pulmonary oedema; match maintenance fluids carefully to losses. Manage fever (> 38.5°C) with oral/rectal **Paracetamol** and tepid exposure (not cold shock baths), check haemoglobin urgently for **severe anaemia (< 5 g/dL)** requiring packed red cell transfusion, and check blood sugar regularly for **hypoglycaemia (< 2.2 mmol/L)**."
+        }
+      ]
+    },
+    {
+      "title": "Community Vector Control, Adherence & ANC Prevention Teaching (Kenya)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Educate caregivers to complete the entire **3-day (6-dose) Artemether–Lumefantrine (AL)** regimen even after fever settles on Day 2, take tablets with fatty food or milk, repeat a dose if vomited within 30 minutes, sleep every night under an **Insecticide-Treated Net (LLIN)**, clear stagnant outdoor puddles around homes, attend **ANC clinics for IPTp-SP** from 13 weeks gestation, and take eligible children in endemic Kenyan counties for the **malaria vaccine (RTS,S / R21)**."
+        }
+      ]
+    },
+    {
+      "title": "Prevention & NCK Clinical Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCK Exam Alert: Hypoglycaemia Mimicking Cerebral Malaria",
+          "text": "A 4-year-old child weighing **16 kg** from Kisumu is admitted with positive mRDT, generalized convulsions, and prostration; random blood sugar returns **1.8 mmol/L**. **Priority MoH Kenya Nursing Actions:** (1) Clear airway, position laterally, give **IV 10% Dextrose 5 mL/kg = 80 mL** stat to correct hypoglycaemia, (2) give **IV Artesunate 3.0 mg/kg = 48 mg** (note updated WHO/Kenya higher 3 mg/kg dose for children < 20 kg!) diluted cleanly over 1â€“2 min, (3) control seizures with IV/PR Diazepam if ongoing, and (4) complete full 3-day oral **AL** once stable."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines (KCG), Malaria Control Guidelines & NTLD-Program TB/EPI Manuals. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "ke-nascop-guidelines",
+      "citation": "Division of Reproductive & Maternal Health / NASCOP, MoH Kenya. National Guidelines for Quality Obstetrics and Perinatal Care. Nairobi: MoH Kenya; 2022.",
+      "type": "Kenya Maternal & HIV Guideline"
+    }
+  ],
+  "countryKey": "kenya",
+  "headings": [
+    "Diagnosis First ('Test, Treat, Track') & Plasmodium falciparum Danger Signs",
+    "Kenya MoH Weight-Based Antimalarial Regimens (AL & Parenteral Artesunate)",
+    "Nursing Management of Severe Malaria Complications (Fluid, Temperature & Hb)",
+    "Community Vector Control, Adherence & ANC Prevention Teaching (Kenya)",
+    "Prevention & NCK Clinical Vignette"
+  ],
+  "wordCount": 350,
+  "readMinutes": 5
+}

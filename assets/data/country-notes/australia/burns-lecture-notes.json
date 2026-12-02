@@ -1,0 +1,131 @@
+{
+  "slug": "burns-lecture-notes",
+  "category": "Acute Trauma & Emergency Nursing",
+  "title": "Major Burns Resuscitation, Airway Inhalation & Modified Parkland Formula (Australia ANZBA)",
+  "excerpt": "Australian and New Zealand Burn Association (ANZBA) nursing care: thermal/chemical first aid (20 min cool running water), Rule of Nines %TBSA, Modified Parkland Hartmann's resuscitation, inhalation injury, and escharotomy.",
+  "visualDomain": "skin",
+  "sections": [
+    {
+      "title": "ANZBA First Aid, Inhalation Airway Red Flags & Depth Classification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **Australian and New Zealand Burn Association (ANZBA)** guidelines, stop the burning process safely and apply **cool running water (approx. 15Â°C) for a full 20 minutes** within 3 hours of thermal/scald injuryâ€”keeping unburnt body areas warm to prevent **hypothermia** (never apply ice, butter, or creams; brush dry powder chemicals off before prolonged irrigation). During primary airway survey, immediately inspect for **inhalation injury cues**: facial burns, singed nasal hairs, carbonaceous (sooty) sputum, hoarse voice, stridor, or burns sustained in an enclosed space, triggering **early prophylactic endotracheal intubation** before progressive supraglottic oedema occludes the airway."
+        }
+      ]
+    },
+    {
+      "title": "Rule of Nines %TBSA & Modified Parkland Resuscitation (Hartmann's Solution)",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "ANZBA Burn Depth Classification & Fluid Resuscitation Formula",
+          "headers": [
+            "Clinical Standard",
+            "Australian ANZBA Parameters",
+            "Bedside Nursing Calculation & Monitoring"
+          ],
+          "rows": [
+            [
+              "Exclusion of Epidermal Erythema",
+              "Include ONLY Partial-Thickness (blisters, pink/wet, painful) and Full-Thickness (waxy white/charred, leathery, insensate) in %TBSA",
+              "Simple erythematous sunburn-like areas do NOT count toward Parkland resuscitation %TBSA"
+            ],
+            [
+              "Modified Parkland Formula (Adults â‰¥ 20% TBSA)",
+              "3â€“4 mL Ã, weight (kg) Ã, %TBSA of Hartmann's solution over first 24 hours from TIME OF BURN",
+              "Give HALF (50%) in first 8 hours post-burn, remaining HALF over next 16 hours; subtract pre-hospital fluids infused"
+            ],
+            [
+              "Resuscitation End-Point (Adult)",
+              "Strict hourly urine output via IDC: 0.5 mL/kg/hr (1.0 mL/kg/hr in children < 30 kg or electrical/rhabdomyolysis)",
+              "Titrate Hartmann's infusion rate dynamically to urine output; avoid 'fluid creep' pulmonary oedema"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wound Care, Thermoregulation, Hypermetabolism & Infection Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Extensive thermal injuries shatter epidermal barrier and thermoregulation. Nurse patients in warmed acute bays using overhead radiant warmers and warmed IV **Hartmann's solution** to prevent **hypothermia (< 35.5°C)**, which worsens coagulopathy and shock. Apply **NSQHS Standard 3** strict aseptic dressing protocols with biological/silver antimicrobial dressings after gentle cleansing, initiate **early high-protein, high-calorie enteral nutrition** within 24 hours to support tissue repair and blunt catabolic loss, provide **proton pump inhibitor** prophylaxis against **Curling's gastric ulcers**, and verify tetanus booster status."
+        }
+      ]
+    },
+    {
+      "title": "Analgesia, Rehabilitation Positioning & Scar Contracture Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Administer pre-emptive **Paracetamol** and titrated **IV Fentanyl/Morphine** 20 minutes prior to painful burn debridement and physiotherapy range-of-motion sessions. Splint and position burnt joints in **anti-contracture alignment** (neck neutral extension without thick pillows, axilla abducted 90°, hands in functional safe position) from Day 1, and screen early for psychological acute stress disorder."
+        }
+      ]
+    },
+    {
+      "title": "Circumferential Eschar Compression & Pain Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Australian ANZBA Calculation & Airway Priority",
+          "text": "An **80 kg** patient arrives 2 hours after a house fire with deep dermal/full-thickness burns covering **30% TBSA** plus singed nasal eyebrows and stridor (received **1,000 mL Hartmann's** pre-hospital; using **4 mL/kg/%TBSA**). **Total 24 h Parkland Volume:** 4 Ã, 80 Ã, 30 = **9,600 mL**. First 8-hour half = **4,800 mL** minus 1,000 mL already given = **3,800 mL remaining over the next 6 hours** (**633 mL/hr**). **First clinical priority:** **Secure the airway immediately** due to stridor/inhalation burn while infusing warmed IV **Hartmann's** and **Paracetamol / titrated IV Morphine**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-etg-complete",
+      "citation": "Therapeutic Guidelines Limited & ANZBA. Therapeutic Guidelines (eTG complete), AMH & Australian and New Zealand Burn Association Standards. Melbourne; 2024.",
+      "type": "Australian Clinical Guideline"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-art-of-communication-a-nurses-guide-to-implementing-best-practice-in-com",
+      "title": "Art of Communication. A Nurses Guide to Implementing Best Practice in Communication",
+      "citation": "Open Clinical / Medical Educational Authors. Art of Communication. A Nurses Guide to Implementing Best Practice in Communication (50 pp.). Free Reference Library; 2017.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-basic-clinical-nursing-skills",
+      "title": "Basic Clinical Nursing Skills",
+      "citation": "Michelle. Basic Clinical Nursing Skills (384 pp.). Free Reference Library; 2007.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-pharmacology-in-health-care-teaching-and-research",
+      "title": "Clinical Pharmacology in Health Care, Teaching and Research",
+      "citation": "WHO/IUPHAR/CIOMS. Clinical Pharmacology in Health Care, Teaching and Research (80 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "australia",
+  "headings": [
+    "ANZBA First Aid, Inhalation Airway Red Flags & Depth Classification",
+    "Rule of Nines %TBSA & Modified Parkland Resuscitation (Hartmann's Solution)",
+    "Wound Care, Thermoregulation, Hypermetabolism & Infection Prevention",
+    "Analgesia, Rehabilitation Positioning & Scar Contracture Prevention",
+    "Circumferential Eschar Compression & Pain Vignette"
+  ],
+  "wordCount": 312,
+  "readMinutes": 5
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "immunization",
+  "category": "Community & Public Health",
+  "title": "KEPI Immunization Schedule, Cold Chain (2Â°Câ€“8Â°C) & VVM Monitoring (Kenya NCK)",
+  "excerpt": "Kenya Expanded Programme on Immunization (KEPI / NVIP) nursing mastery: birth to 24-month Kenyan childhood schedule (BCG, OPV, Penta, PCV10, Rota, MR, Malaria RTS,S), Vaccine Vial Monitor (VVM) staging, and SHAKE test.",
+  "visualDomain": "paediatrics",
+  "sections": [
+    {
+      "title": "KEPI Routine Childhood Schedule (Kenya MoH / NVIP)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under the **National Vaccines and Immunization Programme (NVIP / KEPI)** in Kenya, nurses achieve herd protection by delivering timely childhood vaccines regardless of minor mild illness. **Catch-up rule:** Never restart an interrupted seriesâ€”continue from the next scheduled dose."
+        },
+        {
+          "type": "table",
+          "title": "Kenya Routine Childhood Immunization Schedule (NVIP / KEPI)",
+          "headers": [
+            "Target Age",
+            "Kenya KEPI Vaccines",
+            "Route, Site & Key Nursing Pearl"
+          ],
+          "rows": [
+            [
+              "At Birth",
+              "BCG + Birth OPV (OPV-0)",
+              "BCG: 0.05 mL ID left forearm; OPV-0: 2 drops oral before 2 weeks of age"
+            ],
+            [
+              "6, 10, 14 Weeks",
+              "OPV 1â€“3 + Pentavalent (DTP-HepB-Hib) + PCV10 + Rotavirus (6 & 10 wk) + IPV (14 wk)",
+              "Penta left outer thigh IM (0.5 mL); PCV10 right outer thigh IM (0.5 mL); IPV â‰¥ 2.5 cm apart on right thigh"
+            ],
+            [
+              "6, 7, 9, 18, 24 Months",
+              "Vitamin A (q6mo from 6 mo); Malaria vaccine (endemic lake/coastal counties: 6, 7, 9, 24 mo); Measles-Rubella (MR1 at 9 mo, MR2 at 18 mo); Yellow Fever (select counties 9 mo)",
+              "MR: 0.5 mL SC upper left arm; reconstituted MR must be discarded 6 hours after mixing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Safe Administration Practices, AEFI Monitoring & Missed Opportunity Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Adhere strictly to **NCK / NVIP** safe injection practices: never pre-fill syringes ahead of client arrival, reconstitute **BCG** and **Measles-Rubella (MR)** strictly with their matching manufacturer diluent stored at **+2°C to +8°C**, use single-use **auto-disable (AD) syringes**, dispose directly without recapping needles into puncture-proof safety boxes (sealed at **3/4 full**), observe children for **15 minutes** with an **Adrenaline (1:1,000)** emergency tray ready, and actively check Mother-Child Booklets in every curative outpatient queue so eligible children never leave unimmunized."
+        }
+      ]
+    },
+    {
+      "title": "Outreach Cold-Chain Logistics & Community Health Engagement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Condition ice packs accurately before packing **vaccine carriers** so frozen packs do NOT freeze adjoining liquid **Pentavalent, PCV10, or IPV** vials ('conditioned' until water condensation forms inside packs and ice rattles softly). Keep an open foam pad covering the carrier top during clinics, log twice-daily fridge temperatures strictly at +2°C to +8°C, and mobilize Community Health Promoters (**CHPs**) to trace defaulters early."
+        }
+      ]
+    },
+    {
+      "title": "Cold Chain (2Â°Câ€“8Â°C), VVM Reading & Multi-Dose Vial Policy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Check the **Vaccine Vial Monitor (VVM)** heat-sensitive square before every injection: **Stages 1 & 2** (inner square lighter than outer circle) are SAFE to use; **Stages 3 & 4** (inner square equals or is darker than circle) MUST BE DISCARDED immediately regardless of expiry date. Store all KEPI vaccines between **+2Â°C and +8Â°C**â€”never freeze **freeze-sensitive** vaccines (**Pentavalent, PCV10, Td, IPV, Hepatitis B**). If freezing is suspected, perform the **Shake Test** against a known deliberately frozen control vial."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCK Exam Catch: Reconstituted MR Vial vs Liquid OPV/Penta",
+          "text": "During an outreach clinic in Eldoret, a nurse opens a **Measlesâ€“Rubella (MR)** 10-dose lyophilised vial at 08:30 AM and a **Pentavalent** vial at the same time; 4 children do not attend until 15:30 PM. **Safety Rule:** **Discard the reconstituted MR vial** because live reconstituted measles/BCG vaccines expire **6 hours after reconstitution** (risk of fatal Staphylococcal toxic shock syndrome), whereas unopened/VVM-valid liquid Pentavalent follows the **28-day Multi-Dose Vial Policy (MDVP)** when stored cleanly at 2Â°Câ€“8Â°C."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines (KCG), Malaria Control Guidelines & NTLD-Program TB/EPI Manuals. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "ke-nascop-guidelines",
+      "citation": "Division of Reproductive & Maternal Health / NASCOP, MoH Kenya. National Guidelines for Quality Obstetrics and Perinatal Care. Nairobi: MoH Kenya; 2022.",
+      "type": "Kenya Maternal & HIV Guideline"
+    }
+  ],
+  "countryKey": "kenya",
+  "headings": [
+    "KEPI Routine Childhood Schedule (Kenya MoH / NVIP)",
+    "Safe Administration Practices, AEFI Monitoring & Missed Opportunity Prevention",
+    "Outreach Cold-Chain Logistics & Community Health Engagement",
+    "Cold Chain (2Â°Câ€“8Â°C), VVM Reading & Multi-Dose Vial Policy"
+  ],
+  "wordCount": 329,
+  "readMinutes": 5
+}

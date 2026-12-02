@@ -1,0 +1,124 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-asthma",
+  "category": "Medical-Surgical Nursing",
+  "title": "Acute & Chronic Asthma Care: BTS/SIGN/NICE NG80 Standards (UK NMC)",
+  "excerpt": "Evidence-based UK asthma nursing assessment and emergency management aligned with BTS/SIGN and NICE NG80, peak expiratory flow (PEF) % predicted staging, BNF bronchodilator protocols, and spacer technique.",
+  "visualDomain": "respiratory",
+  "sections": [
+    {
+      "title": "APIE Assessment: Classifying Moderate, Acute Severe & Life-Threatening Asthma",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Asthma is chronic eosinophilic or allergic airway inflammation characterised by reversible bronchospasm, mucus hypersecretion, and bronchial hyper-responsiveness. During **APIE Assessment**, measure **Peak Expiratory Flow (PEF)** compared with the patient's best or predicted value, **SpO2**, full-minute **respiratory rate**, pulse rate, ability to complete full sentences in one breath, and chest auscultationâ€”recognising that a **silent chest** in a severely exhausted patient signifies impending respiratory arrest rather than clinical improvement."
+        },
+        {
+          "type": "table",
+          "title": "UK BTS/SIGN Adult Acute Asthma Severity Stratification",
+          "headers": [
+            "Severity Classification",
+            "Objective Clinical Thresholds (UK)",
+            "Immediate UK Nursing & BNF Priority"
+          ],
+          "rows": [
+            [
+              "Moderate Acute",
+              "PEF > 50%â€“75% best/predicted; normal speech; SpO2 â‰¥ 92%",
+              "Salbutamol via pMDI + large-volume spacer (4â€“10 puffs) + Prednisolone 40â€“50 mg PO"
+            ],
+            [
+              "Acute Severe",
+              "PEF 33%â€“50%; RR â‰¥ 25/min; Pulse â‰¥ 110 bpm; inability to complete sentences",
+              "Oxygen target 94%â€“98%; Oxygen-driven nebulised Salbutamol 5 mg + Ipratropium bromide 500 micrograms; Prednisolone 40â€“50 mg PO or Hydrocortisone 100 mg IV"
+            ],
+            [
+              "Life-Threatening",
+              "PEF < 33%; SpO2 < 92%; PaO2 < 8 kPa; silent chest, cyanosis, exhaustion, normal/high PaCO2 (â‰¥ 4.6 kPa)",
+              "Urgent 2222 / ICU review; continuous back-to-back Salbutamol/Ipratropium nebulisers; Magnesium sulfate 1.2â€“2 g IV over 20 min"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Planning & Implementation: Safe Bronchodilator Delivery & MART Regimens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In non-hypoxaemic moderate exacerbations, administering **Salbutamol** via a **pressurised metered-dose inhaler (pMDI) and large-volume spacer** (one puff every 30â€“60 seconds up to 10 puffs) delivers lung deposition equivalent to a nebuliser with lower cross-infection risk. When nebulisers are indicated in acute severe asthma, drive them with **oxygen at 6â€“8 L/min** (or compressed air with simultaneous nasal oxygen if chronic CO2 retention coexists). Under **NICE NG80 / BTS**, chronic maintenance avoids SABA monotherapy; patients typically use an **ICS (Inhaled Corticosteroid, e.g., Beclometasone/Budesonide)** or **MART (Maintenance and Reliever Therapy)** combination (**Budesonideâ€“Formoterol**), rinsing the mouth after ICS doses to prevent oral **candidiasis**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Monitor K+ & Lactate:** Frequent high-dose **Salbutamol** beta-2 agonism drives potassium into cells causing **hypokalaemia** and tremor/tachycardia; recheck serum K+ and blood gases if repeated nebulisers are required."
+        }
+      ]
+    },
+    {
+      "title": "Comprehensive Nursing Management, Hydration & Infection Control",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Effective inpatient asthma management extends beyond bronchodilators. Nurse the patient in an upright supported position (high Fowler's) to maximise diaphragmatic excursion, maintain calm verbal reassurance to blunt hypoxia-driven panic that spikes oxygen demand, and ensure oral or intravenous fluid hydration to prevent thick bronchial mucus plugging. Monitor respiratory rate, oxygen saturation, accessory muscle use, and peak expiratory flow every 15 to 30 minutes after acute intervention until stable on the NHS NEWS2 observation chart."
+        },
+        {
+          "type": "bullet",
+          "text": "**Allergen & Drug Trigger Screening:** Check the drug chart closely for inadvertent prescribing of non-selective beta-blockers (such as Propranolol or carvedilol eye drops) or NSAIDs in aspirin-sensitive asthma; escalate discrepancies immediately to the prescriber."
+        }
+      ]
+    },
+    {
+      "title": "Patient Discharge Teaching, Trigger Avoidance & GP Follow-Up",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Discharge readiness under **NICE NG80** requires demonstrating effective pressurized metered-dose inhaler and large-volume spacer technique directly back to the nurse (**teach-back method**), completing the 5-day oral **Prednisolone** course without abrupt cessation, and issuing a written **Personalised Asthma Action Plan (PAAP)** detailing Green, Amber, and Red escalation thresholds. Advise annual NHS influenza immunisation, smoking cessation referral under NICE NG209, and booked review with the GP or specialist asthma nurse within **48 hours** of an acute exacerbation."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation & Personalised Asthma Action Plan (PAAP)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before discharge, confirm PEF has stabilised (**> 75% best/predicted** with < 25% diurnal variability), observe inhaler and spacer technique directly, complete the 5-day **Prednisolone 40â€“50 mg** oral course review, identify triggers (house dust mite, cold air, pollen, **NSAID/beta-blocker** avoidanceâ€”non-selective beta-blockers like Propranolol are contraindicated in asthma), and issue a written **Personalised Asthma Action Plan (PAAP)** with 48-hour GP/asthma nurse review."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "UK NMC OSCE Critical Safety Cue: Normalising PaCO2",
+          "text": "An adult admitted with acute severe asthma initially had **PaCO2 3.8 kPa** (hyperventilation). Two hours later they look quiet and drowsy, wheeze is barely audible, and repeat ABG shows **PaCO2 5.4 kPa** (normal range 4.7â€“6.0 kPa). **Interpretation:** In acute asthma, a normal or rising PaCO2 signals **ventilatory muscle fatigue and life-threatening impending respiratory arrest**â€”escalate immediately via 2222 for critical care intubation assessment."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Clinical Guidelines (CG191, NG17, NG136, NG80, NG148). London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    }
+  ],
+  "countryKey": "uk",
+  "headings": [
+    "APIE Assessment: Classifying Moderate, Acute Severe & Life-Threatening Asthma",
+    "Planning & Implementation: Safe Bronchodilator Delivery & MART Regimens",
+    "Comprehensive Nursing Management, Hydration & Infection Control",
+    "Patient Discharge Teaching, Trigger Avoidance & GP Follow-Up",
+    "Evaluation & Personalised Asthma Action Plan (PAAP)"
+  ],
+  "wordCount": 499,
+  "readMinutes": 5
+}

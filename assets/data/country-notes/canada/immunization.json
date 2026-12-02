@@ -1,0 +1,110 @@
+{
+  "slug": "immunization",
+  "category": "Community & Public Health",
+  "title": "Immunization Cold Chain, NACI Schedules & Anaphylaxis Response (Canada)",
+  "excerpt": "Canadian Immunization Guide (PHAC / NACI) competencies for nurses: active vs passive immunity, 2Â°Câ€“8Â°C cold chain excursions, pediatric/adult schedules, valid consent, and Epinephrine anaphylaxis rescue.",
+  "visualDomain": "paediatrics",
+  "sections": [
+    {
+      "title": "Immunology Foundations & Canadian NACI Vaccine Principles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Active immunization** introduces weakened live attenuated organisms (e.g., **MMR, Varicella, Rotavirus, Intranasal Influenza**), inactivated pathogens (**IPV, Hepatitis A**), toxoids (**Tetanus, Diphtheria**), subunit/conjugate antigens (**DTaP, Hib, PCV15/20, HPV**), or mRNA instructions to stimulate durable host memory B- and T-cell immunity. **Passive immunization** administers pre-formed immunoglobulins (e.g., **HBIG, VZIG, Rabies IG, RhIG**) for immediate, short-lived post-exposure protection. Under **NACI** guidelines, live parenteral vaccines not given on the same day must be separated by **at least 28 days (4 weeks)** so interferon response from the first does not blunt replication of the second."
+        }
+      ]
+    },
+    {
+      "title": "Cold Chain Management (2Â°Câ€“8Â°C), Administration & Anaphylaxis Rescue",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "PHAC Canadian Immunization Guide Clinical Standards",
+          "headers": [
+            "Clinical Domain",
+            "Canadian NACI / PHAC Standard",
+            "Critical Nursing Action"
+          ],
+          "rows": [
+            [
+              "Cold Chain Temperature",
+              "2Â°C to 8Â°C strictly maintained (fridge probe calibrated; min/max logged twice daily)",
+              "If temperature < 2Â°C or > 8Â°C: quarantine affected vials ('Do Not Use'), document duration/max-min, notify Public Health/manufacturer before discarding"
+            ],
+            [
+              "Injection Route & Site",
+              "Infants < 12 mo: IM vastus lateralis (anterolateral thigh); â‰¥ 12 mo & adults: IM deltoid (1â€“1.5 inch 22â€“25G)",
+              "NEVER inject standard adjuvanted IM vaccines into the gluteal region (sciatic injury & poor absorption); aspirate is NOT required"
+            ],
+            [
+              "Anaphylaxis Rescue (Post-Vax 15 min wait)",
+              "Sudden stridor, bronchospasm, hypotension, hives within minutes",
+              "Lay supine (legs elevated unless dyspnoeic), give Epinephrine 1 mg/mL (1:1,000) IM mid-outer thigh: 0.01 mg/kg (max 0.5 mg adult, 0.3 mg child), repeat q5â€“15min PRN, call 911/code"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Informed Consent Documentation & AEFI Surveillance (CAEFISS)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before every vaccination under **NACI** and provincial college scopes (**CNO / BCCNM**), obtain valid informed consent covering vaccine benefits, common mild self-limiting reactions (arm soreness, low-grade fever managed comfortably with **Acetaminophen** if distressing, NOT routinely preemptive), and rare serious events. Document vaccine product name, lot/batch number, expiry date, anatomical site, route, dose, and date accurately in the immunization registry. Observe recipients for **at least 15 minutes** post-vaccination and submit any **Adverse Event Following Immunization (AEFI)** promptly to provincial public health / **CAEFISS**."
+        }
+      ]
+    },
+    {
+      "title": "Community Equity, Vaccine Hesitancy & Motivational Interviewing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Address vaccine hesitancy with empathetic, open-ended **motivational interviewing** rather than confrontation: validate questions honestly, share plain-language safety evidence tailored to health literacy, and expand outreach access for rural, Indigenous, pregnant, and immunocompromised Canadians."
+        }
+      ]
+    },
+    {
+      "title": "Contraindications vs False Precautions & Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mild afebrile upper respiratory illness, low-grade fever (< 38.5Â°C), concurrent antibiotic therapy, breastfeeding, or family history of seizures are **NOT contraindications** to routine immunizationâ€”delaying misses vital protection. True contraindications include anaphylaxis to a prior dose/component (e.g., neomycin/gelatin) and severe immunocompromise or pregnancy for **live attenuated** vaccines (**MMR, Varicella**)."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NACI Safety Question: Post-Vaccine Anaphylaxis Dose",
+          "text": "Eight minutes after receiving routine **Tdap** vaccine in a community clinic, an adult weighing **68 kg** develops facial flushing, wheezing, and BP **82/54 mmHg**. **Priority Canadian Nursing Action:** Call EMS, position flat with elevated legs, maintain airway/O2, and inject **Epinephrine 0.5 mg (0.5 mL of 1 mg/mL)** **intramuscularly into the anterolateral thigh** immediately (not subcutaneously, and antihistamines like Diphenhydramine never substitute for Epinephrine)."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "ca-cno-rnao-competencies",
+      "citation": "College of Nurses of Ontario (CNO) & Registered Nurses' Association of Ontario (RNAO). Best Practice Guidelines & Provincial Regulatory Standards. Toronto: CNO / RNAO; 2024.",
+      "type": "Canadian Practice Guideline"
+    },
+    {
+      "id": "ca-phac-naci",
+      "citation": "Public Health Agency of Canada (PHAC) & National Advisory Committee on Immunization (NACI). Canadian Immunization Guide & Infection Prevention Standards. Ottawa: PHAC; 2024.",
+      "type": "Canadian Public Health Guideline"
+    }
+  ],
+  "countryKey": "canada",
+  "headings": [
+    "Immunology Foundations & Canadian NACI Vaccine Principles",
+    "Cold Chain Management (2Â°Câ€“8Â°C), Administration & Anaphylaxis Rescue",
+    "Informed Consent Documentation & AEFI Surveillance (CAEFISS)",
+    "Community Equity, Vaccine Hesitancy & Motivational Interviewing",
+    "Contraindications vs False Precautions & Vignette"
+  ],
+  "wordCount": 316,
+  "readMinutes": 5
+}

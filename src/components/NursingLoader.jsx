@@ -4,8 +4,7 @@ import React from "react";
  * Nursing Uganda loading indicator: the NU emblem held steady inside a single
  * rotating navy arc.
  *
- * Deliberately one moving part. This previously ran four animations at once —
- * two counter-rotating arcs, a pulsing logo core, and an ECG trace below — which
+ * Deliberately one moving part. This previously ran four animations at once, * two counter-rotating arcs, a pulsing logo core, and an ECG trace below, which
  * read as two separate loaders stacked on top of each other and gave the eye
  * nowhere to settle.
  */

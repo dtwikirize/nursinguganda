@@ -436,7 +436,7 @@ img {
   display: block;
 }
 
-/* Compact Stretched Mega Menu — Coursera 4-Column Style */
+/* Compact Stretched Mega Menu; Coursera 4-Column Style */
 .nu-megamenu {
   position: absolute;
   top: 100%;
@@ -2485,7 +2485,7 @@ img {
   gap: 6px;
 }
 
-/* Clean Monochrome Lesson Notes (Variant 4 — Zero Rainbow Lines or Numbers) */
+/* Clean Monochrome Lesson Notes (Variant 4; Zero Rainbow Lines or Numbers) */
 .nu-outline-strip {
   display: flex;
   flex-wrap: wrap;
@@ -4499,7 +4499,7 @@ img {
   cursor: not-allowed;
 }
 /* ---------------------------------------------------------------------------
-   Signup consent. Both boxes start unticked and are visually equal — neither
+   Signup consent. Both boxes start unticked and are visually equal, neither
    is styled to look like the "expected" choice. Account creation and marketing
    are separate decisions (GDPR Art.7(4), PECR reg.22, Uganda DPPA s.7).
    --------------------------------------------------------------------------- */

@@ -3,7 +3,7 @@
  *
  * `separatelyUsd` is the real total of what the bundled units cost when bought
  * one at a time. It is a like-for-like comparison, not a former price, and the
- * UI must label it "if bought separately" — never "was".
+ * UI must label it "if bought separately", never "was".
  *
  * The previous `compareAtUsd` fields were invented anchors (per-course values
  * were literally `priceUsd * 2.2`), which is a fictitious reference price under
@@ -34,7 +34,7 @@ export const ALL_ACCESS_PASS_ITEM = {
   courseSlugs: ["all-access-pass", "unmeb-mock-pass"]
 };
 
-/** Real sum of individual unit prices — what these units actually cost one by one. */
+/** Real sum of individual unit prices, what these units actually cost one by one. */
 function sumSeparately(courses = []) {
   return Number(
     courses

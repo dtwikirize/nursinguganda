@@ -1,0 +1,111 @@
+{
+  "slug": "fractures",
+  "category": "Acute Trauma & Surgical Nursing",
+  "title": "Fracture Stabilization, Compartment Syndrome & Neurovascular Checks (Australia NMBA)",
+  "excerpt": "Australian NMBA & NSQHS Comprehensive Care nursing standards for limb fractures: serial 6P neurovascular observations, compartment syndrome emergency response, fat embolism syndrome, and open fracture management.",
+  "visualDomain": "skeletal",
+  "sections": [
+    {
+      "title": "NSQHS Comprehensive Care Assessment & 6P Neurovascular Observations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Aligned with **NMBA Registered Nurse Standards** and **NSQHS Standard 5 (Comprehensive Care)** and **Standard 8 (Recognising and Responding to Acute Deterioration)**, skeletal fracture nursing prioritizes ABCDE trauma stability alongside meticulous serial **neurovascular observations**. Inspect open vs closed skin breaches, angulation, shortening, and external bleeding (pelvic or midshaft femur fractures can sequester **1,000â€“2,000 mL** internally). Perform and chart hourly bilateral **6P neurovascular checks** (**Pain, Pallor, Pulselessness, Paraesthesia, Paralysis, Poikilothermia/Perishingly cold**), comparing against the uninjured limb."
+        },
+        {
+          "type": "bullet",
+          "text": "**Early Compartment Syndrome Trigger:** **Severe crescendo pain out of proportion to injury** unrelieved by IV opioid analgesia and intensified by **passive stretching of the digits** is the hallmark **early** warning signâ€”pulselessness and paralysis are catastrophic **late** signs indicating irreversible myonecrosis."
+        }
+      ]
+    },
+    {
+      "title": "Acute Complications & Emergency Australian Orthopaedic Care",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Orthopaedic Complications & Australian eTG Emergency Responses",
+          "headers": [
+            "Acute Complication",
+            "Key Recognisable Clinical Cues",
+            "Immediate NMBA Nursing Escalation"
+          ],
+          "rows": [
+            [
+              "Acute Compartment Syndrome",
+              "Tense shiny compartment, severe pain on passive stretch, paraesthesia; normal pulses initially",
+              "Keep limb STRICTLY AT HEART LEVEL (do NOT elevate above heart or ice); bi-valve/split constrictive plaster cast; urgent orthopaedic surgical fasciotomy escalation"
+            ],
+            [
+              "Fat Embolism Syndrome (FES)",
+              "24â€“72 h post long-bone/pelvic fracture: hypoxia/tachypnoea, acute confusion, axillary/conjunctival petechiae",
+              "High-flow O2, minimal fracture manipulation, immobilisation, urgent MET / ICU escalation"
+            ],
+            [
+              "Open (Compound) Fracture",
+              "Bone communicating with skin breach; gross contamination",
+              "Sterile saline-soaked gauze cover; immobilise; IV Cefazolin (plus Gentamicin/Metronidazole per eTG); check Tetanus toxoid immunity"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pain Control, Elevation Principles & Pin-Site / Cast Integrity Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Multimodal analgesia (**Paracetamol 1 g QID**, carefully titrated **IV Morphine or Oxycodone**, regional nerve blocks such as fascia iliaca block in fractured neck of femur) reduces delirium and cardiopulmonary stress in trauma patients. For routine uncomplicated fractures, elevate mildly above heart level on pillows and apply wrapped ice packs to limit soft-tissue swelling; **contrast strictly** with suspected **compartment syndrome**, where elevation drops arterial perfusion pressure and casts must be split immediately. Keep traction weights hanging freely off bed ends and monitor plaster casts for tight edges, hot spots, foul odour, or plaster sores."
+        }
+      ]
+    },
+    {
+      "title": "Discharge Safety Teaching, Mobility Aids & ISBAR Handover",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Teach clients going home in fibreglass or plaster casts to keep limbs dry under waterproof covers, avoid poking knitting needles or objects beneath cast padding (prevents ulceration and severe cellulitis), exercise exposed fingers/toes regularly to preserve venous return, weight-bear strictly as prescribed by physiotherapy, and return to ED promptly for worsening pain, cold/blue digits, tingling, or foul discharge."
+        }
+      ]
+    },
+    {
+      "title": "Cast Education, Venous Thromboembolism Prevention & Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Australian OSCE / OBA Trap: Suspected Compartment Syndrome Positioning",
+          "text": "Six hours after a tibial shaft fracture in a below-knee POP backslab, a patient complains of burning pain **9/10** despite **Morphine**, tingling toes, and agonising pain when the nurse gently extends the big toe. **Priority Action:** **Immediately relieve external pressure** (loosen bandages / split cast padding down to skin), place leg **flat at heart level** (never high elevation which drops arterial perfusion gradient), remain nil by mouth for theatre, and initiate urgent orthopaedic **MET/ISBAR escalation** for fasciotomy."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-etg-complete",
+      "citation": "Therapeutic Guidelines Limited & ANZBA. Therapeutic Guidelines (eTG complete), AMH & Australian and New Zealand Burn Association Standards. Melbourne; 2024.",
+      "type": "Australian Clinical Guideline"
+    }
+  ],
+  "countryKey": "australia",
+  "headings": [
+    "NSQHS Comprehensive Care Assessment & 6P Neurovascular Observations",
+    "Acute Complications & Emergency Australian Orthopaedic Care",
+    "Pain Control, Elevation Principles & Pin-Site / Cast Integrity Care",
+    "Discharge Safety Teaching, Mobility Aids & ISBAR Handover",
+    "Cast Education, Venous Thromboembolism Prevention & Vignette"
+  ],
+  "wordCount": 342,
+  "readMinutes": 5
+}

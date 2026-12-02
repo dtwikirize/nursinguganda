@@ -1,0 +1,129 @@
+{
+  "slug": "typhoid-fever-enteric-fever",
+  "category": "Communicable Disease Nursing",
+  "title": "Typhoid (Enteric) Fever, Perforation Alerts & STG/NEMLIT Antibiotics (Tanzania)",
+  "excerpt": "TNMC and Tanzania STG/NEMLIT study guide for Salmonella enterica serovar Typhi: stepwise fever & relative bradycardia, blood/stool culture priority, Azithromycin/Ceftriaxone/Ciprofloxacin regimens, and intestinal perforation alerts.",
+  "visualDomain": "pharmacology",
+  "sections": [
+    {
+      "title": "Pathogenesis, Step-Ladder Fever & Carrier Transmission ('5 Fs')",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Typhoid (enteric) fever results from systemic invasion by ***Salmonella enterica* serovar Typhi** via faecalâ€“oral contamination across the **5 Fs** (**Food, Fingers, Flies, Faeces, Fomites**). Organisms penetrate ileal **Peyer's patches**, proliferate in macrophages, and trigger Week-1 gradual **step-ladder pyrexia** with **relative bradycardia (Faget sign)**, frontal headache, anorexia, constipation or 'pea-soup' diarrhoea, and subtle abdominal tenderness/splenomegaly in Weeks 2â€“3."
+        }
+      ]
+    },
+    {
+      "title": "Diagnostic Caveats, STG/NEMLIT Antibiotics & Week-3 Perforation Alerts",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Tanzania STG/NEMLIT Typhoid Management & Surgical Vigilance",
+          "headers": [
+            "Clinical Domain",
+            "MoH Tanzania Practice Standard",
+            "TNMC Nursing Safety Rationale"
+          ],
+          "rows": [
+            [
+              "Diagnostic Standard",
+              "Blood culture in Week 1 (gold standard); stool/urine culture Weeks 2â€“3; avoid over-relying solely on single Widal titre in endemic areas",
+              "High false-positive Widal results lead to inappropriate antibiotic misuse; exclude malaria concurrently with mRDT"
+            ],
+            [
+              "First-Line STG/NEMLIT Treatment",
+              "Uncomplicated: Azithromycin PO (or Ciprofloxacin if susceptible) Ã, 7â€“14 days. Severe/Complicated: Ceftriaxone 2 g IV daily (child 50â€“80 mg/kg/d)",
+              "Fluoroquinolone resistance is risingâ€”follow local antibiogram and ensure full course completion"
+            ],
+            [
+              "Week-3 Emergency Complications",
+              "Ileal perforation (sudden severe generalised abdominal pain, rigid board-like abdomen, absent bowel sounds, tachycardia) or lower GI haemorrhage",
+              "Keep strictly NPO, start IV fluids, insert NG tube if ordered, urgent surgical referral for laparotomy"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nursing Management, Hydration, Nutrition & Complication Surveillance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hospitalised typhoid patients require gentle **enteric isolation**, careful tepid sponging + ordered **Paracetamol** (avoid aspirin or NSAIDs which provoke hypothermia crashes or GI bleeding), fluid/electrolyte replacement, and soft low-residue, high-calorie meals once tolerated cleanly. Inspect every stool for occult or frank blood (**melena/haematochezia**), assess abdominal guarding, bowel sounds, and hourly pulse/BP continuously during Weeks 2 to 3, and **strictly avoid laxatives or enemas** which heighten fatal **ileal perforation** risk."
+        }
+      ]
+    },
+    {
+      "title": "Sanitation, Carrier Tracing & Community Hygiene Education (Tanzania)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Break typhoid transmission along the **5 Fs** by teaching thorough soap-and-water handwashing after toileting and before handling meals, boiling/chlorinating unsafe drinking water, proper human waste disposal, fly control over food, complete finishing of prescribed **Azithromycin/Ciprofloxacin/Ceftriaxone** therapy to prevent chronic **gallbladder carrier states** ('Typhoid Mary' shedding), and screening/treating food handlers during local clusters."
+        }
+      ]
+    },
+    {
+      "title": "TNMC Clinical Vignette: Acute Abdominal Deterioration",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "TNMC Paper II Surgical Emergency in Enteric Fever",
+          "text": "On day 16 of poorly treated febrile illness, a 21-year-old man admitted for suspected typhoid suddenly cries out with sharp generalised abdominal pain; BP drops to **88/54 mmHg**, pulse jumps to **126 bpm**, abdomen is rigid and silent. **Priority Nursing Action:** Suspect **typhoid ileal perforation with peritonitis**â€”make him strictly **nil per oral (NPO)**, establish two large-bore IV lines with **Ringer's Lactate**, administer prescribed **IV Ceftriaxone + Metronidazole**, and call the surgical team immediately (NEVER give laxatives or enemas!)."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines & National Essential Medicines List (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "tz-ntlp-who",
+      "citation": "Ministry of Health Tanzania â€” National Malaria Control Programme (NMCP), IMCI & RCH Antenatal Quality Guidelines. Dodoma: MoH Tanzania; 2022.",
+      "type": "Tanzania MoH Clinical Manual"
+    },
+    {
+      "id": "src-book-clinical-guidelines-diagnosis-and-treatment-manual",
+      "title": "Clinical Guidelines - Diagnosis and Treatment Manual",
+      "citation": "Médecins Sans Frontières. Clinical Guidelines - Diagnosis and Treatment Manual (409 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-methods-in-cardiology",
+      "title": "Clinical Methods in Cardiology",
+      "citation": "B. Soma Raju. Clinical Methods in Cardiology (522 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-lecture-notes-in-clinical-pharmacology",
+      "title": "Lecture Notes in Clinical Pharmacology",
+      "citation": "Teaching Staff of Pharmacology Dept, University of Basrah. Lecture Notes in Clinical Pharmacology (400 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-microbiology",
+      "title": "Microbiology",
+      "citation": "Open Clinical / Medical Educational Authors. Microbiology (1314 pp.). Free Reference Library; 2017.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "tanzania",
+  "headings": [
+    "Pathogenesis, Step-Ladder Fever & Carrier Transmission ('5 Fs')",
+    "Diagnostic Caveats, STG/NEMLIT Antibiotics & Week-3 Perforation Alerts",
+    "Nursing Management, Hydration, Nutrition & Complication Surveillance",
+    "Sanitation, Carrier Tracing & Community Hygiene Education (Tanzania)",
+    "TNMC Clinical Vignette: Acute Abdominal Deterioration"
+  ],
+  "wordCount": 256,
+  "readMinutes": 5
+}

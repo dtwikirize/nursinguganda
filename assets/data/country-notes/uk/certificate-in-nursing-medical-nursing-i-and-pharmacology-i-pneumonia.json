@@ -1,0 +1,124 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-pneumonia",
+  "category": "Medical-Surgical Nursing",
+  "title": "Pneumonia Management: NICE NG191/CG191, CURB-65 & NEWS2 Escalation (UK NMC)",
+  "excerpt": "Comprehensive UK registered nursing guide to community-acquired and hospital-acquired pneumonia aligned with NICE NG191, RCP NEWS2, BTS oxygen targets, and BNF antimicrobial stewardship.",
+  "visualDomain": "pneumonia_tb",
+  "sections": [
+    {
+      "title": "APIE Assessment: Respiratory Effort, NEWS2 & CURB-65 Stratification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pneumonia compromises alveolar gas exchange through inflammatory exudate and ventilationâ€“perfusion mismatch. During **APIE Assessment** in UK NHS wards and acute medical units, nurses evaluate respiratory rate over a full 60 seconds, accessory muscle use, nasal flaring, tracheal tug, sputum character, and **SpO2** while distinguishing **NEWS2 Scale 1** (target **94%â€“98%**) from **Scale 2** (**88%â€“92%** in confirmed hypercapnic respiratory failure such as COPD). Older adults frequently present atypically with acute delirium, falls, or hypothermia rather than classic rigors."
+        },
+        {
+          "type": "bullet",
+          "text": "**Red Flags Requiring Immediate Escalation:** New-onset confusion (**C** on ACVPU), cyanosis, respiratory rate **â‰¥ 25 breaths/min**, systolic BP **â‰¤ 90 mmHg**, SpO2 falling despite supplementary oxygen, or venous lactate **> 2.0 mmol/L**."
+        },
+        {
+          "type": "bullet",
+          "text": "**CURB-65 Hospital Severity Score:** Confusion (AMT â‰¤ 8), Urea **> 7 mmol/L**, Respiratory rate **â‰¥ 30 breaths/min**, BP (**< 90 systolic or â‰¤ 60 mmHg diastolic**), and Age **â‰¥ 65 years**. Scores â‰¥ 2 indicate moderate severity requiring hospital admission and prompt intravenous or oral BNF therapy; scores 3â€“5 carry high mortality risk and require critical care review."
+        }
+      ]
+    },
+    {
+      "title": "Planning: BTS Oxygen Titration, Sepsis Six & Fluid Balance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Following **NICE NG191** and **British Thoracic Society (BTS)** emergency oxygen guidelines, prescribe a target saturation range on the drug chart and titrate oxygen via nasal cannulae, simple face mask, Venturi fixed-performance mask, or high-flow non-rebreathe mask (15 L/min during peri-arrest or NEWS2 â‰¥ 7 crises). Where pneumonia triggers suspected sepsis (NEWS2 â‰¥ 5 with new organ dysfunction), initiate the **NICE NG51 Sepsis Six** bundle within 1 hour."
+        },
+        {
+          "type": "table",
+          "title": "UK Community-Acquired Pneumonia (CAP) Severity & BNF Prescribing Guide",
+          "headers": [
+            "Severity (CURB-65)",
+            "First-Line UK BNF Oral/IV Antibiotic",
+            "Penicillin Allergy Alternative & Nursing Care"
+          ],
+          "rows": [
+            [
+              "Low severity (0â€“1)",
+              "Amoxicillin 500 mg PO TDS for 5 days",
+              "Doxycycline 200 mg day 1 then 100 mg OD, or Clarithromycin 500 mg BD"
+            ],
+            [
+              "Moderate severity (2)",
+              "Amoxicillin 500 mg TDS + Clarithromycin 500 mg BD (IV or PO)",
+              "Doxycycline monotherapy or Levofloxacin; review within 48 hours"
+            ],
+            [
+              "High severity (3â€“5)",
+              "Co-amoxiclav 1.2 g IV TDS + Clarithromycin 500 mg IV/PO BD",
+              "Levofloxacin 500 mg IV/PO BD (MHRA tendon/QT caution); critical care referral"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: Antimicrobial Stewardship, Hydration & Positioning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before giving the first IV dose (e.g., **Co-amoxiclav** or **Benzylpenicillin**), confirm allergy status accurately and obtain peripheral **blood cultures**, sputum microscopy, urinary Legionella/pneumococcal antigens (in high-severity CAP), and **chest X-ray** without delaying antibiotics beyond 1 hour in sepsis. Position the patient upright at **45Â°â€“60Â°** (high Fowler's) or side-lying with the unaffected lung dependent ('good lung down') to optimise V/Q matching, encourage **deep breathing exercises**, and maintain fluid hydration to mobilise tenacious secretions unless heart failure restricts fluids."
+        },
+        {
+          "type": "bullet",
+          "text": "**Paracetamol 1 g PO/IV QDS (max 4 g/24 h):** Controls pyrexia and pleuritic pain that restricts chest expansion; maintain a strict minimum 4-hour interval."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation: Reassessment, Thromboprophylaxis & Discharge Teaching",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During **Evaluation**, trend NEWS2 observations hourly until score < 5, review **CRP** and white cell count recovery alongside pyrexia resolution, switch IV to oral antibiotics at 48 hours if afebrile and swallowing safely (**IV-to-Oral Switch criteria**), and verify **VTE risk assessment** (LMWH **Dalteparin** or **Enoxaparin** prophylaxis for acutely reduced mobility). Prior to discharge, deliver smoking cessation brief advice (NICE NG209) and advise pneumococcal and annual NHS influenza vaccination."
+        }
+      ]
+    },
+    {
+      "title": "UK NMC OSCE & CBT Prioritisation Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Clinical Vignette: Hypoxaemic CAP with New Confusion",
+          "text": "A 74-year-old man admitted with lobar pneumonia becomes newly agitated and disorientated. Observations: **RR 28 breaths/min**, **SpO2 89% on room air**, **BP 94/58 mmHg**, **Pulse 114 bpm**, **Temp 38.6Â°C**, Urea **8.4 mmol/L**. **Priority UK Nursing Action:** Apply **Scale 1 oxygen** immediately to reach 94%â€“98%, score **NEWS2** (RR +3, SpO2 +3, BP +2, Pulse +2, Confusion +3, Temp +1 = **14, High Risk**), call for urgent medical review, initiate **Sepsis Six** (blood cultures, IV **Co-amoxiclav + Clarithromycin**, venous lactate, crystalloid challenge, urine output chart), and deliver a structured **SBAR** handover."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Clinical Guidelines (CG191, NG17, NG136, NG80, NG148). London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    }
+  ],
+  "countryKey": "uk",
+  "headings": [
+    "APIE Assessment: Respiratory Effort, NEWS2 & CURB-65 Stratification",
+    "Planning: BTS Oxygen Titration, Sepsis Six & Fluid Balance",
+    "Implementation: Antimicrobial Stewardship, Hydration & Positioning",
+    "Evaluation: Reassessment, Thromboprophylaxis & Discharge Teaching",
+    "UK NMC OSCE & CBT Prioritisation Vignette"
+  ],
+  "wordCount": 662,
+  "readMinutes": 7
+}

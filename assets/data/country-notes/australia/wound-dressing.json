@@ -1,0 +1,135 @@
+{
+  "slug": "wound-dressing",
+  "category": "Clinical Skills & Infection Control",
+  "title": "Aseptic Non-Touch Technique (ANTT), TIME Wound Bed & Healing (Australia NSQHS)",
+  "excerpt": "Australian NSQHS Standard 3 wound care practice covering TIME wound bed preparation, Standard vs Surgical ANTT, moisture-balance dressings, dehiscence emergency care, and nutrition for healing.",
+  "visualDomain": "skin",
+  "sections": [
+    {
+      "title": "NSQHS Standard 3 Asepsis & Systematic Wound Assessment (TIME)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NSQHS Standard 3 (Preventing and Controlling Infections)** and **Wounds Australia** standards, wound dressing is never a mechanical task: the RN assesses tissue viability before selecting any dressing. Apply the **TIME framework**: **T**issue (viable pink granulation vs yellow slough or black necrotic eschar), **I**nfection/Inflammation (spreading erythema > 2 cm, warmth, purulent exudate, foul odour, pyrexia), **M**oisture balance (protecting periwound maceration vs hydrating desiccated beds with hydrogels/hydrocolloids), and **E**dge advancement."
+        },
+        {
+          "type": "bullet",
+          "text": "**Aseptic Non-Touch Technique (ANTT):** Identify and protect all **Key-Parts** (sterile dressing inner surface, sterile saline tip) and **Key-Sites** (open wound bed). Surgical incisions and deep cavity wounds require **Surgical ANTT** (sterile gloves & drape field); intact simple wounds may use **Standard ANTT** with micro-critical aseptic fields."
+        }
+      ]
+    },
+    {
+      "title": "Wound Healing Factors, Exudate Matching & Emergency Evisceration",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Australian Evidence-Based Dressing Selection & Emergency Protocol",
+          "headers": [
+            "Wound Bed Presentation",
+            "Appropriate Dressing Class",
+            "Clinical Nursing Rationale"
+          ],
+          "rows": [
+            [
+              "Dry / Necrotic Eschar (with adequate arterial perfusion)",
+              "Hydrogel or Hydrocolloid",
+              "Promotes moist autolytic debridement without damaging granulation"
+            ],
+            [
+              "Moderate-to-Heavy Exudate",
+              "Alginate, Hydrofibre, or Polyurethane Foam",
+              "Absorbs exudate vertically, prevents periwound maceration and odour"
+            ],
+            [
+              "Abdominal Dehiscence / Evisceration",
+              "EMERGENCY: Cover viscera with sterile saline-soaked gauze/towel immediately; knees flexed; NBM",
+              "NEVER attempt to push protruding bowel back in; keep patient calm supine, IV fluids, urgent surgical MET call"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Systemic & Local Factors Influencing Wound Healing (NSQHS Holistic Care)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NSQHS Standard 5 (Comprehensive Care)**, topical dressings fail if systemic healing barriers stay unaddressed. Assess and optimize **tissue oxygenation and arterial perfusion** (smoking cessation, ABI before compression bandaging), **glycaemic control (target blood glucose 4.0 to 10.0 mmol/L)**, **serum albumin and nutrition** (adequate dietary protein, Vitamin C, zinc, hydration), **pressure offloading** (2-hourly repositioning, Braden/Waterlow risk assessment, alternating air mattresses), and minimizing cytotoxic antiseptics like routine hydrogen peroxide or strong povidone-iodine on healthy granulating beds."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Documentation, Photograph Consent & Home Care Education",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Document wound location, dimensions (length × width × depth in **cm**), wound bed percentage (% granulation/slough/necrotic), exudate type/volume, periwound skin condition, pain score (0 to 10), and dressing used in every chart entry. Educate discharged patients to wash hands before/after touches, maintain high-protein meals, keep outer dressings intact and clean unless saturated, and return promptly for fever, spreading warmth, increasing pain, or purulent foul drainage."
+        }
+      ]
+    },
+    {
+      "title": "Patient Nutrition & Clinical Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Australian Clinical Judgement: Dehiscence Recognition",
+          "text": "Day 5 post-laparotomy, a patient coughs and reports a 'popping sensation,' with sudden **serosanguinous ('pink watery') fluid** soaking the abdominal dressing and partial wound edge separation. **Priority Action:** Recognise **impending surgical wound dehiscence**, keep patient supine with slight knee flexion to reduce abdominal wall tension, cover exposed wound with **sterile 0.9% Sodium Chloride-moistened dressings** using strict ANTT, keep NBM, check observations, and notify the surgical registrar immediately."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-etg-complete",
+      "citation": "Therapeutic Guidelines Limited & ANZBA. Therapeutic Guidelines (eTG complete), AMH & Australian and New Zealand Burn Association Standards. Melbourne; 2024.",
+      "type": "Australian Clinical Guideline"
+    },
+    {
+      "id": "src-book-a-guide-for-midwifery-skills",
+      "title": "A Guide for Midwifery Skills",
+      "citation": "Mater Dei Hospital. A Guide for Midwifery Skills (61 pp.). Free Reference Library; 2019.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-a-guideline-for-the-management-of-caesarean-section",
+      "title": "A Guideline for the Management of Caesarean Section",
+      "citation": "Wye Valley NHS Trust. A Guideline for the Management of Caesarean Section (25 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-basic-clinical-nursing-skills",
+      "title": "Basic Clinical Nursing Skills",
+      "citation": "Michelle. Basic Clinical Nursing Skills (384 pp.). Free Reference Library; 2007.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "australia",
+  "headings": [
+    "NSQHS Standard 3 Asepsis & Systematic Wound Assessment (TIME)",
+    "Wound Healing Factors, Exudate Matching & Emergency Evisceration",
+    "Systemic & Local Factors Influencing Wound Healing (NSQHS Holistic Care)",
+    "Clinical Documentation, Photograph Consent & Home Care Education",
+    "Patient Nutrition & Clinical Vignette"
+  ],
+  "wordCount": 321,
+  "readMinutes": 5
+}

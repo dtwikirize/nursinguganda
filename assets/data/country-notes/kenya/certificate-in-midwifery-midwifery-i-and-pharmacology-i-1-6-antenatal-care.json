@@ -1,0 +1,123 @@
+{
+  "slug": "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-6-antenatal-care",
+  "category": "Midwifery & Maternal Health",
+  "title": "Positive Pregnancy Care, 8 ANC Contacts, IFAS & Pre-Eclampsia Screening (Kenya NCK)",
+  "excerpt": "Kenya MoH National Guidelines for Quality Obstetrics and Perinatal Care: 8 focused WHO/MoH ANC contacts, IFAS supplementation, IPTp-SP malaria prophylaxis, PMTCT HIV/Syphilis duo testing, and pre-eclampsia danger alerts.",
+  "visualDomain": "obstetric",
+  "sections": [
+    {
+      "title": "8 ANC Contact Model, History & Obstetric Screening (Kenya MoH)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Following **WHO/MoH Kenya 8-Contact Antenatal Care Guidelines**, midwives promote early booking (< 12 weeks) and regular contacts throughout pregnancy (up to 40 weeks) to detect preventable maternal and fetal morbidity. At every visit in Kenyan MCH clinics, fill the **Mother and Child Health Booklet**, confirm gestation by LMP/fundal height/early ultrasound, measure blood pressure, check urine dipstick for **proteinuria/glucose**, evaluate pallor/anaemia (Hb < 11.0 g/dL), screen for **TB symptoms and gender-based violence**, and deliver **dual HIV & Syphilis testing** with partner engagement."
+        }
+      ]
+    },
+    {
+      "title": "Kenya ANC Pharmacological Prevention & Maternal Danger Signs",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "MoH Kenya Routine Antenatal Interventions & Obstetric Red Flags",
+          "headers": [
+            "Preventive Pillar",
+            "MoH Kenya Standard Dose / Timing",
+            "Midwifery Safety & Client Counselling"
+          ],
+          "rows": [
+            [
+              "IFAS (Iron + Folic Acid)",
+              "60 mg elemental iron + 400 mcg folic acid daily throughout pregnancy (or Multiple Micronutrients)",
+              "Take with Vitamin C / water away from tea/milk; warn dark stools are normal; maintain 3 mo postpartum"
+            ],
+            [
+              "IPTp-SP (Malaria Endemic Regions)",
+              "Sulfadoxineâ€“Pyrimethamine (3 tabs single DOT dose) monthly starting at 13 weeks until delivery",
+              "Give safely with folic acid 0.4 mg (do NOT combine high-dose 5 mg folate with SP); provide free LLIN at 1st contact"
+            ],
+            [
+              "Pre-Eclampsia / Urgent Referral Signs",
+              "BP â‰¥ 140/90 mmHg (severe â‰¥ 160/110) + proteinuria, frontal headache, blurred vision, epigastric pain, PV bleeding",
+              "Do NOT send home: check reflexes, start IV MgSO4 Pritchard/loading protocol & Nifedipine/Labetalol per guideline, refer immediately"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Birth Preparedness, Complication Readiness (BPCR) & Respectful Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During Kenyan antenatal contacts, midwives co-create a practical **Birth Preparedness and Complication Readiness (BPCR)** plan with every woman and partner: identify the nearest **Linda Mama / SHA-accredited BEmONC/CEmONC hospital**, confirm transport arrangements and emergency funds, prepare clean baby clothes and maternal supplies, identify a compatible voluntary blood donor if severe anaemia exists, and review **ultrasound dating**, Rh isoimmunisation (**Anti-D prophylaxis at 28 weeks** if Rhesus negative), and **Tetanus-Diphtheria (Td)** immunity."
+        }
+      ]
+    },
+    {
+      "title": "Counselling, Early Labour Cues & Urgent Maternal Referral Map",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide respectful privacy and confirm maternal comprehension via **teach-back** covering balanced local nutrition, rest on left lateral side, avoidance of unprescribed herbal oxytocics, exclusive breastfeeding readiness, and **urgent immediate facility return cues**: any vaginal bleeding, painful regular contractions before 37 weeks, rupture of membranes/gush of water, high fever/chills, severe frontal headache, blurred vision, convulsions, or reduced fetal kicks."
+        }
+      ]
+    },
+    {
+      "title": "NCK Midwifery Vignette: Gestational Hypertension vs Severe Features",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCK Paper II/III Priority: Blurred Vision & Epigastric Pain at 34 Weeks",
+          "text": "A 26-year-old primigravida at **34 weeks** gestation attends Kenyan MCH clinic reporting severe throbbing headache, visual flashes, and right upper quadrant epigastric pain; **BP is 166/112 mmHg**, urine protein **+++**, fetal heart **138 bpm**. **Immediate Priority:** Classify as **Severe Pre-Eclampsia**â€”call obstetric doctor/ambulance immediately, keep on left lateral tilt in quiet dim bay, give **Magnesium sulfate loading dose (4 g IV slowly over 15â€“20 min + 10 g IM split 5 g each buttock)** plus **Nifedipine oral or IV Hydralazine/Labetalol** per MoH Kenya Obstetric Protocol before emergency transfer."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines (KCG), Malaria Control Guidelines & NTLD-Program TB/EPI Manuals. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "ke-nascop-guidelines",
+      "citation": "Division of Reproductive & Maternal Health / NASCOP, MoH Kenya. National Guidelines for Quality Obstetrics and Perinatal Care. Nairobi: MoH Kenya; 2022.",
+      "type": "Kenya Maternal & HIV Guideline"
+    },
+    {
+      "id": "src-book-a-guide-for-midwifery-skills",
+      "title": "A Guide for Midwifery Skills",
+      "citation": "Mater Dei Hospital. A Guide for Midwifery Skills (61 pp.). Free Reference Library; 2019.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-a-guideline-for-the-management-of-caesarean-section",
+      "title": "A Guideline for the Management of Caesarean Section",
+      "citation": "Wye Valley NHS Trust. A Guideline for the Management of Caesarean Section (25 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-caesarean-section-birth-guideline",
+      "title": "Caesarean Section Birth Guideline",
+      "citation": "University Hospitals Sussex NHS Trust. Caesarean Section Birth Guideline (42 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "kenya",
+  "headings": [
+    "8 ANC Contact Model, History & Obstetric Screening (Kenya MoH)",
+    "Kenya ANC Pharmacological Prevention & Maternal Danger Signs",
+    "Birth Preparedness, Complication Readiness (BPCR) & Respectful Care",
+    "Counselling, Early Labour Cues & Urgent Maternal Referral Map",
+    "NCK Midwifery Vignette: Gestational Hypertension vs Severe Features"
+  ],
+  "wordCount": 296,
+  "readMinutes": 5
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-asthma",
+  "category": "Medical-Surgical Nursing",
+  "title": "Asthma Action Plans, Salbutamol & CTS Acute Exacerbation Care (Canada)",
+  "excerpt": "Canadian Thoracic Society (CTS) asthma guidelines for RNs and RPNs: severe exacerbation recognition, Salbutamol/Ipratropium/Prednisone acute therapy, Budesonide-Formoterol SMART therapy, and spacer education.",
+  "visualDomain": "respiratory",
+  "sections": [
+    {
+      "title": "Canadian Thoracic Society (CTS) Airway Assessment & Deterioration Cues",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **Canadian Thoracic Society (CTS)** guidelines, acute asthma exacerbations involve progressive bronchospasm, airway mucosal oedema, and mucus plugging. Assess **SpO2**, full-minute **respiratory rate**, speaking ability (words vs phrases vs full sentences), accessory muscle retractions, and **Peak Expiratory Flow (PEF)** or **FEV1**. Never falsely assume absence of wheezing means recovery: a **silent chest**, cyanosis, exhaustion, bradycardia, or rising **PaCO2** on blood gas signals life-threatening respiratory failure requiring immediate airway intervention."
+        }
+      ]
+    },
+    {
+      "title": "Pharmacotherapy, ISMP Canada Safety & Action Plan Education",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Canadian Asthma Pharmacotherapy (Salbutamol & CTS Regimens)",
+          "headers": [
+            "Medication",
+            "Clinical Role (CTS)",
+            "Canadian Nursing Safety & Education"
+          ],
+          "rows": [
+            [
+              "Salbutamol (SABA)",
+              "Acute bronchodilator via pMDI + AeroChamber spacer (4â€“8 puffs q20min Ã, 3) or O2-driven nebulizer",
+              "Monitor HR, tremor, and serum K+ in mmol/L (risk of hypokalaemia < 3.5 mmol/L with high-dose rescue therapy)"
+            ],
+            [
+              "Ipratropium bromide + Systemic Corticosteroid",
+              "Severe attack adjunct + Prednisone 40â€“50 mg PO Ã, 5 days or Methylprednisolone IV",
+              "Systemic steroids reduce relapse and hospitalization; give early within 1 hour of presentation"
+            ],
+            [
+              "Budesonideâ€“Formoterol (Symbicort SMART)",
+              "Combined ICS + fast-onset LABA anti-inflammatory reliever & controller",
+              "Avoid SABA monotherapy without ICS; rinse mouth and spit after inhalation to prevent oral thrush"
+            ],
+            [
+              "Beta-Blocker Contraindication",
+              "Non-selective agents (Propranolol, Nadolol, Timolol eye drops)",
+              "Hold and clarify order immediatelyâ€”risk of catastrophic bronchospasm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comprehensive Nursing Management & Acute Deterioration Vigilance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nurse dyspnoeic clients in an upright tripod or high Fowler's posture to recruit accessory muscles effectively, maintain calm structured coaching to slow panicked tachypnea, titrate supplemental oxygen carefully to keep **SpO2 93% to 95%** (avoiding hyperoxaemia), and assess full-minute respiratory rate, peak flow, and sentence fluency every 15 minutes during status asthmaticus rescue. Monitor serum **potassium (mmol/L)** and ECG tachycardia when frequent **Salbutamol** back-to-back nebulisers or continuous infusions are required."
+        }
+      ]
+    },
+    {
+      "title": "Inhaler Mastery, Environmental Control & Traffic-Light Discharge Plan",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confirm correct **pMDI + AeroChamber** or dry-powder (**Turbuhaler/Diskus**) inhalation technique with return demonstration before discharge, verify the patient can distinguish reliever from daily controller canisters, eliminate environmental allergens (tobacco/cannabis smoke, woodsmoke, pet dander, workplace isocyanates), and review Green (≥ 80% best PEF), Yellow (50% to 79%), and Red (< 50% or emergency **911**) action zones in writing."
+        }
+      ]
+    },
+    {
+      "title": "Written Asthma Action Plan & Trigger Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "CNO / NCLEX Prioritization: Inhaler Sequencing & Red Flags",
+          "text": "A 29-year-old discharged after moderate asthma exacerbation asks why she must use **Salbutamol** before **Fluticasone** when using two separate pMDIs. **Teaching:** Inhaling **Salbutamol** first relaxes bronchial smooth muscle within minutes, allowing **Fluticasone** to penetrate deeper into inflamed distal airways. Review traffic-light zones (Green/Yellow/Red) on her **Asthma Action Plan** and emphasize calling **911** if rescue puffs fail to relieve dyspnea."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "ca-cno-rnao-competencies",
+      "citation": "College of Nurses of Ontario (CNO) & Registered Nurses' Association of Ontario (RNAO). Best Practice Guidelines & Provincial Regulatory Standards. Toronto: CNO / RNAO; 2024.",
+      "type": "Canadian Practice Guideline"
+    },
+    {
+      "id": "ca-phac-naci",
+      "citation": "Public Health Agency of Canada (PHAC) & National Advisory Committee on Immunization (NACI). Canadian Immunization Guide & Infection Prevention Standards. Ottawa: PHAC; 2024.",
+      "type": "Canadian Public Health Guideline"
+    }
+  ],
+  "countryKey": "canada",
+  "headings": [
+    "Canadian Thoracic Society (CTS) Airway Assessment & Deterioration Cues",
+    "Pharmacotherapy, ISMP Canada Safety & Action Plan Education",
+    "Comprehensive Nursing Management & Acute Deterioration Vigilance",
+    "Inhaler Mastery, Environmental Control & Traffic-Light Discharge Plan",
+    "Written Asthma Action Plan & Trigger Vignette"
+  ],
+  "wordCount": 255,
+  "readMinutes": 5
+}

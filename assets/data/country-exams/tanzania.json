@@ -141,7 +141,7 @@
             "Transfuse uncrossmatched blood from a relative at the Dispensary."
           ],
           "answerIndex": 1,
-          "rationale": "Patients in Class III–IV haemorrhagic shock at a **Dispensary** require immediate life-saving stabilisation—direct pressure haemorrhage control, airway/oxygen, two large-bore IV lines with **Ringer's Lactate**, fracture splinting, and urgent accompanied referral with complete baseline observations to a **District Hospital** or **Regional Referral Hospital** with surgical and blood-bank capacity."
+          "rationale": "Patients in Class III–IV haemorrhagic shock at a **Dispensary** require immediate life-saving stabilisation, direct pressure haemorrhage control, airway/oxygen, two large-bore IV lines with **Ringer's Lactate**, fracture splinting, and urgent accompanied referral with complete baseline observations to a **District Hospital** or **Regional Referral Hospital** with surgical and blood-bank capacity."
         }
       ],
       "structuredPrompts": [
@@ -327,9 +327,172 @@
           "prompt": "A 29-year-old woman (weight **54 kg**) newly diagnosed with HIV (not yet on ART) attends a **District Hospital** chest clinic with a 3-week cough, **temperature 38.5 °C**, night sweats, and **Hb 9.2 g/dL**. Sputum **Xpert MTB/RIF** returns **`MTB detected, Rifampicin resistance NOT detected`**. Baseline **serum bilirubin is 12 µmol/L** and **serum creatinine is 78 µmol/L**. She shares a two-room home with her asymptomatic **3-year-old child** (weight **14 kg**).\n\n1. State the **NTLP Tanzania** first-line chemotherapy regimen, the exact adult **weight-banded FDC** tablet count for **54 kg** (RHZE 150/75/400/275 mg), and the required **TB/HIV** adjuvant medicines and **ART** timing.\n2. Summarise the four key drug toxicities and **Tanzanian SI** monitoring checks during therapy, including drug interaction counselling for **Rifampicin**.\n3. Describe **airborne IPC** measures and **NTLP** household contact management for her asymptomatic **3-year-old child**.",
           "rubricPoints": [
             "Specifies **NTLP Tanzania** regimen and weight-banded dosing: prescribes **2RHZE / 4RH** (2 months intensive **Rifampicin, Isoniazid, Pyrazinamide, Ethambutol** daily under **DOT**, followed by 4 months **Rifampicin, Isoniazid**). For **54 kg** (38–54 kg NTLP adult weight band), administers **3 FDC tablets daily** (450 mg R, 225 mg H, 1,200 mg Z, 825 mg E).",
-            "Integrates **TB/HIV** co-management per STG/NTLP: starts **Pyridoxine (Vitamin B6)** with Isoniazid to prevent peripheral neuropathy, initiates **Co-trimoxazole preventive therapy**, and coordinates **ART initiation within 2 weeks** of starting TB treatment (monitoring for IRIS and checking **Rifampicin** CYP450 interactions with protease inhibitors and hormonal oral contraceptives—recommending barrier/alternative contraception).",
+            "Integrates **TB/HIV** co-management per STG/NTLP: starts **Pyridoxine (Vitamin B6)** with Isoniazid to prevent peripheral neuropathy, initiates **Co-trimoxazole preventive therapy**, and coordinates **ART initiation within 2 weeks** of starting TB treatment (monitoring for IRIS and checking **Rifampicin** CYP450 interactions with protease inhibitors and hormonal oral contraceptives, recommending barrier/alternative contraception).",
             "Details **SI** and clinical toxicity monitoring: reassures about harmless orange-red urine/tears from **Rifampicin**; monitors for jaundice, vomiting, and **bilirubin (µmol/L)** elevation (RHZ hepatotoxicity); monitors hands/feet numbness (**Isoniazid**); checks arthralgia (**Pyrazinamide**); performs baseline/monthly visual acuity and red-green colour checks (**Ethambutol** optic neuritis); schedules follow-up **AFB smears at months 2, 5, and 6**.",
             "Implements **airborne IPC** and child contact protection: registers case in the **NTLP TB register**, provides surgical mask and open-air/cross-ventilated triage, educates on cough etiquette and adherence, screens the **3-year-old child** to exclude active TB, and initiates **TB Preventive Therapy (TPT)** per NTLP guidelines."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanzania-paper-3",
+      "paperCode": "TZA-TNMC-COMM",
+      "title": "TNMC Paper III: Malaria, Cholera Outbreak, Typhoid, IMCI & Tanzania RCH",
+      "examFormat": "TNMC Community, Outbreak & Midwifery",
+      "durationMinutes": 60,
+      "passMarkPct": 60,
+      "instructions": "Apply Tanzanian SI units (mmol/L, g/dL, °C), MoH Tanzania STG/NEMLIT protocols (ALu, IV Artesunate, Plan A/B/C Cholera, ReSoMal, FEFO, IPTp-SP), and TNMC Professional Standards.",
+      "mcqs": [
+        {
+          "id": "tanzania-p3-q1",
+          "domain": "Tanzania STG Severe Malaria Pre-Referral",
+          "prompt": "At a remote Tanzanian dispensary 90 minutes from the District Hospital, a **13 kg** toddler has positive mRDT, generalized convulsions, and cannot swallow oral **ALu**. IV access fails on two attempts. What **MoH Tanzania STG / NMCP** pre-referral intervention saves life before ambulance transport?",
+          "options": [
+            "Crush oral ALu tablets into water and pour forcibly down the throat.",
+            "Insert **Rectal Artesunate 10 mg/kg** (single pre-referral dose) OR give **IM Artesunate 3.0 mg/kg** into the anterior thigh, protect airway laterally, prevent hypoglycaemia, and refer urgently.",
+            "Give Paracetamol orally only and observe overnight.",
+            "Administer oral Sulfadoxine–Pyrimethamine."
+          ],
+          "answerIndex": 1,
+          "rationale": "MoH Tanzania STG/NMCP recommends immediate pre-referral rectal Artesunate (10 mg/kg in children < 6 years) or IM Artesunate (3.0 mg/kg if < 20 kg) when IV cannulation/oral route is impossible before hospital transfer."
+        },
+        {
+          "id": "tanzania-p3-q2",
+          "domain": "Tanzania CTC Cholera Plan C Bolus Calculation",
+          "prompt": "A **16 kg** child aged 4 years arrives at a **Tanzania Cholera Treatment Centre (CTC)** with lethargic sunken eyes, weak radial pulse, and profuse rice-water stool (**Severe Dehydration; Plan C ≥ 1 year**). Calculate the **initial 30-minute IV Ringer's Lactate bolus** (`30 mL/kg`) and **subsequent 2.5-hour volume** (`70 mL/kg`).",
+          "options": [
+            "300 mL in 30 min, then 700 mL over 2.5 hours",
+            "**480 mL over 30 minutes**, then **1,120 mL over 2.5 hours** (1,600 mL total)",
+            "160 mL over 1 hour, then 480 mL over 5 hours",
+            "900 mL over 4 hours orally"
+          ],
+          "answerIndex": 1,
+          "rationale": "For children ≥ 1 year and adults in Plan C shock: first 30 mL/kg in 30 min = 30 × 16 = 480 mL Ringer's Lactate; next 70 mL/kg over 2.5 hours = 70 × 16 = 1,120 mL (total 100 mL/kg = 1,600 mL). Add oral ORS + Azithromycin 20 mg/kg + Zinc 20 mg once swallowing safely."
+        },
+        {
+          "id": "tanzania-p3-q3",
+          "domain": "Cholera Treatment Unit (CTC) Chlorine Concentrations",
+          "prompt": "Inside a Tanzanian Cholera Treatment Centre, which **chlorine disinfectant strength** is correctly matched to disinfecting **stool buckets, vomitus containers, and deceased body preparation**?",
+          "options": [
+            "0.05% chlorine solution (handwashing concentration)",
+            "0.2% chlorine solution (floors and cholera cots)",
+            "**2.0% chlorine solution**",
+            "Plain unchlorinated bore-hole water"
+          ],
+          "answerIndex": 2,
+          "rationale": "CTC IPC protocols standardize three strengths: 0.05% for skin/hands and soiled linen soaking, 0.2% for floors/beds/patient surfaces, and 2.0% strong chlorine for direct excreta/vomitus disinfection and safe burial bags."
+        },
+        {
+          "id": "tanzania-p3-q4",
+          "domain": "Typhoid Fever Diagnostic & Surgical Alert",
+          "prompt": "On Day 17 of inadequately treated enteric fever, a young adult suddenly develops severe generalized abdominal pain, board-like rigidity, absent bowel sounds, and BP **84/52 mmHg**. What emergency complication has occurred and what must the nurse **NEVER** administer?",
+          "options": [
+            "Benign mesenteric adenitis; give Bisacodyl laxative suppositories.",
+            "**Typhoid ileal perforation with peritonitis**; keep strictly **NPO**, start Ringer's Lactate + IV Ceftriaxone/Metronidazole, refer urgently to surgery, and **NEVER give laxatives or enemas**.",
+            "Acute simple constipation; give high soap-suds enema.",
+            "Malaria relapse; start oral ALu immediately."
+          ],
+          "answerIndex": 1,
+          "rationale": "Necrosis of ulcerated ileal Peyer's patches during Weeks 2 to 3 causes typhoid ileal perforation, a surgical emergency requiring NPO, IV resuscitation, broad-spectrum IV antibiotics, and laparotomy. Enemas/laxatives catastrophically worsen faecal peritoneal contamination."
+        },
+        {
+          "id": "tanzania-p3-q5",
+          "domain": "Typhoid Widal Caveat & STG Antibiotic",
+          "prompt": "Why do **Tanzania STG/NEMLIT** guidelines advise diagnosing early typhoid fever via **blood culture** rather than relying solely on a single **Widal test** result?",
+          "options": [
+            "Widal stays 100% negative until 12 weeks after infection.",
+            "Widal often yields **false positives** in endemic areas from prior exposure or cross-reactive infections (like malaria/non-typhoidal Salmonella), whereas blood culture gives definitive isolation & sensitivity in Week 1.",
+            "Widal requires spinal lumbar puncture.",
+            "Blood culture detects Plasmodium falciparum malaria better than mRDT."
+          ],
+          "answerIndex": 1,
+          "rationale": "A single baseline Widal titre lacks specificity in endemic regions and risks missing malaria or sepsis while encouraging antibiotic resistance; Week-1 blood culture + Azithromycin/Ceftriaxone per antibiogram is gold standard."
+        },
+        {
+          "id": "tanzania-p3-q6",
+          "domain": "IMCI + Severe Acute Malnutrition (SAM) Rehydration",
+          "prompt": "A **20-month-old** child in Morogoro with **MUAC 10.4 cm** and bilateral pitting pedal oedema develops moderate watery diarrhoea without shock. Which rehydration fluid is mandatory under **Tanzania IMCI / SAM STG**?",
+          "options": [
+            "Rapid IV Ringer's Lactate 100 mL/kg over 3 hours",
+            "Standard high-sodium adult ORS 1,000 mL over 2 hours",
+            "**ReSoMal (Rehydration Solution for Malnutrition)** given slowly orally/NG over 10 hours with careful respiratory/heart-rate checks",
+            "Plain unsweetened tea only"
+          ],
+          "answerIndex": 2,
+          "rationale": "Children with Severe Acute Malnutrition (MUAC < 11.5 cm or bilateral oedema) have fragile myocardium and excess intracellular sodium; rapid IV fluids or standard ORS risk fatal pulmonary oedema/heart failure, use low-sodium, higher-potassium ReSoMal slowly."
+        },
+        {
+          "id": "tanzania-p3-q7",
+          "domain": "Tanzania Pediatric Ceftriaxone Dose Math",
+          "prompt": "A **14 kg** child admitted with severe complicated typhoid fever is prescribed **Ceftriaxone 80 mg/kg** IV once daily. A 1 g (1,000 mg) vial is diluted with sterile water to **100 mg/mL**. Calculate the prescribed dose (**mg**) and exact volume (**mL**) to administer.",
+          "options": [
+            "560 mg (5.6 mL)",
+            "800 mg (8.0 mL)",
+            "**1,120 mg (11.2 mL)**",
+            "1,400 mg (14.0 mL)"
+          ],
+          "answerIndex": 2,
+          "rationale": "Dose = 80 mg/kg × 14 kg = 1,120 mg (1.12 g). At 100 mg/mL concentration, volume = 1,120 ÷ 100 = 11.2 mL (drawn from two reconstituted vials cleanly using aseptic technique)."
+        },
+        {
+          "id": "tanzania-p3-q8",
+          "domain": "Tanzania RCH Third-Trimester Bleeding",
+          "prompt": "At **34 weeks** gestation, a pregnant woman attends a Dar es Salaam RCH clinic after sudden **painless bright-red vaginal bleeding** soaking one pad; uterus is soft/non-tender and fetal heart is **146 bpm**. Which examination action MUST the midwife strictly avoid?",
+          "options": [
+            "Inserting a large-bore IV line and sending blood for grouping & crossmatch",
+            "Performing a **digital vaginal examination (VE)** in clinic",
+            "Placing her gently in left lateral posture and checking vitals",
+            "Arranging urgent CEmONC hospital transfer for obstetric ultrasound"
+          ],
+          "answerIndex": 1,
+          "rationale": "Painless bright-red bleeding in the 3rd trimester with a soft uterus strongly suggests Placenta Praevia. Digital VE can detach placental vessels and trigger catastrophic maternal-fetal haemorrhage, defer VE strictly until ultrasound excludes placenta praevia."
+        },
+        {
+          "id": "tanzania-p3-q9",
+          "domain": "Tanzania STG Uncomplicated Malaria (ALu) Teaching",
+          "prompt": "When dispensing **Artemether–Lumefantrine (ALu)** to a Tanzanian mother for her child with uncomplicated mRDT-positive malaria, what practical counselling optimizes Lumefantrine absorption?",
+          "options": [
+            "Take strictly on a totally empty stomach with lemon juice.",
+            "Administer tablets with **milk, breastmilk, or a fatty meal**, finish all 6 doses over 3 days, and repeat the dose if vomited within 30 minutes.",
+            "Stop tablets immediately once morning fever breaks.",
+            "Double the final dose on Day 3."
+          ],
+          "answerIndex": 1,
+          "rationale": "Lumefantrine is highly lipophilic; taking ALu with food/milk boosts bioavailability dramatically and prevents recrudescent treatment failure."
+        },
+        {
+          "id": "tanzania-p3-q10",
+          "domain": "Tanzania RCH 8-Contact ANC Package",
+          "prompt": "Which routine preventive package belongs cleanly in a healthy **20-week** Tanzanian RCH antenatal contact?",
+          "options": [
+            "FEFO daily (Ferrous sulfate + Folic acid), DOT **IPTp-SP (3 tabs)**, single-dose **Mebendazole 500 mg**, LLIN verification, BP/urine protein check, and EMTCT HIV/Syphilis check",
+            "Daily Mebendazole 500 mg for 14 days + Aspirin 600 mg",
+            "IPTp-SP started only after 38 weeks",
+            "Avoiding iron supplements unless Hb drops below 5.0 g/dL"
+          ],
+          "answerIndex": 0,
+          "rationale": "MoH Tanzania RCH quality ANC provides daily FEFO from first booking, Mebendazole single-dose deworming after 1st trimester, monthly DOT IPTp-SP from 13 to 14 weeks, LLIN use, Td vaccine, and regular BP/urine/EMTCT checks across 8 scheduled contacts."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "tanzania-p3-s1",
+          "marksLabel": "TNMC Paper III · Cholera Outbreak Ward Management & Community WASH Containment",
+          "prompt": "Following heavy rains in a Tanzanian peri-urban ward, **9 patients** arrive at your health centre within 4 hours with acute profuse watery diarrhoea (**rice-water stools**) and vomiting. **Mrs Fatuma Juma, 42 years (54 kg)** is semi-conscious with absent radial pulse and skin pinch taking 4 seconds.\n\n1. State **Mrs Fatuma's Plan C IV fluid resuscitation** breakdown (`30 mL/kg` + `70 mL/kg` **Ringer's Lactate**) and the **oral antibiotic** indicated once vomiting stops.\n2. Describe **4 immediate CTC infection prevention & community IDSR actions** to halt ward and village spread.",
+          "rubricPoints": [
+            "Calculates Plan C accurately for 54 kg adult: 30 mL/kg × 54 = 1,620 mL Ringer's Lactate IV rapidly over 30 minutes, followed by 70 mL/kg × 54 = 3,780 mL over 2.5 hours (5,400 mL total), adding oral ORS as soon as conscious and able to sip.",
+            "Administers single-dose oral Doxycycline 300 mg (or Azithromycin 1 g if pregnant) once vomiting subsides to shorten stool volume and Vibrio cholerae shedding.",
+            "Executes CTC & WASH containment: admit onto perforated cholera cot over bucket; enforce 0.05% (hands), 0.2% (surfaces), and 2.0% (excreta buckets/bodies) chlorine protocols + exit footbaths; wash hands strictly with soap/safe water; notify DMO via IDSR; coordinate boiling/chlorinating household water (WaterGuard), safe latrines, and safe supervised burials."
+          ]
+        },
+        {
+          "id": "tanzania-p3-s2",
+          "marksLabel": "TNMC Paper III · IMCI Severe Pneumonia vs Malaria & RCH Birth Preparedness",
+          "prompt": "You supervise two morning cases at an Arusha Health Centre:\n- **Case A**: A **3-year-old (14 kg)** with cough, positive **mRDT**, temp **39.2°C**, **RR 48/min**, chest indrawing, and blood glucose **2.0 mmol/L**.\n- **Case B**: A **26-year-old primigravida at 28 weeks** attending RCH Contact 4 with **BP 122/78 mmHg**, **Hb 10.2 g/dL**, HIV negative.\n\n1. Classify **Case A** under Tanzania IMCI and outline urgent **hypoglycaemia + antibiotic/antimalarial** stabilization.\n2. Outline **4 priority RCH actions & danger-sign teaching points** for **Case B**.",
+          "rubricPoints": [
+            "Classifies Case A as PINK Urgent Severe Pneumonia / Very Severe Febrile Disease (chest indrawing + hypoglycaemia 2.0 mmol/L + positive mRDT). Stabilizes airway/O2, treats hypoglycaemia urgently with 10% Dextrose 5 mL/kg = 70 mL IV, starts IV Artesunate 3.0 mg/kg = 42 mg + IV Ampicillin/Gentamicin, gives Paracetamol for fever, and arranges hospital admission.",
+            "Delivers Case B RCH 28-week care: checks urine dipstick, fetal heart & fundal height; gives DOT IPTp-SP 3 tabs; continues daily FEFO (extra dietary counselling for mild anaemia Hb 10.2 g/dL); verifies Td schedule & nightly LLIN sleep.",
+            "Reviews Case B Birth Preparedness (CEmONC hospital choice, transport/funds, birth companion) and danger sign teach-back (PV bleeding, headache/blurred vision, convulsions, reduced fetal movement, high fever, ruptured membranes)."
           ]
         }
       ]
@@ -348,7 +511,7 @@
     },
     {
       "id": "tz-ntlp-who",
-      "citation": "Ministry of Health United Republic of Tanzania — National Tuberculosis and Leprosy Programme (NTLP) & WHO Regional Office for Africa. Manual for the Management of Tuberculosis and Leprosy in Tanzania & Essential Newborn/Obstetric Care Guidelines. Dodoma: MoH Tanzania / WHO Africa; 2020.",
+      "citation": "Ministry of Health United Republic of Tanzania; National Tuberculosis and Leprosy Programme (NTLP) & WHO Regional Office for Africa. Manual for the Management of Tuberculosis and Leprosy in Tanzania & Essential Newborn/Obstetric Care Guidelines. Dodoma: MoH Tanzania / WHO Africa; 2020.",
       "type": "Tanzania NTLP & WHO Africa Guideline"
     }
   ]

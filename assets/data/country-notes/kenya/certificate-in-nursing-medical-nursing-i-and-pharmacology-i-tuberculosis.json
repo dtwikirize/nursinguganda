@@ -1,0 +1,105 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-tuberculosis",
+  "category": "Communicable Disease Nursing",
+  "title": "Tuberculosis DOTS, GeneXpert & RHZE Regimens: Kenya NTLD-P & NCK",
+  "excerpt": "Kenya National Tuberculosis, Leprosy and Lung Disease Program (NTLD-P) nursing care: presumptive TB screening, GeneXpert MTB/RIF sputum testing, 2RHZE/4RH regimen, TPT/isoniazid B6, and MDR-TB infection control.",
+  "visualDomain": "pneumonia_tb",
+  "sections": [
+    {
+      "title": "Kenyan NTLD-P Case Finding, GeneXpert Diagnosis & Cough Triage",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In Kenyan health facilities (**NTLD-P guidelines**), screen every outpatient using the four ICF symptom questions: **cough of any duration (especially â‰¥ 2 weeks), fever, drenching night sweats, and unintentional weight loss** (plus failure to thrive in children). Isolate coughing suspects promptly in a well-ventilated waiting bay (**ICF cough hygiene + surgical mask for patient, N95 respirator for staff during aerosol procedures**). Submit early morning/spot sputum for **GeneXpert MTB/RIF** (simultaneous *M. tuberculosis* and **Rifampicin resistance** detection) alongside routine **opt-out HIV testing** (TB-HIV co-infection)."
+        }
+      ]
+    },
+    {
+      "title": "First-Line Standard Regimen (2RHZE / 4RH) & Side-Effect Monitoring",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Kenya NTLD-P Adult Drug-Susceptible TB Regimen & Drug Safety",
+          "headers": [
+            "Phase & Fixed-Dose Regimen",
+            "Key Anti-TB Drugs",
+            "Critical Side Effects & Kenyan Nursing Action"
+          ],
+          "rows": [
+            [
+              "Intensive Phase (2 months)",
+              "Rifampicin (R) + Isoniazid (H) + Pyrazinamide (Z) + Ethambutol (E)",
+              "Rifampicin turns urine/tears harmless orange-red & reduces hormonal contraceptive efficacy; inspect for jaundice (hepatotoxicity)"
+            ],
+            [
+              "Continuation Phase (4 months)",
+              "Rifampicin (R) + Isoniazid (H)",
+              "Confirm sputum smear conversion at months 2, 5, and 6"
+            ],
+            [
+              "Neuropathy & Visual Protection",
+              "Pyridoxine (Vitamin B6 50 mg) + baseline visual check",
+              "Isoniazid peripheral neuropathy (pins/needles) prevented with Pyridoxine; Ethambutol optic neuritis (red-green colour loss) requires immediate hold/review"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Patient Adherence Support (DOTS), Nutrition & Household Screening",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Successful **NTLD-P** cure (> 85% target) depends on uninterrupted **6-month adherence**: enrol patients on clinic or community-based **DOTS / treatment supporter** follow-up, screen malnutrition closely using BMI/MUAC and provide high-protein nutritional counselling/FBP support where eligible, and trace **all household contacts** systematically. Children under 5 years and HIV-positive contacts without active TB symptoms receive **TB Preventive Therapy (TPT)** to stop progression to disseminated miliary TB or TB meningitis."
+        }
+      ]
+    },
+    {
+      "title": "Infection Control, MDR-TB Referral & Nurse Patient Education",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Educate patients to take **RHZE** fixed-dose combination tablets every morning on an empty stomach, understand that orange urine from **Rifampicin** is harmless, continue the full 6 months despite feeling completely well by Month 2 (incomplete therapy creates **Multidrug-Resistant TB [MDR-TB]**), open windows at home for natural cross-ventilation, practise cough etiquette into tissue/elbow, and return immediately for yellowing eyes/jaundice, persistent vomiting, or blurred colour vision."
+        }
+      ]
+    },
+    {
+      "title": "TB/HIV Timing & NCK Community Adherence Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCK Paper III Priority: TBâ€“HIV Co-Infection & Contact Tracing",
+          "text": "A newly diagnosed sputum-positive pulmonary TB patient also tests **HIV positive** (no meningitis). **MoH Kenya NTLD/NASCOP Rule:** Start **anti-TB (RHZE) treatment immediately** along with **Cotrimoxazole preventive therapy**, and initiate **TLD ART (Tenofovir + Lamivudine + Dolutegravirâ€”doubling Dolutegravir to 50 mg BD because Rifampicin induces UGT1A1/CYP3A4)** within **2 weeks** once TB meds are tolerated. Screen household children **< 5 years** for TB preventive therapy (**3RH / Isoniazid TPT**)."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines (KCG), Malaria Control Guidelines & NTLD-Program TB/EPI Manuals. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "ke-nascop-guidelines",
+      "citation": "Division of Reproductive & Maternal Health / NASCOP, MoH Kenya. National Guidelines for Quality Obstetrics and Perinatal Care. Nairobi: MoH Kenya; 2022.",
+      "type": "Kenya Maternal & HIV Guideline"
+    }
+  ],
+  "countryKey": "kenya",
+  "headings": [
+    "Kenyan NTLD-P Case Finding, GeneXpert Diagnosis & Cough Triage",
+    "First-Line Standard Regimen (2RHZE / 4RH) & Side-Effect Monitoring",
+    "Patient Adherence Support (DOTS), Nutrition & Household Screening",
+    "Infection Control, MDR-TB Referral & Nurse Patient Education",
+    "TB/HIV Timing & NCK Community Adherence Vignette"
+  ],
+  "wordCount": 280,
+  "readMinutes": 5
+}

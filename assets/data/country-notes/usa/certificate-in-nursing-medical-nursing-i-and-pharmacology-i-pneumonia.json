@@ -1,0 +1,112 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-pneumonia",
+  "category": "Medical-Surgical Nursing",
+  "title": "Pneumonia & Respiratory Failure Care: US NGN NCLEX-RN & IDSA/CDC Standards",
+  "excerpt": "US clinical judgment guide for community- and hospital-acquired pneumonia (CAP/HAP/VAP), blood culture timing before IV antibiotics, sepsis screening, VAP prevention bundles, and US temperature/lab standards.",
+  "visualDomain": "pneumonia_tb",
+  "sections": [
+    {
+      "title": "Clinical Pathophysiology, Aspiration Risks & Geriatric Atypical Cues",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pneumonia represents acute infection of the lung parenchyma leading to alveolar consolidation, surfactant impairment, and hypoxemia. In the US healthcare environment, distinguish **Community-Acquired Pneumonia (CAP)** (*Streptococcus pneumoniae*, *Mycoplasma*), **Hospital-Acquired (HAP)** (â‰¥ 48 hours post-admission), and **Ventilator-Associated Pneumonia (VAP)** (*Pseudomonas aeruginosa*, MRSA). In older adults (> 65 years), **acute mental status change (confusion/delirium), anorexia, falls, and tachypnea** often precede fever (> **100.4Â°F**) or productive cough."
+        }
+      ]
+    },
+    {
+      "title": "NGN Nursing Prioritization, Antibiotic Timing & VAP Prevention Bundle",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "US Evidence-Based Pneumonia Care & Infection Control Standards",
+          "headers": [
+            "Clinical Domain",
+            "US Guideline / Bundle Measure",
+            "RN Clinical Rationale & Outcome"
+          ],
+          "rows": [
+            [
+              "Microbiology & Empiric Therapy",
+              "Draw 2 sets blood cultures BEFORE first IV antibiotic (Ceftriaxone + Azithromycin or Levofloxacin)",
+              "Prevents false-negative cultures; CMS Sepsis Core Measure targets IV broad-spectrum delivery within 1â€“3 hours"
+            ],
+            [
+              "Airway Clearance & Positioning",
+              "Elevate HOB 30Â°â€“45Â°; incentive spirometry 10Ã - /hr awake; ambulation; fluids â‰¥ 2â€“3 L/day unless CHF",
+              "Prevents atelectasis, thins purulent secretions, and lowers aspiration risk"
+            ],
+            [
+              "VAP Prevention Bundle (ICU)",
+              "HOB 30Â°â€“45Â°, oral chlorhexidine care/toothbrushing, daily sedation vacation & SBT, subglottic suctioning",
+              "Significantly reduces ventilator-associated mortality and ICU length of stay"
+            ],
+            [
+              "Immunization Teaching (CDC)",
+              "PCV20/PCV21 pneumococcal conjugate + annual Influenza vaccine before discharge",
+              "Recommended for adults â‰¥ 65 years or high-risk chronic cardiopulmonary/immunocompromised states"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Prioritize Solutions: Targeted Diagnostics & Hydration Support",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Obtain two peripheral venous **blood culture** sets (aerobic and anaerobic) before the first intravenous antibiotic dose, collect expectorated sputum for Gram stain/culture prior to antibiotics when safely feasible, review **chest X-ray** infiltrates and complete blood count (**WBC > 10,000/mm3** with left shift), and verify kidney function (**BUN 10 to 20 mg/dL**, **Creatinine 0.6 to 1.2 mg/dL**) to avoid drug accumulation. Encourage oral fluid intake of 2 to 3 L/day unless contraindicated by heart failure or end-stage renal disease so thickened bronchial secretions thin for productive coughing."
+        }
+      ]
+    },
+    {
+      "title": "Evaluate Outcomes, Incentive Spirometry Teaching & Discharge Follow-Up",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Coach clients to use an **incentive spirometer** every hour while awake (slow deep sustained inhalation rather than quick forceful puffs), coordinate **Acetaminophen** dosing prior to respiratory therapy to reduce pleuritic splinting, and monitor **SpO2**, lung auscultation, and fever curves in **°F** every 4 hours. Educate outpatients to finish the entire prescribed oral **Azithromycin** or **Doxycycline** course even after fever resolves, maintain hand hygiene, receive **PCV20/PCV21** and annual influenza vaccination, and return immediately for dyspnea, chest pain, or confusion."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Safety Alert: COPD Oxygen Targets & Swallow Screening",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCLEX-RN Sequence Check: Cultures -> Antibiotics -> Acetaminophen",
+          "text": "A 70-year-old client with CAP has fever **102.4Â°F**, WBC **17,800/mm3**, **SpO2 87%**, **RR 28/min**, and mild dysphagia post-stroke. **Correct Action Order:** (1) Apply **nasal cannula O2** and elevate HOB 45Â°, (2) collect **two sets of peripheral blood cultures** from separate venipuncture sites, (3) administer ordered **IV Ceftriaxone + Azithromycin** immediately after cultures (verifying penicillin allergy cross-reactivity history), (4) give **Acetaminophen 650 mg PO** only after a **bedside swallow screen** passes (or use IV/rectal route if NPO), and monitor **BUN/Creatinine** in mg/dL."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC), American Heart Association (AHA/ASA) & GINA/IDSA Clinical Practice Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    }
+  ],
+  "countryKey": "usa",
+  "headings": [
+    "Clinical Pathophysiology, Aspiration Risks & Geriatric Atypical Cues",
+    "NGN Nursing Prioritization, Antibiotic Timing & VAP Prevention Bundle",
+    "Prioritize Solutions: Targeted Diagnostics & Hydration Support",
+    "Evaluate Outcomes, Incentive Spirometry Teaching & Discharge Follow-Up",
+    "Clinical Safety Alert: COPD Oxygen Targets & Swallow Screening"
+  ],
+  "wordCount": 309,
+  "readMinutes": 5
+}

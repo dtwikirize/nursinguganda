@@ -1,0 +1,123 @@
+{
+  "slug": "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-6-antenatal-care",
+  "category": "Midwifery & Maternal Health",
+  "title": "Tanzania RCH Quality Antenatal Care, 8 Contacts, FEFO & Danger Signs (TNMC)",
+  "excerpt": "Tanzania Reproductive and Child Health (RCH) & TNMC antenatal care standards: 8 ANC contacts, FEFO iron-folic acid, SP IPTp, Td immunization, EMTCT HIV/syphilis screening, Birth Preparedness (BEmONC/CEmONC), and danger sign referral.",
+  "visualDomain": "obstetric",
+  "sections": [
+    {
+      "title": "Tanzania 8-Contact ANC Package & Comprehensive Maternal Screening",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Following **Tanzania MoH RCH Antenatal Quality Guidelines**, midwives foster a positive pregnancy experience through **8 scheduled contacts** (**Contact 1 â‰¤ 12 wk; Contact 2 at 20 wk; 26, 30, 34, 36, 38, and 40 wk**). At initial RCH registration, issue **ANC Card (RCH 4)**, verify BP, weight, MUAC, pallor/haemoglobin, urine protein/glucose, fundal height (cm), fetal heart auscultation, **opt-out HIV and Syphilis screening (EMTCT)**, Hepatitis B/Rhesus blood grouping, and individualized **Birth Preparedness & Complication Readiness (BPCR)** plans."
+        }
+      ]
+    },
+    {
+      "title": "Preventive Commodities & Obstetric Emergency Escalation",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "MoH Tanzania RCH Antenatal Prophylaxis & Referral Criteria",
+          "headers": [
+            "RCH Preventive / Clinical Domain",
+            "Tanzania MoH Standard Regimen",
+            "Midwifery Teaching & Action"
+          ],
+          "rows": [
+            [
+              "FEFO + Deworming",
+              "Ferrous sulfate 200 mg + Folic acid 0.4 mg (FEFO) daily; Mebendazole 500 mg single dose after 1st trimester",
+              "Avoid taking iron tablet with tea/coffee; counsel balanced green leafy/iron-rich local foods"
+            ],
+            [
+              "IPTp-SP & LLIN + Td Vaccine",
+              "Sulfadoxineâ€“Pyrimethamine (SP 3 tabs DOT) from 13â€“14 wk monthly (â‰¥ 3 doses); Long-Lasting Insecticidal Net at booking; Td1â€“Td5 per schedule",
+              "Protects mother and placenta from severe malaria anaemia, LBW, and neonatal tetanus"
+            ],
+            [
+              "Obstetric Danger Signs",
+              "Vaginal bleeding, severe headache/blurred vision, convulsions, epigastric pain, severe abdominal pain, fever/chills, reduced fetal movements, leaking liquor",
+              "Urgent stabilization (left lateral, IV line, MgSO4 if eclamptic) and rapid ambulance transfer to CEmONC hospital"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Respectful Maternity Care, BEmONC/CEmONC Preparedness & PMTCT/EMTCT",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Empower expectant women in Tanzanian **RCH clinics** through dignified, confidential, respectful maternity care welcoming chosen birth companions. Deliver integrated **EMTCT (Elimination of Mother-to-Child Transmission)** HIV and Syphilis couple testing: initiate lifelong **TLD antiretroviral therapy** promptly for HIV-positive mothers plus **Nevirapine/AZT infant prophylaxis plans**, treat positive RPR Syphilis with **Benzathine penicillin G 2.4 MU IM** (and partner treatment), confirm blood group/Rh, and finalize written **Birth Preparedness plans** linking rural families with **BEmONC/CEmONC** referral transport."
+        }
+      ]
+    },
+    {
+      "title": "Maternal Nutrition, Postpartum Readiness & Immediate Referral Counselling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use simple Swahili/English visual flipcharts and **teach-back** to reinforce daily **FEFO**, insecticide-treated **LLIN** sleeping every night, avoidance of alcohol/smoking/unregulated herbs, early skin-to-skin warmth + breastfeeding initiation within 1 hour of birth, postpartum family planning choices, and immediate facility reporting for **danger signs** (PV bleeding, severe headache/blurred vision, convulsions, epigastric pain, high fever, ruptured membranes, or absent fetal movements)."
+        }
+      ]
+    },
+    {
+      "title": "TNMC Antenatal Emergency Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "TNMC Midwifery Alert: Painless Third-Trimester Vaginal Bleeding",
+          "text": "A multigravida at **33 weeks** presents at a Tanzanian RCH clinic after waking up with bright-red **painless vaginal bleeding**; vitals **BP 104/66 mmHg, Pulse 108 bpm**, uterus is soft and non-tender, fetal heart **144 bpm**. **Golden Rule:** Suspect **Placenta Praevia**â€”**NEVER perform a digital vaginal examination (VE)** as touching placental tissue provokes catastrophic haemorrhage! Place large-bore IV line with **Ringer's Lactate**, monitor pad count & FHR, crossmatch blood, and arrange urgent **CEmONC hospital ultrasound & obstetric transfer**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines & National Essential Medicines List (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "tz-ntlp-who",
+      "citation": "Ministry of Health Tanzania â€” National Malaria Control Programme (NMCP), IMCI & RCH Antenatal Quality Guidelines. Dodoma: MoH Tanzania; 2022.",
+      "type": "Tanzania MoH Clinical Manual"
+    },
+    {
+      "id": "src-book-a-guide-for-midwifery-skills",
+      "title": "A Guide for Midwifery Skills",
+      "citation": "Mater Dei Hospital. A Guide for Midwifery Skills (61 pp.). Free Reference Library; 2019.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-a-guideline-for-the-management-of-caesarean-section",
+      "title": "A Guideline for the Management of Caesarean Section",
+      "citation": "Wye Valley NHS Trust. A Guideline for the Management of Caesarean Section (25 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-caesarean-section-birth-guideline",
+      "title": "Caesarean Section Birth Guideline",
+      "citation": "University Hospitals Sussex NHS Trust. Caesarean Section Birth Guideline (42 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "tanzania",
+  "headings": [
+    "Tanzania 8-Contact ANC Package & Comprehensive Maternal Screening",
+    "Preventive Commodities & Obstetric Emergency Escalation",
+    "Respectful Maternity Care, BEmONC/CEmONC Preparedness & PMTCT/EMTCT",
+    "Maternal Nutrition, Postpartum Readiness & Immediate Referral Counselling",
+    "TNMC Antenatal Emergency Vignette"
+  ],
+  "wordCount": 283,
+  "readMinutes": 5
+}

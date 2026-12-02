@@ -150,7 +150,7 @@
           "marksLabel": "NCK Section B · Question 1 (15 Marks)",
           "prompt": "A 24-year-old woman (weight **60 kg**) is admitted to a **Level 4 Sub-County Hospital** casualty with 2 days of polyuria, vomiting, abdominal pain, deep rapid Kussmaul breathing (**RR 32 breaths/min**), dry mucous membranes, **BP 92/58 mmHg**, **HR 124 bpm**, **Temp 37.9°C**, capillary blood glucose **25.8 mmol/L**, urine ketones **+++**, and serum potassium **4.2 mmol/L** (urine output **40 mL/hr** via urinary catheter).\n\n1. State the definitive diagnosis and identify **4 clinical or Kenyan SI biochemical criteria** confirming this emergency. *(3 Marks)*\n2. Calculate her fixed-rate **IV Soluble Insulin** dose (**units/hr**) and the **gravity drip rate (drops/min)** for the second **1,000 mL bag of 0.9% Sodium Chloride** prescribed over **2 hours** using a **20 drops/mL** KEMSA giving set. *(4 Marks)*\n3. Outline the **Kenya MoH / KEML** nursing management over the first 6 hours, including fluid adjustment when glucose drops below **14.0 mmol/L**, **Potassium Chloride** rules, and monitoring. *(5 Marks)*\n4. State **3 patient education and county NCD clinic follow-up** priorities before discharge. *(3 Marks)*",
           "rubricPoints": [
-            "Diagnosis & Criteria (3 Marks): Correctly diagnoses Diabetic Ketoacidosis (DKA) and cites 4 criteria—hyperglycaemia (25.8 mmol/L, > 13.9 mmol/L), ketonuria (+++), clinical acidosis signs (Kussmaul respiration RR 32/min, vomiting, abdominal pain), and severe hypovolaemia/tachycardia (BP 92/58 mmHg, HR 124 bpm).",
+            "Diagnosis & Criteria (3 Marks): Correctly diagnoses Diabetic Ketoacidosis (DKA) and cites 4 criteria, hyperglycaemia (25.8 mmol/L, > 13.9 mmol/L), ketonuria (+++), clinical acidosis signs (Kussmaul respiration RR 32/min, vomiting, abdominal pain), and severe hypovolaemia/tachycardia (BP 92/58 mmHg, HR 124 bpm).",
             "Calculations (4 Marks): (a) Fixed-rate IV Soluble Insulin = 0.1 units/kg/hr × 60 kg = 6.0 units/hr (prepared e.g. 50 units Soluble Insulin in 50 mL 0.9% Sodium Chloride at 6.0 mL/hr); (b) Gravity drip rate = (1,000 mL × 20 drops/mL) ÷ (2 × 60 min) = 20,000 ÷ 120 = 166.7 ≈ 167 drops/min.",
             "First 6 Hours MoH/KEML Management (5 Marks): Secures two wide-bore IV lines and gives initial 1 L 0.9% Sodium Chloride over 1 hour before starting IV Soluble Insulin; adds Potassium Chloride (e.g., 20 mmol/L) to subsequent saline bags since serum K+ is 4.2 mmol/L (< 5.5 mmol/L) and urine output is adequate (40 mL/hr); switches/adds 5% Dextrose once blood glucose falls below 14.0 mmol/L while continuing insulin to clear ketones; monitors capillary glucose hourly (mmol/L), hourly urine output, vitals, neurological status, and treats precipitating infection.",
             "Education & County Follow-Up (3 Marks): Teaches sick-day rules (never omit insulin when ill; hydrate and test glucose 4-hourly), proper insulin storage (2°C–8°C) and site rotation to prevent lipohypertrophy, recognition of hypoglycaemia (< 3.9 mmol/L) and DKA warning signs, and enrolment in the Level 3 Health Centre or Level 4 Sub-County Hospital NCD clinic."
@@ -267,7 +267,7 @@
             "Initiate maternal **TDF/3TC/DTG** once daily; provide infant **Zidovudine (AZT) + Nevirapine (NVP)** prophylaxis from birth, start **Cotrimoxazole** prophylaxis at **6 weeks**, and perform **DNA-PCR Early Infant Diagnosis (EID)** testing at **6 weeks** (or birth if high-risk criteria apply)."
           ],
           "answerIndex": 3,
-          "rationale": "Under **NASCOP Kenya Guidelines**, pregnant women living with HIV receive **TDF/3TC/DTG** (Tenofovir/Lamivudine/Dolutegravir) lifelong ART. HIV-exposed infants receive combined **AZT + NVP** prophylaxis from birth, start **Cotrimoxazole** preventive therapy at **6 weeks**, undergo **DNA-PCR** virological testing (EID—never antibody testing in infants < 18 months due to maternal antibodies), and are exclusively breastfed for 6 months while maternal viral suppression is monitored."
+          "rationale": "Under **NASCOP Kenya Guidelines**, pregnant women living with HIV receive **TDF/3TC/DTG** (Tenofovir/Lamivudine/Dolutegravir) lifelong ART. HIV-exposed infants receive combined **AZT + NVP** prophylaxis from birth, start **Cotrimoxazole** preventive therapy at **6 weeks**, undergo **DNA-PCR** virological testing (EID, never antibody testing in infants < 18 months due to maternal antibodies), and are exclusively breastfed for 6 months while maternal viral suppression is monitored."
         },
         {
           "id": "kenya-p2-q8",
@@ -330,6 +330,170 @@
             "Emergency KEML Calculations (6 Marks): (a) 10% Dextrose IV = 5 mL/kg × 12 kg = 60 mL slow IV over 2–3 minutes (recheck capillary glucose in 15–30 min); (b) IV Artesunate = 3.0 mg/kg × 12 kg = 36 mg → 36 mg ÷ 10 mg/mL = 3.6 mL slow IV; (c) IV Benzylpenicillin = 50,000 IU/kg × 12 kg = 600,000 IU → (600,000 ÷ 1,000,000) × 5 mL = 3.0 mL IV/IM (plus IM/IV Gentamicin 7.5 mg/kg × 12 = 90 mg per IMCI severe pneumonia protocol).",
             "Pre-Referral Stabilisation (3 Marks): Maintains patent airway in recovery position and gives humidified oxygen via nasal prongs to keep SpO2 ≥ 90%–94%; administers Paracetamol 15 mg/kg (180 mg) PR/PO if safe for fever/comfort; arranges urgent ambulance transfer with nurse escort, continuous oxygen, glucose monitoring, and detailed IMCI referral note to Level 4 Sub-County Hospital for inpatient paediatric care and blood grouping/transfusion assessment.",
             "Community Prevention & CHP Follow-Up (3 Marks): Coordinates with Level 1 CHP to reinforce sleeping under long-lasting insecticidal nets (LLINs), verify KEPI immunisation completeness (PCV 10, Pentavalent, Measles-Rubella), improve household nutrition/handwashing/indoor ventilation, and educate caregivers on danger signs (convulsions, lethargy, fast breathing, inability to drink) for early care-seeking."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kenya-paper-3",
+      "paperCode": "NCK-PAPER-3",
+      "title": "NCK Paper III: Community Health, Malaria, IMCI, Tuberculosis, KEPI & ANC",
+      "examFormat": "NCK KRCHN / BScN Community & Maternal",
+      "durationMinutes": 60,
+      "passMarkPct": 60,
+      "instructions": "Apply Kenyan SI units (mmol/L, g/dL, °C), MoH Kenya Clinical Guidelines (KCG), DNMP Malaria Protocols, NTLD-P TB guidelines, NVIP/KEPI schedules, and NCK standards.",
+      "mcqs": [
+        {
+          "id": "kenya-p3-q1",
+          "domain": "Kenya MoH Malaria Diagnosis Policy",
+          "prompt": "Under **Ministry of Health Kenya Malaria Control Guidelines (Test, Treat, Track)**, what must precede dispensing **Artemether–Lumefantrine (AL)** to an outpatient adult presenting with fever in Kisumu?",
+          "options": [
+            "Presumptive treatment purely based on shivering history",
+            "Parasitological confirmation via **Malaria Rapid Diagnostic Test (mRDT)** or quality **blood slide microscopy (BS)**",
+            "Waiting 7 days to check Widal serology first",
+            "Starting Quinine IV prophylactically for all febrile outpatients"
+          ],
+          "answerIndex": 1,
+          "rationale": "MoH Kenya mandates parasitological testing (mRDT or microscopy) before initiating AL to curb unnecessary antimalarial resistance and avoid missing bacterial/viral causes of fever."
+        },
+        {
+          "id": "kenya-p3-q2",
+          "domain": "Kenya Severe Malaria IV Artesunate Math",
+          "prompt": "A child weighing **15 kg** is admitted to Kakamega County Hospital with cerebral malaria and hypoglycaemia (**1.9 mmol/L**). Under updated **WHO / MoH Kenya** dosing (**3.0 mg/kg** for children **< 20 kg**), how many **mg** and **mL** of reconstituted **IV Artesunate (60 mg in 6 mL = 10 mg/mL)** should be administered at 0 hours alongside 10% Dextrose?",
+          "options": [
+            "36 mg (3.6 mL)",
+            "**45 mg (4.5 mL)**",
+            "60 mg (6.0 mL)",
+            "15 mg (1.5 mL)"
+          ],
+          "answerIndex": 1,
+          "rationale": "Children under 20 kg have higher volume-of-distribution/clearance requiring 3.0 mg/kg IV Artesunate: 3.0 × 15 kg = 45 mg. At 10 mg/mL, volume = 45 ÷ 10 = 4.5 mL. Treat 1.9 mmol/L hypoglycaemia immediately with 10% Dextrose 5 mL/kg = 75 mL IV."
+        },
+        {
+          "id": "kenya-p3-q3",
+          "domain": "IMCI Fast-Breathing Cutoff (Kenya)",
+          "prompt": "An **18-month-old** toddler with cough for 4 days has NO general danger signs and NO chest wall indrawing. On full-minute count while calm, respiratory rate is **44 breaths/min**. What is the **IMCI classification** and treatment?",
+          "options": [
+            "No Pneumonia (Cough/Cold): soothing cough remedy only.",
+            "**Pneumonia (Yellow)**: oral **Amoxicillin dispersible tablets (DT)** for 5 days, teach danger signs, and follow up in 2 days.",
+            "Severe Pneumonia (Pink): immediate intubation.",
+            "Bronchial asthma: immediate IV Magnesium sulfate."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under Kenya IMCI guidelines, fast breathing is defined as ≥ 50/min for ages 2 to 11 months and **≥ 40/min for ages 12 to 59 months**. A calm 18-month-old at 44/min classifies as Yellow Pneumonia requiring oral Amoxicillin DT × 5 days."
+        },
+        {
+          "id": "kenya-p3-q4",
+          "domain": "Kenya NTLD-P Tuberculosis & HIV Co-Treatment",
+          "prompt": "A Kenyan adult newly diagnosed with GeneXpert-positive pulmonary TB also tests **HIV positive**. Which **NTLD-P / NASCOP** timing and drug interaction adjustment is accurate?",
+          "options": [
+            "Start **RHZE anti-TB therapy + Cotrimoxazole immediately**, then start **TLD (TDF/3TC/DTG) ART within 2 weeks**, doubling **Dolutegravir to 50 mg BD** because Rifampicin induces hepatic clearance.",
+            "Complete all 6 months of TB drugs before ever starting ART.",
+            "Start ART 4 months prior to RHZE.",
+            "Hold Pyrazinamide completely in HIV-positive patients."
+          ],
+          "answerIndex": 0,
+          "rationale": "MoH Kenya NASCOP/NTLD guidelines initiate anti-TB therapy first to avert mortality, add ART within 2 weeks (or within 2 to 8 weeks per meningitis exclusion), and add an extra Dolutegravir 50 mg dose 12 hours apart while on Rifampicin."
+        },
+        {
+          "id": "kenya-p3-q5",
+          "domain": "NTLD-P Anti-TB Toxicity Alert",
+          "prompt": "Two months into **RHZE** anti-TB treatment, a patient reports difficulty distinguishing red and green colours and blurred vision. Which drug causes **optic neuritis**, and what is the priority nursing action?",
+          "options": [
+            "Rifampicin; reassure that orange-red visual tint is harmless.",
+            "**Ethambutol**; withhold dose promptly and escalate immediately for clinician review and visual assessment to prevent permanent blindness.",
+            "Isoniazid; increase Pyridoxine only and continue all tablets.",
+            "Pyrazinamide; check serum uric acid."
+          ],
+          "answerIndex": 1,
+          "rationale": "Ethambutol causes dose-related retrobulbar optic neuritis presenting first with reduced visual acuity and red-green colour blindness. Hold/escalate urgently for prescriber modification; contrast with Isoniazid peripheral neuropathy (prevented by Vitamin B6) and Rifampicin harmless orange secretions."
+        },
+        {
+          "id": "kenya-p3-q6",
+          "domain": "KEPI Cold Chain & Vaccine Vial Monitor (VVM)",
+          "prompt": "During an outreach immunization session in Nakuru, a nurse inspects a **Pentavalent** vial and sees the **VVM inner square is the exact same purple colour as the outer circle (Stage 3)**, though expiry date is 2027. What is the correct action?",
+          "options": [
+            "Use the vial immediately because the expiry year is 2027.",
+            "**DISCARD the vial immediately** and open a VVM Stage 1 or 2 vial because cumulative heat exposure has degraded vaccine potency.",
+            "Place it in the freezer compartment for 30 minutes to reset the square.",
+            "Use it only for catch-up older children."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under KEPI cold-chain rules, VVM Stage 3 (inner square matches outer ring) or Stage 4 (darker than ring) means heat damage has destroyed potency, discard immediately regardless of future expiry date."
+        },
+        {
+          "id": "kenya-p3-q7",
+          "domain": "IMCI Plan B Diarrhoea Calculation (Kenya)",
+          "prompt": "A **12 kg** child presents to a Kenyan MCH clinic with diarrhoea, sunken eyes, eagerness to drink, and skin pinch going back slowly (**Some Dehydration; Plan B**). How much **Low-osmolarity ORS** must be offered over the first **4 hours** plus adjunct Zinc?",
+          "options": [
+            "450 mL ORS over 4 hours + Zinc 5 mg",
+            "**900 mL ORS** (75 mL/kg) over 4 hours + **Zinc sulfate 20 mg** once daily for 10 to 14 days",
+            "1,200 mL IV Ringer's Lactate bolus",
+            "300 mL plain water only"
+          ],
+          "answerIndex": 1,
+          "rationale": "IMCI Plan B uses 75 mL/kg Low-osmolarity ORS over 4 hours: 75 × 12 kg = 900 mL given gently with cup/spoon, paired with oral Zinc 20 mg daily (age ≥ 6 mo; 10 mg if < 6 mo) for 10 to 14 days."
+        },
+        {
+          "id": "kenya-p3-q8",
+          "domain": "Kenya KEPI Reconstitution & MDVP Safety",
+          "prompt": "Which KEPI vaccine opened at 08:00 AM MUST be discarded after **6 hours** (even if stored carefully at +2°C to +8°C), whereas multi-dose liquid OPV/Pentavalent may remain usable for up to 28 days?",
+          "options": [
+            "Oral Polio Vaccine (OPV)",
+            "Pentavalent (DTwP-HepB-Hib) liquid",
+            "**Reconstituted Measles–Rubella (MR) and BCG** lyophilised vaccines",
+            "Tetanus-Diphtheria (Td)"
+          ],
+          "answerIndex": 2,
+          "rationale": "Reconstituted freeze-dried vaccines without preservative (BCG, Measles-Rubella, Yellow Fever) support rapid Staphylococcus bacterial growth causing fatal toxic shock, strictly discard 6 hours post-reconstitution or at session end."
+        },
+        {
+          "id": "kenya-p3-q9",
+          "domain": "MoH Kenya ANC Severe Pre-Eclampsia",
+          "prompt": "At **35 weeks** gestation in an MCH clinic, a gravida 2 woman complains of severe epigastric pain and flashing lights; **BP is 168/114 mmHg**, urine protein **3+**. What is your immediate **Kenya MoH Obstetric Guideline** loading protocol?",
+          "options": [
+            "Prescribe Methyldopa 250 mg PO and book routine return in 2 weeks.",
+            "Initiate **Magnesium sulfate loading dose (4 g IV over 15–20 min + 10 g IM, 5 g in each buttock)**, start antihypertensive (oral **Nifedipine** / IV **Hydralazine** per protocol), position left lateral, and arrange emergency referral.",
+            "Perform immediate artificial rupture of membranes at the dispensary.",
+            "Give Oxytocin 10 IU IM."
+          ],
+          "answerIndex": 1,
+          "rationale": "BP ≥ 160/110 mmHg with proteinuria and epigastric pain/visual symptoms defines Severe Pre-Eclampsia requiring urgent seizure prophylaxis (MgSO4 Pritchard loading), acute BP control, left lateral care, and immediate CEmONC referral."
+        },
+        {
+          "id": "kenya-p3-q10",
+          "domain": "Kenya ANC IPTp-SP & IFAS Interaction",
+          "prompt": "Which antenatal medication pairing at a Kenyan ANC visit at 20 weeks gestation requires special dosing vigilance under **MoH Kenya** guidelines?",
+          "options": [
+            "Giving daily **IFAS (60 mg iron + 0.4 mg folic acid)** safely alongside monthly **IPTp-SP**",
+            "Co-administering high-dose **5 mg folic acid** simultaneously with Sulfadoxine–Pyrimethamine (SP), which antagonizes SP antimalarial efficacy",
+            "Offering an LLIN at the first antenatal contact",
+            "Checking haemoglobin and urine protein dipstick"
+          ],
+          "answerIndex": 1,
+          "rationale": "High-dose 5 mg folic acid counteracts Sulfadoxine–Pyrimethamine folate inhibition in P. falciparum; use standard 0.4 mg (400 mcg) IFAS OR suspend 5 mg folate for 14 days after SP per MoH Kenya rules."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "kenya-p3-s1",
+          "marksLabel": "NCK Paper III Essay · IMCI Integrated Child Assessment & Hypoglycaemia/Referral",
+          "prompt": "A mother brings **Baby Brian, aged 10 months** (**9 kg**), to a Kisii Level 3 Health Centre with 2 days of high fever, watery diarrhoea (**sunken eyes, very slow skin pinch > 2 s, lethargic and unable to breastfeed**), and positive **mRDT**.\n\n1. Identify **2 IMCI General Danger Signs** present and state his overall **Urgency Colour**.\n2. Outline exact **Plan C IV rehydration volumes/timings** (< 12 months rate) + severe malaria drug & hypoglycaemia protection.\n3. List **4 caregiver discharge/return preventive counselling points** once recovered.",
+          "rubricPoints": [
+            "Identifies General Danger Signs: 'lethargic/unconscious' AND 'unable to drink/breastfeed' -> classifies as PINK Urgent Severe Classification (Very Severe Febrile Disease / Severe Malaria + Severe Dehydration).",
+            "Executes Plan C (< 12 months rate) for 9 kg infant: 100 mL/kg = 900 mL Ringer's Lactate IV total -> first 30 mL/kg (270 mL) over 1 hour, then remaining 70 mL/kg (630 mL) over 5 hours (watch carefully for pulmonary overload given severe malaria!).",
+            "Gives IV Artesunate 3.0 mg/kg = 27 mg (< 20 kg rule) + checks RBG (treats < 2.2 mmol/L with 10% Dextrose 5 mL/kg = 45 mL IV); keeps warm during referral/admission.",
+            "Counsels mother on completing 3-day AL once oral, oral Zinc 20 mg × 10–14 days, nightly LLIN use, KEPI MR1/Malaria vaccine schedule, clean water/handwashing, and immediate return cues."
+          ]
+        },
+        {
+          "id": "kenya-p3-s2",
+          "marksLabel": "NCK Paper III Essay · Antenatal Care 8 Contacts, PMTCT & Pre-Eclampsia Management",
+          "prompt": "**Mama Achieng**, a **32-year-old gravida 3**, attends her first ANC contact at **16 weeks** gestation in Mombasa. She reports mild pallor, lives in a malaria-endemic sub-county, and tests **HIV reactive** on dual screening (Syphilis negative; **Hb 9.6 g/dL**; **BP 118/72 mmHg**).\n\n1. State **5 essential MoH Kenya interventions** you will deliver or initiate during today's ANC contact.\n2. Outline the **birth preparedness** and **infant EMTCT/PMTCT** plan moving toward delivery and **8 ANC contacts**.",
+          "rubricPoints": [
+            "Confirms confirmatory HIV test algorithm, provides compassionate post-test counselling, initiates lifelong TLD antiretroviral therapy today + baseline CD4/VL tracking, and schedules partner testing/linkage.",
+            "Initiates daily IFAS (iron 60 mg + folic acid 400 mcg) + dietary iron teaching (Hb 9.6 g/dL anaemia) + Mebendazole 500 mg single dose (safe now in 2nd trimester > 12 weeks) + DOT IPTp-SP 3 tabs + free LLIN + Td immunization verification.",
+            "Completes MCH Booklet with next 7 ANC contact dates (20, 26, 30, 34, 36, 38, 40 wk), screens TB symptoms (starts TPT if asymptomatic), teaches obstetric danger signs (bleeding, severe headache, reduced kicks), and plans CEmONC hospital birth + infant Nevirapine/AZT prophylaxis & early HIV PCR at 6 weeks."
           ]
         }
       ]

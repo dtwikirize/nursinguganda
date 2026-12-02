@@ -1,0 +1,105 @@
+{
+  "slug": "cholera",
+  "category": "Communicable Disease & Outbreak Care",
+  "title": "Cholera Treatment Unit (CTC), Dehydration Plan C & WASH: Tanzania MoH (TNMC)",
+  "excerpt": "Tanzania STG/NEMLIT & TNMC outbreak nursing protocol for Vibrio cholerae: Plan A/B/C fluid resuscitation with Ringer's Lactate & ORS, Zinc supplementation, Doxycycline/Azithromycin antibiotics, cholera cots, and 0.05%/0.2%/2% chlorine disinfection.",
+  "visualDomain": "pharmacology",
+  "sections": [
+    {
+      "title": "Cholera Pathophysiology, Case Definition & Plan A/B/C Resuscitation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cholera is an acute secretory diarrhoeal disease caused by toxigenic ***Vibrio cholerae* O1/O139**, binding GM1 gangliosides in the small intestine to trigger massive cAMP-mediated chloride/water secretionâ€”producing painless profuse **'rice-water' stools** and vomiting capable of causing hypovolaemic shock within hours. In a cholera outbreak under **MoH Tanzania STG**, any patient aged â‰¥ 2 years with acute watery diarrhoea and severe dehydration is treated immediately at a **Cholera Treatment Centre (CTC)** on a perforated **cholera bed/cot** over a graduated bucket so stool output is measured accurately millilitre-for-millilitre."
+        }
+      ]
+    },
+    {
+      "title": "Fluid Plans, Antibiotics & CTC Infection Prevention (WASH)",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Tanzania STG Cholera Rehydration, Antibiotics & Chlorine Sanitation",
+          "headers": [
+            "Dehydration Severity",
+            "Tanzania STG Rehydration Protocol",
+            "Adjunct Medicine & WASH Action"
+          ],
+          "rows": [
+            [
+              "No / Some Dehydration (Plan A / B)",
+              "Low-osmolarity ORS 75 mL/kg over 4 hours (Plan B) + replace ongoing stool losses 1:1",
+              "Oral Zinc sulfate 20 mg/day Ã, 10â€“14 days in children (6 moâ€“5 yr); encourage continued breastfeeding"
+            ],
+            [
+              "Severe Dehydration / Shock (Plan C)",
+              "Ringer's Lactate IV 100 mL/kg: < 12 mo give 30 mL/kg over 1 h + 70 mL/kg over 5 h; â‰¥ 1 yr give 30 mL/kg in 30 min + 70 mL/kg in 2.5 h",
+              "Single-dose Doxycycline 300 mg PO (adults) OR Azithromycin 1 g adults / 20 mg/kg children & pregnancy ONCE vomiting subsides; add ORS immediately when patient can sip"
+            ],
+            [
+              "CTC Disinfection & Outbreak Safety",
+              "0.05% chlorine (hands/laundry), 0.2% (surfaces/floors/beds), 2% chlorine (excreta buckets & corpse decontamination)",
+              "Safe supervised burials; boil/chlorinate drinking water (WaterGuard); footbaths at CTC exits; notify District Medical Officer (DMO) via IDSR"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bedside Fluid Charting, Electrolytes & CTC Biosecurity Setup",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inside a **Tanzania CTC**, segregate triage, observation, severe IV Plan C bays, oral Plan B bays, and convalescence zones cleanly. Record stool output, vomitus, Ringer's Lactate IV volume infused, and ORS consumed hourly to guide ongoing fluid matching without precipitating pulmonary oedema in elderly or heart-disease patients. Monitor serum electrolytes if laboratory support is present (**hypokalaemia** causes ileus and cramps; metabolic acidosis resolves with Ringer's Lactate resuscitation), ensure early oral **ORS + food** once vomiting abates, and administer **oral Zinc** for under-5 children."
+        }
+      ]
+    },
+    {
+      "title": "WASH Outbreak Prevention, Oral Cholera Vaccine (OCV) & Family Education",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Educate patients, relatives, and community leaders on safe **WASH practices**: treat all drinking water by boiling or **WaterGuard/chlorination**, wash hands thoroughly with soap and safe running water after toilet use and before eating or preparing food, store cooked food covered hot, construct and use sanitary latrines away from water sources, avoid raw salads/unpeeled street foods during outbreaks, and support targeted **Oral Cholera Vaccine (OCV)** campaigns."
+        }
+      ]
+    },
+    {
+      "title": "TNMC Outbreak Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "TNMC CTC Calculation Alert: Plan C Adult Shock Resuscitation",
+          "text": "A **50 kg** adult arrives in a Tanzania CTC with sunken eyes, absent radial pulse, lethargy, and continuous rice-water stool. **First 30 minutes IV bolus (Plan C):** **30 mL/kg Ã, 50 kg = 1,500 mL Ringer's Lactate IV rapidly over 30 minutes**, followed by **70 mL/kg = 3,500 mL over the next 2.5 hours**, reassessing radial pulse every 15 minutes and adding **single-dose Doxycycline 300 mg PO** once alert and tolerating sips."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines & National Essential Medicines List (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "tz-ntlp-who",
+      "citation": "Ministry of Health Tanzania â€” National Malaria Control Programme (NMCP), IMCI & RCH Antenatal Quality Guidelines. Dodoma: MoH Tanzania; 2022.",
+      "type": "Tanzania MoH Clinical Manual"
+    }
+  ],
+  "countryKey": "tanzania",
+  "headings": [
+    "Cholera Pathophysiology, Case Definition & Plan A/B/C Resuscitation",
+    "Fluid Plans, Antibiotics & CTC Infection Prevention (WASH)",
+    "Bedside Fluid Charting, Electrolytes & CTC Biosecurity Setup",
+    "WASH Outbreak Prevention, Oral Cholera Vaccine (OCV) & Family Education",
+    "TNMC Outbreak Vignette"
+  ],
+  "wordCount": 305,
+  "readMinutes": 5
+}

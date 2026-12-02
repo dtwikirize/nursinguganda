@@ -1,0 +1,107 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-asthma",
+  "category": "Medical-Surgical Nursing",
+  "title": "Asthma Exacerbation & National Asthma Council Action Plans (Australia)",
+  "excerpt": "Australian National Asthma Council Handbook & eTG acute asthma nursing guide: spacer technique, Salbutamol/Ipratropium/Prednisolone delivery, spirometry/PEF, and NSQHS escalation.",
+  "visualDomain": "respiratory",
+  "sections": [
+    {
+      "title": "Australian Asthma Assessment & Severe Escalation Cues",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Aligned with the **Australian Asthma Handbook (National Asthma Council)** and **Therapeutic Guidelines (eTG)**, classify exacerbation severity rapidly using speech fluency, **SpO2**, respiratory rate, accessory muscle recruitment, and peak expiratory flow. Severe features (**SpO2 < 90%â€“92%**, inability to speak phrases, pulse > 120 bpm, silent chest, exhaustion, or confusion) constitute an immediate **MET / resuscitation priority**."
+        }
+      ]
+    },
+    {
+      "title": "Acute Bronchodilator Delivery & eTG Stepwise Management",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Australian Acute Asthma Pharmacotherapy (AMH / eTG)",
+          "headers": [
+            "Severity",
+            "First-Line Australian Bronchodilator & Steroid",
+            "NMBA Monitoring & Discharge Teaching"
+          ],
+          "rows": [
+            [
+              "Mildâ€“Moderate",
+              "Salbutamol pMDI + large-volume spacer (4â€“12 puffs, 4 tidal breaths per puff) + Prednisolone 37.5â€“50 mg PO",
+              "Spacer pMDI achieves equivalent bronchodilation to nebulisation with fewer tremors/tachycardia"
+            ],
+            [
+              "Severe / Life-Threatening",
+              "High-flow O2 (target 93%â€“95%) + nebulised Salbutamol 5 mg + Ipratropium 500 micrograms + Hydrocortisone 100 mg IV + consider Magnesium sulfate 2 g (10 mmol) IV",
+              "Monitor ECG, serum K+ (mmol/L), and lactate; prepare non-invasive/intubation airway support if PaCO2 rises"
+            ],
+            [
+              "Preventer Stewardship",
+              "Budesonideâ€“Formoterol low-dose anti-inflammatory reliever (AIR) or daily ICS",
+              "Assess adherence, check spacer electrostatic priming, avoid Propranolol/NSAID triggers, update Written Asthma Action Plan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Inpatient Stabilization, Airway Monitoring & Drug Adverse Effects",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Position patients in comfortable upright forward-leaning posture, monitor full-minute respiratory rate, pulse oximetry (**target SpO2 93% to 95%**), speech fluency, and peak flow every 15 minutes during acute distress, and encourage gentle calm breathing to conserve energy. Observe closely for **Salbutamol**-induced tachycardia, skeletal tremor, hyperlactataemia, and **hypokalaemia (< 3.5 mmol/L)**, checking potassium levels if high-dose continuous nebulisation is needed."
+        }
+      ]
+    },
+    {
+      "title": "Discharge Mastery, Thunderstorm Asthma Warnings & Action Plan Review",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Verify accurate **pMDI + spacer** or dry-powder inhalation technique prior to ward discharge, confirm the patient uses regular **Inhaled Corticosteroid (ICS)** or **Budesonide–Formoterol** anti-inflammatory reliever therapy rather than relying solely on **Salbutamol**, discuss Australian spring **thunderstorm asthma** preparedness (staying indoors with windows shut during high pollen/gusty storm fronts), avoid aspirin/NSAIDs if sensitive, and schedule GP review within 2 to 7 days."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Vignette: Thunderclap/Thunderstorm & Acute Deterioration",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Australian Emergency Alert: Silent Chest Post-Nebuliser",
+          "text": "A 22-year-old university student presenting during spring ryegrass pollen surge has received three **Salbutamol + Ipratropium** nebulisers. Her wheezing is now barely audible, **SpO2 dropped to 89%**, and she struggles to stay awake. **Action:** Recognise **life-threatening silent chest exhaustion**, trigger an immediate **MET call**, apply high-flow 100% non-rebreathe oxygen, continue continuous **Salbutamol** back-to-back, prepare **IV Magnesium sulfate**, and stay at the bedside for airway/ABG support."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-etg-complete",
+      "citation": "Therapeutic Guidelines Limited & ANZBA. Therapeutic Guidelines (eTG complete), AMH & Australian and New Zealand Burn Association Standards. Melbourne; 2024.",
+      "type": "Australian Clinical Guideline"
+    }
+  ],
+  "countryKey": "australia",
+  "headings": [
+    "Australian Asthma Assessment & Severe Escalation Cues",
+    "Acute Bronchodilator Delivery & eTG Stepwise Management",
+    "Inpatient Stabilization, Airway Monitoring & Drug Adverse Effects",
+    "Discharge Mastery, Thunderstorm Asthma Warnings & Action Plan Review",
+    "Clinical Vignette: Thunderclap/Thunderstorm & Acute Deterioration"
+  ],
+  "wordCount": 240,
+  "readMinutes": 5
+}

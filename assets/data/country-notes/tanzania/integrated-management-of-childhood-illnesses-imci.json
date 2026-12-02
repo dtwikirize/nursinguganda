@@ -1,0 +1,129 @@
+{
+  "slug": "integrated-management-of-childhood-illnesses-imci",
+  "category": "Paediatrics & Child Health",
+  "title": "IMCI Child Survival, Danger Signs & Nutrition Assessment: Tanzania MoH (TNMC)",
+  "excerpt": "Tanzania MoH IMCI clinical guideline for sick children under 5 years: general danger signs, MUAC severe acute malnutrition (SAM) screening, fast-breathing pneumonia rules, ORS/Zinc, and Vitamin A.",
+  "visualDomain": "paediatrics",
+  "sections": [
+    {
+      "title": "Comprehensive IMCI Triage & General Danger Signs (Tanzania)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **MoH Tanzania IMCI Guidelines**, evaluate every child aged **2 monthsâ€“5 years** for general danger signs (**not able to drink/breastfeed, vomits everything, history of convulsions, lethargic/unconscious**) before focusing solely on the caregiver's primary complaint. Integrate **MUAC (Mid-Upper Arm Circumference)** and bilateral **pitting pedal oedema** screening on every encounter to catch **Severe Acute Malnutrition (SAM: MUAC < 11.5 cm or bilateral oedema)** early."
+        }
+      ]
+    },
+    {
+      "title": "Tanzania IMCI Pneumonia, Diarrhoea & Malaria Action Matrix",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "MoH Tanzania IMCI Classification & Essential Treatments",
+          "headers": [
+            "Syndrome",
+            "Diagnostic Cutoff",
+            "First-Line Outpatient / Urgent Referral Action"
+          ],
+          "rows": [
+            [
+              "Fast Breathing Pneumonia",
+              "2â€“11 mo: â‰¥ 50/min | 12â€“59 mo: â‰¥ 40/min (no danger signs/chest indrawing if mild)",
+              "Oral Amoxicillin dispersible tablets Ã, 5 days + soothing cough home remedy + 2-day follow-up"
+            ],
+            [
+              "Severe Pneumonia / Very Severe Disease",
+              "Any general danger sign, oxygen saturation < 90%, or stridor at rest",
+              "PINK Referral: Oxygen if available, pre-referral IM Ampicillin + Gentamicin, keep warm & prevent hypoglycaemia"
+            ],
+            [
+              "SAM Without Complications vs Complicated",
+              "MUAC < 11.5 cm (6â€“59 mo) with appetite test PASS vs FAIL/medical danger",
+              "Outpatient Therapeutic Care (RUTF/Plumpy'Nut) if uncomplicated; inpatient F-75 -> F-100 stabilisation + ReSoMal (NEVER standard high-sodium ORS in SAM!)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Diarrhoea Fluid Plans (A/B/C), Ear/Fever Triage & Immunization Check",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Systematically assess every sick child in Tanzanian RCH/OPD clinics for diarrhoea, persistent diarrhoea, dysentery (bloody stool -> **Ciprofloxacin** per STG), acute vs chronic ear infection, anaemia, HIV exposure, and fever (**mRDT** for malaria). Rehydrate **Plan B (Some Dehydration)** with **75 mL/kg Low-osmolarity ORS over 4 hours** under clinic observation plus **Zinc 20 mg daily for 10 to 14 days** (10 mg if < 6 months), and urgently infuse **Plan C (100 mL/kg Ringer's Lactate IV)** for lethargy/sunken eyes/skin pinch > 2 s unless **SAM** coexists (use **ReSoMal** slowly instead)."
+        }
+      ]
+    },
+    {
+      "title": "Caregiver Home-Care Rules, Growth Monitoring & Follow-Up Plan",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Check RCH immunization cards on every IMCI encounter, deliver due vaccines, advise continuing **exclusive breastfeeding** or extra nutritious local feeds during and after illness (catch-up feeding), demonstrate mixing 1 litre clean water per ORS sachet accurately, and verify caregiver teach-back on **when to return immediately** (unable to drink/breastfeed, becomes sicker, fever rises, fast/difficult breathing, blood in stool)."
+        }
+      ]
+    },
+    {
+      "title": "TNMC Midwifery/Paediatric Safety Alert: ReSoMal vs ORS in SAM",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "TNMC Clinical Catch: Hydration in Severe Acute Malnutrition",
+          "text": "A 19-month-old toddler with **MUAC 10.6 cm** and bilateral ankle oedema develops watery diarrhoea without shock. **Critical Tanzania STG Safety Rule:** Standard ORS contains too much sodium (75 mmol/L) and insufficient potassium for severely malnourished heartsâ€”rehydrate orally/NG using **ReSoMal** slowly over 10 hours under close monitoring unless septic/hypovolaemic shock demands small-volume IV half-strength Darrow's/5% Dextrose or Ringer's Dextrose."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines & National Essential Medicines List (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "tz-ntlp-who",
+      "citation": "Ministry of Health Tanzania â€” National Malaria Control Programme (NMCP), IMCI & RCH Antenatal Quality Guidelines. Dodoma: MoH Tanzania; 2022.",
+      "type": "Tanzania MoH Clinical Manual"
+    },
+    {
+      "id": "src-book-introduction-to-pediatrics",
+      "title": "Introduction to Pediatrics",
+      "citation": "Yerevan State Medical University. Introduction to Pediatrics (496 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-standard-operating-procedures-obstetrics-and-gynaecology",
+      "title": "Standard Operating Procedures- Obstetrics and Gynaecology",
+      "citation": "Uzma Hussain, Ibtsam Ijaz. Standard Operating Procedures- Obstetrics and Gynaecology (129 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-who-recommendations-on-child-health",
+      "title": "WHO Recommendations on Child Health",
+      "citation": "Open Clinical / Medical Educational Authors. WHO Recommendations on Child Health (60 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "tanzania",
+  "headings": [
+    "Comprehensive IMCI Triage & General Danger Signs (Tanzania)",
+    "Tanzania IMCI Pneumonia, Diarrhoea & Malaria Action Matrix",
+    "Diarrhoea Fluid Plans (A/B/C), Ear/Fever Triage & Immunization Check",
+    "Caregiver Home-Care Rules, Growth Monitoring & Follow-Up Plan",
+    "TNMC Midwifery/Paediatric Safety Alert: ReSoMal vs ORS in SAM"
+  ],
+  "wordCount": 266,
+  "readMinutes": 5
+}

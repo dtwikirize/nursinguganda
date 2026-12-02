@@ -1,0 +1,131 @@
+{
+  "slug": "anatomy-physiology-of-renal-system",
+  "category": "Anatomy & Physiology",
+  "title": "Renal Physiology, Electrolytes & AKI Clinical Care: NSQHS & eTG (Australia)",
+  "excerpt": "Australian RN revision of nephron structure, RAAS blood pressure homeostasis, SI biochemical markers (Creatinine Âµmol/L, K+ mmol/L), frusemide/furosemide fluid balance, and Contrast/AKI prevention.",
+  "visualDomain": "renal",
+  "sections": [
+    {
+      "title": "Functional Renal Anatomy, GFR Filtration & Endocrine Roles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each retroperitoneal kidney houses ~1 million **nephrons** executing **glomerular ultrafiltration**, **tubular selective reabsorption** (~99% of filtered water/Na+, 100% glucose at physiological concentrations), and **tubular secretion** (H+, K+, urea, organic acids/drugs). Beyond fluid balance, kidneys govern systemic vascular resistance via **RAAS**, stimulate red cell production via **erythropoietin**, and activate **calcitriol** for calcium/phosphate homeostasis."
+        }
+      ]
+    },
+    {
+      "title": "Australian SI Biochemistry Thresholds & Nephrotoxic Drug Safety",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Australian SI Renal Reference Intervals & NSQHS Monitoring",
+          "headers": [
+            "SI Parameter",
+            "Australian Adult Normal Reference",
+            "Bedside Escalation Trigger"
+          ],
+          "rows": [
+            [
+              "Serum Creatinine",
+              "45â€“90 Âµmol/L (female) | 60â€“110 Âµmol/L (male)",
+              "â‰¥ 26 Âµmol/L jump in 48 h or â‰¥ 1.5Ã, baseline signals AKI -> MET / medical review"
+            ],
+            [
+              "Serum Potassium (K+)",
+              "3.5â€“5.2 mmol/L",
+              "K+ â‰¥ 6.0 mmol/L or ECG peaked T waves -> immediate ECG + Calcium gluconate 10% IV + Insulin/Glucose"
+            ],
+            [
+              "Urine Output Target",
+              "â‰¥ 0.5 mL/kg/hr",
+              "Two consecutive hours < 0.5 mL/kg/hr -> bladder scan, flush/check IDC patency, fluid status assessment"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comprehensive Nursing Assessment, Fluid Charting & Electrolyte Monitoring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Accurate bedside fluid balance nursing tracks cumulative intake (IV fluids, blood products, oral/enteral feeds) against output (urine, drains, vomitus, diarrhoea) alongside daily weighing on identical morning scales. Inspect urine colour, sediment, and **dipstick chemistry** (haematuria, proteinuria, specific gravity 1.005 to 1.030). Monitor serial **serum creatinine (µmol/L)**, urea (mmol/L), eGFR, potassium, bicarbonate, and calcium-phosphate levels for signs of acute tubular injury or chronic uraemia, escalating oliguria (**< 0.5 mL/kg/hr**) rapidly via **ISBAR**."
+        }
+      ]
+    },
+    {
+      "title": "Fluid/Electrolyte Patient Teaching & Contrast-AKI Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Teach patients with chronic renal impairment how to track fluid allowances cleanly, read food sodium/potassium labels, protect **AV fistulas** ('No BP, No needles, No IVs'), and follow medical guidance around temporary sick-day pauses of diuretics (**Frusemide**), **Metformin**, ACE inhibitors, and NSAIDs prior to iodinated contrast imaging or during dehydrating gastroenteritis."
+        }
+      ]
+    },
+    {
+      "title": "AMH 'Triple Whammy' Prevention & Clinical Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Australian Medication Safety: The Renal 'Triple Whammy'",
+          "text": "Concomitant prescribing of an **ACE inhibitor/ARB** (e.g., Perindopril) + **Diuretic** (e.g., **Frusemide** / Hydrochlorothiazide) + **NSAID** (e.g., Ibuprofen, Celecoxib) markedly risks severe pre-renal/intrarenal **Acute Kidney Injury** during illness or dehydration. Educate chronic kidney and heart failure patients to avoid over-the-counter NSAIDs and follow **Sick-Day Medication Pause** plans in consultation with their GP."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-etg-complete",
+      "citation": "Therapeutic Guidelines Limited & ANZBA. Therapeutic Guidelines (eTG complete), AMH & Australian and New Zealand Burn Association Standards. Melbourne; 2024.",
+      "type": "Australian Clinical Guideline"
+    },
+    {
+      "id": "src-book-cardiology-guidelines",
+      "title": "Cardiology Guidelines",
+      "citation": "University Hospitals of Leicester NHS. Cardiology Guidelines (228 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-methods-in-cardiology",
+      "title": "Clinical Methods in Cardiology",
+      "citation": "B. Soma Raju. Clinical Methods in Cardiology (522 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-introduction-to-pediatrics",
+      "title": "Introduction to Pediatrics",
+      "citation": "Yerevan State Medical University. Introduction to Pediatrics (496 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "australia",
+  "headings": [
+    "Functional Renal Anatomy, GFR Filtration & Endocrine Roles",
+    "Australian SI Biochemistry Thresholds & Nephrotoxic Drug Safety",
+    "Comprehensive Nursing Assessment, Fluid Charting & Electrolyte Monitoring",
+    "Fluid/Electrolyte Patient Teaching & Contrast-AKI Prevention",
+    "AMH 'Triple Whammy' Prevention & Clinical Vignette"
+  ],
+  "wordCount": 225,
+  "readMinutes": 5
+}

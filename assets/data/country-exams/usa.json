@@ -15,7 +15,7 @@
       "mcqs": [
         {
           "id": "usa-p1-q1",
-          "domain": "Management of Care — Delegation (RN / LPN / UAP)",
+          "domain": "Management of Care; Delegation (RN / LPN / UAP)",
           "prompt": "An RN on a medical-surgical telemetry unit is delegating morning tasks to an LPN/LVN and an Unlicensed Assistive Personnel (UAP) for four assigned clients:\n- Client A: 68-year-old, post-op day 1 right total hip arthroplasty with stable vital signs (98.4 °F), requiring morning vital signs and ambulation with a walker.\n- Client B: 54-year-old with Type 2 diabetes requiring pre-breakfast capillary blood glucose monitoring and subcutaneous Insulin Lispro.\n- Client C: 72-year-old admitted 30 minutes ago from the emergency department with acute decompensated heart failure, bilateral crackles, and an order for IV push Furosemide 40 mg.\n- Client D: 61-year-old with chronic osteoarthritis requesting scheduled oral Acetaminophen 650 mg.\n\nWhich assignment best adheres to the NCSBN Five Rights of Delegation?",
           "options": [
             "Assign the UAP to obtain morning vital signs and assist Client A with ambulation using a walker.",
@@ -28,7 +28,7 @@
         },
         {
           "id": "usa-p1-q2",
-          "domain": "Prioritization — Recognize & Analyze Cues (ABCs)",
+          "domain": "Prioritization; Recognize & Analyze Cues (ABCs)",
           "prompt": "A charge RN receives shift handoff on four adult clients on a surgical step-down unit. Which client should the RN assess first?",
           "options": [
             "A client 2 days post-laparoscopic cholecystectomy reporting incisional pain of 6/10 and requesting oral Acetaminophen-Oxycodone.",
@@ -37,7 +37,7 @@
             "A client with lower-extremity cellulitis whose oral temperature is 100.8 °F and who is scheduled for IV Vancomycin in 30 minutes."
           ],
           "answerIndex": 2,
-          "rationale": "Applying ABCs and the NCSBN CJMM Prioritize Hypotheses step, circumoral paresthesia, a positive Chvostek's sign, and inspiratory stridor after thyroidectomy signal acute hypocalcemia progressing to tetany and laryngospasm—an immediate airway emergency requiring emergency airway readiness and IV Calcium Gluconate."
+          "rationale": "Applying ABCs and the NCSBN CJMM Prioritize Hypotheses step, circumoral paresthesia, a positive Chvostek's sign, and inspiratory stridor after thyroidectomy signal acute hypocalcemia progressing to tetany and laryngospasm, an immediate airway emergency requiring emergency airway readiness and IV Calcium Gluconate."
         },
         {
           "id": "usa-p1-q3",
@@ -54,7 +54,7 @@
         },
         {
           "id": "usa-p1-q4",
-          "domain": "Pharmacological Safety — Digoxin Toxicity & Electrolytes",
+          "domain": "Pharmacological Safety; Digoxin Toxicity & Electrolytes",
           "prompt": "A client with chronic systolic heart failure receives oral Digoxin 0.125 mg daily and IV Furosemide 40 mg twice daily. This morning the client reports nausea, anorexia, and yellow-green visual halos. Morning labs show: Sodium 138 mEq/L, Potassium 2.9 mEq/L, Calcium 9.2 mg/dL, Magnesium 1.4 mg/dL, and Creatinine 1.1 mg/dL. Telemetry reveals frequent premature ventricular contractions (PVCs) and U waves. Which action should the RN take first?",
           "options": [
             "Administer the scheduled Digoxin 0.125 mg and request a repeat serum potassium level in 4 hours.",
@@ -67,7 +67,7 @@
         },
         {
           "id": "usa-p1-q5",
-          "domain": "Endocrine Emergency — DKA Insulin & Potassium Safety",
+          "domain": "Endocrine Emergency; DKA Insulin & Potassium Safety",
           "prompt": "A 24-year-old client with Type 1 diabetes mellitus presents to the emergency department with Diabetic Ketoacidosis (DKA). Vital signs: T 99.1 °F, HR 118 bpm, BP 94/58 mmHg, RR 28/min (Kussmaul respirations). Labs: blood glucose 510 mg/dL, arterial pH 7.18, HCO3- 12 mEq/L, serum potassium 3.0 mEq/L, positive serum ketones. Orders include 1 L 0.9% Sodium Chloride IV bolus, Regular Insulin IV infusion at 0.1 units/kg/hr, and IV Potassium Chloride 20 mEq/hr. Which action sequence is safest?",
           "options": [
             "Start the IV Regular Insulin infusion immediately to lower blood glucose below 250 mg/dL, then infuse Potassium Chloride.",
@@ -106,7 +106,7 @@
         },
         {
           "id": "usa-p1-q8",
-          "domain": "Emergency Pharmacology — Anaphylaxis (USAN)",
+          "domain": "Emergency Pharmacology; Anaphylaxis (USAN)",
           "prompt": "Five minutes after starting an IV Ceftriaxone infusion in an outpatient clinic, a client develops facial flushing, lip angioedema, inspiratory wheezing, and a blood pressure of 82/48 mmHg. Which medication and route is the immediate first-line priority?",
           "options": [
             "Diphenhydramine 50 mg IV push over 2 minutes.",
@@ -119,7 +119,7 @@
         },
         {
           "id": "usa-p1-q9",
-          "domain": "Pharmacological Safety — Lidocaine Systemic Toxicity (LAST)",
+          "domain": "Pharmacological Safety; Lidocaine Systemic Toxicity (LAST)",
           "prompt": "A client receiving continuous epidural analgesia initiated with a Lidocaine test dose and bupivacaine suddenly reports a metallic taste, tinnitus, circumoral numbness, and agitation. Vital signs reveal HR 116 bpm and BP 154/92 mmHg. What is the RN's priority interpretation and action?",
           "options": [
             "Recognize early Local Anesthetic Systemic Toxicity (LAST), stop the infusion immediately, maintain airway and oxygenation, and prepare IV 20% Lipid Emulsion therapy.",
@@ -132,7 +132,7 @@
         },
         {
           "id": "usa-p1-q10",
-          "domain": "Ethical & Legal Practice — Informed Consent",
+          "domain": "Ethical & Legal Practice; Informed Consent",
           "prompt": "A competent 66-year-old client scheduled for an elective cardiac catheterization signed the procedural consent form at 08:00. At 09:30, after receiving IV Lorazepam 1 mg for pre-procedure anxiety, the client tells the RN, 'I changed my mind; I still don't understand why they are putting a catheter in my groin, and I don't want this today.' What is the RN's most appropriate action?",
           "options": [
             "Explain the catheterization risks in detail and remind the client that the signed consent form remains legally binding.",
@@ -180,7 +180,7 @@
       "mcqs": [
         {
           "id": "usa-p2-q1",
-          "domain": "Obstetric Nursing — Intrapartum Fetal Monitoring",
+          "domain": "Obstetric Nursing; Intrapartum Fetal Monitoring",
           "prompt": "A G2P1 client at 39 weeks gestation is receiving an IV Oxytocin infusion at 12 mU/min for labor augmentation. Electronic fetal monitoring shows 7 uterine contractions in 10 minutes and recurrent late decelerations dropping from a baseline of 140 bpm to 95 bpm after each contraction peak. Maternal BP is 102/64 mmHg. Which action should the RN execute first?",
           "options": [
             "Turn off the IV Oxytocin infusion immediately.",
@@ -193,7 +193,7 @@
         },
         {
           "id": "usa-p2-q2",
-          "domain": "Obstetric Critical Care — Severe Preeclampsia & Magnesium Toxicity",
+          "domain": "Obstetric Critical Care; Severe Preeclampsia & Magnesium Toxicity",
           "prompt": "A postpartum client with severe preeclampsia is receiving a continuous IV Magnesium Sulfate infusion at 2 g/hr. On hourly assessment, the RN finds BP 138/86 mmHg, respiratory rate 10/min, absent patellar deep tendon reflexes (DTRs), and Foley urine output of 20 mL over the past 2 hours. A stat serum magnesium level returns at 9.6 mg/dL. What is the RN's priority action?",
           "options": [
             "Decrease the Magnesium Sulfate infusion to 1 g/hr and recheck DTRs in 1 hour.",
@@ -206,7 +206,7 @@
         },
         {
           "id": "usa-p2-q3",
-          "domain": "Obstetric Pharmacology — Postpartum Hemorrhage Contraindications",
+          "domain": "Obstetric Pharmacology; Postpartum Hemorrhage Contraindications",
           "prompt": "Thirty minutes after a spontaneous vaginal birth, a client with moderate persistent asthma and chronic hypertension (BP 156/96 mmHg) develops a boggy uterus displaced above and to the right of the umbilicus with cumulative blood loss of 1,100 mL. After initiating fundal massage, bladder emptying, and IV Oxytocin, uterine atony persists. Which pair of second-line uterotonic orders should the RN question?",
           "options": [
             "Misoprostol 800 mcg rectally and IV Lactated Ringer's bolus.",
@@ -219,7 +219,7 @@
         },
         {
           "id": "usa-p2-q4",
-          "domain": "Critical Care Electrolytes — Hyperkalemia ECG Emergency",
+          "domain": "Critical Care Electrolytes; Hyperkalemia ECG Emergency",
           "prompt": "A client with acute kidney injury (serum creatinine 4.6 mg/dL, urine output 15 mL/hr) has a morning serum potassium of 6.8 mEq/L. Cardiac telemetry displays peaked T waves and a widened QRS complex. Which medication should the RN administer first?",
           "options": [
             "Sodium Zirconium Cyclosilicate 10 g orally.",
@@ -232,7 +232,7 @@
         },
         {
           "id": "usa-p2-q5",
-          "domain": "Critical Care — Septic Shock Vasopressor Selection",
+          "domain": "Critical Care; Septic Shock Vasopressor Selection",
           "prompt": "A 70-kg adult in the ICU with urosepsis (Temp 102.2 °F, WBC 21,400/mm³, BUN 42 mg/dL, Creatinine 2.1 mg/dL) has received 2,100 mL (30 mL/kg) of isotonic Lactated Ringer's, yet blood pressure remains 78/44 mmHg (MAP 55 mmHg). Which medication is the first-line vasopressor to restore a target MAP >= 65 mmHg?",
           "options": [
             "Dopamine continuous IV infusion.",
@@ -245,7 +245,7 @@
         },
         {
           "id": "usa-p2-q6",
-          "domain": "Critical Care Dosage Calculation — Weight-Based Norepinephrine",
+          "domain": "Critical Care Dosage Calculation; Weight-Based Norepinephrine",
           "prompt": "A client in septic shock weighing 176 lb is prescribed a continuous IV Norepinephrine infusion starting at 0.05 mcg/kg/min. The ICU pharmacy supplies Norepinephrine 4 mg in 250 mL of D5W. At what rate in mL/hr should the RN program the smart infusion pump?",
           "options": [
             "7.5 mL/hr",
@@ -258,7 +258,7 @@
         },
         {
           "id": "usa-p2-q7",
-          "domain": "Medical-Surgical — ABG Interpretation & COPD Oxygenation",
+          "domain": "Medical-Surgical; ABG Interpretation & COPD Oxygenation",
           "prompt": "A client with COPD and chronic CO2 retention is admitted with community-acquired pneumonia. Vital signs: T 101.4 °F, HR 108 bpm, RR 28/min, SpO2 88% on room air. Arterial blood gas (ABG) results: pH 7.28, PaCO2 62 mmHg, HCO3- 28 mEq/L, PaO2 56 mmHg. Which interpretation and oxygen target is most accurate?",
           "options": [
             "Uncompensated respiratory alkalosis; apply a non-rebreather mask at 15 L/min to target SpO2 100%.",
@@ -271,7 +271,7 @@
         },
         {
           "id": "usa-p2-q8",
-          "domain": "Critical Care Cardiology — AHA ACLS Pulseless Arrest",
+          "domain": "Critical Care Cardiology; AHA ACLS Pulseless Arrest",
           "prompt": "While monitoring a client with an acute anterior STEMI, telemetry alarms and displays coarse ventricular fibrillation (VF). The client is unresponsive, apneic, and pulseless. Following AHA ACLS guidelines, what is the correct immediate sequence?",
           "options": [
             "Initiate high-quality CPR immediately, deliver an unsynchronized defibrillation shock as soon as ready, resume CPR for 2 minutes, and prepare Epinephrine 1 mg IV/IO after the second shock.",
@@ -284,7 +284,7 @@
         },
         {
           "id": "usa-p2-q9",
-          "domain": "Neurocritical Care — Acute Ischemic Stroke & Alteplase",
+          "domain": "Neurocritical Care; Acute Ischemic Stroke & Alteplase",
           "prompt": "A 64-year-old client arrives at the emergency department with sudden-onset right facial droop, right arm weakness, and expressive aphasia beginning 75 minutes ago. A stat non-contrast head CT rules out intracranial hemorrhage. Vital signs: HR 86 bpm, BP 196/108 mmHg, blood glucose 134 mg/dL, platelets 210,000/mm³, INR 1.0. Which intervention is required prior to administering IV Alteplase (tPA)?",
           "options": [
             "Administer Aspirin 325 mg orally immediately and delay IV Alteplase for 24 hours.",
@@ -297,7 +297,7 @@
         },
         {
           "id": "usa-p2-q10",
-          "domain": "Medical-Surgical Electrolytes — SIADH & Osmotic Demyelination",
+          "domain": "Medical-Surgical Electrolytes; SIADH & Osmotic Demyelination",
           "prompt": "A client with Syndrome of Inappropriate Antidiuretic Hormone (SIADH) is admitted to the ICU with confusion, lethargy, and a serum sodium of 116 mEq/L. Hypertonic 3% Sodium Chloride is initiated via central line. Which parameter reflects safe correction to prevent osmotic demyelination syndrome (ODS)?",
           "options": [
             "Increase serum sodium rapidly by at least 18 mEq/L within the first 12 hours to reverse confusion.",
@@ -330,6 +330,168 @@
             "Intracellular Potassium Shift: Administer IV Regular Insulin 10 units with Dextrose 50% (D50W) 25 g IV (monitor point-of-care glucose closely) and nebulized Albuterol 10–20 mg, while preparing potassium removal (diuresis if responsive or emergent hemodialysis).",
             "Septic Shock Hemodynamics: Initiate continuous IV Norepinephrine via central line (or verified proximal large-bore IV temporarily) and titrate to MAP >= 65 mmHg.",
             "Infection & Reassessment: Confirm blood cultures obtained prior to broad-spectrum IV antibiotics, monitor hourly Foley output, lactate clearance, and telemetry resolution of peaked T waves/widened QRS."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usa-paper-3",
+      "paperCode": "US-NGN-3",
+      "title": "Next Gen NCLEX: Respiratory, Renal AKI/CKD, Seizures & Acute Stroke (AHA/ASA)",
+      "examFormat": "NGN Clinical Judgment & Pharmacology",
+      "durationMinutes": 60,
+      "passMarkPct": 75,
+      "instructions": "Use US conventional units (mg/dL, mEq/L, g/dL, °F), USAN drug names (Acetaminophen, Albuterol, Epinephrine, Alteplase), and NCSBN 6-step Clinical Judgment principles.",
+      "mcqs": [
+        {
+          "id": "usa-p3-q1",
+          "domain": "NGN Respiratory Prioritization",
+          "prompt": "Four clients with acute asthma exacerbations are in the Emergency Department. Which client must the RN assess **FIRST**?",
+          "options": [
+            "A 24-year-old sitting upright with loud expiratory wheezing, SpO2 94%, speaking in short phrases.",
+            "A 19-year-old reporting trembling hands and heart rate 112 bpm after two Albuterol nebulizer treatments.",
+            "A 31-year-old sitting silently hunched forward with barely audible breath sounds (**silent chest**), lethargic affect, SpO2 87%, and ABG PaCO2 **49 mmHg**.",
+            "A 45-year-old coughing up clear sputum with temperature 100.2°F."
+          ],
+          "answerIndex": 2,
+          "rationale": "Under NCSBN CJMM airway prioritization, a silent chest with lethargy and rising PaCO2 (normal 35 to 45 mmHg) signifies severe ventilatory muscle fatigue and impending respiratory arrest, taking absolute priority over loud wheezing or benign Albuterol tremor."
+        },
+        {
+          "id": "usa-p3-q2",
+          "domain": "NGN Stroke: Priority Imaging Before Thrombolytics",
+          "prompt": "A 68-year-old client arrives 45 minutes after acute right-sided facial droop, slurred speech, and right arm weakness (BP **176/94 mmHg**, capillary glucose **112 mg/dL**). What is the **single highest immediate diagnostic priority** before administering IV **Alteplase**?",
+          "options": [
+            "Give Aspirin 325 mg PO immediately while awaiting neurology consult.",
+            "Complete a **stat non-contrast head CT** scan to exclude acute intracranial hemorrhage.",
+            "Insert a Foley catheter and obtain fasting lipid panel.",
+            "Administer IV Labetalol immediately to lower systolic BP to 110 mmHg."
+          ],
+          "answerIndex": 1,
+          "rationale": "AHA/ASA guidelines require an immediate non-contrast head CT (target ≤ 20 to 25 minutes) to rule out hemorrhagic stroke before any fibrinolytic or antiplatelet medication; keep client strictly NPO until dysphagia screening passes, and do not aggressively lower BP unless ≥ 185/110 mmHg pre-tPA."
+        },
+        {
+          "id": "usa-p3-q3",
+          "domain": "Pediatric Status Epilepticus IV Infusion Math",
+          "prompt": "A child weighing **22 kg** in status epilepticus is ordered a loading dose of **Levetiracetam 20 mg/kg** IV over **15 minutes**. Pharmacy supplies a premixed bag labeled **500 mg in 100 mL**. Calculate both the volume needed (**mL**) and the IV pump rate (**mL/hr**).",
+          "options": [
+            "44 mL infused at 176 mL/hr",
+            "88 mL infused at 352 mL/hr",
+            "100 mL infused at 400 mL/hr",
+            "22 mL infused at 88 mL/hr"
+          ],
+          "answerIndex": 1,
+          "rationale": "Dose = 20 mg/kg × 22 kg = 440 mg. Volume = (440 mg ÷ 500 mg) × 100 mL = 88 mL. Infusing 88 mL over 15 minutes (0.25 hr) = 88 ÷ 0.25 = 352 mL/hr."
+        },
+        {
+          "id": "usa-p3-q4",
+          "domain": "Acute Seizure Bedside Safety",
+          "prompt": "While assisting a client in a hospital room, the client drops to the floor in a generalized tonic-clonic seizure. Which action by the RN is **INCORRECT** and must be avoided?",
+          "options": [
+            "Ease client gently onto their side, pad head, loosen restrictive collar, and note exact start time.",
+            "Force a padded tongue blade between clenched teeth to prevent tongue biting.",
+            "Move nearby furniture away and verify bedside oxygen and suction readiness.",
+            "Stay with the client continuously through the postictal period checking airway and glucose."
+          ],
+          "answerIndex": 1,
+          "rationale": "NEVER force tongue blades, fingers, or objects into a convulsing client's mouth, this fractures teeth, causes airway trauma/obstruction, and endangers the nurse. Turn gently side-lying to drain secretions."
+        },
+        {
+          "id": "usa-p3-q5",
+          "domain": "NGN Hyperkalemia in Acute Kidney Injury",
+          "prompt": "A client with oliguric AKI (urine output **18 mL/hr**, **BUN 52 mg/dL**, **Creatinine 4.4 mg/dL**) has serum **Potassium 6.6 mEq/L** and **tall peaked T waves** on telemetry. Which medication does the RN prepare to administer **FIRST** to prevent lethal cardiac arrest?",
+          "options": [
+            "IV Calcium gluconate 10%",
+            "Oral Sodium zirconium cyclosilicate (Lokelma)",
+            "IV Regular Insulin 10 units without Dextrose",
+            "Oral Furosemide 20 mg"
+          ],
+          "answerIndex": 0,
+          "rationale": "IV Calcium gluconate is given FIRST when hyperkalemia triggers ECG changes (peaked T waves, widened QRS) because it immediately stabilizes myocardial excitability within 1 to 3 minutes, buying time for Insulin + Dextrose D50W and Albuterol to shift K+ intracellularly."
+        },
+        {
+          "id": "usa-p3-q6",
+          "domain": "Hemodialysis AV Fistula Limb Precautions",
+          "prompt": "Which nursing assignment or action violates safe **AV fistula** care in a client receiving maintenance hemodialysis?",
+          "options": [
+            "Palpating for a thrill and auscultating for a bruit every shift.",
+            "Placing a 'Limb Alert: No BP / No IV / No Venipuncture' bracelet on the fistula arm.",
+            "Measuring manual cuff blood pressure on the left AV fistula arm because the right arm has an IV.",
+            "Assessing distal fingers for capillary refill, warmth, and radial pulse."
+          ],
+          "answerIndex": 2,
+          "rationale": "NEVER take blood pressure, draw labs, or start an IV in an extremity with an AV fistula or graft, arterial compression causes thrombosis and permanent loss of life-sustaining dialysis access."
+        },
+        {
+          "id": "usa-p3-q7",
+          "domain": "Alteplase (tPA) Weight-Based Dosing Math",
+          "prompt": "A **75 kg** client passes non-contrast head CT and screening checks for **IV Alteplase** at **0.9 mg/kg** total dose (10% given as a 1-minute IV bolus, remaining 90% infused over 60 minutes). What total dose, bolus dose, and 60-minute infusion dose are prepared?",
+          "options": [
+            "Total 60 mg: 6 mg bolus + 54 mg infusion",
+            "Total 67.5 mg: 6.75 mg IV bolus + 60.75 mg IV infusion over 60 min",
+            "Total 90 mg: 9 mg bolus + 81 mg infusion",
+            "Total 75 mg: 7.5 mg bolus + 67.5 mg infusion"
+          ],
+          "answerIndex": 1,
+          "rationale": "Total dose = 0.9 mg/kg × 75 kg = 67.5 mg (below the 90 mg maximum cap). Bolus (10%) = 6.75 mg over 1 min; continuous infusion (90%) = 60.75 mg over 60 minutes."
+        },
+        {
+          "id": "usa-p3-q8",
+          "domain": "Inhaler Sequencing & Patient Teaching",
+          "prompt": "A client newly prescribed **Albuterol HFA** (2 puffs PRN) and **Fluticasone HFA** (2 puffs BID) asks the nurse how to space them at home. What instruction is accurate?",
+          "options": [
+            "Inhale Fluticasone first, wait 15 minutes, then use Albuterol.",
+            "Inhale Albuterol first to dilate airways, wait 1 to 5 minutes, inhale Fluticasone, then rinse mouth and spit with water to prevent thrush.",
+            "Mix both sprays simultaneously into a spacer chamber.",
+            "Stop Fluticasone immediately if wheezing resolves for 3 days."
+          ],
+          "answerIndex": 1,
+          "rationale": "Administer bronchodilator (Albuterol) first so dilated bronchioles permit deeper steroid deposition, wait 1 to 5 minutes, inhale Fluticasone, and rinse/spit to avoid Candida albicans oropharyngeal thrush."
+        },
+        {
+          "id": "usa-p3-q9",
+          "domain": "VAP Prevention Bundle & Pneumonia Sequence",
+          "prompt": "An older adult arrives with fever **102.2°F**, lobar infiltrate, **SpO2 88%**, and ordered **IV Ceftriaxone + Azithromycin**. Which action sequence best aligns with US hospital quality standards?",
+          "options": [
+            "Infuse Ceftriaxone immediately, then collect blood cultures 4 hours later.",
+            "Apply supplemental O2, draw two separate sets of blood cultures immediately, then infuse ordered IV antibiotics promptly, and give Acetaminophen once swallow safety is verified.",
+            "Collect 24-hour urine collection before drawing cultures or starting O2.",
+            "Encourage supine flat rest to reduce metabolic expenditure."
+          ],
+          "answerIndex": 1,
+          "rationale": "Always prioritize oxygenation (apply O2 + elevate HOB 30° to 45°), draw peripheral blood cultures BEFORE first IV antibiotic dose to prevent false negatives, deliver antimicrobials rapidly, and confirm dysphagia safety before oral Acetaminophen."
+        },
+        {
+          "id": "usa-p3-q10",
+          "domain": "US Antiepileptic Pharmacology Safety",
+          "prompt": "A 26-year-old woman taking **Phenytoin** for focal epilepsy reports bleeding gums and uses combined oral contraceptive pills (OCPs). Which two teaching points must the RN prioritize?",
+          "options": [
+            "Phenytoin causes gingival hyperplasia (meticulous oral hygiene/dental follow-up) and accelerates hepatic metabolism of OCPs, requiring barrier/alternative contraception.",
+            "Switch abruptly to herbal remedies and stop brushing teeth for 2 weeks.",
+            "Double OCP dosage independently before dental appointments.",
+            "Take Phenytoin together with antacids and milk only."
+          ],
+          "answerIndex": 0,
+          "rationale": "Phenytoin commonly causes gingival hyperplasia (prevented/managed via soft brushing, flossing, and regular dental visits) and is a potent CYP450 inducer reducing oral contraceptive reliability; never stop AEDs abruptly."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "usa-p3-s1",
+          "marksLabel": "NGN Unfolding Case · Right-Hemisphere Stroke & Post-Alteplase Surveillance",
+          "prompt": "A **71-year-old** client presents with sudden left facial droop, left hemiparesis, and slurred speech; Last Known Well was **105 minutes ago**. Non-contrast CT shows **no hemorrhage**, **BP is 182/102 mmHg**, **Glucose 124 mg/dL**, **Platelets 210,000/mm3**, **INR 1.0**.\n\n1. State **2 priority pre-infusion eligibility checks** and explain why BP 182/102 mmHg does NOT delay Alteplase.\n2. Outline the **first-24-hour post-Alteplase** monitoring frequency and invasive procedure restrictions.\n3. List **2 bedside interventions** tailored to right-hemisphere stroke (left spatial neglect + dysphagia risk).",
+          "rubricPoints": [
+            "Confirms LKW ≤ 4.5 h window, negative hemorrhage CT, glucose ≥ 50 mg/dL, normal coagulation/platelets, no recent GI bleed/major surgery/head trauma (< 3 months), and notes BP 182/102 mmHg is safely below the < 185/110 mmHg pre-tPA cutoff.",
+            "Maintains strict post-tPA neuro and BP checks q15min × 2 h, q30min × 6 h, then q1h × 16 h keeping BP < 180/105 mmHg; enforces NO antiplatelets/anticoagulants, NO NG/Foley catheter insertions or IM injections/arterial sticks for 24 hours; stops drip immediately if severe headache/neuro drop occurs.",
+            "Keeps strictly NPO until validated swallow screen/SLP clearance; accommodates left visual-spatial neglect by placing call light/essential items on intact right initially while systematically coaching left visual scanning and fall safety."
+          ]
+        },
+        {
+          "id": "usa-p3-s2",
+          "marksLabel": "NGN Clinical Judgment · Metformin, Contrast Dye & Oliguric AKI",
+          "prompt": "A **64-year-old** client admitted with sepsis has **Serum Creatinine 2.1 mg/dL** (baseline 0.9 mg/dL), **BUN 38 mg/dL**, **K+ 5.6 mEq/L**, and **urine output 20 mL/hr × 2 hours**. Home orders include **Metformin 1,000 mg PO BID**, **Gentamicin IV**, and a pending **IV contrast CT abdomen**.\n\n1. Apply CJMM **Analyze Cues / Prioritize Hypotheses**: Identify the AKI stage/risk and **2 nephrotoxic triggers**.\n2. Specify exact **nursing actions** for Metformin, Gentamicin trough levels, and urine output.",
+          "rubricPoints": [
+            "Identifies KDIGO Stage 2 AKI (creatinine > 2.0× baseline + oliguria < 0.5 mL/kg/hr) complicated by early hyperkalemia (5.6 mEq/L) and dual nephrotoxins (Gentamicin + iodinated contrast) plus Metformin MALA risk.",
+            "Holds Metformin immediately (and for at least 48 h post-contrast until Cr recovers), holds/questions Gentamicin pending peak/trough review and provider clarification, advocates non-contrast imaging or IV isotonic saline hydration if contrast is essential, checks ECG + repeats K+, and scans bladder / notifies provider via SBAR."
           ]
         }
       ]

@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Safe medication administration begins before any calculation. Under **TNMC** professional standards and **Ministry of Health Tanzania STG/NEMLIT** rational drug use principles, the nurse verifies a complete prescription—**patient identity, WHO generic medicine name, dose, route, frequency, duration, and prescriber signature**—and pauses whenever an order conflicts with the patient's clinical condition."
+          "text": "Safe medication administration begins before any calculation. Under **TNMC** professional standards and **Ministry of Health Tanzania STG/NEMLIT** rational drug use principles, the nurse verifies a complete prescription, **patient identity, WHO generic medicine name, dose, route, frequency, duration, and prescriber signature**, and pauses whenever an order conflicts with the patient's clinical condition."
         },
         {
           "type": "bullet",
@@ -28,7 +28,7 @@
         },
         {
           "type": "bullet",
-          "text": "**WHO generic naming:** Confirm **Tanzania NEMLIT** generic names carefully—such as **Paracetamol**, **Adrenaline**, **Salbutamol**, **Furosemide**, **Amoxicillin**, **Gentamicin**, and **Oxytocin**—so different brand packages never cause accidental double-dosing."
+          "text": "**WHO generic naming:** Confirm **Tanzania NEMLIT** generic names carefully, such as **Paracetamol**, **Adrenaline**, **Salbutamol**, **Furosemide**, **Amoxicillin**, **Gentamicin**, and **Oxytocin**, so different brand packages never cause accidental double-dosing."
         }
       ]
     },
@@ -66,7 +66,7 @@
         },
         {
           "type": "bullet",
-          "text": "**Independent double-checks:** High-alert medicines—including **Soluble/Isophane Insulin**, **Oxytocin**, **Magnesium sulphate**, **Adrenaline**, **Gentamicin**, and **morphine**—must be calculated independently by two qualified nurses or a nurse and prescriber before administration."
+          "text": "**Independent double-checks:** High-alert medicines, including **Soluble/Isophane Insulin**, **Oxytocin**, **Magnesium sulphate**, **Adrenaline**, **Gentamicin**, and **morphine**, must be calculated independently by two qualified nurses or a nurse and prescriber before administration."
         },
         {
           "type": "bullet",
@@ -120,13 +120,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "**Monitoring, Incident Reporting & Teach-Back:** Observe the patient at the medicine's expected onset and peak—not only at shift handover—documenting vital signs, blood glucose (**mmol/L**), and therapeutic response. Report medication errors or near misses transparently through hospital pharmacovigilance channels to strengthen ward systems. At discharge from a **Dispensary**, **District Hospital**, or **Regional Referral Hospital**, teach patients using **teach-back** in plain **Kiswahili** to use measured **mL** spoons/syringes (never household teaspoons), complete antibiotic courses, avoid unverified herbal mixing, and store medicines away from children and heat."
+          "text": "**Monitoring, Incident Reporting & Teach-Back:** Observe the patient at the medicine's expected onset and peak, not only at shift handover, documenting vital signs, blood glucose (**mmol/L**), and therapeutic response. Report medication errors or near misses transparently through hospital pharmacovigilance channels to strengthen ward systems. At discharge from a **Dispensary**, **District Hospital**, or **Regional Referral Hospital**, teach patients using **teach-back** in plain **Kiswahili** to use measured **mL** spoons/syringes (never household teaspoons), complete antibiotic courses, avoid unverified herbal mixing, and store medicines away from children and heat."
         },
         {
           "type": "callout",
           "tone": "alert",
           "title": "TNMC Numeracy & Safety Vignette: Paediatric Microdrip & Unsafe Insulin Order",
-          "text": "On a **District Hospital** paediatric ward, a 10 kg child with severe dehydration requires **500 mL of Ringer's Lactate over 5 hours** using a **60 gtt/mL paediatric microdrip set**. On the neighbouring adult bed, a chart reads **\"Soluble insulin 8U SC before lunch.\"** What should the TNMC nurse do? First, calculate the child's drip rate: `(500 mL x 60 gtt/mL) / (5 x 60 min) = 30,000 / 300 = 100 gtt/min`, while monitoring pulse, capillary refill, and lung fields for fluid overload. Second, **hold the adult insulin order and contact the prescriber** to rewrite **\"8 units\"** in full—never guessing abbreviations like `\"U\"` that risk an 80-unit hypoglycaemic overdose—and perform an **independent two-nurse check** alongside baseline **blood glucose (mmol/L)** before administration."
+          "text": "On a **District Hospital** paediatric ward, a 10 kg child with severe dehydration requires **500 mL of Ringer's Lactate over 5 hours** using a **60 gtt/mL paediatric microdrip set**. On the neighbouring adult bed, a chart reads **\"Soluble insulin 8U SC before lunch.\"** What should the TNMC nurse do? First, calculate the child's drip rate: `(500 mL x 60 gtt/mL) / (5 x 60 min) = 30,000 / 300 = 100 gtt/min`, while monitoring pulse, capillary refill, and lung fields for fluid overload. Second, **hold the adult insulin order and contact the prescriber** to rewrite **\"8 units\"** in full, never guessing abbreviations like `\"U\"` that risk an 80-unit hypoglycaemic overdose, and perform an **independent two-nurse check** alongside baseline **blood glucose (mmol/L)** before administration."
         }
       ]
     }

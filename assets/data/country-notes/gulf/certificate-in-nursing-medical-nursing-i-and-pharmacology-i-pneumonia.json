@@ -1,0 +1,105 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-pneumonia",
+  "category": "Medical-Surgical Nursing",
+  "title": "Pneumonia, Sepsis Six & JCI Infection Prevention Bundles (Gulf DHA/SCFHS)",
+  "excerpt": "Gulf specialist nursing care for CAP/HAP/VAP covering CURB-65, pre-antibiotic blood cultures, JCI IPSG 5 hand hygiene, ventilator bundle compliance, and Paracetamol antipyretic stewardship.",
+  "visualDomain": "pneumonia_tb",
+  "sections": [
+    {
+      "title": "Early Deterioration Recognition, Blood Cultures & Antimicrobial Stewardship",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pneumonia causes inflammatory alveolar consolidation, impaired O2 diffusion, and risk of septic shock. Aligning with **JCI standards** and **Gulf hospital clinical pathways**, collect **two sets of peripheral blood cultures and sputum specimen BEFORE administering the first dose of IV empiric antibiotics** (e.g., **Ceftriaxone + Azithromycin** or **Piperacillin-tazobactam** in HAP/VAP), while verifying medication allergies carefully (IPSG 3) and keeping antimicrobial door-to-needle times under 1 hour in suspected sepsis."
+        }
+      ]
+    },
+    {
+      "title": "JCI Respiratory Bundle, Positioning & Clinical Matrix",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Gulf Inpatient Pneumonia & VAP Prevention Care Standards",
+          "headers": [
+            "Intervention Focus",
+            "Hospital Bundle Standard",
+            "Bedside Nursing Rationale"
+          ],
+          "rows": [
+            [
+              "Oxygen & Positioning",
+              "High Fowler's (45Â°â€“60Â°); titrate O2 to maintain SpO2 â‰¥ 94% (88%â€“92% if CO2-retaining COPD)",
+              "Maximizes diaphragmatic excursion and alveolar recruitment"
+            ],
+            [
+              "Airway Clearance & Fluids",
+              "Incentive spirometry q1â€“2h awake; hydration â‰¥ 2â€“2.5 L/day unless fluid-restricted",
+              "Liquefies tenacious secretions for productive coughing"
+            ],
+            [
+              "IPSG 5 & VAP Prevention",
+              "WHO 5 Moments hand hygiene, HOB 30Â°â€“45Â°, oral care/chlorhexidine, daily sedation interruption",
+              "Prevents nosocomial ventilator pneumonia and multidrug-resistant organism spread"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comprehensive Nursing Interventions, Diagnostics & Fluid Balance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Prioritise respiratory status before administrative tasks: count respiratory rate for a full minute, monitor work of breathing, tracheal position, accessory muscle recruitment, and arterial oxygen saturation (**SpO2**). Obtain two sets of **blood cultures**, sputum Gram stain, chest radiograph, complete blood count, procalcitonin/CRP, and renal function (**creatinine µmol/L**) without delaying **first-dose IV antibiotics** past 1 hour in septic patients. Administer **Paracetamol** for fever/pleuritic pain, maintain 2 to 2.5 L daily hydration unless fluid-restricted, encourage deep coughing and **incentive spirometry**, and initiate **VTE prophylaxis**."
+        }
+      ]
+    },
+    {
+      "title": "Prevention of Hospital Pneumonia (VAP) & Patient Discharge Education",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Prevent nosocomial pneumonia using **JCI IPSG 5** strict WHO 5-Moments hand hygiene, **HOB 30° to 45°** elevation, daily swallow safety screening in stroke/elderly inpatients, oral **0.12% chlorhexidine** hygiene in ventilated ICU bays, and early progressive ambulation. Counsel discharged patients to complete full antibiotic therapy, receive seasonal **influenza and pneumococcal vaccines**, stop smoking, and seek urgent ED evaluation for chest pain, confusion, cyanosis, or worsening breathlessness."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Vignette: Culture Sequencing & Elderly Atypical Presentation",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "MOHAP / SCFHS Prometric Alert: Confusion as First Pneumonia Sign",
+          "text": "A 76-year-old post-stroke resident develops acute restlessness, tachypnoea (**RR 27/min**), and **SpO2 89%**, with normal temperature **37.1Â°C**. **Key Clinical Principle:** Older adults frequently present with **new delirium and tachypnoea BEFORE fever appears** due to blunted thermoregulation. Apply supplemental oxygen immediately, auscultate lungs, check labs/CXR, and escalate via **ISBAR**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1â€“6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Prometric Blueprint & Clinical Safety Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "gulf-doh-mohap-sfda",
+      "citation": "Department of Health â€“ Abu Dhabi (DOH), MOHAP UAE & SFDA. Healthcare Quality Standards & Generic Drug Formularies. Abu Dhabi/Riyadh; 2024.",
+      "type": "UAE & Saudi Regulatory Standard"
+    }
+  ],
+  "countryKey": "gulf",
+  "headings": [
+    "Early Deterioration Recognition, Blood Cultures & Antimicrobial Stewardship",
+    "JCI Respiratory Bundle, Positioning & Clinical Matrix",
+    "Comprehensive Nursing Interventions, Diagnostics & Fluid Balance",
+    "Prevention of Hospital Pneumonia (VAP) & Patient Discharge Education",
+    "Clinical Vignette: Culture Sequencing & Elderly Atypical Presentation"
+  ],
+  "wordCount": 262,
+  "readMinutes": 5
+}

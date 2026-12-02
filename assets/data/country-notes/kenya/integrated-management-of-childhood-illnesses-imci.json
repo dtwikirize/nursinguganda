@@ -1,0 +1,129 @@
+{
+  "slug": "integrated-management-of-childhood-illnesses-imci",
+  "category": "Paediatrics & Child Health",
+  "title": "IMCI Sick Child Classification (1 Weekâ€“5 Years): Kenya MoH & NCK Standards",
+  "excerpt": "Kenya Nursing Council (NCK) Integrated Management of Childhood Illness (IMCI) guide: 4 general danger signs, fast-breathing cut-offs, ORS/Zinc diarrhoea plans A/B/C, Amoxicillin DT pneumonia care, and urgent pink referral.",
+  "visualDomain": "paediatrics",
+  "sections": [
+    {
+      "title": "IMCI Case Management Process & Four General Danger Signs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Adopted nationwide by **MoH Kenya** for children aged **2 months to 5 years** (and young infants **1 week to 2 months**), **IMCI** assesses multiple overlapping deadly conditions systematically (**Assess -> Classify -> Identify Treatment -> Treat -> Counsel Mother -> Follow-up**). Every consultation begins by checking the **4 General Danger Signs**: (1) unable to drink or breastfeed, (2) vomits everything, (3) convulsions during this illness, and (4) lethargic or unconscious. Presence of **ANY one general danger sign** classifies the child as **PINK (Urgent Hospital Referral)** requiring immediate pre-referral stabilization."
+        }
+      ]
+    },
+    {
+      "title": "IMCI Colour Classification, Fast-Breathing & Diarrhoea Hydration Plans",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Kenya MoH IMCI Assessment Cut-Offs & Treatment Plans",
+          "headers": [
+            "Syndrome / Age Band",
+            "IMCI Diagnostic Threshold",
+            "Colour & MoH Kenya Action"
+          ],
+          "rows": [
+            [
+              "Fast Breathing (Pneumonia â€” Yellow)",
+              "< 2 mo: â‰¥ 60/min | 2â€“11 mo: â‰¥ 50/min | 12â€“59 mo: â‰¥ 40/min (counted 1 full min when calm)",
+              "Amoxicillin dispersible tablets (DT) twice daily Ã, 5 days + home danger sign teaching; review in 2â€“3 days"
+            ],
+            [
+              "Lower Chest Wall Indrawing / Stridor at Rest",
+              "Danger sign or stridor in calm child",
+              "PINK Urgent Referral: First dose broad-spectrum antibiotic + prevent hypoglycaemia during transfer"
+            ],
+            [
+              "Diarrhoea Plans A / B / C",
+              "Plan A (No dehydration) | Plan B (Some: restless, sunken eyes, thirsty, slow pinch) | Plan C (Severe: lethargic, unable to drink, very slow pinch > 2 s)",
+              "Plan A: Extra fluids + breastmilk + Zinc 20 mg Ã, 10â€“14 days (10 mg if < 6 mo). Plan B: 75 mL/kg Low-osmolarity ORS over 4 h + Zinc. Plan C: 100 mL/kg Ringer's Lactate IV rapidly"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Essential Young Infant (1 Week–2 Months) Care & Warmth/Feeding Support",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Young infants deteriorate rapidly with subtle non-specific infection cues: poor sucking, lethargy, fever (≥ 37.5°C) or **hypothermia (< 35.5°C)**, fast breathing (**≥ 60 breaths/min**), severe chest indrawing, bulging fontanelle, umbilical pus spreading to skin, or multiple skin pustules. Classify any bacterial danger as **PINK Very Severe Disease**, deliver immediate pre-referral **IM Gentamicin + Ampicillin (or Benzylpenicillin)**, protect thermal neutrality via **skin-to-skin Kangaroo care** during urgent transfer, and prevent hypoglycaemia by continued breastfeeding or expressed breastmilk via cup/NG tube."
+        }
+      ]
+    },
+    {
+      "title": "Vitamin A, Deworming, Immunization Check & Caregiver Teach-Back",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every IMCI visit in Kenyan clinics incorporates routine **growth monitoring (MUAC/weight-for-age)**, **KEPI vaccine verification** (never miss opportunistic catch-up!), 6-monthly **Vitamin A** supplementation starting at 6 months, and biannual **Albendazole/Mebendazole** from 12 months. Use the Mother's Card to confirm caregivers can repeat exact **ORS**, **Zinc (20 mg × 10–14 days)**, and **Amoxicillin DT** home schedules plus immediate return danger signs."
+        }
+      ]
+    },
+    {
+      "title": "Caregiver Counselling & NCK Paper III Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCK Exam Classification Check: 8-Month Infant Respiratory Rate",
+          "text": "An **8-month-old** brought to a Kenya sub-county health centre has cough for 3 days, no general danger signs, no chest indrawing, and a calm respiratory rate of **54 breaths/min**. **IMCI Classification:** **Pneumonia (Yellow)** because 2â€“11 months cut-off is **â‰¥ 50/min**. Prescribe oral **Amoxicillin DT**, teach caregiver exact mixing in clean water/breastmilk, advise return immediately if breathing worsens or unable to breastfeed, and schedule follow-up in 2 days."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines (KCG), Malaria Control Guidelines & NTLD-Program TB/EPI Manuals. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "ke-nascop-guidelines",
+      "citation": "Division of Reproductive & Maternal Health / NASCOP, MoH Kenya. National Guidelines for Quality Obstetrics and Perinatal Care. Nairobi: MoH Kenya; 2022.",
+      "type": "Kenya Maternal & HIV Guideline"
+    },
+    {
+      "id": "src-book-introduction-to-pediatrics",
+      "title": "Introduction to Pediatrics",
+      "citation": "Yerevan State Medical University. Introduction to Pediatrics (496 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-standard-operating-procedures-obstetrics-and-gynaecology",
+      "title": "Standard Operating Procedures- Obstetrics and Gynaecology",
+      "citation": "Uzma Hussain, Ibtsam Ijaz. Standard Operating Procedures- Obstetrics and Gynaecology (129 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-who-recommendations-on-child-health",
+      "title": "WHO Recommendations on Child Health",
+      "citation": "Open Clinical / Medical Educational Authors. WHO Recommendations on Child Health (60 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "kenya",
+  "headings": [
+    "IMCI Case Management Process & Four General Danger Signs",
+    "IMCI Colour Classification, Fast-Breathing & Diarrhoea Hydration Plans",
+    "Essential Young Infant (1 Week–2 Months) Care & Warmth/Feeding Support",
+    "Vitamin A, Deworming, Immunization Check & Caregiver Teach-Back",
+    "Caregiver Counselling & NCK Paper III Vignette"
+  ],
+  "wordCount": 293,
+  "readMinutes": 5
+}

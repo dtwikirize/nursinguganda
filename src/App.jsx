@@ -18,7 +18,7 @@ import { canonicalCountrySlug } from "./data/countryThemes";
  *                      which costs nothing and avoids reloading the whole app
  *                      over one dropped request on a weak mobile connection
  *   stale build        the chunk hash no longer exists after a deploy, so retry
- *                      cannot help — purge the code caches and reload to pick
+ *                      cannot help, purge the code caches and reload to pick
  *                      up the current bundle
  */
 function lazyWithRetry(importer) {
@@ -108,7 +108,7 @@ const TrustPage = lazyWithRetry(() => import("./pages/TrustPage"));
  * Opening a page used to show the loader twice in a row: once here while the
  * route chunk downloaded, then again inside the page while it fetched its data,
  * with the label swapping mid-load. The chunk is content-hashed and usually
- * cached, so it normally resolves well inside this delay — which means nothing
+ * cached, so it normally resolves well inside this delay, which means nothing
  * renders here and the page's own loader, with its specific label, is the only
  * one the reader sees. On a genuinely slow connection the fallback still
  * appears rather than leaving a blank screen.

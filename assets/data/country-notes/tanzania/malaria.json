@@ -1,0 +1,105 @@
+{
+  "slug": "malaria",
+  "category": "Medical-Surgical & Tropical Nursing",
+  "title": "Malaria Control & Treatment Guidelines: Tanzania NMCP & STG/NEMLIT (TNMC)",
+  "excerpt": "Tanzania Nursing and Midwifery Council (TNMC) malaria competencies aligned with MoH Tanzania STG/NEMLIT & NMCP: mRDT diagnosis, Alu (Artemether-Lumefantrine), severe malaria IV Artesunate, and IPTp-SP.",
+  "visualDomain": "malaria",
+  "sections": [
+    {
+      "title": "NMCP Diagnostic Confirmation & Severe Malaria Assessment",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **Ministry of Health Tanzania Standard Treatment Guidelines (STG/NEMLIT)** and the **National Malaria Control Programme (NMCP)**, suspected fever requires laboratory confirmation via **mRDT** or **thick/thin blood smear (BS)** before dispensing **Artemetherâ€“Lumefantrine (ALu)**. Assess rapidly for **Severe Malaria**: Glasgow Coma Scale < 11 (Blantyre score < 3 in children), prostration, â‰¥ 2 convulsions in 24 h, hypoglycaemia (**< 2.2 mmol/L**), severe anaemia (**Hb < 5.0 g/dL** in children, **< 7.0 g/dL** in adults), respiratory distress/acidotic breathing, jaundice, or shock."
+        }
+      ]
+    },
+    {
+      "title": "STG/NEMLIT Pharmacotherapy Matrix & Hypoglycaemia Monitoring",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Tanzania STG/NEMLIT Antimalarial Protocols",
+          "headers": [
+            "Malaria Form",
+            "First-Line Tanzania STG/NEMLIT Medicine",
+            "TNMC Bedside Nursing Priority"
+          ],
+          "rows": [
+            [
+              "Uncomplicated Malaria",
+              "Artemetherâ€“Lumefantrine (ALu 20/120 mg) 6-dose regimen (0, 8, 24, 36, 48, 60 h) by weight",
+              "Advise taking with fatty food/milk; complete all 6 doses even if fever subsides on Day 2"
+            ],
+            [
+              "Severe / Complicated Malaria",
+              "Artesunate IV/IM: 2.4 mg/kg (â‰¥ 20 kg) or 3.0 mg/kg (< 20 kg) at 0, 12, 24 h then daily; switch to full 3-day ALu once able to swallow",
+              "Check RBG every 4 hours; if patient cannot swallow or is < 1 h from referral facility give pre-referral rectal Artesunate (10 mg/kg) in young children"
+            ],
+            [
+              "Pregnancy Prevention (IPTp)",
+              "Sulfadoxineâ€“Pyrimethamine (SP 3 tablets DOT) every ANC visit â‰¥ 13 weeks (at least 1 month apart) + LLIN",
+              "Directly observed at RCH clinic alongside FEFO anaemia prophylaxis"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Supportive Nursing Care for Severe Malaria Organ Dysfunction (TNMC)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In Tanzanian wards under **STG/NEMLIT**, close nursing observation saves lives during the first 24 hours of severe malaria. Nurse semi-conscious patients in the **lateral recovery posture** to prevent aspiration, check **random blood glucose (mmol/L)** every 4 hours (correcting < 2.2 mmol/L promptly with IV 10% Dextrose), monitor respiratory rate for early pulmonary oedema from fluid overload, insert an indwelling urinary catheter in shocked or anuric patients to watch for acute blackwater fever / AKI, transfuse screened blood urgently for severe malarial anaemia, and control high fevers carefully with **Paracetamol**."
+        }
+      ]
+    },
+    {
+      "title": "Community Malaria Prevention, LLIN Adherence & RCH Education",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Counsel families to seek **mRDT testing within 24 hours** of fever onset rather than self-medicating blindly with leftover tablets, complete the full **6-dose Artemether–Lumefantrine (ALu)** course with meals/milk, sleep daily under **Long-Lasting Insecticidal Nets (LLINs)**, complete all **IPTp-SP** monthly antenatal doses from second trimester onwards, and return promptly for persistent vomiting, convulsions, extreme lethargy, or pale palms."
+        }
+      ]
+    },
+    {
+      "title": "TNMC Clinical Vignette: Convulsions in Febrile Child",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "TNMC Examination Priority: Hypoglycaemia + Severe Malaria in Dodoma/Mwanza",
+          "text": "A 3-year-old (**14 kg**) arrives semi-conscious with **mRDT positive**, temp **39.6Â°C**, and blood glucose **1.9 mmol/L**. **Action Order:** (1) Position left lateral airway safe + give **10% Dextrose 5 mL/kg = 70 mL IV bolus**, (2) administer **IV Artesunate 3.0 mg/kg = 42 mg**, (3) treat hyperpyrexia with **Paracetamol** suppository + tepid sponging exposure (never ice water), and (4) measure urine output and haemoglobin."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines & National Essential Medicines List (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "tz-ntlp-who",
+      "citation": "Ministry of Health Tanzania â€” National Malaria Control Programme (NMCP), IMCI & RCH Antenatal Quality Guidelines. Dodoma: MoH Tanzania; 2022.",
+      "type": "Tanzania MoH Clinical Manual"
+    }
+  ],
+  "countryKey": "tanzania",
+  "headings": [
+    "NMCP Diagnostic Confirmation & Severe Malaria Assessment",
+    "STG/NEMLIT Pharmacotherapy Matrix & Hypoglycaemia Monitoring",
+    "Supportive Nursing Care for Severe Malaria Organ Dysfunction (TNMC)",
+    "Community Malaria Prevention, LLIN Adherence & RCH Education",
+    "TNMC Clinical Vignette: Convulsions in Febrile Child"
+  ],
+  "wordCount": 288,
+  "readMinutes": 5
+}

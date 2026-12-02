@@ -1,0 +1,133 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-ll-and-pharmacology-ll-cerebral-vascular-accidents-stroke",
+  "category": "Neurological Nursing",
+  "title": "Acute Stroke (CVA), Time-to-CT, Alteplase/TNK & Dysphagia Safety: AHA/ASA (US)",
+  "excerpt": "US NGN NCLEX-RN acute stroke guide aligned with AHA/ASA guidelines: FAST/BE-FAST recognition, non-contrast head CT door-to-needle targets, Alteplase/Tenecteplase eligibility, permissive hypertension, and NPO aspiration precautions.",
+  "visualDomain": "cardiovascular",
+  "sections": [
+    {
+      "title": "Recognize Cues: Ischemic vs Hemorrhagic Stroke & Last Known Well",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Time is brain**â€”an untreated acute ischemic stroke loses roughly 1.9 million neurons per minute. During emergency triage, apply **BE-FAST** (Balance, Eyes/diplopia, Face drooping, Arm drift, Speech slurring/aphasia, Time) and immediately establish the exact **Last Known Well (LKW)** timestamp. The single most urgent diagnostic priority upon ED arrival is an immediate **non-contrast head CT** (target within **20â€“25 minutes**) to distinguish **ischemic** stroke (~87%, potentially eligible for thrombolysis/thrombectomy) from **hemorrhagic** stroke (~13%, where fibrinolytics and anticoagulants are fatal)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypoglycemia Mimic Rule:** Always check a stat **capillary blood glucose (mg/dL)** immediatelyâ€”severe hypoglycemia (< 50â€“60 mg/dL) mimics focal stroke deficits and resolves rapidly with IV Dextrose."
+        }
+      ]
+    },
+    {
+      "title": "AHA/ASA Thrombolytic Safety (Alteplase / Tenecteplase) & Blood Pressure Targets",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "US Acute Ischemic Stroke (AIS) Management Targets (AHA/ASA)",
+          "headers": [
+            "Clinical Phase",
+            "Target BP & Parameter Threshold",
+            "RN Critical Safety Actions"
+          ],
+          "rows": [
+            [
+              "Pre-Thrombolytic (Window â‰¤ 4.5 h from LKW)",
+              "Must bring BP < 185/110 mmHg safely using IV Labetalol or Nicardipine drip BEFORE bolus",
+              "Verify NO recent head trauma/surgery (< 3 mo), active bleeding, INR > 1.7, platelets < 100,000/mm3, or hemorrhagic CT"
+            ],
+            [
+              "Post-Alteplase / Tenecteplase (First 24 h)",
+              "Maintain BP < 180/105 mmHg strictly",
+              "Neuro/BP checks q15min Ã, 2 h, q30min Ã, 6 h, q1h Ã, 16 h; NO anticoagulants/antiplatelets, NO unnecessary Foley/NG tubes or IM injections Ã, 24 h"
+            ],
+            [
+              "Non-tPA Ischemic Stroke",
+              "Permissive hypertension up to 220/120 mmHg in first 24â€“48 h",
+              "Rapid BP lowering drops cerebral perfusion pressure across the ischemic penumbraâ€”do not treat mild elevation aggressively"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rehabilitation Support, ICP Vigilance & Secondary Stroke Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Early stroke nursing blends neuroprotection with complication prevention: keep head neutral midline (elevated **30°**) to optimize venous drainage and blunt rising **intracranial pressure (ICP)**, monitor for **Cushing's triad** (widening pulse pressure, bradycardia, irregular respirations) signaling brainstem herniation, apply intermittent pneumatic compression devices alongside ordered VTE prophylaxis (delayed 24 hours after fibrinolytics), reposition every 2 hours using pressure-relieving surfaces, and prevent shoulder subluxation on the flaccid arm. Educate families on control of systolic hypertension, atrial fibrillation anticoagulation (**Apixaban/Warfarin**), statin therapy, diabetes control, smoking cessation, and immediate **911 BE-FAST** activation if recurrent symptoms appear."
+        },
+        {
+          "type": "bullet",
+          "text": "**Communication with Aphasia:** Allow ample processing time without finishing sentences impatiently, reduce background TV noise, speak in calm normal volume, and collaborate early with Speech-Language Pathology."
+        }
+      ]
+    },
+    {
+      "title": "Prevention of Secondary Injury: Swallowing Screen, Neglect & Positioning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Keep every suspected stroke patient strictly NPO** (including oral **Aspirin** or morning antihypertensives) until a validated **dysphagia swallow screen** is passed or speech-language pathology (SLP) clears oral intake. Address hemisphere-specific deficits: **left-hemisphere strokes** commonly produce **right hemiplegia and expressive/receptive aphasia** (use short direct sentences, communication boards, face-to-face eye contact); **right-hemisphere strokes** frequently produce **left hemiplegia, left-sided spatial neglect, and impulsivity** (approach initially from the intact side while consciously scanning/cueing the neglected visual field and enforcing fall safety)."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NGN Critical Catch: Sudden Deterioration During Alteplase",
+          "text": "Thirty minutes into an **IV Alteplase** infusion for acute ischemic stroke, the patient develops a severe sudden headache, nausea, and worsening lethargy with BP **204/112 mmHg**. **Immediate RN Actions (in order):** (1) **STOP the Alteplase infusion immediately**, (2) activate Rapid Response / notify stroke physician, (3) prepare for an **emergent repeat non-contrast head CT** to rule out symptomatic **intracerebral hemorrhage**, and (4) prepare reversal agents (Cryoprecipitate) + gentle BP control per protocol."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC), American Heart Association (AHA/ASA) & GINA/IDSA Clinical Practice Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    },
+    {
+      "id": "src-book-general-pathology-made-easy",
+      "title": "General Pathology Made Easy",
+      "citation": "Abuobieda Bala Abusharib, Mohammed Ahmed Abdulalha, Awad Elkarim Hassan AbdAllah. General Pathology Made Easy (202 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-cardiothoracic-trauma",
+      "title": "Cardiothoracic Trauma",
+      "citation": "Open Clinical / Medical Educational Authors. Cardiothoracic Trauma (94 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-surgical-care-at-the-district-hospital",
+      "title": "Surgical Care at the District Hospital",
+      "citation": "World Health Organization. Surgical Care at the District Hospital (514 pp.). Free Reference Library; 2003.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "usa",
+  "headings": [
+    "Recognize Cues: Ischemic vs Hemorrhagic Stroke & Last Known Well",
+    "AHA/ASA Thrombolytic Safety (Alteplase / Tenecteplase) & Blood Pressure Targets",
+    "Rehabilitation Support, ICP Vigilance & Secondary Stroke Prevention",
+    "Prevention of Secondary Injury: Swallowing Screen, Neglect & Positioning"
+  ],
+  "wordCount": 369,
+  "readMinutes": 5
+}

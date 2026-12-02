@@ -1,0 +1,134 @@
+{
+  "slug": "diploma-nursing-direct-medical-nursing-ii-and-tropical-medicines-diabetes-mellitus",
+  "category": "Medical-Surgical Nursing",
+  "title": "Diabetes Mellitus, Hypoglycaemia & DKA Care: NICE NG17/NG28 & JBDS (UK NMC)",
+  "excerpt": "UK inpatient and community nursing guide for Type 1 and Type 2 diabetes covering capillary blood glucose thresholds in mmol/L, JBDS hypoglycaemia rescue, DKA fixed-rate insulin protocols, and BNF sick-day rules.",
+  "visualDomain": "endocrine",
+  "sections": [
+    {
+      "title": "APIE Assessment: Glycaemic Thresholds in mmol/L & Acute Crises",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Diabetes mellitus impairs endogenous insulin secretion (Type 1 autoimmune beta-cell destruction) or cellular insulin sensitivity (Type 2). In the UK NHS, blood glucose is reported strictly in **mmol/L**. During **APIE Assessment**, inspect injection/pump sites for lipohypertrophy, assess peripheral neuropathy (10 g monofilament) and foot perfusion, check **HbA1c (mmol/mol)** trends, and differentiate acute emergencies: **hypoglycaemia (< 4.0 mmol/L)**, **Diabetic Ketoacidosis (DKA)** (glucose typically > 11.0 mmol/L, blood ketones â‰¥ 3.0 mmol/L or urine â‰¥ 2+, venous pH < 7.3 or bicarbonate < 15.0 mmol/L), and **Hyperosmolar Hyperglycaemic State (HHS)** (marked hyperglycaemia > 30 mmol/L, serum osmolality â‰¥ 320 mOsm/kg, without significant ketonaemia)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypoglycaemia Red Flags:** Autonomic adrenergic symptoms (sweating, tremor, palpitations, anxiety) followed by neuroglycopenic signs (confusion, slurred speech, aggressive behaviour, seizures, coma). Never administer oral glucose to a drowsy or unsafe-swallow patient."
+        }
+      ]
+    },
+    {
+      "title": "Planning & Acute Protocols: JBDS Hypoglycaemia & DKA Standards",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "UK Joint British Diabetes Societies (JBDS) Inpatient Escalation Matrix",
+          "headers": [
+            "Clinical Scenario",
+            "Diagnostic Criteria (UK SI)",
+            "Immediate UK BNF / JBDS Nursing Action"
+          ],
+          "rows": [
+            [
+              "Alert Hypoglycaemia",
+              "CBG < 4.0 mmol/L, safe swallow",
+              "Give 15â€“20 g fast-acting carbohydrate (e.g. 150â€“200 mL pure fruit juice or 4â€“5 Glucotabs); recheck CBG in 10â€“15 min; follow with 20 g long-acting starch"
+            ],
+            [
+              "Unconscious / Nil by Mouth Hypoglycaemia",
+              "CBG < 4.0 mmol/L, GCS impaired",
+              "Airway safety (recovery position); give 75â€“100 mL 20% Glucose IV over 15 min (or 150 mL 10% Glucose IV) OR Glucagon 1 mg IM if no IV access"
+            ],
+            [
+              "Diabetic Ketoacidosis (DKA)",
+              "Glucose > 11 mmol/L, ketones â‰¥ 3.0 mmol/L, pH < 7.3",
+              "0.9% Sodium Chloride fluid resuscitation first, then Fixed-Rate IV Insulin Infusion (FRIII) at 0.1 units/kg/hr + potassium replacement once K+ < 5.5 mmol/L"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: Safe BNF Insulin Stewardship & Sick-Day Rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Insulin is an **NHS Never Event** high-alert medicine if misdosed or omitted in Type 1 diabetes. Use only dedicated **100 units/mL insulin syringes** calibrated in units (never IV syringes), verify the **4 Rs** (Right patient, insulin brand/concentration, dose in **units** written in fullâ€”never 'U' or 'IU'â€”and timing relative to meals), and **never omit basal long-acting insulin** (e.g., **Insulin glargine** or **Degludec**) during DKA treatment or illness, because absolute insulin deficiency precipitates fatal ketoacidosis."
+        },
+        {
+          "type": "bullet",
+          "text": "**NHS Sick-Day Rules:** Instruct patients with Type 1 diabetes NEVER to stop basal insulin when unwell with vomiting/infection, to test capillary glucose and **blood ketones every 2â€“4 hours**, hydrate with sugar-free fluids, and temporarily pause **SGLT2 inhibitors** (e.g., Dapagliflozinâ€”risk of euglycaemic DKA) and **Metformin** (risk of lactic acidosis in dehydration/AKI) if acutely unwell."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation: Monitoring Electrolytes & Structured Patient Education",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During DKA **Evaluation**, monitor CBG and blood ketones hourly (target ketone fall â‰¥ 0.5 mmol/L/hr and glucose fall 3.0 mmol/L/hr), add **10% Glucose** IV alongside saline once glucose drops below **14.0 mmol/L**, and closely track **serum potassium (target 4.0â€“5.5 mmol/L)** because insulin drives K+ intracellularly, risking fatal arrhythmias. Signpost adults with newly diagnosed diabetes to NHS structured education (**DAFNE** for Type 1, **DESMOND** for Type 2)."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "UK NMC CBT Alert: Basal Insulin & Nil-by-Mouth",
+          "text": "A patient with **Type 1 diabetes** is fasting from midnight for morning surgery and their pre-breakfast CBG is **4.6 mmol/L**. Should their morning basal insulin (**Insulin glargine**) be omitted? **No**â€”unless directed by a local VRIII surgical protocol, omitting all insulin in Type 1 diabetes triggers rebound ketogenesis and DKA. Instead, review surgical VRIII prescriptions and escalate to the diabetes/surgical team."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Clinical Guidelines (CG191, NG17, NG136, NG80, NG148). London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-general-pharmacology-and-pharmacology-of-drugs-affecting-the-nervous-sys",
+      "title": "General Pharmacology and Pharmacology of Drugs Affecting the Nervous System",
+      "citation": "Germanyuk T.A., Bobruk V.P., Lysogora V.V.. General Pharmacology and Pharmacology of Drugs Affecting the Nervous System (332 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-obstetrics-a-study-guide",
+      "title": "Obstetrics- A Study Guide",
+      "citation": "Twist of Lemons. Obstetrics- A Study Guide (49 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-pharmacology-luca-gallelli-267",
+      "title": "Pharmacology (pharmacology-luca-gallelli-267)",
+      "citation": "Intech Prepress 2. Pharmacology (pharmacology-luca-gallelli-267) (732 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "uk",
+  "headings": [
+    "APIE Assessment: Glycaemic Thresholds in mmol/L & Acute Crises",
+    "Planning & Acute Protocols: JBDS Hypoglycaemia & DKA Standards",
+    "Implementation: Safe BNF Insulin Stewardship & Sick-Day Rules",
+    "Evaluation: Monitoring Electrolytes & Structured Patient Education"
+  ],
+  "wordCount": 600,
+  "readMinutes": 6
+}

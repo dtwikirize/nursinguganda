@@ -190,6 +190,7 @@ export const COUNTRY_CURRICULA = {
         provider: "UK NMC Academy",
         level: "Module 1 · 12 hrs",
         topicsCount: 18,
+        image: "/assets/images/udemy/cover-pharmacology-vials.webp",
         summary: "Zero-rounding-error drills for oral dosages, mg/kg weight-based dosing, IV drip rates (mL/hr), and fluid balance charts.",
         sampleTopicSlug: "dosage-calculations"
       },
@@ -199,6 +200,7 @@ export const COUNTRY_CURRICULA = {
         provider: "UK NMC Academy",
         level: "Module 2 · 24 hrs",
         topicsCount: 120,
+        image: "/assets/images/udemy/course-iv-kcl-check-3d.webp",
         summary: "100-question blueprint covering Safeguarding, Mental Capacity Act, NICE Sepsis, infection control, and BNF pharmacology.",
         sampleTopicSlug: "infection-prevention-and-control"
       },
@@ -208,6 +210,7 @@ export const COUNTRY_CURRICULA = {
         provider: "UK NMC Academy",
         level: "Module 3 · 32 hrs",
         topicsCount: 64,
+        image: "/assets/images/udemy/course-vitals-equipment-3d.webp",
         summary: "Step-by-step APIE care planning, NEWS2 escalation, ANTT wound/catheter care, and structured SBAR communication.",
         sampleTopicSlug: "taking-vital-signs-or-observations"
       }
@@ -291,6 +294,7 @@ export const COUNTRY_CURRICULA = {
         provider: "USA NCLEX Academy",
         level: "Module 1 · 22 hrs",
         topicsCount: 95,
+        image: "/assets/images/udemy/cover-informatics-computers.webp",
         summary: "Master Recognize Cues, Analyze Cues, Prioritize Hypotheses, Generate Solutions, Take Action, and Evaluate Outcomes.",
         sampleTopicSlug: "nursing-process"
       },
@@ -300,6 +304,7 @@ export const COUNTRY_CURRICULA = {
         provider: "USA NCLEX Academy",
         level: "Module 2 · 28 hrs",
         topicsCount: 160,
+        image: "/assets/images/udemy/course-iv-safety-3d.webp",
         summary: "High-alert US generic names (Acetaminophen, Epinephrine, Albuterol), therapeutic drug ranges, and conventional lab drills.",
         sampleTopicSlug: "instilling-medication"
       },
@@ -309,6 +314,7 @@ export const COUNTRY_CURRICULA = {
         provider: "USA NCLEX Academy",
         level: "Module 3 · 34 hrs",
         topicsCount: 110,
+        image: "/assets/images/udemy/course-bedside-handover-3d.webp",
         summary: "Master ABCs, Maslow, acute-vs-chronic triage, airborne/droplet/contact isolation, and State Board scope of practice.",
         sampleTopicSlug: "first-aid"
       }
@@ -392,6 +398,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Canada Nursing Academy",
         level: "Module 1 · 14 hrs",
         topicsCount: 28,
+        image: "/assets/images/udemy/cat-research.webp",
         summary: "Navigate NNAS Main vs Expedited pathways, CNO Ontario jurisprudence, BCCNM BC, and CRNA Alberta requirements.",
         sampleTopicSlug: "ethics-in-research"
       },
@@ -401,6 +408,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Canada Nursing Academy",
         level: "Module 2 · 36 hrs",
         topicsCount: 150,
+        image: "/assets/images/udemy/cover-emergency-triage.webp",
         summary: "Dual-track prep for RN (NCLEX-RN) and RPN/LPN (REx-PN 90–150 items) using Canadian SI laboratory standards.",
         sampleTopicSlug: "fluid-and-electrolyte-imbalance"
       },
@@ -410,6 +418,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Canada Nursing Academy",
         level: "Module 3 · 22 hrs",
         topicsCount: 75,
+        image: "/assets/images/udemy/cat-mental-health.webp",
         summary: "Trauma-informed care, Indigenous cultural safety, interprofessional SBAR, and Health Canada drug standards.",
         sampleTopicSlug: "communication-in-palliative-care"
       }
@@ -483,6 +492,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Australia NMBA Academy",
         level: "Module 1 · 32 hrs",
         topicsCount: 140,
+        image: "/assets/images/udemy/cover-neuro-mental-health.webp",
         summary: "Targeted NCLEX-RN cognitive mastery bridged to Australian SI units and clinical reasoning.",
         sampleTopicSlug: "nursing-process"
       },
@@ -492,6 +502,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Australia NMBA Academy",
         level: "Module 2 · 26 hrs",
         topicsCount: 68,
+        image: "/assets/images/udemy/course-airway-skills-3d.webp",
         summary: "Behavioral stations, 3-identifier checks, 5 Moments of Hand Hygiene, NSQHS safety, and PBS medication charts.",
         sampleTopicSlug: "taking-vital-signs-or-observations"
       },
@@ -502,6 +513,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Australia NMBA Academy",
         level: "Module 3 · 12 hrs",
         topicsCount: 45,
+        image: "/assets/images/udemy/course-diagnosis-kit-3d.webp",
         summary: "Master Australian Approved Names (Paracetamol, Adrenaline, Lignocaine) and NMBA professional accountability.",
         sampleTopicSlug: "instilling-medication"
       }
@@ -575,6 +587,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Kenya NCK Academy",
         level: "Module 1 · 24 hrs",
         topicsCount: 140,
+        image: "/assets/images/udemy/cat-anatomy.webp",
         summary: "High-yield Kenyan ward priorities: shock, DKA, hypertension, sepsis, perioperative care & KEML drug safety.",
         sampleTopicSlug: "surgical-shock"
       },
@@ -584,6 +597,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Kenya NCK Academy",
         level: "Module 2 · 22 hrs",
         topicsCount: 95,
+        image: "/assets/images/udemy/cover-obstetric-pelvis.webp",
         summary: "Antenatal screening, AMTSL, PPH, eclampsia (MgSO4 Pritchard), and newborn resuscitation.",
         sampleTopicSlug: "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-8-labour"
       },
@@ -593,6 +607,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Kenya NCK Academy",
         level: "Module 3 · 18 hrs",
         topicsCount: 80,
+        image: "/assets/images/udemy/cover-public-health-vaccines.webp",
         summary: "Kenya immunization schedule, cold chain, IMCI danger signs, TB/HIV, and primary healthcare management.",
         sampleTopicSlug: "infection-prevention-and-control"
       }
@@ -666,6 +681,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Nursing Uganda",
         level: "All Years · 40 hrs",
         topicsCount: 320,
+        image: "/assets/images/udemy/cat-foundations.webp",
         summary: "Complete Ugandan nursing & midwifery syllabi aligned with UCG 2023 and 109 past UNMEB papers.",
         sampleTopicSlug: "dosage-calculations"
       },
@@ -675,6 +691,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Nursing Uganda",
         level: "Midwifery Track · 24 hrs",
         topicsCount: 124,
+        image: "/assets/images/udemy/cat-midwifery.webp",
         summary: "Partograph, PPH, pre-eclampsia, UNEPI immunization, and neonatal resuscitation protocols.",
         sampleTopicSlug: "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-8-labour"
       },
@@ -684,6 +701,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Nursing Uganda",
         level: "Clinical Track · 16 hrs",
         topicsCount: 65,
+        image: "/assets/images/udemy/cover-surgical-tray.webp",
         summary: "Step-by-step ward trays, aseptic technique, vital signs, and UHPAB viva preparation.",
         sampleTopicSlug: "taking-vital-signs-or-observations"
       }
@@ -747,6 +765,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Tanzania TNMC Academy",
         level: "Module 1 · 24 hrs",
         topicsCount: 120,
+        image: "/assets/images/udemy/cat-pharmacology.webp",
         summary: "Core medical-surgical, emergency resuscitation, and Tanzania Standard Treatment Guidelines pharmacology.",
         sampleTopicSlug: "surgical-shock"
       },
@@ -756,6 +775,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Tanzania TNMC Academy",
         level: "Module 2 · 20 hrs",
         topicsCount: 90,
+        image: "/assets/images/udemy/course-neonatal-resus-3d.webp",
         summary: "Focused antenatal care, partograph, BEmONC/CEmONC emergencies, and immunization.",
         sampleTopicSlug: "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-8-labour"
       },
@@ -765,6 +785,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Tanzania TNMC Academy",
         level: "Module 3 · 16 hrs",
         topicsCount: 95,
+        image: "/assets/images/udemy/cover-microbiology-lab.webp",
         summary: "NTLP tuberculosis DOTS and RHZE/RH regimens, mRDT-confirmed malaria treatment with ALU, cholera outbreak control and WASH, plus community entry and immunization under the Tanzanian STG.",
         sampleTopicSlug: "tuberculosis"
       }
@@ -817,6 +838,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Gulf Prometric Academy",
         level: "Module 1 · 32 hrs",
         topicsCount: 150,
+        image: "/assets/images/udemy/cat-medsurg.webp",
         summary: "High-yield ICU, Med-Surg, Maternity, Pediatrics, and Infection Control MCQs for Gulf Prometric exams.",
         sampleTopicSlug: "surgical-shock"
       },
@@ -826,6 +848,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Gulf Prometric Academy",
         level: "Module 2 · 18 hrs",
         topicsCount: 80,
+        image: "/assets/images/udemy/cover-iv-fluids.webp",
         summary: "Step-by-step DataFlow PSV checklist, Good Standing rules, and IV/electrolyte safety.",
         sampleTopicSlug: "fluid-and-electrolyte-imbalance"
       },
@@ -835,6 +858,7 @@ export const COUNTRY_CURRICULA = {
         provider: "Gulf Prometric Academy",
         level: "Module 3 · 20 hrs",
         topicsCount: 110,
+        image: "/assets/images/udemy/cover-anatomy-cardio.webp",
         summary: "Shock and haemodynamic management, resuscitation and transfusion safety, and the six JCI International Patient Safety Goals as examined at the bedside: two identifiers, SBAR read-back, independent double checks, surgical Time-Out, hand hygiene moments and fall-risk rescreening.",
         sampleTopicSlug: "surgical-shock"
       }

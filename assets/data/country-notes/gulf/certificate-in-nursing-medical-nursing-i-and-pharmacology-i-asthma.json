@@ -1,0 +1,110 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-asthma",
+  "category": "Medical-Surgical Nursing",
+  "title": "Acute Asthma Exacerbation, Spacer Use & Prometric Oxygen Care (Gulf)",
+  "excerpt": "Gulf hospital respiratory nursing aligned with GINA, SFDA formulary conventions (Salbutamol, Ipratropium, Hydrocortisone), ABG interpretation, and JCI critical deterioration communication (ISBAR).",
+  "visualDomain": "respiratory",
+  "sections": [
+    {
+      "title": "Respiratory Assessment, Peak Flow & Silent Chest Recognition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In Gulf Prometric clinical scenarios (**DHA / MOHAP / SCFHS**), evaluate acute asthma using full-minute respiratory rate, oxygen saturation (**SpO2**), accessory muscle retraction, peak expiratory flow rate (PEFR), and arterial blood gases. Early mildâ€“moderate attacks typically show **respiratory alkalosis** (low PaCO2 due to tachypnea). Once severe bronchospasm exhausts the diaphragm, breath sounds vanish (**silent chest**) and **PaCO2 normalizes or climbs (> 45 mmHg)**â€”heralding respiratory acidosis and urgent need for ICU airway rescue."
+        }
+      ]
+    },
+    {
+      "title": "SFDA / UAE Formulary Acute Asthma Ladder & Patient Education",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Gulf Acute Asthma Emergency Medications & Nursing Safety",
+          "headers": [
+            "Medication",
+            "Route & Therapeutic Role",
+            "JCI IPSG 3 & Clinical Monitoring"
+          ],
+          "rows": [
+            [
+              "Salbutamol + Ipratropium",
+              "Oxygen-driven nebuliser or MDI + spacer q20min",
+              "Monitor tachycardia, fine tremors, and serum potassium (risk of hypokalaemia < 3.5 mmol/L)"
+            ],
+            [
+              "Hydrocortisone IV / Prednisolone PO",
+              "Suppresses late-phase airway oedema",
+              "Give early; monitor capillary glucose (mmol/L); taper if course exceeds 7â€“14 days"
+            ],
+            [
+              "Magnesium sulfate IV",
+              "Smooth muscle relaxation in life-threatening attack",
+              "IPSG 3 high-alert check; monitor patellar deep tendon reflexes, RR, BP"
+            ],
+            [
+              "Budesonide / Fluticasone ICS",
+              "Chronic controller anti-inflammatory",
+              "Teach patient to inhale SABA first (wait 1â€“5 min) then ICS, and rinse mouth with water afterward to avoid oral candidiasis"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Monitoring Oxygenation, Potassium Levels & Trigger Screening",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place patients in upright comfortable posture with calm nursing reassurance to break anxiety-dyspnoea cycles. Titrate oxygen via mask or nasal cannula to maintain **SpO2 ≥ 94%** (or **88% to 92%** if comorbid COPD CO2 retention), chart **SpO2, RR, HR, BP, and Peak Flow** every 15 minutes until sustained stabilization, and review **serum potassium (mmol/L)** and **capillary glucose** during intensive beta-2 agonist and systemic corticosteroid therapy. Screen medication profiles strictly under **JCI IPSG 3** to prevent unsafe beta-blocker or NSAID triggers."
+        }
+      ]
+    },
+    {
+      "title": "Spacer Demonstration, Action Plan & Follow-Up Teaching",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Require direct **teach-back demonstration** of inhaler + valved holding chamber technique before discharge, emphasize always using **Salbutamol** reliever before inhaled corticosteroids (**Budesonide/Fluticasone**) and rinsing mouth thoroughly afterward, provide bilingual Arabic/English **Written Asthma Action Plans** tailored to dust-storm triggers, air-conditioning cold transitions, and incense/tobacco smoke, and confirm outpatient pulmonary clinic follow-up."
+        }
+      ]
+    },
+    {
+      "title": "Prometric Prioritization Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "SCFHS / DHA Prometric Priority Question",
+          "text": "During evening shift, a young woman with severe asthma who had bilateral expiratory wheezes 30 minutes ago becomes drowsy, stops speaking, and has **absent breath sounds on auscultation** with **SpO2 86%**. **First Nursing Action:** Do NOT leave her aloneâ€”call the **Rapid Response / Code team immediately**, maintain high-flow oxygen via non-rebreather mask, ensure airway intubation cart is at bedside, and escalate via **ISBAR**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1â€“6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Prometric Blueprint & Clinical Safety Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "gulf-doh-mohap-sfda",
+      "citation": "Department of Health â€“ Abu Dhabi (DOH), MOHAP UAE & SFDA. Healthcare Quality Standards & Generic Drug Formularies. Abu Dhabi/Riyadh; 2024.",
+      "type": "UAE & Saudi Regulatory Standard"
+    }
+  ],
+  "countryKey": "gulf",
+  "headings": [
+    "Respiratory Assessment, Peak Flow & Silent Chest Recognition",
+    "SFDA / UAE Formulary Acute Asthma Ladder & Patient Education",
+    "Monitoring Oxygenation, Potassium Levels & Trigger Screening",
+    "Spacer Demonstration, Action Plan & Follow-Up Teaching",
+    "Prometric Prioritization Vignette"
+  ],
+  "wordCount": 265,
+  "readMinutes": 5
+}

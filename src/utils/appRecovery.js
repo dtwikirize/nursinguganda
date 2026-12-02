@@ -41,7 +41,7 @@ export async function purgeCodeCaches() {
  * Purge code caches, then reload.
  *
  * Guarded so a chunk that is genuinely missing from the server cannot put the
- * page into a reload loop — after one attempt inside the window we let the
+ * page into a reload loop, after one attempt inside the window we let the
  * error boundary show instead.
  *
  * @param {boolean} force skip the guard (used by the boundary's own button,

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { BookOpen, CheckCircle2, ClipboardCheck, Eye, EyeOff, RotateCcw, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ClipboardCheck, Download, Eye, EyeOff, RotateCcw } from "lucide-react";
 import ReferencesBox from "./ReferencesBox";
+import { downloadPastPaperPdf } from "../utils/pdfExport";
 
 /**
  * Reusable interactive Past & Practice Exam suite scoped strictly to one country
@@ -60,6 +61,35 @@ export default function CountryPastExamsPanel({ countryKey, countryName, examBad
   const score = mcqs.reduce((acc, q) => (answers[q.id] === q.answerIndex ? acc + 1 : acc), 0);
   const pct = mcqs.length > 0 ? Math.round((score / mcqs.length) * 100) : 0;
   const passBar = activePaper?.passMarkPct || 70;
+
+  const exportPaperPdf = (includeAnswers) => {
+    if (!activePaper) return;
+    downloadPastPaperPdf(
+      {
+        paperCode: activePaper.paperCode,
+        programmeLabel: `${countryName} Nursing Licensure`,
+        seriesTag: activePaper.examFormat,
+        archiveBanner: `NURSING UGANDA  |  ${countryName.toUpperCase()} LICENSURE PAST PAPER`,
+        title: activePaper.title,
+        duration: activePaper.durationMinutes || 60,
+        totalMarks: mcqs.length + structuredPrompts.length * 15,
+        sectionA: mcqs.map((q) => ({
+          prompt: q.prompt,
+          options: q.options || [],
+          answerIndex: q.answerIndex,
+          explanation: q.rationale || ""
+        })),
+        questions: structuredPrompts.map((sp, i) => ({
+          section: "Clinical Scenario",
+          marks: 15,
+          topic: `${countryName} Case ${i + 1}`,
+          prompt: sp.prompt,
+          markingPoints: sp.rubricPoints || []
+        }))
+      },
+      { includeAnswers }
+    );
+  };
 
   return (
     <div style={{ display: "grid", gap: 20 }}>
@@ -132,11 +162,23 @@ export default function CountryPastExamsPanel({ countryKey, countryName, examBad
             <div style={{ fontSize: "0.82rem", color: "#6a6f73" }}>{activePaper.instructions}</div>
           </div>
 
-          {submitted && (
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          {submitted ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <span style={{ padding: "6px 12px", borderRadius: 4, background: pct >= passBar ? "#15803d" : "#b91c1c", color: "#ffffff", fontWeight: 800, fontSize: "0.84rem" }}>
                 Score: {score}/{mcqs.length} ({pct}%) {pct >= passBar ? "· PASS" : `· Review (<${passBar}%)`}
               </span>
+              <button type="button" onClick={() => exportPaperPdf(true)} className="nu-btn nu-btn-outline" style={{ padding: "6px 12px", fontSize: "0.8rem" }}>
+                <Download size={14} /> PDF + Answers
+              </button>
+            </div>
+          ) : (
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <button type="button" onClick={() => exportPaperPdf(false)} className="nu-btn nu-btn-outline" style={{ padding: "6px 12px", fontSize: "0.8rem" }}>
+                <Download size={14} /> Practice PDF
+              </button>
+              <button type="button" onClick={() => exportPaperPdf(true)} className="nu-btn nu-btn-outline" style={{ padding: "6px 12px", fontSize: "0.8rem" }}>
+                <Download size={14} /> PDF + Key
+              </button>
             </div>
           )}
         </div>

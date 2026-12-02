@@ -1,0 +1,138 @@
+{
+  "slug": "anatomy-physiology-of-renal-system",
+  "category": "Anatomy & Physiology",
+  "title": "Renal Physiology, Electrolytes & AKI/CKD Care: US NCLEX-RN (US Units)",
+  "excerpt": "US NCLEX-RN mastery of nephron filtration, RAAS, US conventional labs (BUN 10â€“20 mg/dL, Creatinine 0.6â€“1.2 mg/dL, K+ 3.5â€“5.0 mEq/L), AKI staging, and nephrotoxic drug safety.",
+  "visualDomain": "renal",
+  "sections": [
+    {
+      "title": "Nephron Structure, Renal Perfusion & Hormonal Homeostasis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The two retroperitoneal kidneys filter approximately **180 L of plasma filtrate daily** to excrete 1â€“2 L of concentrated urine, balancing extracellular fluid volume, acidâ€“base pH (**7.35â€“7.45** via H+ excretion and HCO3- regeneration), blood pressure via the **Renin-Angiotensin-Aldosterone System (RAAS)**, red blood cell production via **erythropoietin (EPO)**, and bone mineral balance via activated **calcitriol (Vitamin D3)**."
+        },
+        {
+          "type": "table",
+          "title": "US Normal Renal & Electrolyte Reference Values (Conventional Units)",
+          "headers": [
+            "Laboratory / Clinical Parameter",
+            "US Normal Reference Range",
+            "Acute Deviation & NCLEX-RN Priority Risk"
+          ],
+          "rows": [
+            [
+              "Serum Creatinine",
+              "0.6â€“1.2 mg/dL",
+              "Most specific indicator of GFR decline; > 0.3 mg/dL rise in 48 h defines Stage 1 AKI (KDIGO)"
+            ],
+            [
+              "Blood Urea Nitrogen (BUN)",
+              "10â€“20 mg/dL",
+              "Elevated in dehydration (BUN:Cr > 20:1 prerenal), GI bleeding, and renal failure"
+            ],
+            [
+              "Serum Potassium (K+)",
+              "3.5â€“5.0 mEq/L",
+              "Oliguric AKI causes hyperkalemia (> 5.0 mEq/L): tall peaked T waves, widened QRS -> ventricular fibrillation"
+            ],
+            [
+              "Minimum Adult Urine Output",
+              "â‰¥ 30 mL/hr (or â‰¥ 0.5 mL/kg/hr)",
+              "< 30 mL/hr requires immediate bladder scan, Foley patency check, hemodynamic review, and MD notification"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recognize & Classify AKI vs Chronic Kidney Disease Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Differentiate **prerenal** injury (hypovolemia, sepsis, heart failure -> reversible with **Normal Saline** volume restoration), **intrarenal** injury (acute tubular necrosis from **Vancomycin/Gentamicin**, IV iodinated contrast dye, NSAIDs, rhabdomyolysis), and **postrenal** obstruction (BPH, renal calculi, kinked indwelling catheter). In chronic kidney disease (CKD) with an **arteriovenous (AV) fistula**, strictly enforce the **Limb Alert sign**: **NO BP measurements, NO venipunctures, and NO IV infusions** in the fistula arm; palpate for a **thrill** and auscultate for a **bruit** every shift."
+        },
+        {
+          "type": "bullet",
+          "text": "**Emergency Hyperkalemia Stabilization Protocol (NCLEX Must-Know):** First give **IV Calcium gluconate** to stabilize cardiac membranes immediately (does not lower K+), followed by **IV Regular Insulin + Dextrose 50% (D50W)** and nebulized **Albuterol** to shift K+ intracellularly, plus **Sodium zirconium cyclosilicate (Lokelma)** or hemodialysis to remove total body K+."
+        }
+      ]
+    },
+    {
+      "title": "Nursing Management, Daily Weights & Dialysis AV Fistula Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Daily morning **weight** on the same scale after voiding is the single most accurate bedside measure of extracellular fluid shifts in renal disease (**1 kg weight change equals roughly 1,000 mL fluid**). Restrict dietary sodium, high-potassium foods (bananas, oranges, potatoes, tomatoes), and phosphorus in oliguric CKD per nephrology dietitian guidance. Protect existing hemodialysis vascular access aggressively: inspect **AV fistula** skin for erythema/pseudoaneurysm, palpate a continuous thrill and auscultate a bruit every shift, and enforce zero venipunctures, IV lines, or blood pressure cuffs on that extremity."
+        },
+        {
+          "type": "bullet",
+          "text": "**Medication Timing Before Dialysis:** Always verify with pharmacy or nephrology whether dialyzable antihypertensives (**Lisinopril**) or water-soluble antibiotics should be held until after hemodialysis to prevent intradialytic hypotension or premature drug clearance."
+        }
+      ]
+    },
+    {
+      "title": "NGN Clinical Judgment Vignette: IV Contrast & Nephroprotection",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NGN Safety Check: Metformin & IV Contrast CT",
+          "text": "A 66-year-old client with Type 2 diabetes (serum **Creatinine 1.7 mg/dL**, **BUN 29 mg/dL**) is scheduled for a CT pulmonary angiogram with **IV iodinated contrast**. Home medications include **Metformin 1,000 mg BID** and **Lisinopril 10 mg daily**. **Priority RN Action:** Assess allergy to contrast, ensure **Metformin is held at or before the procedure and for 48 hours after** (until follow-up serum creatinine confirms stable renal function) to prevent fatal **metformin-associated lactic acidosis (MALA)**, and verify pre-procedure isotonic hydration orders."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC), American Heart Association (AHA/ASA) & GINA/IDSA Clinical Practice Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    },
+    {
+      "id": "src-book-cardiology-guidelines",
+      "title": "Cardiology Guidelines",
+      "citation": "University Hospitals of Leicester NHS. Cardiology Guidelines (228 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-methods-in-cardiology",
+      "title": "Clinical Methods in Cardiology",
+      "citation": "B. Soma Raju. Clinical Methods in Cardiology (522 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-introduction-to-pediatrics",
+      "title": "Introduction to Pediatrics",
+      "citation": "Yerevan State Medical University. Introduction to Pediatrics (496 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "usa",
+  "headings": [
+    "Nephron Structure, Renal Perfusion & Hormonal Homeostasis",
+    "Recognize & Classify AKI vs Chronic Kidney Disease Safety",
+    "Nursing Management, Daily Weights & Dialysis AV Fistula Care",
+    "NGN Clinical Judgment Vignette: IV Contrast & Nephroprotection"
+  ],
+  "wordCount": 374,
+  "readMinutes": 5
+}

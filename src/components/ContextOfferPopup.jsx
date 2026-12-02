@@ -117,8 +117,8 @@ export default function ContextOfferPopup() {
 
     // Engagement-based rather than a short timer. The popup used to cover the
     // hero 4.8s after load, before most visitors had finished reading it.
-    // It now waits for a reader who is actually engaged — half a screen of
-    // scrolling, or exit intent — with a long timer only as a last resort.
+    // It now waits for a reader who is actually engaged, half a screen of
+    // scrolling, or exit intent, with a long timer only as a last resort.
     let fired = false;
     const show = () => {
       if (fired) return;

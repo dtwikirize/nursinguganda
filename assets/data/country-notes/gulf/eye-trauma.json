@@ -1,0 +1,105 @@
+{
+  "slug": "eye-trauma",
+  "category": "Ophthalmic Emergency Nursing",
+  "title": "Ocular Emergencies: Chemical Eye Burns, Globe Penetration & BETTS (Gulf JCI)",
+  "excerpt": "Gulf Prometric ophthalmic nursing competencies: immediate continuous pH irrigation for alkali/acid burns, strict rigid eye-shield protection (no pressure!) for open-globe trauma, and BETTS terminology.",
+  "visualDomain": "sensory",
+  "sections": [
+    {
+      "title": "Immediate Triage Priority: Chemical Burn Irrigation vs Open-Globe Protection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Following the **Birmingham Eye Trauma Terminology System (BETTS)**, ocular injuries are divided into **closed-globe** (corneal abrasion, contusion, hyphema) and **open-globe** lacerations or ruptures. **Alkali chemical burns** (cement, ammonia, drain cleaner) liquefy tissue proteins and penetrate deeply into the anterior chamber faster than acidsâ€”making **immediate continuous irrigation with Normal Saline or Ringer's Lactate BEFORE visual acuity testing** the absolute #1 priority until conjunctival sac **pH normalizes to 7.0â€“7.4**."
+        }
+      ]
+    },
+    {
+      "title": "Diagnostic Rules & Emergency Contraindications",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Ophthalmic Trauma Emergency Actions (DHA / DOH / SCFHS)",
+          "headers": [
+            "Ocular Trauma Type",
+            "Priority Gulf Nursing Intervention",
+            "Strict Contraindication"
+          ],
+          "rows": [
+            [
+              "Alkali / Acid Chemical Splash",
+              "Instill topical anaesthetic (Tetracaine) if ordered, evert lids, irrigate from inner to outer canthus â‰¥ 15â€“30 min until pH 7.0â€“7.4",
+              "DO NOT delay irrigation to check visual acuity card or wait for ophthalmology exam"
+            ],
+            [
+              "Penetrating / Open-Globe / Impaled Object",
+              "Cover affected eye with RIGID Fox metal/plastic eye shield resting on orbital rim; patch/cover BOTH eyes mildly if ordered to limit consensual movement; NPO; IV antiemetics & Paracetamol",
+              "NEVER apply pressure dressing, NEVER instil eye drops/ointments, NEVER remove an impaled intraocular foreign body, NEVER allow coughing/straining"
+            ],
+            [
+              "Traumatic Hyphema (Blood in Anterior Chamber)",
+              "Elevate HOB 30Â°â€“45Â°; strict bedrest; rigid eye shield; assess intraocular pressure & vision",
+              "NEVER give Aspirin or NSAIDs (worsen re-bleeding); monitor sudden severe pain/nausea (acute glaucoma)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comprehensive Nursing Assessment & Infection/IOP Control",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When no open-globe penetration exists, assess consensual and direct pupillary reactivity, extraocular movements, visual acuity (**Snellen chart** at bedside after emergency chemical irrigation), periorbital ecchymosis, and subconjunctival haemorrhage. For confirmed or suspected **open-globe laceration**, strictly prohibit ocular pressure, tonometry, eye drops, and forceful lid opening; nurse in quiet darkened bay with head elevated **30°**, prescribe **IV Ondansetron** prophylactically to prevent vomiting-triggered intraocular pressure surges, give **IV broad-spectrum antibiotics**, verify tetanus prophylaxis, and prepare NPO for urgent ophthalmic repair."
+        }
+      ]
+    },
+    {
+      "title": "Patient Safety Counselling & Occupational Prevention (Gulf Workplace)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Educate industrial, construction, and domestic workers on **ANSI/EN ANSI Z87.1 high-impact chemical splash goggles**, proper workplace eye-wash station activation within 10 seconds of chemical contact, strict avoidance of eye rubbing or home remedies after injury, adherence to prescribed post-operative antimicrobial/cycloplegic drops upon discharge, and immediate return for new photophobia, floaters, flashes, or declining vision."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Vignette: Protruding Metal Splinter",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "DHA Prometric Critical Catch: Open-Globe Protection",
+          "text": "A metal-workshop technician arrives in the ED with a visible metallic fragment protruding from the right cornea and aqueous fluid leaking. **Correct Action:** Leave the embedded fragment completely untouched, tape a **cupped rigid Fox shield** (without compressing the eyeball), keep the patient **NPO with HOB elevated 30Â°**, give IV **Ondansetron** PRN to prevent vomiting-induced intraocular pressure spikes, confirm tetanus status, and expedite urgent ophthalmologic surgery per **IPSG 4**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1â€“6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Prometric Blueprint & Clinical Safety Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "gulf-doh-mohap-sfda",
+      "citation": "Department of Health â€“ Abu Dhabi (DOH), MOHAP UAE & SFDA. Healthcare Quality Standards & Generic Drug Formularies. Abu Dhabi/Riyadh; 2024.",
+      "type": "UAE & Saudi Regulatory Standard"
+    }
+  ],
+  "countryKey": "gulf",
+  "headings": [
+    "Immediate Triage Priority: Chemical Burn Irrigation vs Open-Globe Protection",
+    "Diagnostic Rules & Emergency Contraindications",
+    "Comprehensive Nursing Assessment & Infection/IOP Control",
+    "Patient Safety Counselling & Occupational Prevention (Gulf Workplace)",
+    "Clinical Vignette: Protruding Metal Splinter"
+  ],
+  "wordCount": 267,
+  "readMinutes": 5
+}

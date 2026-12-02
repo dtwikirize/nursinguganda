@@ -1,0 +1,149 @@
+{
+  "slug": "anatomy-physiology-of-renal-system",
+  "category": "Anatomy & Physiology",
+  "title": "Renal Anatomy, Nephron Physiology & AKI Prevention: NICE NG148 (UK NMC)",
+  "excerpt": "Applied UK anatomical and physiological revision of the kidney, nephron ultrafiltration, RAAS homeostasis, eGFR/creatinine interpretation in Âµmol/L, and NICE NG148 acute kidney injury fluid stewardship.",
+  "visualDomain": "renal",
+  "sections": [
+    {
+      "title": "Macroscopic Renal Anatomy & Functional Nephron Architecture",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The adult urinary system comprises two retroperitoneal kidneys (located at **T12â€“L3**, with the right kidney slightly lower due to the liver, each measuring roughly **10â€“12 cm**), two peristaltic ureters (25â€“30 cm), the detrusor-lined urinary bladder, and the urethra. Receiving approximately **20%â€“25% of cardiac output (~1,100â€“1,200 mL/min)** via the renal arteries, each kidney houses **1 to 1.2 million nephrons** divided into the **renal corpuscle (glomerulus + Bowman's capsule)** and sequential tubular segments (**proximal convoluted tubule, Loop of Henle, distal convoluted tubule, and collecting duct**)."
+        },
+        {
+          "type": "table",
+          "title": "Nephron Segment Physiology & UK BNF Pharmacological Targets",
+          "headers": [
+            "Nephron Segment",
+            "Primary Physiological Process",
+            "UK Clinical & BNF Diuretic Link"
+          ],
+          "rows": [
+            [
+              "Glomerulus",
+              "Pressure-driven ultrafiltration (normal GFR ~90â€“120 mL/min/1.73m2); retains plasma proteins/RBCs",
+              "Afferent dilation (prostaglandins) impaired by NSAIDs; efferent tone modulated by Ramipril"
+            ],
+            [
+              "Proximal Convoluted Tubule (PCT)",
+              "Reabsorbs ~65% filtered Na+/water, 100% glucose/amino acids, HCO3-; active drug secretion",
+              "Target of SGLT2 inhibitors (Dapagliflozin) blocking glucose/Na+ reabsorption"
+            ],
+            [
+              "Loop of Henle (Thick Ascending Limb)",
+              "Na+-K+-2Cl- co-transporter builds medullary osmotic gradient (countercurrent multiplier)",
+              "Site of Loop Diuretics (Furosemide, Bumetanide)â€”potent natriuresis & kaliuresis"
+            ],
+            [
+              "Distal Tubule & Collecting Duct",
+              "Aldosterone-driven Na+ uptake/K+ excretion; ADH (vasopressin) aquaporin-2 water reabsorption",
+              "Thiazides (Bendroflumethiazide) in DCT; Spironolactone/Amiloride in collecting duct"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RAAS Hormonal Control, Erythropoietin & Fluid Balance Nursing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Decreased afferent arteriolar stretch or reduced macula densa NaCl delivery triggers juxtaglomerular cells to release **renin**, converting hepatic angiotensinogen to angiotensin I, which pulmonary **ACE** converts to potent vasoconstrictor **angiotensin II** and stimulates adrenal **aldosterone** secretion to retain Na+/water and excrete K+. Simultaneously, peritubular renal cells produce **erythropoietin** to stimulate bone marrow erythropoiesis and activate **vitamin D (calcitriol)** for serum calcium regulationâ€”explaining why **CKD** leads to normocytic anaemia and renal osteodystrophy."
+        }
+      ]
+    },
+    {
+      "title": "Electrolyte Balance, Acid-Base Regulation & Urinalysis Interpretation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Healthy nephrons safeguard acid-base homeostasis (arterial **pH 7.35 to 7.45**) by excreting non-volatile hydrogen ions and reabsorbing filtered bicarbonate inside the proximal tubule. Renal failure disrupts potassium clearance first, producing dangerous **hyperkalaemia (> 5.5 to 6.0 mmol/L)** with peaked T waves on 12-lead ECG, metabolic acidosis, fluid overload (pulmonary crackles, raised JVP, peripheral oedema), and uraemic encephalopathy. Perform sterile **urinalysis dipstick testing** at baseline to screen leukocytes, nitrites, blood, protein, and ketones while logging urine colour, clarity, and daily weights."
+        },
+        {
+          "type": "bullet",
+          "text": "**Fluid Balance Accountability (NMC Code):** Reconcile cumulative input versus output charts every 4 to 6 hours in acute admissions; never dismiss small measured bladder catheter volumes without excluding mechanical catheter kinking or blockage."
+        }
+      ]
+    },
+    {
+      "title": "Patient Teaching, Sick-Day Rules & SBAR Renal Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Educate patients prescribed chronic ACE inhibitors (**Ramipril**), ARBs (**Losartan**), diuretics (**Furosemide**), or **Metformin** on **NHS Sick-Day Rules**: during severe vomiting, diarrhoea, or high fever causing dehydration, seek prompt clinician advice about temporarily pausing **DAMN** medicines until hydration recovers, and avoid over-the-counter NSAIDs (**Ibuprofen**, **Naproxen**). Hand over oliguria trends, serum **creatinine (µmol/L)** spikes, and potassium results promptly via structured **SBAR**."
+        }
+      ]
+    },
+    {
+      "title": "APIE Nursing Application: NICE NG148 Acute Kidney Injury & Oliguria",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NICE NG148**, Acute Kidney Injury is staged by serum **creatinine** rise in **Âµmol/L** (Stage 1: â‰¥ 26 Âµmol/L rise within 48 h or 1.5â€“1.9Ã, baseline; Stage 2: 2.0â€“2.9Ã; Stage 3: â‰¥ 3.0Ã, or â‰¥ 354 Âµmol/L) or **oliguria (< 0.5 mL/kg/hr for > 6 hours)**. In **APIE** bedside care, maintain strict hourly fluid balance charts, review nephrotoxic prescriptions (**DAMN drugs**: **Diuretics**, **ACE inhibitors/ARBs**, **Metformin**, **NSAIDs** + aminoglycosides like Gentamicin), perform a **urinalysis dipstick** (checking haematuria/proteinuria), and scan for painless post-void bladder retention."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "UK NMC Bedside Check: Minimum Safe Urine Output",
+          "text": "A post-operative **70 kg** inpatient passes only **40 mL total urine over 3 hours** (~13 mL/hr). Because minimum adult physiological urine output is **0.5 mL/kg/hr** (**35 mL/hr** for 70 kg), this meets **NICE NG148 Stage 1 oliguria criteria**. Immediately assess catheter patency/flush if blocked or bladder-scan for retention, measure lying/standing or supine BP and capillary refill, hold nephrotoxic medicines (**Ramipril, Naproxen**) pending review, and escalate via **SBAR**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Clinical Guidelines (CG191, NG17, NG136, NG80, NG148). London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "src-book-cardiology-guidelines",
+      "title": "Cardiology Guidelines",
+      "citation": "University Hospitals of Leicester NHS. Cardiology Guidelines (228 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-case-based-pediatrics-for-medical-students-and-residents",
+      "title": "Case Based Pediatrics For Medical Students and Residents",
+      "citation": "Open Clinical / Medical Educational Authors. Case Based Pediatrics For Medical Students and Residents (716 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-methods-in-cardiology",
+      "title": "Clinical Methods in Cardiology",
+      "citation": "B. Soma Raju. Clinical Methods in Cardiology (522 pp.). Free Reference Library; 2012.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-introduction-to-pediatrics",
+      "title": "Introduction to Pediatrics",
+      "citation": "Yerevan State Medical University. Introduction to Pediatrics (496 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ],
+  "countryKey": "uk",
+  "headings": [
+    "Macroscopic Renal Anatomy & Functional Nephron Architecture",
+    "RAAS Hormonal Control, Erythropoietin & Fluid Balance Nursing",
+    "Electrolyte Balance, Acid-Base Regulation & Urinalysis Interpretation",
+    "Patient Teaching, Sick-Day Rules & SBAR Renal Escalation",
+    "APIE Nursing Application: NICE NG148 Acute Kidney Injury & Oliguria"
+  ],
+  "wordCount": 476,
+  "readMinutes": 5
+}

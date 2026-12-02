@@ -348,7 +348,7 @@ export default function Navbar() {
       )}
 
       <header
-        className="nu-header"
+        className={`nu-header ${(countryCtx && countryCtx.meta.key !== "uganda") || location.pathname.startsWith("/nclex-rn") ? "nu-hub-blue" : ""}`}
         style={countryCtx ? { borderBottom: `3px solid ${countryCtx.palette.headerBorder}` } : undefined}
       >
         <div className="nu-nav-inner">
@@ -392,7 +392,7 @@ export default function Navbar() {
               aria-expanded={megaOpen}
               onClick={() => setMegaOpen((v) => !v)}
               style={{
-                background: megaOpen ? "#ede9fe" : "#f5f3ff",
+                background: "var(--nu-purple-soft)",
                 color: "var(--nu-purple-text)",
                 fontWeight: 700,
                 padding: "8px 14px",
@@ -437,7 +437,7 @@ export default function Navbar() {
                           </Link>
                         ))}
                         <Link to={`${countryCtx.meta.route}?tab=topics`} className="nu-coursera-mega-viewall" onClick={() => setMegaOpen(false)}>
-                          View all 779 topics
+                          Browse {countryCtx.meta.shortName} Topics
                         </Link>
                       </div>
 
@@ -677,20 +677,37 @@ export default function Navbar() {
 
           <nav className="nu-nav-actions">
             {countryCtx ? (
-              <>
-                <Link to="/nclex-rn" className="nu-nav-link nu-nav-desktop-only" style={{ fontWeight: 700, color: "#991B1B" }}>
-                  NCLEX-RN ($99)
-                </Link>
-                <Link to="/nclex-rn/exams" className="nu-nav-link nu-nav-desktop-only">
-                  NCLEX Exams
-                </Link>
-                <Link to={`${countryCtx.meta.route}?tab=curriculum`} className="nu-nav-link nu-nav-desktop-only">
-                  Curriculum
-                </Link>
-                <Link to={`${countryCtx.meta.route}?tab=topics`} className="nu-nav-link nu-nav-desktop-only">
-                  779 Topics
-                </Link>
-              </>
+              countryCtx.meta.key === "usa" || countryCtx.meta.key === "canada" ? (
+                <>
+                  <Link to="/nclex-rn" className="nu-nav-link nu-nav-desktop-only" style={{ fontWeight: 700, color: "var(--nu-purple-text)" }}>
+                    NCLEX-RN ($99)
+                  </Link>
+                  <Link to={`${countryCtx.meta.route}?tab=curriculum`} className="nu-nav-link nu-nav-desktop-only">
+                    Curriculum
+                  </Link>
+                  <Link to={`${countryCtx.meta.route}?tab=topics`} className="nu-nav-link nu-nav-desktop-only">
+                    {countryCtx.meta.shortName} Topics
+                  </Link>
+                  <Link to={`${countryCtx.meta.route}?tab=practice`} className="nu-nav-link nu-nav-desktop-only">
+                    Past Exams
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link to={`${countryCtx.meta.route}?tab=curriculum`} className="nu-nav-link nu-nav-desktop-only">
+                    {countryCtx.meta.shortName} Courses
+                  </Link>
+                  <Link to={`${countryCtx.meta.route}?tab=topics`} className="nu-nav-link nu-nav-desktop-only">
+                    {countryCtx.meta.shortName} Topics
+                  </Link>
+                  <Link to={`${countryCtx.meta.route}?tab=practice`} className="nu-nav-link nu-nav-desktop-only" style={{ fontWeight: 700, color: "var(--nu-purple-text)" }}>
+                    Past Exams
+                  </Link>
+                  <Link to={`${countryCtx.meta.route}?tab=roadmap`} className="nu-nav-link nu-nav-desktop-only">
+                    Roadmap
+                  </Link>
+                </>
+              )
             ) : (
               <>
                 {/* Nurse Topics Submenu */}

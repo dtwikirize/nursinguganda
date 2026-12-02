@@ -76,7 +76,7 @@
             "Administer Empagliflozin promptly to enhance renal clearance of excess ketones"
           ],
           "answerIndex": 1,
-          "rationale": "Blood ketones >= 3.0 mmol/L, venous pH < 7.30, and bicarbonate < 15 mmol/L confirm DKA despite a BGL < 11.0 mmol/L—classic euglycaemic DKA precipitated by SGLT2 inhibitor therapy (Empagliflozin) and surgical stress. Under Australian eTG guidance, SGLT2 inhibitors should be withheld 3 days pre-operatively and during acute illness, and treatment requires urgent ISBAR/MET escalation, 0.9% Sodium Chloride rehydration, IV insulin infusion, and close monitoring of serum potassium (3.5–5.0 mmol/L)."
+          "rationale": "Blood ketones >= 3.0 mmol/L, venous pH < 7.30, and bicarbonate < 15 mmol/L confirm DKA despite a BGL < 11.0 mmol/L, classic euglycaemic DKA precipitated by SGLT2 inhibitor therapy (Empagliflozin) and surgical stress. Under Australian eTG guidance, SGLT2 inhibitors should be withheld 3 days pre-operatively and during acute illness, and treatment requires urgent ISBAR/MET escalation, 0.9% Sodium Chloride rehydration, IV insulin infusion, and close monitoring of serum potassium (3.5–5.0 mmol/L)."
         },
         {
           "id": "australia-p1-q6",
@@ -175,7 +175,7 @@
           "options": [
             "Verify the patient's full name and bed number against the medication chart, then leave written notes at the ward nurses' station",
             "Confirm only the Medical Record Number on the wristband and send the patient with a porter",
-            "Verify at least three approved patient identifiers (full name, date of birth, and URN/MRN—never bed number) directly against the NIMC, and conduct a structured ISBAR bedside handover with the receiving nurse",
+            "Verify at least three approved patient identifiers (full name, date of birth, and URN/MRN, never bed number) directly against the NIMC, and conduct a structured ISBAR bedside handover with the receiving nurse",
             "Ask the accompanying family member to state the patient's diagnosis instead of checking the wristband"
           ],
           "answerIndex": 2,
@@ -264,10 +264,10 @@
           "domain": "Emergency Triage: Australasian Triage Scale (ATS)",
           "prompt": "A 62-year-old man walks into an Australian Emergency Department clutching his chest with severe central crushing chest pain (8/10) radiating to his jaw, diaphoresis, HR 108/min, BP 104/66 mmHg, and SpO2 94% on room air. Which Australasian Triage Scale (ATS) category and maximum waiting time apply?",
           "options": [
-            "ATS Category 1 — immediate assessment and treatment (0 minutes)",
-            "ATS Category 2 — assessment and treatment within 10 minutes",
-            "ATS Category 3 — assessment and treatment within 30 minutes",
-            "ATS Category 4 — assessment and treatment within 60 minutes"
+            "ATS Category 1, immediate assessment and treatment (0 minutes)",
+            "ATS Category 2, assessment and treatment within 10 minutes",
+            "ATS Category 3, assessment and treatment within 30 minutes",
+            "ATS Category 4, assessment and treatment within 60 minutes"
           ],
           "answerIndex": 1,
           "rationale": "Under the Australasian College for Emergency Medicine (ACEM) Australasian Triage Scale (ATS), acute chest pain of likely cardiac nature in an alert patient with stable airway/breathing and no peri-arrest shock is classified as ATS Category 2 (imminently life-threatening / time-critical treatment such as 12-lead ECG within 10 minutes). ATS Category 1 is reserved for immediately life-threatening conditions such as cardiac/respiratory arrest, airway obstruction, or severe shock."
@@ -294,10 +294,10 @@
           "rubricPoints": [
             "Safety & Identifiers: Confirms three approved patient identifiers (Margaret Reid, DOB 14/05/1960, URN 482910) and highlights documented Penicillin anaphylaxis before any antimicrobial order.",
             "Immediate Primary Survey & NSQHS Std 8 Action: Initiates a MET/rapid response call, applies supplemental oxygen targeting SpO2 93–95%, ensures patent IV access, prepares blood cultures prior to empiric antibiotics without delaying sepsis treatment, and monitors urine output (< 0.5 mL/kg/h at 0.1 mL/kg/h).",
-            "ISBAR — Identify & Situation: Clearly states own name, role, and ward; identifies patient using 3 identifiers; states urgent situation (acute sepsis/clinical deterioration meeting MET criteria).",
-            "ISBAR — Background: Summarises Day 2 post-cholecystectomy history, baseline status, and critical Penicillin anaphylaxis allergy.",
-            "ISBAR — Assessment: Reports complete vital signs (RR 28/min, SpO2 90% RA, HR 122/min, BP 88/54 mmHg, Temp 38.9 °C, GCS 14), oliguria (15 mL in 2 h = 7.5 mL/h = 0.1 mL/kg/h), and Australian SI pathology (lactate 3.8 mmol/L, creatinine 168 µmol/L, WCC 18.6 x 10^9/L, BGL 8.2 mmol/L).",
-            "ISBAR — Recommendation & Read-Back: Requests immediate bedside review/MET attendance, IV 0.9% Sodium Chloride resuscitation, non-penicillin sepsis antibiotics per Australian eTG, repeat lactate, and confirms orders using closed-loop verbal read-back."
+            "ISBAR; Identify & Situation: Clearly states own name, role, and ward; identifies patient using 3 identifiers; states urgent situation (acute sepsis/clinical deterioration meeting MET criteria).",
+            "ISBAR; Background: Summarises Day 2 post-cholecystectomy history, baseline status, and critical Penicillin anaphylaxis allergy.",
+            "ISBAR; Assessment: Reports complete vital signs (RR 28/min, SpO2 90% RA, HR 122/min, BP 88/54 mmHg, Temp 38.9 °C, GCS 14), oliguria (15 mL in 2 h = 7.5 mL/h = 0.1 mL/kg/h), and Australian SI pathology (lactate 3.8 mmol/L, creatinine 168 µmol/L, WCC 18.6 x 10^9/L, BGL 8.2 mmol/L).",
+            "ISBAR; Recommendation & Read-Back: Requests immediate bedside review/MET attendance, IV 0.9% Sodium Chloride resuscitation, non-penicillin sepsis antibiotics per Australian eTG, repeat lactate, and confirms orders using closed-loop verbal read-back."
           ]
         },
         {
@@ -306,11 +306,174 @@
           "prompt": "You are caring for Uncle William Taylor (DOB 03/09/1972, URN 739204), a 54-year-old Aboriginal man admitted with lower-limb cellulitis (receiving IV Flucloxacillin) and Type 2 diabetes (usually on Metformin 1 g BD and Insulin Glargine 24 units nocte). At 11:30 he reports shakiness, sweating, and dizziness; he is alert with a safe swallow and capillary BGL 3.1 mmol/L. Reviewing his National Subcutaneous Insulin Chart, you notice tonight's order is written as 'Insulin Glargine 24U subcut nocte', and he is planned for discharge tomorrow to a regional town. Describe your acute hypoglycaemia management, APINCH/NIMC safety intervention, ISBAR notification, and culturally safe discharge plan under NSQHS Standards 2, 4, and 6.",
           "rubricPoints": [
             "Patient Verification & Swallow Safety: Verifies three approved identifiers (William Taylor, DOB 03/09/1972, URN 739204) and confirms alertness and intact swallow prior to oral carbohydrate administration.",
-            "Acute Hypoglycaemia Protocol (BGL < 4.0 mmol/L): Applies the Rule of 15—administers 15 g fast-acting oral carbohydrate (e.g. 150 mL regular soft drink or glucose tablets), remains with patient, rechecks capillary BGL in 15 minutes, and follows with a long-acting carbohydrate snack once BGL >= 4.0 mmol/L.",
+            "Acute Hypoglycaemia Protocol (BGL < 4.0 mmol/L): Applies the Rule of 15, administers 15 g fast-acting oral carbohydrate (e.g. 150 mL regular soft drink or glucose tablets), remains with patient, rechecks capillary BGL in 15 minutes, and follows with a long-acting carbohydrate snack once BGL >= 4.0 mmol/L.",
             "NSQHS Std 4 / APINCH Medication Safety: Identifies '24U' as an unsafe prohibited abbreviation on the National Subcutaneous Insulin Chart, does NOT amend the chart independently, withholds tonight's dose until rewritten as 'units' in full by the prescriber, and mandates a two-nurse double check.",
             "ISBAR Medical Escalation: Contacts the treating medical officer via ISBAR reporting BGL 3.1 mmol/L, response to treatment, reduced oral intake/infection context, and requests both insulin dose review and correction of the '24U' order (without omitting basal insulin unnecessarily).",
             "NSQHS Std 2 & NMBA Cultural Safety: Offers involvement of an Aboriginal and Torres Strait Islander Health Worker / Liaison Officer and chosen family, using respectful plain-language teach-back for hypoglycaemia and sick-day rules.",
             "Discharge Continuity: Confirms National Diabetes Services Scheme (NDSS) consumables, PBS medication supply/written sick-day plan, and structured handover to his regional GP or Aboriginal Medical Service (AMS)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "australia-paper-3",
+      "paperCode": "AU-TRAUMA-3",
+      "title": "Australia NMBA & NSQHS: Burns, Fractures, Wound Care (ANTT) & Renal Safety",
+      "examFormat": "Ahpra OBA Stage 2 OSCE + NSQHS",
+      "durationMinutes": 60,
+      "passMarkPct": 75,
+      "instructions": "Apply Australian SI units (mmol/L, µmol/L, °C, mL/kg/h), Australian Approved Names (Paracetamol, Adrenaline, Salbutamol, Frusemide, Hartmann's solution), ANZBA burn rules, and NSQHS Standards (2nd ed.).",
+      "mcqs": [
+        {
+          "id": "australia-p3-q1",
+          "domain": "ANZBA Burns First Aid & Airway Priority",
+          "prompt": "A chef arrives 25 minutes after a kitchen gas flash explosion with blistering burns to the chest, facial burns, **singed nasal hairs, hoarse voice, and carbonaceous sputum**. What is the **single highest priority** Australian emergency nursing action?",
+          "options": [
+            "Apply ice packs directly to the face for 30 minutes.",
+            "Alert resuscitation team for immediate **airway protection / early intubation** due to inhalation injury while supporting high-flow O2 and 20-minute cool running water cooling (avoiding hypothermia).",
+            "Apply soothing butter and clean dry gauze over the chest.",
+            "Insert two small IV lines into burnt forearm skin first and delay airway check."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under ANZBA guidelines, facial burns, singed nasal hairs, hoarseness, and sooty sputum indicate thermal upper-airway inhalation injury that swells rapidly, securing the airway early before oedema prevents intubation is #1 priority, alongside 20 min cool running water (15°C) keeping unburnt torso warm."
+        },
+        {
+          "id": "australia-p3-q2",
+          "domain": "Modified Parkland Burns Fluid Math",
+          "prompt": "An **80 kg** patient arrives immediately (0 minutes elapsed) after a scald injury with **25% TBSA** partial- and full-thickness burns. Using the **Australian Modified Parkland formula (4 mL/kg/%TBSA)** with **Hartmann's solution**, calculate total 24-hour fluid and the hourly infusion rate for the **first 8 hours**.",
+          "options": [
+            "Total 4,000 mL; 250 mL/hr for first 8 hours",
+            "Total 8,000 mL; **500 mL/hr** for first 8 hours",
+            "Total 8,000 mL; 1,000 mL/hr for first 8 hours",
+            "Total 6,400 mL; 400 mL/hr for first 8 hours"
+          ],
+          "answerIndex": 1,
+          "rationale": "24 h volume = 4 mL × 80 kg × 25% = 8,000 mL Hartmann's solution. Give 50% (4,000 mL) over first 8 hours from burn time -> 4,000 mL ÷ 8 hr = 500 mL/hr, titrated continuously to achieve adult urine output 0.5 mL/kg/hr (40 mL/hr)."
+        },
+        {
+          "id": "australia-p3-q3",
+          "domain": "Orthopaedic Compartment Syndrome Emergency",
+          "prompt": "Five hours after open reduction of a tibial fracture in a plaster backslab, a patient reports **9/10 throbbing calf pain** unrelieved by IV Morphine, numbness in the first web space, and excruciating pain on **passive dorsiflexion of the big toe**. Distal pedal pulse is still palpable. What is your immediate priority action?",
+          "options": [
+            "Elevate the leg high onto three pillows and pack in crushed ice because pulse is still present.",
+            "Reassure the patient post-operative pain takes 48 hours to settle.",
+            "Maintain limb **flat at heart level**, immediately split/loosen constrictive plaster and padding to skin, keep NBM, and initiate urgent orthopaedic **MET escalation for fasciotomy**.",
+            "Encourage vigorous ankle pumping exercises for 10 minutes."
+          ],
+          "answerIndex": 2,
+          "rationale": "Escalating pain out of proportion + pain on passive stretch are hallmark EARLY signs of acute compartment syndrome (pulselessness is a late irreversible sign!). Never elevate above heart level (drops arterial gradient); immediately relieve circumferential cast constriction and call orthopaedics urgently."
+        },
+        {
+          "id": "australia-p3-q4",
+          "domain": "Fat Embolism Syndrome Recognition",
+          "prompt": "Thirty-six hours after sustaining a closed midshaft femur fracture, a 28-year-old becomes acutely restless and confused, with respiratory rate **30 breaths/min**, **SpO2 88%**, and fine **petechial spots across the anterior chest and axillae**. Which diagnosis is most likely?",
+          "options": [
+            "Pulmonary contusion only",
+            "**Fat Embolism Syndrome (FES)**; administer high-flow oxygen, keep limb immobilized, and escalate urgently via MET call.",
+            "Acute benign morphine itch",
+            "Deep vein thrombosis localized strictly to the ankle"
+          ],
+          "answerIndex": 1,
+          "rationale": "Classic triad of Fat Embolism Syndrome 24 to 72 hours post long-bone/pelvic fracture: respiratory distress/hypoxaemia, neurological confusion/agitation, and anterior chest/axillary/conjunctival petechiae. Immediately give high-flow oxygen and call MET/ICU."
+        },
+        {
+          "id": "australia-p3-q5",
+          "domain": "NSQHS Surgical Wound Dehiscence",
+          "prompt": "Day 6 after laparotomy, a patient sneezes loudly, hears a pop, and serosanguinous fluid saturates the dressing revealing **protruding loops of small bowel (evisceration)**. What is the **FIRST** immediate bedside nursing action?",
+          "options": [
+            "Gently tuck the bowel loops back inside the abdomen with gloved fingers before applying tape.",
+            "Keep patient supine with knees slightly flexed, **cover exposed viscera immediately with sterile 0.9% Sodium Chloride-moistened dressings**, keep NBM, monitor vitals, and summon surgical MET.",
+            "Pour full-strength povidone-iodine directly onto the intestine.",
+            "Sit patient bolt upright at 90° and feed warm tea."
+          ],
+          "answerIndex": 1,
+          "rationale": "Never attempt to push eviscerated organs back into the abdomen. Flex knees slightly to relieve abdominal wall tension, protect tissue moisture/perfusion with sterile saline-soaked gauze using Surgical ANTT, keep NBM, and escalate urgently to surgery."
+        },
+        {
+          "id": "australia-p3-q6",
+          "domain": "Wound Bed Selection (TIME Framework)",
+          "prompt": "During ANTT surgical dressing inspection of a stage 3 heel pressure injury (good pedal pulses confirmed), the wound bed is **100% dry, tight black eschar** without redness, fluctuance, or drainage. Which Australian dressing strategy is indicated if active surgical debridement is not planned?",
+          "options": [
+            "Apply dry gauze packed tightly to desiccate further.",
+            "Leave stable dry black heel eschar intact/offloaded OR consult wound specialist before applying hydrating hydrogel, keeping heel strictly offloaded off the bed.",
+            "Scrub aggressively with hydrogen peroxide until bleeding.",
+            "Use heavy alginate rope designed for saturated wounds."
+          ],
+          "answerIndex": 1,
+          "rationale": "On an intact, dry, stable heel eschar without infection/fluctuance, international/Australian wound guidelines recommend offloading pressure and keeping the dry biological cap intact/protected unless specialist vascular assessment confirms wet autolysis (hydrogel) is safe; avoid hydrogen peroxide or high-absorbency alginate on dry wounds."
+        },
+        {
+          "id": "australia-p3-q7",
+          "domain": "AMH Renal Triple Whammy Safety",
+          "prompt": "An 82-year-old nursing home resident taking **Perindopril 5 mg**, **Frusemide 40 mg**, and self-medicating **Ibuprofen 400 mg TDS** for knee pain presents with vomiting and **serum creatinine 236 µmol/L** (baseline 82 µmol/L). What pharmacological mechanism caused this AKI?",
+          "options": [
+            "Combined vasodilatation increasing GFR excessively.",
+            "The **Renal 'Triple Whammy'** (ACE inhibitor + loop diuretic + NSAID) causing severe pre-renal/glomerular hypoperfusion.",
+            "Over-hydration from Frusemide retention.",
+            "Allergic reaction exclusively to Perindopril."
+          ],
+          "answerIndex": 1,
+          "rationale": "NSAIDs constrict the afferent arteriole, ACE inhibitors dilate the efferent arteriole, and Frusemide depletes intravascular volume, combining all three collapses glomerular filtration pressure, especially during illness."
+        },
+        {
+          "id": "australia-p3-q8",
+          "domain": "Australian Asthma Action & Trigger Prevention",
+          "prompt": "During spring in Melbourne, a young adult with mild intermittent asthma asks why thunderstorm forecast warnings carry special advice. What evidence-based Australian public health guidance applies?",
+          "options": [
+            "Thunderstorm asthma occurs when grass pollen grains rupture in moist thunderstorm gusts into tiny respirable particles triggering severe sudden attacks; carry Salbutamol/preventer and stay indoors with windows shut.",
+            "Storms prevent asthma by washing pollen completely away within 1 minute.",
+            "Stop inhaled corticosteroids during spring months.",
+            "Take Propranolol prophylactically before storms."
+          ],
+          "answerIndex": 0,
+          "rationale": "Epidemic thunderstorm asthma happens when ryegrass pollen absorbs storm moisture, bursts into sub-5-micron allergen particles, and penetrates deep small airways rapidly. Adherence to ICS/Budesonide–Formoterol preventer, staying indoors with windows closed, and rescue preparedness saves lives."
+        },
+        {
+          "id": "australia-p3-q9",
+          "domain": "NSQHS ANTT Key-Part Protection",
+          "prompt": "When performing **Surgical ANTT** wound irrigation and catheter care under **NSQHS Standard 3**, which item constitutes a critical **Key-Part** that must never touch non-sterile surfaces?",
+          "options": [
+            "The outer cardboard wrapper of the dressing pack",
+            "The patient's hospital identification wristband",
+            "The inner surface of the sterile dressing pad, sterile forceps tips, and sterile saline bottle nozzle",
+            "The bottom shelf of the metal ward dressing trolley"
+          ],
+          "answerIndex": 2,
+          "rationale": "ANTT defines Key-Parts as sterile components touching either sterile liquids/equipment or the open wound Key-Site directly; sterile micro-critical protection requires zero non-sterile contact."
+        },
+        {
+          "id": "australia-p3-q10",
+          "domain": "Australian SI Electrolytes & Renal Hyperkalaemia",
+          "prompt": "Which Australian SI laboratory profile in an anuric ICU trauma patient demands immediate **12-lead ECG** and **IV Calcium gluconate 10%** readiness?",
+          "options": [
+            "Serum Potassium 4.1 mmol/L, Creatinine 75 µmol/L",
+            "Serum Potassium **6.8 mmol/L**, Creatinine **390 µmol/L**, Bicarbonate 14 mmol/L",
+            "Serum Sodium 138 mmol/L, Glucose 5.4 mmol/L",
+            "Haemoglobin 128 g/L, Urea 5.5 mmol/L"
+          ],
+          "answerIndex": 1,
+          "rationale": "Australian adult normal K+ is 3.5 to 5.2 mmol/L and female/male creatinine 45 to 110 µmol/L. K+ 6.8 mmol/L with severe Stage 3 AKI (Cr 390 µmol/L) poses extreme risk of ventricular fibrillation/asystole requiring urgent cardiac monitoring and IV Calcium gluconate."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "australia-p3-s1",
+          "marksLabel": "Ahpra OBA OSCE Station 1 · Major Burns Assessment & Modified Parkland Fluid Plan",
+          "prompt": "You receive **Liam Harper, aged 36** (**70 kg**) 1 hour after a shed petrol fire. Burns involve entire anterior trunk (**18%**), entire right arm (**9%**), and right anterior thigh (**9%**) with blisters, leathery white patches, and **hoarseness/soot around nares**. He received **500 mL Hartmann's** en route.\n\n1. State his %TBSA and immediate **Airway priority** per ANZBA.\n2. Calculate exact remaining **Hartmann's solution** rate (**mL/hr**) for the next **7 hours** using **4 mL/kg/%TBSA**.\n3. Specify urine output target, hypothermia prevention, and **ISBAR** medical handover.",
+          "rubricPoints": [
+            "Calculates 36% TBSA (18% + 9% + 9%), excluding simple erythema, and immediately escalates hoarseness/nasal soot for urgent airway evaluation/early intubation prior to progressive glottic oedema.",
+            "Computes Modified Parkland accurately: 24 h total = 4 × 70 × 36 = 10,080 mL. First 8 h half = 5,040 mL minus 500 mL pre-hospital = 4,540 mL remaining over remaining 7 hours = 649 mL/hr.",
+            "Inserts IDC monitoring urine output strictly at 0.5 mL/kg/hr (35 mL/hr), warms ambient bay & IV fluids to prevent hypothermia, delivers titrated IV opioids/Paracetamol, covers burn with clingfilm longitudinally (post-cooling), and gives crisp ISBAR handover."
+          ]
+        },
+        {
+          "id": "australia-p3-s2",
+          "marksLabel": "Ahpra OBA OSCE Station 2 · 6P Neurovascular Check & Open Fracture Sepsis Safety",
+          "prompt": "You care for **Aisha Al-Mansoor, aged 44**, who just returned from theatre after internal fixation of an **open right fibula/tibia fracture** with a plaster backslab.\n\n1. Demonstrate/list all components of an Australian **hourly 6P neurovascular chart**.\n2. Explain **3 critical nursing interventions** if she develops sudden passive-stretch pain and toe numbness despite **Oxycodone**.\n3. List **2 NSQHS Standard 3 / AMH** infection and DVT safety priorities.",
+          "rubricPoints": [
+            "Lists all 6Ps with bilateral comparison: Pain (intensity/character + pain on passive stretch), Pallor/skin colour & capillary refill (< 2–3 s), Pulselessness (dorsalis pedis/posterior tibial), Paraesthesia (sensation in web space/sole), Paralysis (active toe extension/flexion), and Poikilothermia (warmth).",
+            "Responds to acute compartment warning signs by: placing leg flat at heart level (NO high elevation), splitting/bivalving plaster backslab & cutting constrictive bandage down to skin, making patient NBM, and initiating immediate surgical MET escalation.",
+            "Administers prescribed IV Cefazolin/antibiotics via Surgical ANTT without touching Key-Parts, confirms tetanus vaccination history, applies prescribed VTE prophylaxis (LMWH/mechanical pump on uninjured leg), and educates on cast dry care & red flags."
           ]
         }
       ]
