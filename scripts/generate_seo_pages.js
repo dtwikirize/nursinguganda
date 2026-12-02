@@ -22,23 +22,30 @@ function esc(val) {
     .replace(/'/g, "&#39;");
 }
 
-function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, ogType = "article", jsonLd = null, bodyHtml }) {
+function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, ogType = "article", jsonLd = null, bodyHtml,
+  lang = "en-UG",
+  geoRegion = "UG",
+  geoPlace = "Kampala, Uganda",
+  keywords = "nursing courses Uganda, UNMEB past papers, UHPAB revision Uganda, midwifery courses Uganda, Uganda Clinical Guidelines 2023",
+  heroBg = "#1c1d1f",
+  rail = "#a137f2",
+  ink = "#4c1d95" }) {
   const schemaScript = jsonLd
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : "";
   return `<!doctype html>
-<html lang="en-UG">
+<html lang="${esc(lang)}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-  <meta name="keywords" content="nursing courses Uganda, UNMEB past papers, UHPAB revision Uganda, midwifery courses Uganda, Uganda Clinical Guidelines 2023" />
-  <meta name="geo.region" content="UG" />
-  <meta name="geo.placename" content="Kampala, Uganda" />
+  <meta name="keywords" content="${esc(keywords)}" />
+  <meta name="geo.region" content="${esc(geoRegion)}" />
+  <meta name="geo.placename" content="${esc(geoPlace)}" />
   <link rel="canonical" href="${esc(canonicalUrl)}" />
   <meta property="og:site_name" content="Nursing Uganda" />
-  <meta property="og:locale" content="en_UG" />
+  <meta property="og:locale" content="${esc(lang.replace("-", "_"))}" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="${esc(ogType)}" />
@@ -51,13 +58,20 @@ function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, o
   <style>
     body{font-family:Inter,system-ui,sans-serif;margin:0;color:#1c1d1f;background:#fff;line-height:1.6}
     .wrap{max-width:920px;margin:0 auto;padding:32px 20px}
-    .hero{background:#1c1d1f;color:#fff;padding:36px 20px}
-    .btn{display:inline-block;background:#a137f2;color:#fff;padding:12px 20px;font-weight:700;text-decoration:none;border-radius:6px;margin-top:12px;margin-right:10px}
-    .btn-alt{background:#fff;color:#4c1d95}
-    .refs{background:#f7f9fa;border-left:4px solid #a137f2;padding:16px 20px;margin-top:28px}
+    .hero{background:${heroBg};color:#fff;padding:36px 20px;border-bottom:4px solid ${rail}}
+    .hero .eyebrow{font-size:0.82rem;letter-spacing:.04em;text-transform:uppercase;opacity:.82}
+    .hero p{max-width:60ch;opacity:.92}
+    .btn{display:inline-block;background:#fff;color:${heroBg};padding:12px 20px;font-weight:700;text-decoration:none;border-radius:6px;margin-top:14px;margin-right:10px}
+    .btn-alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+    .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:22px 0 4px}
+    .facts div{background:#fff;padding:12px 16px}
+    .facts dt{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:700}
+    .facts dd{margin:4px 0 0;font-weight:700;color:#0f172a;font-size:.92rem}
+    .refs{background:#f7f9fa;border-left:4px solid ${rail};padding:16px 20px;margin-top:28px}
     .nav{display:flex;flex-wrap:wrap;gap:14px;padding:16px 0;border-top:1px solid #d1d7dc;margin-top:32px;font-size:0.9rem}
-    .nav a{color:#4c1d95;text-decoration:none;font-weight:600}
-    h1{margin:0 0 10px;font-size:1.9rem} h2{margin-top:28px}
+    .nav a{color:${ink};text-decoration:none;font-weight:600}
+    h1{margin:0 0 10px;font-size:1.9rem} h2{margin-top:28px;padding-left:10px;border-left:4px solid ${rail}}
+    ol,ul{max-width:70ch}
   </style>
 </head>
 <body>
@@ -280,26 +294,69 @@ function main() {
   }
 
   // Generate Global Nursing Licensure SEO pages (/global-nursing/<slug>/index.html)
+  // Per-country locale, search intent and palette. Mirrors src/data/countryThemes.js
+  // so a static stub and its interactive hub read as the same page.
+  const COUNTRY_IDENTITY = {
+    "united-kingdom-nmc": { lang: "en-GB", geoRegion: "GB", geoPlace: "London, United Kingdom",
+      keywords: "NMC CBT revision, NMC OSCE preparation, UK nurse registration for international nurses, NEWS2 escalation, IELTS 7.0 nursing",
+      heroBg: "#0A1F44", rail: "#005EB8", ink: "#005EB8" },
+    "united-states-nclex": { lang: "en-US", geoRegion: "US", geoPlace: "United States",
+      keywords: "NCLEX-RN preparation, Next Gen NCLEX, CGFNS credential evaluation, US RN licensure for foreign nurses, EB-3 nurse visa",
+      heroBg: "#991B1B", rail: "#0A2342", ink: "#991B1B" },
+    "canada-nnas-nclex": { lang: "en-CA", geoRegion: "CA", geoPlace: "Canada",
+      keywords: "NNAS application, NCLEX-RN Canada, REx-PN preparation, CNO registration, BCCNM registration, CELBAN nursing English",
+      heroBg: "#14181D", rail: "#C8102E", ink: "#C8102E" },
+    "australia-ahpra-nmba": { lang: "en-AU", geoRegion: "AU", geoPlace: "Australia",
+      keywords: "Ahpra IQNM pathway, NMBA outcomes based assessment, Australia nursing OSCE Adelaide, NSQHS standards, ISBAR handover",
+      heroBg: "#8A3B12", rail: "#FFB81C", ink: "#A14616" },
+    "kenya-nck": { lang: "en-KE", geoRegion: "KE", geoPlace: "Nairobi, Kenya",
+      keywords: "Nursing Council of Kenya licensure, KRCHN exam revision, NCK portal registration, KEML protocols, KEPI immunisation",
+      heroBg: "#046A38", rail: "#BB0000", ink: "#046A38" },
+    "uganda-unmc-uhpab": { lang: "en-UG", geoRegion: "UG", geoPlace: "Kampala, Uganda",
+      keywords: "UHPAB past papers, UNMEB revision Uganda, UNMC registration, Uganda Clinical Guidelines 2023, nursing courses Uganda",
+      heroBg: "#1A1208", rail: "#F2C200", ink: "#8A6A00" },
+    "tanzania-tnmc": { lang: "en-TZ", geoRegion: "TZ", geoPlace: "Dodoma, Tanzania",
+      keywords: "TNMC licensing examination, NACTVET equivalence nursing, Tanzania standard treatment guidelines, TNMC-OIS registration",
+      heroBg: "#0C6291", rail: "#FDC500", ink: "#0C6291" },
+    "gulf-dha-doh-scfhs": { lang: "en-AE", geoRegion: "AE", geoPlace: "Dubai, United Arab Emirates",
+      keywords: "DHA nursing exam, DOH Abu Dhabi licence, SCFHS Mumaris plus, DataFlow PSV nursing, Prometric nursing exam preparation",
+      heroBg: "#0E6E73", rail: "#D9B45B", ink: "#0E6E73" }
+  };
   const globalDataPath = path.join(DATA_DIR, "global-nursing.json");
   const COUNTRY_FLAGSHIP_PLATES = {
     "united-kingdom-nmc": `${SITE_URL}/assets/images/medical-illustrations/hub-uk-nmc-pathway-news2.webp`,
     "united-states-nclex": `${SITE_URL}/assets/images/medical-illustrations/nclex-foreign-rn-licensure-roadmap.webp`,
-    "canada-nnas-rexpn": `${SITE_URL}/assets/images/medical-illustrations/hub-canada-nnas-rexpn.webp`,
     "canada-nnas-nclex": `${SITE_URL}/assets/images/medical-illustrations/hub-canada-nnas-rexpn.webp`,
     "australia-ahpra-nmba": `${SITE_URL}/assets/images/medical-illustrations/hub-australia-oba-isbar.webp`,
     "kenya-nck": `${SITE_URL}/assets/images/medical-illustrations/hub-kenya-nck-pathway.webp`,
-    "uganda-unmc": `${SITE_URL}/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp`,
     "uganda-unmc-uhpab": `${SITE_URL}/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp`,
     "tanzania-tnmc": `${SITE_URL}/assets/images/medical-illustrations/hub-tanzania-tnmc-pathway.webp`,
-    "gulf-dha-moh-scfhs": `${SITE_URL}/assets/images/medical-illustrations/hub-gulf-dha-doh-scfhs.webp`,
     "gulf-dha-doh-scfhs": `${SITE_URL}/assets/images/medical-illustrations/hub-gulf-dha-doh-scfhs.webp`
+  };
+  const COUNTRY_HUB_ROUTE = {
+    "united-kingdom-nmc": "/nursing-uk",
+    "united-states-nclex": "/nursing-usa",
+    "canada-nnas-nclex": "/nursing-canada",
+    "australia-ahpra-nmba": "/nursing-australia",
+    "kenya-nck": "/nursing-kenya",
+    "uganda-unmc-uhpab": "/nursing-uganda",
+    "tanzania-tnmc": "/nursing-tanzania",
+    "gulf-dha-doh-scfhs": "/nursing-gulf"
   };
   if (fs.existsSync(globalDataPath)) {
     fs.rmSync(path.join(ROOT, "global-nursing"), { recursive: true, force: true });
+    fs.rmSync(path.join(ROOT, "seo"), { recursive: true, force: true });
+    for (const route of Object.values(COUNTRY_HUB_ROUTE)) {
+      fs.rmSync(path.join(ROOT, route.slice(1)), { recursive: true, force: true });
+    }
     const countries = JSON.parse(fs.readFileSync(globalDataPath, "utf8")).countries || [];
     for (const c of countries) {
-      const canonical = `${SITE_URL}/global-nursing/${c.slug}`;
+      const hubRoute = COUNTRY_HUB_ROUTE[c.slug] || `/global-nursing/${c.slug}`;
+      const canonical = `${SITE_URL}${hubRoute}`;
       const imageUrl = COUNTRY_FLAGSHIP_PLATES[c.slug] || DEFAULT_IMG;
+      const identity = COUNTRY_IDENTITY[c.slug] || COUNTRY_IDENTITY["uganda-unmc-uhpab"];
+      // "Nursing in the United Kingdom", not "Nursing in United Kingdom".
+      const theCountry = /^(United |UAE)/.test(c.country) ? `the ${c.country}` : c.country;
       urls.push({ loc: canonical, priority: "0.85" });
       const stepsHtml = (c.steps || []).map((s) => `<li>${esc(s)}</li>`).join("");
       const docsHtml = (c.documents || []).map((d) => `<li>${esc(d)}</li>`).join("");
@@ -328,30 +385,52 @@ function main() {
             }
           ]
         },
+        lang: identity.lang,
+        geoRegion: identity.geoRegion,
+        geoPlace: identity.geoPlace,
+        keywords: identity.keywords,
+        heroBg: identity.heroBg,
+        rail: identity.rail,
+        ink: identity.ink,
         bodyHtml: `
           <header class="hero">
             <div class="wrap" style="padding:0">
-              <div>${esc(c.region)} · ${esc(c.council)}</div>
-              <h1>Becoming a Registered Nurse in ${esc(c.country)}</h1>
+              <div class="eyebrow">${esc(c.region)} &middot; ${esc(c.council)}</div>
+              <h1>Nursing in ${esc(theCountry)}</h1>
               <p>${esc(c.summary)}</p>
-              <a class="btn" href="/global-nursing/${esc(c.slug)}">Open Interactive ${esc(c.country)} Guide</a>
+              <a class="btn" href="/topics">Browse 779 nursing study topics</a>
+              <a class="btn btn-alt" href="/global-nursing">Compare all 8 countries</a>
             </div>
           </header>
           <main class="wrap">
-            <h2>Key Requirements</h2>
-            <p><strong>Qualifying Exam:</strong> ${esc(c.examRequired)}</p>
-            <p><strong>Language Test:</strong> ${esc(c.languageTest)}</p>
-            <p><strong>Lab Unit System:</strong> ${esc(c.unitSystem)} · <strong>Timeline:</strong> ${esc(c.timeline)}</p>
-            <h2>Step-by-Step Roadmap</h2>
+            <h2>At a glance</h2>
+            <dl class="facts">
+              <div><dt>Qualifying exam</dt><dd>${esc(c.examRequired)}</dd></div>
+              <div><dt>Language requirement</dt><dd>${esc(c.languageTest)}</dd></div>
+              <div><dt>Laboratory units</dt><dd>${esc(c.unitSystem)}</dd></div>
+              <div><dt>Typical timeline</dt><dd>${esc(c.timeline)}</dd></div>
+            </dl>
+            <h2>Step-by-step roadmap</h2>
             <ol>${stepsHtml}</ol>
-            <h2>Document Checklist</h2>
+            <h2>Document checklist</h2>
             <ul>${docsHtml}</ul>
+            <p class="refs">Licensure rules, English thresholds and fees change. Confirm every figure on the official council portal before you pay: <a href="${esc(c.officialUrl || "/global-nursing")}" rel="nofollow noopener">${esc(c.council)}</a>.</p>
             ${HUB_FOOTER_LINKS}
           </main>`
       });
-      const outPath = path.join(ROOT, "global-nursing", c.slug, "index.html");
+      const outPath = path.join(ROOT, "seo", hubRoute.slice(1), "index.html");
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, html);
+    }
+  }
+
+  // Canonical public article for each of the 779 lesson bodies (/topics/<slug>).
+  const lessonsIndexPath = path.join(DATA_DIR, "canonical-lessons-index.json");
+  if (fs.existsSync(lessonsIndexPath)) {
+    const lessons = JSON.parse(fs.readFileSync(lessonsIndexPath, "utf8"));
+    for (const lesson of Array.isArray(lessons) ? lessons : []) {
+      if (!lesson?.slug) continue;
+      urls.push({ loc: `${SITE_URL}/topics/${lesson.slug}`, priority: "0.75" });
     }
   }
 

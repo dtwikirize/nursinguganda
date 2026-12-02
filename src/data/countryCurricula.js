@@ -79,8 +79,8 @@ export const COUNTRY_META = {
   kenya: {
     key: "kenya",
     slug: "kenya-nck",
-    route: "/global-nursing/kenya-nck",
-    topicsBase: "/global-nursing/kenya-nck/topics",
+    route: "/nursing-kenya",
+    topicsBase: "/nursing-kenya/topics",
     flag: "KE",
     name: "Kenya",
     shortName: "Kenya",
@@ -96,8 +96,8 @@ export const COUNTRY_META = {
   uganda: {
     key: "uganda",
     slug: "uganda-unmc-uhpab",
-    route: "/global-nursing/uganda-unmc-uhpab",
-    topicsBase: "/global-nursing/uganda-unmc-uhpab/topics",
+    route: "/nursing-uganda",
+    topicsBase: "/nursing-uganda/topics",
     flag: "UG",
     name: "Uganda",
     shortName: "Uganda",
@@ -113,8 +113,8 @@ export const COUNTRY_META = {
   tanzania: {
     key: "tanzania",
     slug: "tanzania-tnmc",
-    route: "/global-nursing/tanzania-tnmc",
-    topicsBase: "/global-nursing/tanzania-tnmc/topics",
+    route: "/nursing-tanzania",
+    topicsBase: "/nursing-tanzania/topics",
     flag: "TZ",
     name: "Tanzania",
     shortName: "Tanzania",
@@ -130,8 +130,8 @@ export const COUNTRY_META = {
   gulf: {
     key: "gulf",
     slug: "gulf-dha-doh-scfhs",
-    route: "/global-nursing/gulf-dha-doh-scfhs",
-    topicsBase: "/global-nursing/gulf-dha-doh-scfhs/topics",
+    route: "/nursing-gulf",
+    topicsBase: "/nursing-gulf/topics",
     flag: "AE",
     name: "UAE & Gulf",
     shortName: "UAE / Gulf",
@@ -737,7 +737,7 @@ export const COUNTRY_CURRICULA = {
   },
   "tanzania-tnmc": {
     partnerLine: "Aligned to Tanzania Nursing and Midwifery Council (TNMC) & EAC Standards",
-    totalHours: "60 hours",
+    totalHours: "76 hours",
     level: "TNMC Licensure Track",
     certificateTitle: "Tanzania TNMC Licensure Readiness Certificate",
     courses: [
@@ -758,6 +758,15 @@ export const COUNTRY_CURRICULA = {
         topicsCount: 90,
         summary: "Focused antenatal care, partograph, BEmONC/CEmONC emergencies, and immunization.",
         sampleTopicSlug: "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-8-labour"
+      },
+      {
+        id: "tz-communicable",
+        title: "Communicable Disease, NTLP & Community Health (Tanzania)",
+        provider: "Tanzania TNMC Academy",
+        level: "Module 3 · 16 hrs",
+        topicsCount: 95,
+        summary: "NTLP tuberculosis DOTS and RHZE/RH regimens, mRDT-confirmed malaria treatment with ALU, cholera outbreak control and WASH, plus community entry and immunization under the Tanzanian STG.",
+        sampleTopicSlug: "tuberculosis"
       }
     ],
     modules: [
@@ -798,7 +807,7 @@ export const COUNTRY_CURRICULA = {
   },
   "gulf-dha-doh-scfhs": {
     partnerLine: "Aligned to UAE DHA / DOH / MOHAP & Saudi SCFHS Prometric Blueprints",
-    totalHours: "66 hours",
+    totalHours: "86 hours",
     level: "Prometric CBT Candidate",
     certificateTitle: "UAE & Gulf Prometric Nursing Readiness Certificate",
     courses: [
@@ -819,6 +828,15 @@ export const COUNTRY_CURRICULA = {
         topicsCount: 80,
         summary: "Step-by-step DataFlow PSV checklist, Good Standing rules, and IV/electrolyte safety.",
         sampleTopicSlug: "fluid-and-electrolyte-imbalance"
+      },
+      {
+        id: "gulf-critical-ipsg",
+        title: "Critical Care & JCI Patient Safety Goals (IPSG)",
+        provider: "Gulf Prometric Academy",
+        level: "Module 3 · 20 hrs",
+        topicsCount: 110,
+        summary: "Shock and haemodynamic management, resuscitation and transfusion safety, and the six JCI International Patient Safety Goals as examined at the bedside: two identifiers, SBAR read-back, independent double checks, surgical Time-Out, hand hygiene moments and fall-risk rescreening.",
+        sampleTopicSlug: "surgical-shock"
       }
     ],
     modules: [

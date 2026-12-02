@@ -1,5 +1,5 @@
 import React, { Component, Suspense, lazy, useEffect, useState } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import RouteSeo from "./components/RouteSeo";
@@ -7,6 +7,8 @@ import NursingLoader from "./components/NursingLoader";
 import ContextOfferPopup from "./components/ContextOfferPopup";
 import HomePage from "./pages/HomePage";
 import { recoverFromChunkError } from "./utils/appRecovery";
+import { COUNTRY_META, SLUG_TO_COUNTRY_KEY } from "./data/countryCurricula";
+import { canonicalCountrySlug } from "./data/countryThemes";
 
 /**
  * Lazy route loader that survives a dropped request and a mid-session deploy.
@@ -155,6 +157,20 @@ function ScrollToTop() {
   return null;
 }
 
+
+/**
+ * Country hubs moved from /global-nursing/<slug> to /nursing-<country>.
+ * Resolves legacy and canonical slugs alike so old links, bookmarks and any
+ * missed inbound link still land on the right hub rather than the 404 page.
+ */
+function LegacyCountryRedirect({ topics = false }) {
+  const { countrySlug, topicSlug } = useParams();
+  const key = SLUG_TO_COUNTRY_KEY[canonicalCountrySlug(countrySlug || "")];
+  const meta = key ? COUNTRY_META[key] : null;
+  if (!meta) return <Navigate to="/global-nursing" replace />;
+  return <Navigate to={topics && topicSlug ? `${meta.topicsBase}/${topicSlug}` : meta.route} replace />;
+}
+
 export default function App() {
   const location = useLocation();
   const isPlayer = location.pathname.startsWith("/learn/");
@@ -193,6 +209,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/courses" element={<CoursesCatalogPage />} />
           <Route path="/topics" element={<NurseTopicsPage />} />
+          <Route path="/topics/:topicSlug" element={<CountryTopicPage />} />
           <Route path="/course/:slug" element={<CourseDetailPage />} />
           <Route path="/learn/:courseSlug" element={<CoursePlayerPage />} />
           <Route path="/learn/:courseSlug/:lessonSlug" element={<CoursePlayerPage />} />
@@ -208,8 +225,18 @@ export default function App() {
           <Route path="/clinical-tools" element={<ClinicalToolsPage />} />
           <Route path="/templates" element={<ClinicalToolsPage initialTabOverride="templates" />} />
           <Route path="/global-nursing" element={<GlobalNursingPage />} />
-          <Route path="/global-nursing/:countrySlug" element={<CountryStudyHubPage />} />
-          <Route path="/global-nursing/:countrySlug/topics/:topicSlug" element={<CountryTopicPage />} />
+          {/* Legacy deep paths: every country hub now lives at /nursing-<country>.
+              Apache issues the real 301s; this keeps in-app navigation correct. */}
+          <Route path="/global-nursing/:countrySlug" element={<LegacyCountryRedirect />} />
+          <Route path="/global-nursing/:countrySlug/topics/:topicSlug" element={<LegacyCountryRedirect topics />} />
+          <Route path="/nursing-uganda" element={<CountryStudyHubPage forcedSlug="uganda-unmc-uhpab" />} />
+          <Route path="/nursing-uganda/topics/:topicSlug" element={<CountryTopicPage countryKey="uganda" />} />
+          <Route path="/nursing-kenya" element={<CountryStudyHubPage forcedSlug="kenya-nck" />} />
+          <Route path="/nursing-kenya/topics/:topicSlug" element={<CountryTopicPage countryKey="kenya" />} />
+          <Route path="/nursing-tanzania" element={<CountryStudyHubPage forcedSlug="tanzania-tnmc" />} />
+          <Route path="/nursing-tanzania/topics/:topicSlug" element={<CountryTopicPage countryKey="tanzania" />} />
+          <Route path="/nursing-gulf" element={<CountryStudyHubPage forcedSlug="gulf-dha-doh-scfhs" />} />
+          <Route path="/nursing-gulf/topics/:topicSlug" element={<CountryTopicPage countryKey="gulf" />} />
           <Route path="/nursing-uk" element={<CountryStudyHubPage forcedSlug="united-kingdom-nmc" />} />
           <Route path="/nursing-uk/topics/:topicSlug" element={<CountryTopicPage countryKey="uk" />} />
           <Route path="/nursing-usa" element={<CountryStudyHubPage forcedSlug="united-states-nclex" />} />

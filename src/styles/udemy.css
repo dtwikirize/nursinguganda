@@ -2710,6 +2710,299 @@ img {
   line-height: 1.35;
 }
 
+
+/* ---------------------------------------------------------------------------
+   Country hub design tokens.
+
+   Colour used to live in ~200 inline hex literals inside CountryStudyHubPage,
+   which is why hard-coded comparisons like theme.heroBg === "#0A0D14" existed
+   and why these pages could not carry a dark mode. The page now styles through
+   these variables, so the palette is swappable in one place and the dark block
+   below is the only definition of the dark treatment.
+
+   Per-country values are generated from src/data/countryThemes.js.
+   --------------------------------------------------------------------------- */
+
+.nu-country-hub {
+  /* Neutral surfaces and ink, light theme */
+  --nuc-surface: #ffffff;
+  --nuc-surface-soft: #f1f5f9;
+  --nuc-surface-sunken: #f8fafc;
+  --nuc-border: #cbd5e1;
+  --nuc-border-soft: #e2e8f0;
+  --nuc-ink: #0f172a;
+  --nuc-ink-soft: #334155;
+  --nuc-ink-muted: #475569;
+  --nuc-ink-faint: #64748b;
+
+  /* Always white, in both themes: text and rules sitting on a filled country
+     surface (the hero, an active tab, a solid accent button). These must not
+     follow --nuc-surface, or they go dark-on-dark when the dark palette loads. */
+  --nuc-on-hero: #ffffff;
+  --nuc-on-accent: #ffffff;
+  /* Fixed dark, for text on a white-filled control that stays white in both
+     themes (the hero's primary button). */
+  --nuc-on-light-fill: #0f172a;
+
+  /* Semantic feedback, kept separate from the country accent */
+  --nuc-ok: #059669;
+  --nuc-ok-strong: #065f46;
+  --nuc-ok-bg: #ECFDF5;
+  --nuc-bad: #dc2626;
+  --nuc-bad-bg: #FEF2F2;
+
+  background: var(--nuc-surface-sunken);
+  color: var(--nuc-ink);
+}
+
+.nu-hub-theme--uk-nhs-navy {
+  --nuc-hero: #0A1F44;
+  --nuc-rail: #005EB8;
+  --nuc-accent: #0A1F44;
+  --nuc-ink-on-light: #005EB8;
+  --nuc-ink-dark: #6FB3F2;
+  --nuc-badge-bg: #005EB8;
+  --nuc-badge-text: #FFFFFF;
+  --nuc-switch-active: #005EB8;
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #EEF4FC;
+  --nuc-tint-border: #C7DCF3;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+.nu-hub-theme--usa-crimson-navy {
+  --nuc-hero: #991B1B;
+  --nuc-rail: #0A2342;
+  --nuc-accent: #7F1521;
+  --nuc-ink-on-light: #991B1B;
+  --nuc-ink-dark: #F08C8C;
+  --nuc-badge-bg: #0A2342;
+  --nuc-badge-text: #FFFFFF;
+  --nuc-switch-active: #0A2342;
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #FDF2F2;
+  --nuc-tint-border: #F3C9C9;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+.nu-hub-theme--canada-maple-ink {
+  --nuc-hero: #14181D;
+  --nuc-rail: #C8102E;
+  --nuc-accent: #14181D;
+  --nuc-ink-on-light: #C8102E;
+  --nuc-ink-dark: #FF8A94;
+  --nuc-badge-bg: #C8102E;
+  --nuc-badge-text: #FFFFFF;
+  --nuc-switch-active: #C8102E;
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #FAF3F4;
+  --nuc-tint-border: #E8C9CF;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+.nu-hub-theme--australia-ochre-gold {
+  --nuc-hero: #8A3B12;
+  --nuc-rail: #FFB81C;
+  --nuc-accent: #6E2F0E;
+  --nuc-ink-on-light: #A14616;
+  --nuc-ink-dark: #F0A878;
+  --nuc-badge-bg: #6E2F0E;
+  --nuc-badge-text: #FFFFFF;
+  --nuc-switch-active: #6E2F0E;
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #FDF4E8;
+  --nuc-tint-border: #F0D9B4;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+.nu-hub-theme--kenya-savanna-green {
+  --nuc-hero: #046A38;
+  --nuc-rail: #BB0000;
+  --nuc-accent: #04492A;
+  --nuc-ink-on-light: #046A38;
+  --nuc-ink-dark: #5FD39B;
+  --nuc-badge-bg: #04492A;
+  --nuc-badge-text: #FFFFFF;
+  --nuc-switch-active: #04492A;
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #ECF7F1;
+  --nuc-tint-border: #BFE3D1;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+.nu-hub-theme--uganda-crane-gold {
+  --nuc-hero: #1A1208;
+  --nuc-rail: #F2C200;
+  --nuc-accent: #1A1208;
+  --nuc-ink-on-light: #8A6A00;
+  --nuc-ink-dark: #F2C200;
+  --nuc-badge-bg: #F2C200;
+  --nuc-badge-text: #1A1208;
+  --nuc-switch-active: rgba(242, 194, 0, 0.26);
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #FDF7E6;
+  --nuc-tint-border: #EBD79B;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+.nu-hub-theme--tanzania-ocean-blue {
+  --nuc-hero: #0C6291;
+  --nuc-rail: #FDC500;
+  --nuc-accent: #084B6E;
+  --nuc-ink-on-light: #0C6291;
+  --nuc-ink-dark: #6FC2EE;
+  --nuc-badge-bg: #084B6E;
+  --nuc-badge-text: #FFFFFF;
+  --nuc-switch-active: #084B6E;
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #EAF4FA;
+  --nuc-tint-border: #BBD9EA;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+.nu-hub-theme--gulf-teal-sand {
+  --nuc-hero: #0E6E73;
+  --nuc-rail: #D9B45B;
+  --nuc-accent: #0A5155;
+  --nuc-ink-on-light: #0E6E73;
+  --nuc-ink-dark: #6FD1D6;
+  --nuc-badge-bg: #0A5155;
+  --nuc-badge-text: #FFFFFF;
+  --nuc-switch-active: #0A5155;
+  --nuc-switch-idle: rgba(9, 9, 11, 0.28);
+  --nuc-tint-bg: #EAF5F5;
+  --nuc-tint-border: #BBDCDE;
+  --nuc-card-bg: rgba(9, 9, 11, 0.42);
+  --nuc-card-border: rgba(255, 255, 255, 0.16);
+}
+
+/* Dark theme. Only the neutrals move: every country keeps its hue, and the
+   bright rail is left alone so identity survives the swap. */
+@media (prefers-color-scheme: dark) {
+  .nu-country-hub {
+    --nuc-surface: #141922;
+    --nuc-surface-soft: #1b2130;
+    --nuc-surface-sunken: #0d1117;
+    --nuc-border: #2b3444;
+    --nuc-border-soft: #222a38;
+    --nuc-ink: #e8edf5;
+    --nuc-ink-soft: #c3ccd9;
+    --nuc-ink-muted: #9aa5b5;
+    --nuc-ink-faint: #7d8899;
+
+    --nuc-ok: #34d399;
+    --nuc-ok-strong: #065f46;
+    --nuc-ok-bg: #0d2a1f;
+    --nuc-bad: #f87171;
+    --nuc-bad-bg: #2c1717;
+
+    /* Tints are light washes by design; in dark they become low-lift surfaces.
+       The country ink switches to its lifted counterpart: aliasing to the rail
+       only cleared contrast for countries whose rail is already bright. */
+    --nuc-tint-bg: #1b2130;
+    --nuc-tint-border: #2b3444;
+    --nuc-ink-on-light: var(--nuc-ink-dark);
+  }
+}
+
+
+/* Note surfaces inside a country hub follow the hub's dark palette. These
+   classes are shared with other pages, so the overrides are scoped to
+   .nu-country-hub and only redefine surface and ink, never the country hue. */
+@media (prefers-color-scheme: dark) {
+  .nu-country-hub .nu-note-page-card,
+  .nu-country-hub .nu-inline-table-card {
+    background: var(--nuc-surface);
+    border-color: var(--nuc-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  .nu-country-hub .nu-clinical-table td {
+    color: var(--nuc-ink);
+    border-bottom-color: var(--nuc-border-soft);
+  }
+  /* Row and title fills are set by the light-theme tone variants at a higher
+     specificity (.nu-inline-table-card.nu-table-tone--minimal ...), so the dark
+     overrides have to match that weight to win. */
+  .nu-country-hub .nu-inline-table-card .nu-clinical-table td {
+    background-color: transparent;
+    color: var(--nuc-ink);
+  }
+  .nu-country-hub .nu-inline-table-card .nu-clinical-table tr:nth-child(even) td {
+    background-color: var(--nuc-surface-soft);
+  }
+  .nu-country-hub .nu-inline-table-card .nu-inline-table-title {
+    background-color: var(--nuc-surface);
+    color: var(--nuc-ink);
+    border-bottom-color: var(--nuc-border-soft);
+  }
+  .nu-country-hub .nu-inline-table-card.nu-table-tone--minimal .nu-clinical-table th {
+    background-color: var(--nuc-surface-soft);
+    color: var(--nuc-ink);
+    border-bottom-color: var(--nuc-border);
+  }
+  .nu-country-hub .nu-inline-table-card .nu-table-lead {
+    color: var(--nuc-ink-on-light) !important;
+  }
+  .nu-country-hub .nu-note-clean-list li,
+  .nu-country-hub .nu-note-clean-list li * {
+    color: var(--nuc-ink);
+  }
+  .nu-country-hub .nu-note-card {
+    background: var(--nuc-surface);
+    border-color: var(--nuc-border);
+  }
+  .nu-country-hub .nu-note-card-title {
+    color: var(--nuc-ink);
+  }
+  .nu-country-hub .nu-note-card-text {
+    color: var(--nuc-ink-soft);
+  }
+  .nu-country-hub .nu-note-section-title,
+  .nu-country-hub .nu-note-subhead,
+  .nu-country-hub .nu-inline-table-title {
+    color: var(--nuc-ink);
+  }
+  .nu-country-hub .nu-clinical-table td,
+  .nu-country-hub .nu-clinical-table td * {
+    color: var(--nuc-ink);
+  }
+  .nu-country-hub .nu-proc-flow-node {
+    background: var(--nuc-surface);
+    border-color: var(--nuc-border);
+  }
+  .nu-country-hub .nu-proc-flow-title {
+    color: var(--nuc-ink);
+  }
+  .nu-country-hub .nu-proc-flow-detail {
+    color: var(--nuc-ink-muted);
+  }
+  .nu-country-hub .nu-note-callout--pearl {
+    background: var(--nuc-tint-bg) !important;
+    border-color: var(--nuc-tint-border) !important;
+    color: var(--nuc-ink) !important;
+  }
+  .nu-country-hub .nu-note-callout--pearl strong,
+  .nu-country-hub .nu-note-callout--pearl .nu-note-subtopic {
+    color: var(--nuc-ink);
+  }
+  .nu-country-hub .nu-note-figure figcaption,
+  .nu-country-hub .nu-note-page-card p,
+  .nu-country-hub .nu-note-list li {
+    color: var(--nuc-ink-soft);
+  }
+  .nu-country-hub mark {
+    background: var(--nuc-surface-soft);
+    color: var(--nuc-ink);
+  }
+}
+
 /* Country Nursing Hub note themes — one palette per country, generated from
    src/data/countryThemes.js. Plain bold headers, flag-anchored table accents. */
 
@@ -2748,7 +3041,7 @@ img {
 
 /* Crimson & Federal Navy — united-states-nclex */
 .nu-hub-theme--usa-crimson-navy .nu-proc-flow-step {
-  background: #0A2342;
+  background: #7F1521;
   color: #ffffff;
   border-left: 3px solid #0A2342;
 }
@@ -2939,6 +3232,40 @@ img {
 }
 .nu-hub-theme--tanzania-ocean-blue mark {
   background: #EAF4FA;
+  color: #09090b;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+
+/* Gulf Teal & Desert Sand — gulf-dha-doh-scfhs */
+.nu-hub-theme--gulf-teal-sand .nu-proc-flow-step {
+  background: #0A5155;
+  color: #ffffff;
+  border-left: 3px solid #D9B45B;
+}
+.nu-hub-theme--gulf-teal-sand .nu-proc-flow-arrow {
+  color: #0E6E73;
+}
+.nu-hub-theme--gulf-teal-sand .nu-inline-table-card .nu-clinical-table th {
+  background: #0A5155;
+  color: #ffffff;
+  border-bottom: 2px solid #D9B45B;
+}
+.nu-hub-theme--gulf-teal-sand .nu-table-lead {
+  color: #0E6E73 !important;
+}
+.nu-hub-theme--gulf-teal-sand .nu-table-bullet-list li::marker,
+.nu-hub-theme--gulf-teal-sand .nu-note-list li::marker {
+  color: #0E6E73;
+}
+.nu-hub-theme--gulf-teal-sand .nu-note-callout--pearl {
+  background: #EAF5F5 !important;
+  border-color: #BBDCDE !important;
+  border-left: 5px solid #D9B45B !important;
+}
+.nu-hub-theme--gulf-teal-sand mark {
+  background: #EAF5F5;
   color: #09090b;
   padding: 1px 4px;
   border-radius: 3px;

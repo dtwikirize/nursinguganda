@@ -39,27 +39,26 @@ import {
 } from "../data/countryCurricula";
 import { canonicalCountrySlug, getCountryTheme } from "../data/countryThemes";
 
+/**
+ * A hero photograph is used only where the imagery honestly depicts that setting:
+ * Uganda (shot in Uganda), Kenya and Tanzania (East African clinical settings),
+ * and the USA (its own NCLEX artwork). The UK, Canada, Australia and Gulf hubs
+ * previously ran Uganda-shot stock, so they now take a flat hero in their own
+ * colour and let the palette carry the identification instead.
+ */
 const COUNTRY_HERO_IMAGES = {
-  "united-kingdom-nmc": "/assets/images/nursing-uganda-home-hero-1.webp",
   "united-states-nclex": "/assets/images/nclex-rn-hero-bg.webp",
-  "canada-nnas-nclex": "/assets/images/nursing-uganda-hero-nursing-student-skills-lab-01.webp",
-  "australia-ahpra-nmba": "/assets/images/nursing-uganda-home-hero-2.webp",
   "kenya-nck": "/assets/images/nursing-uganda-disease-assessment-learning-01.webp",
   "uganda-unmc-uhpab": "/assets/images/nursing-uganda-curriculum-study-group-01.webp",
-  "tanzania-tnmc": "/assets/images/nursing-uganda-midwifery-newborn-care-training-01.webp",
-  "gulf-dha-doh-scfhs": "/assets/images/nursing-uganda-medical-instruments-clinical-tray-01.webp"
+  "tanzania-tnmc": "/assets/images/nursing-uganda-midwifery-newborn-care-training-01.webp"
 };
 
-const COUNTRY_SWITCHER_LINKS = [
-  { label: "UK", code: "UK", to: "/nursing-uk" },
-  { label: "USA", code: "US", to: "/nursing-usa" },
-  { label: "Canada", code: "CA", to: "/nursing-canada" },
-  { label: "Australia", code: "AU", to: "/nursing-australia" },
-  { label: "Kenya", code: "KE", to: "/global-nursing/kenya-nck" },
-  { label: "Uganda", code: "UG", to: "/global-nursing/uganda-unmc-uhpab" },
-  { label: "Tanzania", code: "TZ", to: "/global-nursing/tanzania-tnmc" },
-  { label: "Gulf", code: "AE", to: "/global-nursing/gulf-dha-doh-scfhs" }
-];
+// Derived from COUNTRY_META so a route change can never leave a dead button here.
+const COUNTRY_SWITCHER_LINKS = Object.values(COUNTRY_META).map((m) => ({
+  label: m.shortName,
+  code: m.flag,
+  to: m.route
+}));
 
 const COUNTRY_FEATURED_PLATES = {
   "united-kingdom-nmc": [
@@ -133,7 +132,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const [submittedQuiz, setSubmittedQuiz] = useState(false);
   const [openModule, setOpenModule] = useState(1);
 
-  // Topics directory state (779 localized pages per country)
+  // Topics directory state (one shared library of 779 topics, shown per country)
   const [allTopics, setAllTopics] = useState([]);
   const [topicsLoading, setTopicsLoading] = useState(false);
   const [topicQuery, setTopicQuery] = useState("");
@@ -260,7 +259,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
     setPageSeo({
       title: hub?.headline ? `${hub.headline} | Nursing Uganda` : `Becoming a Nurse in ${country.country} (${country.council}) | Nursing Uganda`,
       description: hub?.subheadline || country.summary,
-      canonicalPath: hub?.route || `/global-nursing/${country.slug}`,
+      canonicalPath: countryMeta?.route || `/global-nursing/${country.slug}`,
       image: flagshipImg,
       type: "article"
     });
@@ -291,20 +290,22 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const quizScore = quizItems.reduce((acc, q) => (answers[q.id] === q.answerIndex ? acc + 1 : acc), 0);
 
   return (
-    <main className={`nu-country-hub nu-hub-theme--${themeKey}`} style={{ background: "#f8fafc", minHeight: "80vh" }}>
+    <main className={`nu-country-hub nu-hub-theme--${themeKey}`} style={{ background: "var(--nuc-surface-sunken)", minHeight: "80vh" }}>
       {/* Rich Editorial Country Academy Hero with Atmospheric Clinical Photography */}
       <section
         style={{
           position: "relative",
           overflow: "hidden",
-          background: theme.heroBg,
+          backgroundColor: "var(--nuc-hero)",
           // Country colour leads the reading edge; the ward photograph stays a texture on the right.
-          backgroundImage: `linear-gradient(105deg, ${theme.heroBg}F7 0%, ${theme.heroBg}DB 54%, rgba(9, 11, 16, 0.82) 100%), url('${COUNTRY_HERO_IMAGES[targetSlug] || "/assets/images/nursing-uganda-home-hero-1.webp"}')`,
+          backgroundImage: COUNTRY_HERO_IMAGES[targetSlug]
+            ? `linear-gradient(105deg, var(--nuc-hero)F7 0%, var(--nuc-hero)DB 54%, rgba(9, 11, 16, 0.82) 100%), url('${COUNTRY_HERO_IMAGES[targetSlug]}')`
+            : `linear-gradient(105deg, var(--nuc-hero) 0%, var(--nuc-hero) 46%, rgba(9, 11, 16, 0.55) 100%)`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          color: "#ffffff",
-          borderTop: `4px solid ${theme.rail}`,
-          borderBottom: `4px solid ${theme.rail}`,
+          color: "var(--nuc-on-hero)",
+          borderTop: `4px solid var(--nuc-rail)`,
+          borderBottom: `4px solid var(--nuc-rail)`,
           padding: "42px 0 36px"
         }}
       >
@@ -317,7 +318,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  color: "#cbd5e1",
+                  color: "rgba(255, 255, 255, 0.72)",
                   fontSize: "0.82rem",
                   fontWeight: 600,
                   textDecoration: "none"
@@ -325,7 +326,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               >
                 <ArrowLeft size={14} /> Global Hub
               </Link>
-              <span style={{ color: "#64748b" }}>/</span>
+              <span style={{ color: "rgba(255, 255, 255, 0.5)" }}>/</span>
               <span
                 style={{
                   display: "inline-flex",
@@ -333,8 +334,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   gap: 6,
                   padding: "4px 12px",
                   borderRadius: 999,
-                  background: theme.badgeBg,
-                  color: theme.badgeText,
+                  background: "var(--nuc-badge-bg)",
+                  color: "var(--nuc-badge-text)",
                   fontSize: "0.72rem",
                   fontWeight: 800,
                   letterSpacing: "0.05em"
@@ -347,7 +348,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             {/* Complete 8-Country Switcher */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {COUNTRY_SWITCHER_LINKS.map((nav) => {
-                const isCurrent = (hub?.route || `/global-nursing/${country.slug}`) === nav.to || `/global-nursing/${country.slug}` === nav.to;
+                const isCurrent = countryMeta?.route === nav.to;
                 return (
                   <Link
                     key={nav.to}
@@ -358,9 +359,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       gap: 5,
                       padding: "5px 9px",
                       borderRadius: 6,
-                      border: `1px solid ${isCurrent ? "#FFFFFF" : "rgba(255,255,255,0.22)"}`,
-                      background: isCurrent ? theme.switchActiveBg : theme.switchIdleBg,
-                      color: "#ffffff",
+                      border: `1px solid ${isCurrent ? "var(--nuc-on-hero)" : "rgba(255,255,255,0.22)"}`,
+                      background: isCurrent ? "var(--nuc-switch-active)" : "var(--nuc-switch-idle)",
+                      color: "var(--nuc-on-hero)",
                       fontSize: "0.74rem",
                       fontWeight: 700,
                       textDecoration: "none"
@@ -374,11 +375,11 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             </div>
           </div>
 
-          <h1 style={{ margin: "0 0 12px", fontSize: "clamp(1.65rem, 3vw, 2.45rem)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", color: "#ffffff", lineHeight: 1.18 }}>
+          <h1 style={{ margin: "0 0 12px", fontSize: "clamp(1.65rem, 3vw, 2.45rem)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", color: "var(--nuc-on-hero)", lineHeight: 1.18 }}>
             <CountryFlag code={country.flag} width={48} />
             <span>{hub?.headline || `Becoming a Registered Nurse in ${country.country}`}</span>
           </h1>
-          <p style={{ margin: "0 0 20px", maxWidth: 840, color: "rgba(255, 255, 255, 0.9)", fontSize: "1.02rem", lineHeight: 1.62 }}>
+          <p style={{ margin: "0 0 20px", maxWidth: 640, color: "rgba(255, 255, 255, 0.88)", fontSize: "0.98rem", lineHeight: 1.55 }}>
             {hub?.subheadline || country.summary}
           </p>
 
@@ -389,9 +390,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 type="button"
                 onClick={() => switchTab("curriculum")}
                 className="nu-btn nu-btn-primary"
-                style={{ background: "#ffffff", color: "#0f172a", borderColor: "#ffffff", fontWeight: 800 }}
+                style={{ background: "var(--nuc-on-hero)", color: "var(--nuc-on-light-fill)", borderColor: "var(--nuc-on-hero)", fontWeight: 800 }}
               >
-                <Layers size={16} /> Start {curriculum.courses.length} {countryMeta?.shortName} Courses <ArrowRight size={15} />
+                <Layers size={16} /> Start {curriculum.courses.length} Courses <ArrowRight size={15} />
               </button>
             )}
             {countryMeta && (
@@ -399,18 +400,18 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 type="button"
                 onClick={() => switchTab("topics")}
                 className="nu-btn nu-btn-outline"
-                style={{ background: "rgba(15, 23, 42, 0.55)", color: "#ffffff", borderColor: "rgba(255,255,255,0.38)" }}
+                style={{ background: "rgba(15, 23, 42, 0.55)", color: "var(--nuc-on-hero)", borderColor: "rgba(255,255,255,0.38)" }}
               >
-                <BookOpen size={16} /> Browse 779 Localized Topics
+                <BookOpen size={16} /> 779 Topics
               </button>
             )}
             <button
               type="button"
               onClick={() => switchTab("practice")}
               className="nu-btn nu-btn-outline"
-              style={{ background: "rgba(15, 23, 42, 0.35)", color: "#ffffff", borderColor: "rgba(255,255,255,0.28)" }}
+              style={{ background: "rgba(15, 23, 42, 0.35)", color: "var(--nuc-on-hero)", borderColor: "rgba(255,255,255,0.28)" }}
             >
-              <ClipboardCheck size={16} /> Quiz &amp; {country.unitSystem === "SI" ? "US → SI" : "SI → US"} Lab Converter
+              <ClipboardCheck size={16} /> Quiz &amp; Lab Converter
             </button>
             <button
               type="button"
@@ -418,20 +419,20 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               disabled={offlineSaving}
               className="nu-btn nu-btn-outline"
               style={{
-                background: offlineSaved ? "#065f46" : "rgba(15, 23, 42, 0.55)",
-                color: "#ffffff",
-                borderColor: offlineSaved ? "#10b981" : "rgba(255,255,255,0.38)",
+                background: offlineSaved ? "var(--nuc-ok-strong)" : "rgba(15, 23, 42, 0.55)",
+                color: "var(--nuc-on-hero)",
+                borderColor: offlineSaved ? "var(--nuc-ok)" : "rgba(255,255,255,0.38)",
                 fontWeight: 700
               }}
-              title="Cache this country hub notes, clinical guidelines and high-resolution diagrams for offline hospital ward use"
+              title="Cache this hub's notes and diagrams for offline ward use"
             >
               {offlineSaved ? (
                 <>
-                  <CheckCircle2 size={16} color="#34d399" /> Ward Offline Ready
+                  <CheckCircle2 size={16} color="var(--nuc-ok)" /> Offline Ready
                 </>
               ) : (
                 <>
-                  <Download size={16} /> {offlineSaving ? "Caching Ward Pack..." : "Save for Ward Offline Practice"}
+                  <Download size={16} /> {offlineSaving ? "Caching..." : "Save Offline"}
                 </>
               )}
             </button>
@@ -440,10 +441,10 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           {/* Unified Horizontal Stats Bar */}
           <div
             style={{
-              background: "#ffffff",
-              color: "#0f172a",
+              background: "var(--nuc-surface)",
+              color: "var(--nuc-ink)",
               borderRadius: 10,
-              border: "1px solid rgba(15, 23, 42, 0.1)",
+              border: "1px solid var(--nuc-border-soft)",
               boxShadow: "0 8px 24px rgba(0, 0, 0, 0.18)",
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(195px, 1fr))",
@@ -460,14 +461,14 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 key={i}
                 style={{
                   padding: "14px 18px",
-                  borderRight: i < arr.length - 1 ? "1px solid #e2e8f0" : "none",
-                  borderBottom: "1px solid #f1f5f9"
+                  borderRight: i < arr.length - 1 ? "1px solid var(--nuc-border-soft)" : "none",
+                  borderBottom: "1px solid var(--nuc-surface-soft)"
                 }}
               >
-                <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "#64748b" }}>
+                <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--nuc-ink-faint)" }}>
                   {h.label}
                 </div>
-                <div style={{ marginTop: 4, fontSize: "0.9rem", fontWeight: 700, color: "#0f172a", lineHeight: 1.35 }}>
+                <div style={{ marginTop: 4, fontSize: "0.9rem", fontWeight: 700, color: "var(--nuc-ink)", lineHeight: 1.35 }}>
                   {h.value}
                 </div>
               </div>
@@ -476,8 +477,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
         </div>
       </section>
 
-      {/* HomePage-style Regulatory Trust & Localization Bar */}
-      <div style={{ background: "#ffffff", borderBottom: "1px solid #e2e8f0", padding: "12px 0" }}>
+      {/* Regulatory trust strip: two facts, not four claims */}
+      <div style={{ background: "var(--nuc-surface)", borderBottom: "1px solid var(--nuc-border-soft)", padding: "10px 0" }}>
         <div
           className="nu-container"
           style={{
@@ -485,28 +486,19 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            justifyContent: "space-between",
-            gap: 14,
-            fontSize: "0.82rem",
-            color: "#334155",
+            gap: 20,
+            fontSize: "0.8rem",
+            color: "var(--nuc-ink-muted)",
             fontWeight: 600
           }}
         >
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <ShieldCheck size={16} color={theme.inkOnLight} />
-            Aligned to {country.council}
+            <ShieldCheck size={15} color={"var(--nuc-ink-on-light)"} />
+            {country.council}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <Sparkles size={16} color={theme.inkOnLight} />
-            Drug &amp; Lab Standard: {country.drugConvention} · {country.unitSystem}
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <CheckCircle2 size={16} color={theme.inkOnLight} />
-            779 Localized Clinical Notes Included
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <FileCheck2 size={16} color={theme.inkOnLight} />
-            {country.examRequired} Blueprint
+            <Sparkles size={15} color={"var(--nuc-ink-on-light)"} />
+            {countryMeta?.drugConvention || country.unitSystem}
           </span>
         </div>
       </div>
@@ -514,14 +506,14 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
       <section className="nu-section">
         <div className="nu-container" style={{ maxWidth: 1180 }}>
           {globalData?.disclaimer && (
-            <div style={{ padding: "11px 15px", borderRadius: 8, background: theme.tintBg, border: `1px solid ${theme.tintBorder}`, color: "#0f172a", fontSize: "0.84rem", marginBottom: 20 }}>
-              <ShieldCheck size={15} style={{ display: "inline", marginRight: 6, verticalAlign: "text-bottom", color: theme.accent }} />
+            <div style={{ padding: "11px 15px", borderRadius: 8, background: "var(--nuc-tint-bg)", border: `1px solid var(--nuc-tint-border)`, color: "var(--nuc-ink)", fontSize: "0.84rem", marginBottom: 20 }}>
+              <ShieldCheck size={15} style={{ display: "inline", marginRight: 6, verticalAlign: "text-bottom", color: "var(--nuc-accent)" }} />
               {globalData.disclaimer}
             </div>
           )}
 
           {/* Coursera-style Hub Navigation Tabs */}
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 22, paddingBottom: 14, borderBottom: "1px solid #e2e8f0" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 22, paddingBottom: 14, borderBottom: "1px solid var(--nuc-border-soft)" }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {hub?.sections?.length > 0 && (
                 <button
@@ -530,9 +522,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   style={{
                     padding: "9px 15px",
                     borderRadius: 8,
-                    border: `1.5px solid ${tab === "notes" ? theme.accent : "#cbd5e1"}`,
-                    background: tab === "notes" ? theme.accent : "#ffffff",
-                    color: tab === "notes" ? "#ffffff" : "#0f172a",
+                    border: `1.5px solid ${tab === "notes" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                    background: tab === "notes" ? "var(--nuc-accent)" : "var(--nuc-surface)",
+                    color: tab === "notes" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                     fontWeight: 700,
                     fontSize: "0.84rem",
                     cursor: "pointer",
@@ -551,9 +543,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   style={{
                     padding: "9px 15px",
                     borderRadius: 8,
-                    border: `1.5px solid ${tab === "curriculum" ? theme.accent : "#cbd5e1"}`,
-                    background: tab === "curriculum" ? theme.accent : "#ffffff",
-                    color: tab === "curriculum" ? "#ffffff" : "#0f172a",
+                    border: `1.5px solid ${tab === "curriculum" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                    background: tab === "curriculum" ? "var(--nuc-accent)" : "var(--nuc-surface)",
+                    color: tab === "curriculum" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                     fontWeight: 700,
                     fontSize: "0.84rem",
                     cursor: "pointer",
@@ -572,9 +564,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   style={{
                     padding: "9px 15px",
                     borderRadius: 8,
-                    border: `1.5px solid ${tab === "topics" ? theme.accent : "#cbd5e1"}`,
-                    background: tab === "topics" ? theme.accent : "#ffffff",
-                    color: tab === "topics" ? "#ffffff" : "#0f172a",
+                    border: `1.5px solid ${tab === "topics" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                    background: tab === "topics" ? "var(--nuc-accent)" : "var(--nuc-surface)",
+                    color: tab === "topics" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                     fontWeight: 700,
                     fontSize: "0.84rem",
                     cursor: "pointer",
@@ -593,9 +585,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   style={{
                     padding: "9px 15px",
                     borderRadius: 8,
-                    border: `1.5px solid ${tab === "practice" || tab === "quiz" ? theme.accent : "#cbd5e1"}`,
-                    background: tab === "practice" || tab === "quiz" ? theme.accent : "#ffffff",
-                    color: tab === "practice" || tab === "quiz" ? "#ffffff" : "#0f172a",
+                    border: `1.5px solid ${tab === "practice" || tab === "quiz" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                    background: tab === "practice" || tab === "quiz" ? "var(--nuc-accent)" : "var(--nuc-surface)",
+                    color: tab === "practice" || tab === "quiz" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                     fontWeight: 700,
                     fontSize: "0.84rem",
                     cursor: "pointer",
@@ -613,9 +605,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 style={{
                   padding: "9px 15px",
                   borderRadius: 8,
-                  border: `1.5px solid ${tab === "roadmap" || !hub ? theme.accent : "#cbd5e1"}`,
-                  background: tab === "roadmap" || !hub ? theme.accent : "#ffffff",
-                  color: tab === "roadmap" || !hub ? "#ffffff" : "#0f172a",
+                  border: `1.5px solid ${tab === "roadmap" || !hub ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                  background: tab === "roadmap" || !hub ? "var(--nuc-accent)" : "var(--nuc-surface)",
+                  color: tab === "roadmap" || !hub ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                   fontWeight: 700,
                   fontSize: "0.84rem",
                   cursor: "pointer",
@@ -633,9 +625,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   style={{
                     padding: "9px 15px",
                     borderRadius: 8,
-                    border: `1.5px solid ${tab === "offers" ? theme.accent : "#cbd5e1"}`,
-                    background: tab === "offers" ? theme.accent : "#ffffff",
-                    color: tab === "offers" ? "#ffffff" : "#0f172a",
+                    border: `1.5px solid ${tab === "offers" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                    background: tab === "offers" ? "var(--nuc-accent)" : "var(--nuc-surface)",
+                    color: tab === "offers" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                     fontWeight: 700,
                     fontSize: "0.84rem",
                     cursor: "pointer",
@@ -656,8 +648,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               style={{
                 padding: "9px 14px",
                 borderRadius: 8,
-                background: theme.heroBg,
-                color: "#ffffff",
+                background: "var(--nuc-hero)",
+                color: "var(--nuc-on-accent)",
                 fontWeight: 700,
                 fontSize: "0.82rem",
                 textDecoration: "none",
@@ -684,14 +676,14 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 <section>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
                     <div>
-                      <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "#7c3aed" }}>
+                      <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--nuc-ink-on-light)" }}>
                         CURATED CLINICAL PLATES · {countryMeta?.shortName || country.country.toUpperCase()}
                       </span>
-                      <h2 style={{ margin: "2px 0 0", fontSize: "1.35rem", color: "#0f172a" }}>
+                      <h2 style={{ margin: "2px 0 0", fontSize: "1.35rem", color: "var(--nuc-ink)" }}>
                         High-Yield Diagrams &amp; {country.examRequired.split("(")[0].trim()} Flowcharts
                       </h2>
                     </div>
-                    <Link to="/medical-images" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#7c3aed", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <Link to="/medical-images" style={{ fontSize: "0.84rem", fontWeight: 700, color: "var(--nuc-ink-on-light)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
                       Full Medical Atlas <ArrowRight size={14} />
                     </Link>
                   </div>
@@ -700,8 +692,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       <div
                         key={plate.src}
                         style={{
-                          background: "#ffffff",
-                          border: "1px solid #cbd5e1",
+                          background: "var(--nuc-surface)",
+                          border: "1px solid var(--nuc-border)",
                           borderRadius: 10,
                           overflow: "hidden",
                           boxShadow: "0 2px 10px rgba(15, 23, 42, 0.04)",
@@ -709,7 +701,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                           flexDirection: "column"
                         }}
                       >
-                        <div style={{ background: "#f8fafc", borderBottom: "1px solid #e2e8f0", aspectRatio: "16 / 10", overflow: "hidden" }}>
+                        <div style={{ background: "var(--nuc-surface-sunken)", borderBottom: "1px solid var(--nuc-border-soft)", aspectRatio: "16 / 10", overflow: "hidden" }}>
                           <img
                             src={plate.src}
                             alt={plate.title}
@@ -718,10 +710,10 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                           />
                         </div>
                         <div style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: 4 }}>
-                          <span style={{ fontSize: "0.68rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: "#7c3aed" }}>
+                          <span style={{ fontSize: "0.68rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--nuc-ink-on-light)" }}>
                             {plate.tag}
                           </span>
-                          <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "#0f172a", lineHeight: 1.35 }}>
+                          <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--nuc-ink)", lineHeight: 1.35 }}>
                             {plate.title}
                           </div>
                         </div>
@@ -736,10 +728,10 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 <section>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
                     <div>
-                      <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "#475569" }}>
+                      <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--nuc-ink-muted)" }}>
                         {curriculum.partnerLine}
                       </span>
-                      <h2 style={{ margin: "2px 0 0", fontSize: "1.35rem", color: "#0f172a" }}>
+                      <h2 style={{ margin: "2px 0 0", fontSize: "1.35rem", color: "var(--nuc-ink)" }}>
                         Featured {countryMeta?.shortName || country.country} Specialization Courses ({curriculum.courses.length})
                       </h2>
                     </div>
@@ -752,7 +744,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         padding: 0,
                         fontSize: "0.84rem",
                         fontWeight: 700,
-                        color: "#7c3aed",
+                        color: "var(--nuc-ink-on-light)",
                         cursor: "pointer",
                         display: "inline-flex",
                         alignItems: "center",
@@ -767,8 +759,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       <div
                         key={course.id}
                         style={{
-                          background: "#ffffff",
-                          border: "1px solid #cbd5e1",
+                          background: "var(--nuc-surface)",
+                          border: "1px solid var(--nuc-border)",
                           borderRadius: 10,
                           padding: 16,
                           display: "flex",
@@ -779,23 +771,23 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       >
                         <div>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                            <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "#475569" }}>{course.provider}</span>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 700, color: "#0f172a" }}>
+                            <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--nuc-ink-muted)" }}>{course.provider}</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 700, color: "var(--nuc-ink)" }}>
                               <Layers size={12} /> {course.topicsCount} topics
                             </span>
                           </div>
-                          <h3 style={{ margin: "0 0 6px", fontSize: "0.98rem", color: "#0f172a", lineHeight: 1.35 }}>
+                          <h3 style={{ margin: "0 0 6px", fontSize: "0.98rem", color: "var(--nuc-ink)", lineHeight: 1.35 }}>
                             {course.title}
                           </h3>
-                          <p style={{ margin: 0, fontSize: "0.83rem", color: "#475569", lineHeight: 1.5 }}>
+                          <p style={{ margin: 0, fontSize: "0.83rem", color: "var(--nuc-ink-muted)", lineHeight: 1.5 }}>
                             {course.summary}
                           </p>
                         </div>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px solid #f1f5f9", fontSize: "0.76rem", color: "#334155" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px solid var(--nuc-surface-soft)", fontSize: "0.76rem", color: "var(--nuc-ink-soft)" }}>
                           <span>{course.level} · {course.topicsCount} topics</span>
                           <Link
                             to={`${countryMeta.topicsBase}/${course.sampleTopicSlug}`}
-                            style={{ color: "#7c3aed", fontWeight: 800, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
+                            style={{ color: "var(--nuc-ink-on-light)", fontWeight: 800, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
                           >
                             Start <ArrowRight size={13} />
                           </Link>
@@ -807,8 +799,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               )}
 
               {/* HomePage-style 3-Card Quick Actions & Exam Tools Bento */}
-              <section style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 22 }}>
-                <h2 style={{ margin: "0 0 14px", fontSize: "1.2rem", color: "#0f172a" }}>
+              <section style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 22 }}>
+                <h2 style={{ margin: "0 0 14px", fontSize: "1.2rem", color: "var(--nuc-ink)" }}>
                   Interactive Study Tools for {country.country}
                 </h2>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 14 }}>
@@ -817,20 +809,20 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     onClick={() => switchTab("practice")}
                     style={{
                       textAlign: "left",
-                      background: "#f8fafc",
-                      border: "1px solid #cbd5e1",
+                      background: "var(--nuc-surface-sunken)",
+                      border: "1px solid var(--nuc-border)",
                       borderRadius: 10,
                       padding: 16,
                       cursor: "pointer"
                     }}
                   >
-                    <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "#7c3aed", textTransform: "uppercase", marginBottom: 4 }}>
+                    <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--nuc-ink-on-light)", textTransform: "uppercase", marginBottom: 4 }}>
                       Practice &amp; Unit Converter
                     </div>
-                    <div style={{ fontWeight: 700, color: "#0f172a", fontSize: "0.96rem", marginBottom: 4 }}>
+                    <div style={{ fontWeight: 700, color: "var(--nuc-ink)", fontSize: "0.96rem", marginBottom: 4 }}>
                       Quiz + SI ↔ US Lab Values
                     </div>
-                    <p style={{ margin: 0, fontSize: "0.82rem", color: "#475569", lineHeight: 1.45 }}>
+                    <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--nuc-ink-muted)", lineHeight: 1.45 }}>
                       Convert blood glucose ({country.unitSystem}), HbA1c, creatinine, and BAN/rINN vs USAN drug names.
                     </p>
                   </button>
@@ -841,20 +833,20 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       onClick={() => switchTab("topics")}
                       style={{
                         textAlign: "left",
-                        background: "#f8fafc",
-                        border: "1px solid #cbd5e1",
+                        background: "var(--nuc-surface-sunken)",
+                        border: "1px solid var(--nuc-border)",
                         borderRadius: 10,
                         padding: 16,
                         cursor: "pointer"
                       }}
                     >
-                      <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "#7c3aed", textTransform: "uppercase", marginBottom: 4 }}>
+                      <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--nuc-ink-on-light)", textTransform: "uppercase", marginBottom: 4 }}>
                         Full Clinical Library
                       </div>
-                      <div style={{ fontWeight: 700, color: "#0f172a", fontSize: "0.96rem", marginBottom: 4 }}>
+                      <div style={{ fontWeight: 700, color: "var(--nuc-ink)", fontSize: "0.96rem", marginBottom: 4 }}>
                         779 {countryMeta.shortName} Study Topics
                       </div>
-                      <p style={{ margin: 0, fontSize: "0.82rem", color: "#475569", lineHeight: 1.45 }}>
+                      <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--nuc-ink-muted)", lineHeight: 1.45 }}>
                         Search localized anatomy, pharmacology, paediatrics, OB/GYN &amp; med-surg topics.
                       </p>
                     </button>
@@ -865,20 +857,20 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     onClick={() => switchTab("roadmap")}
                     style={{
                       textAlign: "left",
-                      background: "#f8fafc",
-                      border: "1px solid #cbd5e1",
+                      background: "var(--nuc-surface-sunken)",
+                      border: "1px solid var(--nuc-border)",
                       borderRadius: 10,
                       padding: 16,
                       cursor: "pointer"
                     }}
                   >
-                    <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "#7c3aed", textTransform: "uppercase", marginBottom: 4 }}>
+                    <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--nuc-ink-on-light)", textTransform: "uppercase", marginBottom: 4 }}>
                       Registration &amp; Timeline
                     </div>
-                    <div style={{ fontWeight: 700, color: "#0f172a", fontSize: "0.96rem", marginBottom: 4 }}>
+                    <div style={{ fontWeight: 700, color: "var(--nuc-ink)", fontSize: "0.96rem", marginBottom: 4 }}>
                       Official {country.council.split("(")[0].trim()} Checklist
                     </div>
-                    <p style={{ margin: 0, fontSize: "0.82rem", color: "#475569", lineHeight: 1.45 }}>
+                    <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--nuc-ink-muted)", lineHeight: 1.45 }}>
                       Review step-by-step credentialing ({country.timeline}), English language scores, and documents.
                     </p>
                   </button>
@@ -891,13 +883,13 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           {tab === "curriculum" && curriculum && (
             <div style={{ marginBottom: 32 }}>
               <div style={{ marginBottom: 22 }}>
-                <div style={{ fontSize: "0.78rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#475569", marginBottom: 4 }}>
+                <div style={{ fontSize: "0.78rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--nuc-ink-muted)", marginBottom: 4 }}>
                   {curriculum.partnerLine}
                 </div>
-                <h2 style={{ margin: "0 0 6px", fontSize: "1.45rem", color: "#0f172a" }}>
+                <h2 style={{ margin: "0 0 6px", fontSize: "1.45rem", color: "var(--nuc-ink)" }}>
                   {countryMeta?.shortName} Specialization Courses ({curriculum.courses.length} Courses · {curriculum.totalHours})
                 </h2>
-                <p style={{ margin: 0, color: "#475569", fontSize: "0.92rem" }}>
+                <p style={{ margin: 0, color: "var(--nuc-ink-muted)", fontSize: "0.92rem" }}>
                   Structured like a Coursera Professional Certificate: step through each course module and open localized clinical study notes.
                 </p>
               </div>
@@ -908,8 +900,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   <div
                     key={course.id}
                     style={{
-                      background: "#ffffff",
-                      border: "1px solid #e2e8f0",
+                      background: "var(--nuc-surface)",
+                      border: "1px solid var(--nuc-border-soft)",
                       borderRadius: 10,
                       padding: 18,
                       display: "flex",
@@ -920,23 +912,23 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   >
                     <div>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                        <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "#475569" }}>{course.provider}</span>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.76rem", fontWeight: 700, color: "#0f172a" }}>
+                        <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--nuc-ink-muted)" }}>{course.provider}</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.76rem", fontWeight: 700, color: "var(--nuc-ink)" }}>
                           <Layers size={13} /> {course.topicsCount} topics
                         </span>
                       </div>
-                      <h3 style={{ margin: "0 0 8px", fontSize: "1.02rem", color: "#0f172a", lineHeight: 1.35 }}>
+                      <h3 style={{ margin: "0 0 8px", fontSize: "1.02rem", color: "var(--nuc-ink)", lineHeight: 1.35 }}>
                         {course.title}
                       </h3>
-                      <p style={{ margin: 0, fontSize: "0.85rem", color: "#475569", lineHeight: 1.55 }}>
+                      <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--nuc-ink-muted)", lineHeight: 1.55 }}>
                         {course.summary}
                       </p>
                     </div>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px solid #f1f5f9", fontSize: "0.78rem", color: "#334155" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px solid var(--nuc-surface-soft)", fontSize: "0.78rem", color: "var(--nuc-ink-soft)" }}>
                       <span>{course.level} · {course.topicsCount} topics</span>
                       <Link
                         to={`${countryMeta.topicsBase}/${course.sampleTopicSlug}`}
-                        style={{ color: theme.inkOnLight, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
+                        style={{ color: "var(--nuc-ink-on-light)", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}
                       >
                         Start <ArrowRight size={13} />
                       </Link>
@@ -946,21 +938,21 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               </div>
 
               {/* Coursera-style Expandable Syllabus Modules */}
-              <h3 style={{ margin: "0 0 12px", fontSize: "1.18rem", color: "#0f172a" }}>
+              <h3 style={{ margin: "0 0 12px", fontSize: "1.18rem", color: "var(--nuc-ink)" }}>
                 Full {countryMeta?.shortName} Syllabus | {curriculum.modules.length} Modules
               </h3>
               <div style={{ display: "grid", gap: 10 }}>
                 {curriculum.modules.map((mod) => {
                   const isOpen = openModule === mod.number;
                   return (
-                    <div key={mod.number} style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, overflow: "hidden" }}>
+                    <div key={mod.number} style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 10, overflow: "hidden" }}>
                       <button
                         type="button"
                         onClick={() => setOpenModule(isOpen ? 0 : mod.number)}
                         style={{
                           width: "100%",
                           padding: "16px 18px",
-                          background: isOpen ? "#f8fafc" : "#ffffff",
+                          background: isOpen ? "var(--nuc-surface-sunken)" : "var(--nuc-surface)",
                           border: 0,
                           display: "flex",
                           justifyContent: "space-between",
@@ -971,18 +963,18 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         }}
                       >
                         <div>
-                          <div style={{ fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#64748b" }}>
+                          <div style={{ fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--nuc-ink-faint)" }}>
                             Module {mod.number} · {mod.duration}
                           </div>
-                          <div style={{ fontSize: "1rem", fontWeight: 700, color: "#0f172a", marginTop: 2 }}>
+                          <div style={{ fontSize: "1rem", fontWeight: 700, color: "var(--nuc-ink)", marginTop: 2 }}>
                             {mod.title}
                           </div>
                         </div>
-                        {isOpen ? <ChevronUp size={18} color="#334155" /> : <ChevronDown size={18} color="#334155" />}
+                        {isOpen ? <ChevronUp size={18} color="var(--nuc-ink-soft)" /> : <ChevronDown size={18} color="var(--nuc-ink-soft)" />}
                       </button>
                       {isOpen && (
-                        <div style={{ padding: "0 18px 18px", borderTop: "1px solid #e2e8f0" }}>
-                          <ul style={{ margin: "14px 0", paddingLeft: 18, color: "#334155", fontSize: "0.88rem", lineHeight: 1.65 }}>
+                        <div style={{ padding: "0 18px 18px", borderTop: "1px solid var(--nuc-border-soft)" }}>
+                          <ul style={{ margin: "14px 0", paddingLeft: 18, color: "var(--nuc-ink-soft)", fontSize: "0.88rem", lineHeight: 1.65 }}>
                             {mod.outcomes.map((o, idx) => (
                               <li key={idx}>{o}</li>
                             ))}
@@ -998,9 +990,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                                   gap: 6,
                                   padding: "7px 12px",
                                   borderRadius: 6,
-                                  background: "#f1f5f9",
-                                  border: "1px solid #cbd5e1",
-                                  color: "#0f172a",
+                                  background: "var(--nuc-surface-soft)",
+                                  border: "1px solid var(--nuc-border)",
+                                  color: "var(--nuc-ink)",
                                   fontSize: "0.8rem",
                                   fontWeight: 600,
                                   textDecoration: "none"
@@ -1020,21 +1012,21 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             </div>
           )}
 
-          {/* Tab 3: 779 Localized Country Study Topics (NursingNotes Directory) */}
+          {/* Tab 3: shared 779-topic library, presented in this country's context */}
           {tab === "topics" && countryMeta && (
             <div style={{ marginBottom: 32 }}>
-              <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 20, marginBottom: 18 }}>
+              <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 20, marginBottom: 18 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
                   <div>
-                    <h2 style={{ margin: "0 0 4px", fontSize: "1.3rem", color: "#0f172a" }}>
+                    <h2 style={{ margin: "0 0 4px", fontSize: "1.3rem", color: "var(--nuc-ink)" }}>
                       {countryMeta.shortName} Nursing Study Notes Library ({filteredTopics.length} Topics)
                     </h2>
-                    <p style={{ margin: 0, fontSize: "0.86rem", color: "#475569" }}>
-                      Every topic opens in a NursingNotes-style 2-column study layout localized for <strong>{countryMeta.examBadge}</strong> ({countryMeta.unitLabel}).
+                    <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--nuc-ink-muted)" }}>
+                      Every topic opens in a 2-column study layout, with the drug naming and lab units for <strong>{countryMeta.examBadge}</strong> ({countryMeta.unitLabel}) shown alongside.
                     </p>
                   </div>
                   <div style={{ position: "relative", minWidth: 260, flex: "1 1 280px", maxWidth: 360 }}>
-                    <Search size={15} color="#64748b" style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)" }} />
+                    <Search size={15} color="var(--nuc-ink-faint)" style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)" }} />
                     <input
                       type="search"
                       value={topicQuery}
@@ -1043,7 +1035,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         setTopicPage(1);
                       }}
                       placeholder={`Search ${countryMeta.shortName} nursing topics...`}
-                      style={{ width: "100%", padding: "9px 12px 9px 34px", borderRadius: 8, border: "1px solid #cbd5e1", fontSize: "0.86rem" }}
+                      style={{ width: "100%", padding: "9px 12px 9px 34px", borderRadius: 8, border: "1px solid var(--nuc-border)", fontSize: "0.86rem" }}
                     />
                   </div>
                 </div>
@@ -1059,9 +1051,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     style={{
                       padding: "5px 11px",
                       borderRadius: 999,
-                      border: `1px solid ${topicCat === "all" ? theme.accent : "#cbd5e1"}`,
-                      background: topicCat === "all" ? theme.accent : "#f8fafc",
-                      color: topicCat === "all" ? "#ffffff" : "#0f172a",
+                      border: `1px solid ${topicCat === "all" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                      background: topicCat === "all" ? "var(--nuc-accent)" : "var(--nuc-surface-sunken)",
+                      color: topicCat === "all" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                       fontSize: "0.78rem",
                       fontWeight: 600,
                       cursor: "pointer"
@@ -1080,9 +1072,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       style={{
                         padding: "5px 11px",
                         borderRadius: 999,
-                        border: `1px solid ${topicCat === c.name ? theme.accent : "#cbd5e1"}`,
-                        background: topicCat === c.name ? theme.accent : "#f8fafc",
-                        color: topicCat === c.name ? "#ffffff" : "#0f172a",
+                        border: `1px solid ${topicCat === c.name ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                        background: topicCat === c.name ? "var(--nuc-accent)" : "var(--nuc-surface-sunken)",
+                        color: topicCat === c.name ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
                         fontSize: "0.78rem",
                         fontWeight: 600,
                         cursor: "pointer"
@@ -1104,8 +1096,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         key={t.slug}
                         to={`${countryMeta.topicsBase}/${t.slug}`}
                         style={{
-                          background: "#ffffff",
-                          border: "1px solid #e2e8f0",
+                          background: "var(--nuc-surface)",
+                          border: "1px solid var(--nuc-border-soft)",
                           borderRadius: 10,
                           padding: 16,
                           textDecoration: "none",
@@ -1116,17 +1108,17 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         }}
                       >
                         <div>
-                          <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#64748b", marginBottom: 4 }}>
+                          <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--nuc-ink-faint)", marginBottom: 4 }}>
                             {t.category} · {t.readMinutes || 12} min read
                           </div>
-                          <h3 style={{ margin: "0 0 6px", fontSize: "0.96rem", color: "#0f172a", lineHeight: 1.35 }}>
+                          <h3 style={{ margin: "0 0 6px", fontSize: "0.96rem", color: "var(--nuc-ink)", lineHeight: 1.35 }}>
                             {t.title}
                           </h3>
-                          <p style={{ margin: 0, fontSize: "0.81rem", color: "#475569", lineHeight: 1.45, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                          <p style={{ margin: 0, fontSize: "0.81rem", color: "var(--nuc-ink-muted)", lineHeight: 1.45, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                             {t.excerpt}
                           </p>
                         </div>
-                        <div style={{ fontSize: "0.78rem", fontWeight: 700, color: theme.inkOnLight, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--nuc-ink-on-light)", display: "inline-flex", alignItems: "center", gap: 4 }}>
                           Open {countryMeta.shortName} Notes <ArrowRight size={13} />
                         </div>
                       </Link>
@@ -1144,7 +1136,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       >
                         Previous
                       </button>
-                      <span style={{ fontSize: "0.84rem", fontWeight: 600, color: "#334155" }}>
+                      <span style={{ fontSize: "0.84rem", fontWeight: 600, color: "var(--nuc-ink-soft)" }}>
                         Page {topicPage} of {totalTopicPages}
                       </span>
                       <button
@@ -1167,14 +1159,14 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           {(tab === "practice" || tab === "quiz") && (
             <div style={{ display: "grid", gap: 22, marginBottom: 28 }}>
               {quizItems.length > 0 && (
-                <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 24 }}>
+                <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 24 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 18 }}>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: "1.15rem", color: "#0f172a" }}>{country.country} Exam Practice Check</h2>
-                  <small style={{ color: "#64748b" }}>Verify your clinical reasoning against {country.council} standards.</small>
+                  <h2 style={{ margin: 0, fontSize: "1.15rem", color: "var(--nuc-ink)" }}>{country.country} Exam Practice Check</h2>
+                  <small style={{ color: "var(--nuc-ink-faint)" }}>Verify your clinical reasoning against {country.council} standards.</small>
                 </div>
                 {submittedQuiz && (
-                  <span style={{ padding: "6px 12px", borderRadius: 999, background: theme.accent, color: "#ffffff", fontWeight: 800, fontSize: "0.84rem" }}>
+                  <span style={{ padding: "6px 12px", borderRadius: 999, background: "var(--nuc-accent)", color: "var(--nuc-on-accent)", fontWeight: 800, fontSize: "0.84rem" }}>
                     Score: {quizScore} / {quizItems.length}
                   </span>
                 )}
@@ -1182,8 +1174,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
 
               <div style={{ display: "grid", gap: 16 }}>
                 {quizItems.map((q, qi) => (
-                  <div key={q.id} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
-                    <strong style={{ display: "block", marginBottom: 10, color: "#0f172a" }}>
+                  <div key={q.id} style={{ border: "1px solid var(--nuc-border-soft)", borderRadius: 10, padding: 16 }}>
+                    <strong style={{ display: "block", marginBottom: 10, color: "var(--nuc-ink)" }}>
                       {qi + 1}. {q.prompt}
                     </strong>
                     <div style={{ display: "grid", gap: 8 }}>
@@ -1201,9 +1193,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                               textAlign: "left",
                               padding: "10px 12px",
                               borderRadius: 8,
-                              border: `1.5px solid ${isRight ? "#059669" : isWrong ? "#dc2626" : chosen ? theme.accent : "#cbd5e1"}`,
-                              background: isRight ? "#ECFDF5" : isWrong ? "#FEF2F2" : chosen ? theme.tintBg : "#ffffff",
-                              color: "#0f172a",
+                              border: `1.5px solid ${isRight ? "var(--nuc-ok)" : isWrong ? "var(--nuc-bad)" : chosen ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
+                              background: isRight ? "var(--nuc-ok-bg)" : isWrong ? "var(--nuc-bad-bg)" : chosen ? "var(--nuc-tint-bg)" : "var(--nuc-surface)",
+                              color: "var(--nuc-ink)",
                               fontWeight: chosen || isRight ? 700 : 500,
                               cursor: submittedQuiz ? "default" : "pointer"
                             }}
@@ -1214,7 +1206,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       })}
                     </div>
                     {submittedQuiz && q.rationale && (
-                      <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 6, background: "#f8fafc", borderLeft: `3px solid ${theme.accent}`, fontSize: "0.84rem", color: "#334155" }}>
+                      <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 6, background: "var(--nuc-surface-sunken)", borderLeft: `3px solid var(--nuc-accent)`, fontSize: "0.84rem", color: "var(--nuc-ink-soft)" }}>
                         <strong>Rationale:</strong> {q.rationale}
                       </div>
                     )}
@@ -1231,8 +1223,8 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       padding: "10px 20px",
                       borderRadius: 8,
                       border: 0,
-                      background: theme.accent,
-                      color: "#ffffff",
+                      background: "var(--nuc-accent)",
+                      color: "var(--nuc-on-accent)",
                       fontWeight: 800,
                       cursor: "pointer"
                     }}
@@ -1256,30 +1248,30 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               )}
 
               {/* Live SI <-> US Lab & Drug Name Converter (Stay-on-Site Tool) */}
-              <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 24 }}>
-                <h2 style={{ margin: "0 0 6px", fontSize: "1.15rem", color: "#0f172a" }}>
+              <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 24 }}>
+                <h2 style={{ margin: "0 0 6px", fontSize: "1.15rem", color: "var(--nuc-ink)" }}>
                   Interactive Blood Glucose &amp; International Drug Name Converter
                 </h2>
-                <p style={{ margin: "0 0 16px", fontSize: "0.86rem", color: "#475569" }}>
+                <p style={{ margin: "0 0 16px", fontSize: "0.86rem", color: "var(--nuc-ink-muted)" }}>
                   Switch seamlessly between UK/Canada/Australia <strong>SI Units (mmol/L)</strong> and USA <strong>Conventional Units (mg/dL)</strong>, plus BNF vs USAN generic names.
                 </p>
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14, marginBottom: 20, padding: 16, borderRadius: 10, background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14, marginBottom: 20, padding: 16, borderRadius: 10, background: "var(--nuc-surface-sunken)", border: "1px solid var(--nuc-border-soft)" }}>
                   <div>
-                    <label style={{ display: "block", fontSize: "0.78rem", fontWeight: 700, color: "#334155", marginBottom: 6 }}>
+                    <label style={{ display: "block", fontSize: "0.78rem", fontWeight: 700, color: "var(--nuc-ink-soft)", marginBottom: 6 }}>
                       Conversion Direction
                     </label>
                     <select
                       value={glucoseDir}
                       onChange={(e) => setGlucoseDir(e.target.value)}
-                      style={{ width: "100%", padding: "9px 10px", borderRadius: 8, border: "1px solid #cbd5e1", background: "#ffffff", fontSize: "0.86rem" }}
+                      style={{ width: "100%", padding: "9px 10px", borderRadius: 8, border: "1px solid var(--nuc-border)", background: "var(--nuc-surface)", fontSize: "0.86rem" }}
                     >
                       <option value="si-to-us">SI (mmol/L) → US (mg/dL)</option>
                       <option value="us-to-si">US (mg/dL) → SI (mmol/L)</option>
                     </select>
                   </div>
                   <div>
-                    <label style={{ display: "block", fontSize: "0.78rem", fontWeight: 700, color: "#334155", marginBottom: 6 }}>
+                    <label style={{ display: "block", fontSize: "0.78rem", fontWeight: 700, color: "var(--nuc-ink-soft)", marginBottom: 6 }}>
                       Enter Glucose ({glucoseDir === "si-to-us" ? "mmol/L" : "mg/dL"})
                     </label>
                     <input
@@ -1287,14 +1279,14 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       step="0.1"
                       value={glucoseVal}
                       onChange={(e) => setGlucoseVal(e.target.value)}
-                      style={{ width: "100%", padding: "9px 10px", borderRadius: 8, border: "1px solid #cbd5e1", fontSize: "0.88rem" }}
+                      style={{ width: "100%", padding: "9px 10px", borderRadius: 8, border: "1px solid var(--nuc-border)", fontSize: "0.88rem" }}
                     />
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                    <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#64748b", textTransform: "uppercase" }}>
+                    <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nuc-ink-faint)", textTransform: "uppercase" }}>
                       Converted Result
                     </span>
-                    <strong style={{ fontSize: "1.25rem", color: "#0f172a" }}>
+                    <strong style={{ fontSize: "1.25rem", color: "var(--nuc-ink)" }}>
                       {(() => {
                         const n = Number(glucoseVal);
                         if (!Number.isFinite(n) || n < 0) return "-";
@@ -1307,22 +1299,22 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 </div>
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 10 }}>
-                  <h3 style={{ margin: 0, fontSize: "1rem", color: "#0f172a" }}>High-Yield Drug Name Equivalents (UK/AU vs USA/CA)</h3>
+                  <h3 style={{ margin: 0, fontSize: "1rem", color: "var(--nuc-ink)" }}>High-Yield Drug Name Equivalents (UK/AU vs USA/CA)</h3>
                   <input
                     type="search"
                     value={drugSearch}
                     onChange={(e) => setDrugSearch(e.target.value)}
                     placeholder="Filter drugs (e.g. adrenaline, paracetamol)..."
-                    style={{ padding: "7px 11px", borderRadius: 8, border: "1px solid #cbd5e1", fontSize: "0.82rem", minWidth: 230 }}
+                    style={{ padding: "7px 11px", borderRadius: 8, border: "1px solid var(--nuc-border)", fontSize: "0.82rem", minWidth: 230 }}
                   />
                 </div>
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.84rem" }}>
                     <thead>
-                      <tr style={{ background: "#f1f5f9", textAlign: "left" }}>
-                        <th style={{ padding: "9px 10px", borderBottom: "1px solid #cbd5e1" }}>UK / Australia / Uganda</th>
-                        <th style={{ padding: "9px 10px", borderBottom: "1px solid #cbd5e1" }}>USA / Canada</th>
-                        <th style={{ padding: "9px 10px", borderBottom: "1px solid #cbd5e1" }}>Class &amp; Watchpoint</th>
+                      <tr style={{ background: "var(--nuc-surface-soft)", textAlign: "left" }}>
+                        <th style={{ padding: "9px 10px", borderBottom: "1px solid var(--nuc-border)" }}>UK / Australia / Uganda</th>
+                        <th style={{ padding: "9px 10px", borderBottom: "1px solid var(--nuc-border)" }}>USA / Canada</th>
+                        <th style={{ padding: "9px 10px", borderBottom: "1px solid var(--nuc-border)" }}>Class &amp; Watchpoint</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1331,9 +1323,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         return !q || `${d.genericUgUkAu} ${d.usCaName} ${d.className}`.toLowerCase().includes(q);
                       }).map((d) => (
                         <tr key={d.genericUgUkAu}>
-                          <td style={{ padding: "9px 10px", borderBottom: "1px solid #e2e8f0", fontWeight: 700 }}>{d.genericUgUkAu}</td>
-                          <td style={{ padding: "9px 10px", borderBottom: "1px solid #e2e8f0", fontWeight: 700 }}>{d.usCaName}</td>
-                          <td style={{ padding: "9px 10px", borderBottom: "1px solid #e2e8f0", color: "#475569" }}>
+                          <td style={{ padding: "9px 10px", borderBottom: "1px solid var(--nuc-border-soft)", fontWeight: 700 }}>{d.genericUgUkAu}</td>
+                          <td style={{ padding: "9px 10px", borderBottom: "1px solid var(--nuc-border-soft)", fontWeight: 700 }}>{d.usCaName}</td>
+                          <td style={{ padding: "9px 10px", borderBottom: "1px solid var(--nuc-border-soft)", color: "var(--nuc-ink-muted)" }}>
                             <strong>{d.className}:</strong> {d.note}
                           </td>
                         </tr>
@@ -1347,34 +1339,34 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
 
           {/* Tab 5: Coursera-style Premium Exam Prep Offer */}
           {tab === "offers" && curriculum?.premiumOffer && (
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 28, marginBottom: 28 }}>
+            <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 28, marginBottom: 28 }}>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 20 }}>
                 <div style={{ flex: "1 1 360px" }}>
-                  <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 999, background: theme.heroBg, color: "#ffffff", fontSize: "0.74rem", fontWeight: 800, marginBottom: 10 }}>
+                  <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 999, background: "var(--nuc-hero)", color: "var(--nuc-on-accent)", fontSize: "0.74rem", fontWeight: 800, marginBottom: 10 }}>
                     {curriculum.premiumOffer.badge}
                   </span>
-                  <h2 style={{ margin: "0 0 10px", fontSize: "1.45rem", color: "#0f172a" }}>
+                  <h2 style={{ margin: "0 0 10px", fontSize: "1.45rem", color: "var(--nuc-ink)" }}>
                     {curriculum.premiumOffer.title}
                   </h2>
-                  <p style={{ margin: "0 0 16px", color: "#475569", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                  <p style={{ margin: "0 0 16px", color: "var(--nuc-ink-muted)", fontSize: "0.92rem", lineHeight: 1.6 }}>
                     Designed for internationally educated nurses preparing for {country.examRequired}. Includes full curriculum modules, localized unit/drug guides, and mock exam practice.
                   </p>
-                  <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, color: "#0f172a", fontSize: "0.9rem" }}>
+                  <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, color: "var(--nuc-ink)", fontSize: "0.9rem" }}>
                     {curriculum.premiumOffer.features.map((f) => (
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
                 </div>
-                <div style={{ flex: "0 1 280px", background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20 }}>
-                  <div style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 700 }}>Full Prep Access</div>
+                <div style={{ flex: "0 1 280px", background: "var(--nuc-surface-sunken)", border: "1px solid var(--nuc-border-soft)", borderRadius: 10, padding: 20 }}>
+                  <div style={{ fontSize: "0.78rem", color: "var(--nuc-ink-faint)", fontWeight: 700 }}>Full Prep Access</div>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "6px 0 14px" }}>
-                    <strong style={{ fontSize: "2rem", color: "#0f172a" }}>{curriculum.premiumOffer.price}</strong>
-                    <span style={{ textDecoration: "line-through", color: "#94a3b8", fontSize: "0.95rem" }}>{curriculum.premiumOffer.compareAt}</span>
+                    <strong style={{ fontSize: "2rem", color: "var(--nuc-ink)" }}>{curriculum.premiumOffer.price}</strong>
+                    <span style={{ textDecoration: "line-through", color: "var(--nuc-ink-faint)", fontSize: "0.95rem" }}>{curriculum.premiumOffer.compareAt}</span>
                   </div>
                   <Link
                     to={curriculum.premiumOffer.ctaTo}
                     className="nu-btn nu-btn-primary"
-                    style={{ width: "100%", justifyContent: "center", background: theme.heroBg, borderColor: theme.heroBg, marginBottom: 10 }}
+                    style={{ width: "100%", justifyContent: "center", background: "var(--nuc-hero)", borderColor: "var(--nuc-hero)", marginBottom: 10 }}
                   >
                     {curriculum.premiumOffer.ctaLabel} <ArrowRight size={15} />
                   </Link>
@@ -1393,32 +1385,32 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           {/* Tab 6: Registration Roadmap & Docs */}
           {tab === "roadmap" && (
             <div>
-              <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 24, marginBottom: 20 }}>
-                <h2 style={{ marginTop: 0, color: "#0f172a", display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={18} color={theme.accent} /> Step-by-Step Registration Roadmap ({country.country})
+              <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 24, marginBottom: 20 }}>
+                <h2 style={{ marginTop: 0, color: "var(--nuc-ink)", display: "flex", alignItems: "center", gap: 8 }}>
+                  <MapPin size={18} color={"var(--nuc-accent)"} /> Step-by-Step Registration Roadmap ({country.country})
                 </h2>
                 <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10, lineHeight: 1.65 }}>
                   {(country.steps || []).map((st, idx) => (
-                    <li key={idx} style={{ color: "#1e293b" }}>{st}</li>
+                    <li key={idx} style={{ color: "var(--nuc-ink-soft)" }}>{st}</li>
                   ))}
                 </ol>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 20, marginBottom: 28 }}>
-                <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12, padding: 22 }}>
-                  <h3 style={{ marginTop: 0, color: "#0f172a", display: "flex", alignItems: "center", gap: 8 }}>
-                    <FileCheck2 size={17} color={theme.accent} /> Required Document Checklist
+                <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 22 }}>
+                  <h3 style={{ marginTop: 0, color: "var(--nuc-ink)", display: "flex", alignItems: "center", gap: 8 }}>
+                    <FileCheck2 size={17} color={"var(--nuc-accent)"} /> Required Document Checklist
                   </h3>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, lineHeight: 1.55 }}>
                     {(country.documents || []).map((doc, i) => (
-                      <li key={i} style={{ color: "#334155" }}>{doc}</li>
+                      <li key={i} style={{ color: "var(--nuc-ink-soft)" }}>{doc}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div style={{ background: theme.heroBg, borderRadius: 12, padding: 22, color: "#ffffff" }}>
-                  <h3 style={{ marginTop: 0, color: "#ffffff", display: "flex", alignItems: "center", gap: 8 }}>
-                    <CheckCircle2 size={17} color={theme.accent} /> Study Hubs to Prepare
+                <div style={{ background: "var(--nuc-hero)", borderRadius: 12, padding: 22, color: "var(--nuc-on-accent)" }}>
+                  <h3 style={{ marginTop: 0, color: "var(--nuc-on-accent)", display: "flex", alignItems: "center", gap: 8 }}>
+                    <CheckCircle2 size={17} color={"var(--nuc-accent)"} /> Study Hubs to Prepare
                   </h3>
                   <div style={{ display: "grid", gap: 10 }}>
                     {(country.recommendedHubs || []).map((h) => (
@@ -1433,7 +1425,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                           borderRadius: 8,
                           background: "rgba(255,255,255,0.08)",
                           border: "1px solid rgba(255,255,255,0.16)",
-                          color: "#ffffff",
+                          color: "var(--nuc-on-accent)",
                           fontWeight: 700,
                           fontSize: "0.86rem",
                           textDecoration: "none"

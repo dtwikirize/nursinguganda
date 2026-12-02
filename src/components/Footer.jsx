@@ -186,8 +186,8 @@ export default function Footer() {
               <li><Link to="/clinical-tools?tab=checklists">10 Ward Emergency Checklists</Link></li>
               <li><Link to="/templates">8 Ward Chart Templates (.pdf)</Link></li>
               <li><Link to="/global-nursing">Global Nursing Pathways (8)</Link></li>
-              <li><Link to="/global-nursing/united-kingdom-nmc">UK NMC (CBT &amp; OSCE)</Link></li>
-              <li><Link to="/global-nursing/united-states-nclex">USA (NextGen NCLEX-RN)</Link></li>
+              <li><Link to="/nursing-uk">UK NMC (CBT &amp; OSCE)</Link></li>
+              <li><Link to="/nursing-usa">USA (NextGen NCLEX-RN)</Link></li>
             </ul>
           </div>
 

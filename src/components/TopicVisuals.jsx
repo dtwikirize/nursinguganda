@@ -1189,7 +1189,10 @@ function groupSectionBlocks(blocks = []) {
     if (b?.type === "bullet") {
       if (!bulletBuf) bulletBuf = [];
       bulletBuf.push(b.text);
-    } else if (Array.isArray(b?.items)) {
+    } else if (Array.isArray(b?.items) && b.items.every((it) => typeof it === "string")) {
+      // Only plain string lists coalesce into a bullet run. A typed block with
+      // structured items (cards carry {tag, title, text}) must fall through to
+      // its own renderer, or each object is stringified as "[object Object]".
       if (!bulletBuf) bulletBuf = [];
       bulletBuf.push(...b.items);
     } else {
@@ -1459,21 +1462,22 @@ export function LessonSections({ sections = [], lesson = null, topicTitle = "", 
                           <div
                             key={ci}
                             style={{
-                              background: ci % 2 === 0 ? "#f8fafc" : "#f5f3ff",
-                              border: `1.5px solid ${ci % 2 === 0 ? "#cbd5e1" : "#ddd6fe"}`,
+                              background: "var(--nuc-surface-sunken, #f8fafc)",
+                              border: "1.5px solid var(--nuc-border, #cbd5e1)",
+                              borderLeft: "3px solid var(--nuc-rail, #cbd5e1)",
                               borderRadius: 10,
                               padding: "13px 15px"
                             }}
                           >
                             {card.tag && (
-                              <div style={{ fontSize: "0.7rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: "#7c3aed", marginBottom: 4 }}>
+                              <div style={{ fontSize: "0.7rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--nuc-ink-on-light, #475569)", marginBottom: 4 }}>
                                 {card.tag}
                               </div>
                             )}
-                            <div style={{ fontWeight: 800, fontSize: "0.94rem", color: "#0f172a", marginBottom: 5 }}>
+                            <div style={{ fontWeight: 800, fontSize: "0.94rem", color: "var(--nuc-ink, #0f172a)", marginBottom: 5 }}>
                               {card.title}
                             </div>
-                            <div style={{ fontSize: "0.84rem", color: "#334155", lineHeight: 1.5 }}>
+                            <div style={{ fontSize: "0.84rem", color: "var(--nuc-ink-soft, #334155)", lineHeight: 1.5 }}>
                               <RichText text={card.text || ""} highlightKeyFacts />
                             </div>
                           </div>

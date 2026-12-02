@@ -266,7 +266,7 @@ export default function NurseTopicsPage() {
                     </div>
 
                     <h2 style={{ margin: 0, fontSize: "1.06rem", color: "#0F2942", lineHeight: 1.32 }}>
-                      <Link to={`/learn/${item.courseSlug}/${item.slug}`} style={{ color: "inherit", textDecoration: "none" }}>
+                      <Link to={`/topics/${item.slug}`} style={{ color: "inherit", textDecoration: "none" }}>
                         {item.title}
                       </Link>
                     </h2>
@@ -278,7 +278,7 @@ export default function NurseTopicsPage() {
                     )}
 
                     <div style={{ fontSize: "0.78rem", color: "#64748b", display: "flex", alignItems: "center", gap: 6, marginTop: "auto", paddingTop: 6 }}>
-                      <Layers size={13} color="#A137F2" />
+                      <Layers size={13} color="#64748b" />
                       <span>
                         <strong>{item.courseTitle}</strong> · {item.programmeLabel}
                       </span>
@@ -286,7 +286,7 @@ export default function NurseTopicsPage() {
 
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", paddingTop: 4 }}>
                       <Link
-                        to={`/learn/${item.courseSlug}/${item.slug}`}
+                        to={`/topics/${item.slug}`}
                         className="nu-btn nu-btn-primary"
                         style={{ padding: "8px 14px", fontSize: "0.82rem", display: "inline-flex", alignItems: "center", gap: 5 }}
                       >

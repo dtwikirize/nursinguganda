@@ -25,14 +25,14 @@ import nuLogoUganda from "../../assets/images/brand/nursing-uganda-logo-light.sv
 import nuLogoUg from "../../assets/images/brand/nursing-ug-logo-light.svg";
 
 const COUNTRY_TOP_LINKS = [
-  { code: "UG", label: "Uganda", to: "/global-nursing/uganda-unmc-uhpab" },
+  { code: "UG", label: "Uganda", to: "/nursing-uganda" },
   { code: "UK", label: "UK", to: "/nursing-uk" },
   { code: "US", label: "USA", to: "/nursing-usa" },
   { code: "CA", label: "Canada", to: "/nursing-canada" },
   { code: "AU", label: "Australia", to: "/nursing-australia" },
-  { code: "KE", label: "Kenya", to: "/global-nursing/kenya-nck" },
-  { code: "TZ", label: "Tanzania", to: "/global-nursing/tanzania-tnmc" },
-  { code: "AE", label: "UAE / Gulf", to: "/global-nursing/gulf-dha-doh-scfhs" }
+  { code: "KE", label: "Kenya", to: "/nursing-kenya" },
+  { code: "TZ", label: "Tanzania", to: "/nursing-tanzania" },
+  { code: "AE", label: "UAE / Gulf", to: "/nursing-gulf" }
 ];
 
 const FREE_HUBS = [
@@ -94,11 +94,11 @@ const STATIC_HUB_ITEMS = {
   ],
   "global-nursing": [
     { label: "All 8 Country Licensure Roadmaps", to: "/global-nursing" },
-    { label: "Uganda (UNMC / UHPAB Registration)", to: "/global-nursing/uganda-unmc-uhpab" },
-    { label: "United Kingdom (NMC CBT & OSCE)", to: "/global-nursing/united-kingdom-nmc" },
-    { label: "USA (CGFNS & NextGen NCLEX-RN)", to: "/global-nursing/united-states-nclex" },
-    { label: "Kenya (NCK) & Tanzania (TNMC)", to: "/global-nursing/kenya-nck" },
-    { label: "Canada (NNAS), Australia (AHPRA) & Gulf", to: "/global-nursing/canada-nnas-nclex" }
+    { label: "Uganda (UNMC / UHPAB Registration)", to: "/nursing-uganda" },
+    { label: "United Kingdom (NMC CBT & OSCE)", to: "/nursing-uk" },
+    { label: "USA (CGFNS & NextGen NCLEX-RN)", to: "/nursing-usa" },
+    { label: "Kenya (NCK) & Tanzania (TNMC)", to: "/nursing-kenya" },
+    { label: "Canada (NNAS), Australia (AHPRA) & Gulf", to: "/nursing-canada" }
   ]
 };
 

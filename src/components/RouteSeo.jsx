@@ -109,42 +109,28 @@ const ROUTE_META = {
     image: `${SITE_URL}/assets/images/medical-illustrations/hub-australia-oba-isbar.webp`,
     type: "article"
   },
-  "/global-nursing/kenya-nck": {
+  "/nursing-kenya": {
     title: "Nursing in Kenya: NCK Licensure & KRCHN/BScN Practice Hub | Nursing Uganda",
     description:
       "Kenya Nursing Council (NCK) national licensure pipeline: Papers I, II & III, continuous internship logbook, KEMSA Severe Malaria Artesunate & Pritchard Eclampsia protocols.",
     image: `${SITE_URL}/assets/images/medical-illustrations/hub-kenya-nck-pathway.webp`,
     type: "article"
   },
-  "/global-nursing/uganda-unmc": {
+  "/nursing-uganda": {
     title: "Nursing in Uganda: UNMC Licensure & MoH 7-Tier Referral Hub | Nursing Uganda",
     description:
       "Uganda Nurses and Midwives Council (UNMC) regulation, UHPAB/UNMEB national exams, MoH 7-tier health facility hierarchy, and UCG 2023 clinical standards.",
     image: `${SITE_URL}/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp`,
     type: "article"
   },
-  "/global-nursing/uganda-unmc-uhpab": {
-    title: "Nursing in Uganda: UNMC Licensure & MoH 7-Tier Referral Hub | Nursing Uganda",
-    description:
-      "Uganda Nurses and Midwives Council (UNMC) regulation, UHPAB/UNMEB national exams, MoH 7-tier health facility hierarchy, and UCG 2023 clinical standards.",
-    image: `${SITE_URL}/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp`,
-    type: "article"
-  },
-  "/global-nursing/tanzania-tnmc": {
+  "/nursing-tanzania": {
     title: "Nursing in Tanzania: TNMC Licensure & STG/NEMLIT Hub | Nursing Uganda",
     description:
       "Tanzania Nursing and Midwives Council (TNMC) licensure framework, NACTE indexing, WHO Modified Partograph Action Line emergency protocols, and NTLP TB standards.",
     image: `${SITE_URL}/assets/images/medical-illustrations/hub-tanzania-tnmc-pathway.webp`,
     type: "article"
   },
-  "/global-nursing/gulf-dha-moh-scfhs": {
-    title: "Nursing in UAE & Gulf: DHA, DOH, MOHAP & SCFHS Prometric Hub | Nursing Uganda",
-    description:
-      "Gulf GCC healthcare licensing roadmap: DataFlow Primary Source Verification (PSV), DHA Sheryan, DOH TAMM, SCFHS Mumaris+, Prometric CBT, and JCI IPSG patient safety goals.",
-    image: `${SITE_URL}/assets/images/medical-illustrations/hub-gulf-dha-doh-scfhs.webp`,
-    type: "article"
-  },
-  "/global-nursing/gulf-dha-doh-scfhs": {
+  "/nursing-gulf": {
     title: "Nursing in UAE & Gulf: DHA, DOH, MOHAP & SCFHS Prometric Hub | Nursing Uganda",
     description:
       "Gulf GCC healthcare licensing roadmap: DataFlow Primary Source Verification (PSV), DHA Sheryan, DOH TAMM, SCFHS Mumaris+, Prometric CBT, and JCI IPSG patient safety goals.",
@@ -349,6 +335,24 @@ export default function RouteSeo() {
         description: `Read and download ${readable} free PDF study guide with WHO, MoH Uganda, OpenStax, and Open RN citations.`,
         canonicalPath: clean,
         type: "book"
+      });
+      return;
+    }
+
+    // Topic articles: the neutral /topics/<slug> owns the body, and every country
+    // wrapper of the same lesson points its canonical back at it. Placeholder
+    // metadata until CountryTopicPage loads the real lesson title.
+    const topicMatch = clean.match(/^\/topics\/([^/]+)$/i)
+      || clean.match(/^\/nursing-[a-z]+\/topics\/([^/]+)$/i)
+      || clean.match(/^\/global-nursing\/[^/]+\/topics\/([^/]+)$/i);
+    if (topicMatch) {
+      const slug = topicMatch[1];
+      const readable = slug.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+      setPageSeo({
+        title: `${readable} | Nursing Study Notes | Nursing Uganda`,
+        description: `${readable} clinical study notes with Uganda Clinical Guidelines 2023 aligned content, anatomical visuals and revision questions.`,
+        canonicalPath: `/topics/${slug}`,
+        type: "article"
       });
       return;
     }

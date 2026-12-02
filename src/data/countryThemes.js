@@ -10,6 +10,7 @@
  *   rail         bright flag/regulator accent; 2-4px rules, markers, underlines only
  *   accent       dark solid used as button/active-tab background with white text
  *   inkOnLight   same hue, darkened to clear 4.5:1 on white (icons, table lead text)
+ *   inkOnDark    same hue, lifted to clear 4.5:1 on the dark surface
  *   tintBg/Border light notice surface
  *   tableHeadBg  clinical table header fill (white text + rail underline)
  */
@@ -31,6 +32,7 @@ export const COUNTRY_THEMES = {
     rail: "#005EB8",
     accent: "#0A1F44",
     inkOnLight: "#005EB8",
+    inkOnDark: "#6FB3F2",
     badgeBg: "#005EB8",
     switchActiveBg: "#005EB8",
     tintBg: "#EEF4FC",
@@ -43,8 +45,9 @@ export const COUNTRY_THEMES = {
     label: "Crimson & Federal Navy",
     heroBg: "#991B1B",
     rail: "#0A2342",
-    accent: "#0A2342",
+    accent: "#7F1521",
     inkOnLight: "#991B1B",
+    inkOnDark: "#F08C8C",
     badgeBg: "#0A2342",
     switchActiveBg: "#0A2342",
     tintBg: "#FDF2F2",
@@ -59,6 +62,7 @@ export const COUNTRY_THEMES = {
     rail: "#C8102E",
     accent: "#14181D",
     inkOnLight: "#C8102E",
+    inkOnDark: "#FF8A94",
     badgeBg: "#C8102E",
     switchActiveBg: "#C8102E",
     tintBg: "#FAF3F4",
@@ -73,6 +77,7 @@ export const COUNTRY_THEMES = {
     rail: "#FFB81C",
     accent: "#6E2F0E",
     inkOnLight: "#A14616",
+    inkOnDark: "#F0A878",
     badgeBg: "#6E2F0E",
     switchActiveBg: "#6E2F0E",
     tintBg: "#FDF4E8",
@@ -87,6 +92,7 @@ export const COUNTRY_THEMES = {
     rail: "#BB0000",
     accent: "#04492A",
     inkOnLight: "#046A38",
+    inkOnDark: "#5FD39B",
     badgeBg: "#04492A",
     switchActiveBg: "#04492A",
     tintBg: "#ECF7F1",
@@ -101,6 +107,7 @@ export const COUNTRY_THEMES = {
     rail: "#F2C200",
     accent: "#1A1208",
     inkOnLight: "#8A6A00",
+    inkOnDark: "#F2C200",
     badgeBg: "#F2C200",
     badgeText: "#1A1208",
     switchActiveBg: "rgba(242, 194, 0, 0.26)",
@@ -116,6 +123,7 @@ export const COUNTRY_THEMES = {
     rail: "#FDC500",
     accent: "#084B6E",
     inkOnLight: "#0C6291",
+    inkOnDark: "#6FC2EE",
     badgeBg: "#084B6E",
     switchActiveBg: "#084B6E",
     tintBg: "#EAF4FA",
@@ -130,6 +138,7 @@ export const COUNTRY_THEMES = {
     rail: "#D9B45B",
     accent: "#0A5155",
     inkOnLight: "#0E6E73",
+    inkOnDark: "#6FD1D6",
     badgeBg: "#0A5155",
     switchActiveBg: "#0A5155",
     tintBg: "#EAF5F5",

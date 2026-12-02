@@ -1,3 +1,5 @@
+import { COUNTRY_META, SLUG_TO_COUNTRY_KEY } from "../data/countryCurricula";
+import { canonicalCountrySlug } from "../data/countryThemes";
 /**
  * "Save for offline" bridge to the service worker.
  *
@@ -89,14 +91,12 @@ export function getCountryHubOfflineUrls(targetSlug, featuredPlates = []) {
     "/assets/images/brand/nursing-uganda-logo-light.svg",
     "/assets/images/brand/nu-variant-3-192.png"
   ];
-  if (targetSlug === "united-kingdom-nmc") urls.push("/nursing-uk");
-  if (targetSlug === "united-states-nclex") urls.push("/nursing-usa", "/nclex-rn");
-  if (targetSlug === "canada-nnas-nclex" || targetSlug === "canada-nnas-rexpn") urls.push("/nursing-canada");
-  if (targetSlug === "australia-ahpra-nmba") urls.push("/nursing-australia");
-  if (targetSlug === "kenya-nck") urls.push("/global-nursing/kenya-nck");
-  if (targetSlug === "uganda-unmc" || targetSlug === "uganda-unmc-uhpab") urls.push("/global-nursing/uganda-unmc", "/global-nursing/uganda-unmc-uhpab");
-  if (targetSlug === "tanzania-tnmc") urls.push("/global-nursing/tanzania-tnmc");
-  if (targetSlug === "gulf-dha-moh-scfhs" || targetSlug === "gulf-dha-doh-scfhs") urls.push("/global-nursing/gulf-dha-moh-scfhs", "/global-nursing/gulf-dha-doh-scfhs");
+  // Cache the canonical hub route only; legacy paths now 301 and caching a
+  // redirect just wastes the offline quota.
+  const canonical = canonicalCountrySlug(targetSlug || "");
+  const hubRoute = COUNTRY_META[SLUG_TO_COUNTRY_KEY[canonical]]?.route;
+  if (hubRoute) urls.push(hubRoute);
+  if (canonical === "united-states-nclex") urls.push("/nclex-rn");
 
   (featuredPlates || []).forEach((p) => {
     if (p?.src) urls.push(p.src.startsWith("/") ? p.src : `/${p.src}`);

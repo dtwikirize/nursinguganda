@@ -16,13 +16,13 @@ import AdSlot from "../components/AdSlot";
 import CountryFlag from "../components/CountryFlag";
 import NursingLoader from "../components/NursingLoader";
 import { setPageSeo } from "../components/RouteSeo";
+import { getCountryTheme } from "../data/countryThemes";
+import { COUNTRY_META } from "../data/countryCurricula";
 
-const HUB_ROUTES = {
-  "united-kingdom-nmc": { to: "/nursing-uk", bg: "#05070B", label: "Open UK NMC Academy" },
-  "united-states-nclex": { to: "/nursing-usa", bg: "#DC2626", label: "Open USA NCLEX-RN Hub" },
-  "canada-nnas-nclex": { to: "/nursing-canada", bg: "#B91C1C", label: "Open Canada NNAS & REx-PN Hub" },
-  "australia-ahpra-nmba": { to: "/nursing-australia", bg: "#059669", label: "Open Australia Ahpra Hub" }
-};
+// Every country hub route, derived from COUNTRY_META rather than restated here.
+const HUB_ROUTES = Object.fromEntries(
+  Object.values(COUNTRY_META).map((m) => [m.slug, { to: m.route }])
+);
 
 export default function GlobalNursingPage() {
   const { countrySlug } = useParams();
@@ -158,7 +158,7 @@ export default function GlobalNursingPage() {
 
               <div style={{ background: "#fff", border: "1px solid var(--nu-border)", borderRadius: 12, padding: 24, marginBottom: 20 }}>
                 <h2 style={{ marginTop: 0, color: "#0F2942", display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={18} color="#a137f2" /> Step-by-Step Registration Roadmap
+                  <MapPin size={18} color={getCountryTheme(activeCountry.slug).inkOnLight} /> Step-by-Step Registration Roadmap
                 </h2>
                 <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10, lineHeight: 1.65 }}>
                   {(activeCountry.steps || []).map((st, idx) => (
@@ -221,6 +221,7 @@ export default function GlobalNursingPage() {
                     key={c.slug}
                     style={{
                       border: "1px solid var(--nu-border)",
+                      borderTop: `4px solid ${getCountryTheme(c.slug).rail}`,
                       borderRadius: 12,
                       padding: 22,
                       background: "#fff",
@@ -239,7 +240,7 @@ export default function GlobalNursingPage() {
                       <CountryFlag code={c.flag} width={28} />
                       <span>{c.country}</span>
                     </h2>
-                    <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#6d28d9" }}>{c.council}</div>
+                    <div style={{ fontSize: "0.8rem", fontWeight: 700, color: getCountryTheme(c.slug).inkOnLight }}>{c.council}</div>
                     <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--nu-ink-muted)", flex: 1 }}>{c.summary}</p>
                     <div style={{ fontSize: "0.8rem", color: "#334155", background: "#f8fafc", padding: "8px 10px", borderRadius: 6 }}>
                       <div><strong>Exam:</strong> {c.examRequired}</div>
@@ -251,12 +252,12 @@ export default function GlobalNursingPage() {
                       style={{
                         width: "100%",
                         marginTop: 4,
-                        background: HUB_ROUTES[c.slug]?.bg || "#059669",
+                        background: getCountryTheme(c.slug).accent,
                         color: "#ffffff",
                         border: 0
                       }}
                     >
-                      <CheckCircle2 size={15} /> {HUB_ROUTES[c.slug]?.label || `Open ${c.country} Hub`}
+                      <CheckCircle2 size={15} /> Open {c.country} Hub
                     </Link>
                   </article>
                 ))}

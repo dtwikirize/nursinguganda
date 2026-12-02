@@ -15,10 +15,20 @@ RewriteRule ^ /_offline.html [L]
 # Serve explicit agent discovery files directly
 RewriteRule ^(robots\.txt|llms\.txt|sitemap\.xml|\.well-known/mcp/server-card\.json)$ - [L]
 
+# Country hub stubs live under seo/ rather than at the live route, because a real
+# directory at a SPA path makes the rules below stop and serve the stub to every
+# visitor instead of the app. Crawlers get the stub; people get the React hub.
+RewriteCond %{HTTP_USER_AGENT} (googlebot|adsbot-google|mediapartners-google|bingbot|slurp|duckduckbot|facebookexternalhit|twitterbot|whatsapp) [NC]
+RewriteCond %{DOCUMENT_ROOT}/seo%{REQUEST_URI}/index.html -f
+RewriteRule ^ /seo%{REQUEST_URI}/index.html [L]
+
 # Serve pre-rendered SEO HTML to search & AdSense crawlers when static folder exists
 RewriteCond %{HTTP_USER_AGENT} (googlebot|adsbot-google|mediapartners-google|bingbot|slurp|duckduckbot|facebookexternalhit|twitterbot|whatsapp) [NC]
 RewriteCond %{REQUEST_FILENAME}/index.html -f
 RewriteRule ^ %{REQUEST_URI}/index.html [L]
+
+# The seo/ tree is crawler-facing only; never serve it as a browsable path
+RewriteRule ^seo(/|$) - [R=404,L]
 
 # Serve existing real static files & directories (assets, sitemap.xml, robots.txt, etc.)
 RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -28,11 +38,31 @@ RewriteRule ^ - [L]
 # Legacy alias: the atlas has only ever been served at /medical-images
 RewriteRule ^medical-atlas/?$ /medical-images [R=301,L]
 
+# Country hubs moved from /global-nursing/<slug> to /nursing-<country>.
+# Topic paths redirect first so the deeper match is not swallowed by the hub rule.
+RewriteRule ^global-nursing/(uganda-unmc-uhpab|uganda-unmc)/topics/(.+)$ /nursing-uganda/topics/$2 [R=301,L]
+RewriteRule ^global-nursing/kenya-nck/topics/(.+)$ /nursing-kenya/topics/$1 [R=301,L]
+RewriteRule ^global-nursing/tanzania-tnmc/topics/(.+)$ /nursing-tanzania/topics/$1 [R=301,L]
+RewriteRule ^global-nursing/(gulf-dha-doh-scfhs|gulf-dha-moh-scfhs)/topics/(.+)$ /nursing-gulf/topics/$2 [R=301,L]
+RewriteRule ^global-nursing/united-kingdom-nmc/topics/(.+)$ /nursing-uk/topics/$1 [R=301,L]
+RewriteRule ^global-nursing/united-states-nclex/topics/(.+)$ /nursing-usa/topics/$1 [R=301,L]
+RewriteRule ^global-nursing/(canada-nnas-nclex|canada-nnas-rexpn)/topics/(.+)$ /nursing-canada/topics/$2 [R=301,L]
+RewriteRule ^global-nursing/australia-ahpra-nmba/topics/(.+)$ /nursing-australia/topics/$1 [R=301,L]
+
+RewriteRule ^global-nursing/(uganda-unmc-uhpab|uganda-unmc)/?$ /nursing-uganda [R=301,L]
+RewriteRule ^global-nursing/kenya-nck/?$ /nursing-kenya [R=301,L]
+RewriteRule ^global-nursing/tanzania-tnmc/?$ /nursing-tanzania [R=301,L]
+RewriteRule ^global-nursing/(gulf-dha-doh-scfhs|gulf-dha-moh-scfhs)/?$ /nursing-gulf [R=301,L]
+RewriteRule ^global-nursing/united-kingdom-nmc/?$ /nursing-uk [R=301,L]
+RewriteRule ^global-nursing/united-states-nclex/?$ /nursing-usa [R=301,L]
+RewriteRule ^global-nursing/(canada-nnas-nclex|canada-nnas-rexpn)/?$ /nursing-canada [R=301,L]
+RewriteRule ^global-nursing/australia-ahpra-nmba/?$ /nursing-australia [R=301,L]
+
 # Explicitly rewrite known interactive SPA routes to index.html (avoid swallowing genuine 404s)
 RewriteCond %{DOCUMENT_ROOT}/index.html -f
 RewriteRule ^$ /index.html [L,QSA]
 RewriteCond %{DOCUMENT_ROOT}/index.html -f
-RewriteRule ^(nclex-rn|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|medical-images|instruments|clinical-tools|templates|global-nursing|nursing-uk|nursing-usa|nursing-canada|nursing-australia|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/.*)?$ /index.html [L,QSA]
+RewriteRule ^(nclex-rn|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|medical-images|instruments|clinical-tools|templates|global-nursing|nursing-uk|nursing-usa|nursing-canada|nursing-australia|nursing-uganda|nursing-kenya|nursing-tanzania|nursing-gulf|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/.*)?$ /index.html [L,QSA]
 
 # Return real 404 for unknown paths or missing files
 RewriteRule ^ - [R=404,L]

@@ -84,10 +84,10 @@ const GLOBAL_PATHWAY_CARDS = [
   { flag: "UK", title: "United Kingdom (NMC)", sub: "CBT Numeracy, Clinical & OSCE", to: "/nursing-uk" },
   { flag: "CA", title: "Canada (NNAS & REx-PN)", sub: "NCLEX-RN, REx-PN & SI Labs", to: "/nursing-canada" },
   { flag: "AU", title: "Australia (Ahpra OBA)", sub: "NCLEX-RN & 10-Station OSCE", to: "/nursing-australia" },
-  { flag: "KE", title: "Kenya (NCK)", sub: "KRCHN, BScN & KEPI Guides", to: "/global-nursing/kenya-nck" },
-  { flag: "TZ", title: "Tanzania (TNMC)", sub: "TNMC Licensure & EAC Track", to: "/global-nursing/tanzania-tnmc" },
-  { flag: "AE", title: "UAE & Gulf (Prometric)", sub: "DHA, DOH, SCFHS & DataFlow", to: "/global-nursing/gulf-dha-doh-scfhs" },
-  { flag: "UG", title: "Uganda (UHPAB / UNMC)", sub: "Certificate, Diploma & BScN", to: "/global-nursing/uganda-unmc-uhpab" }
+  { flag: "KE", title: "Kenya (NCK)", sub: "KRCHN, BScN & KEPI Guides", to: "/nursing-kenya" },
+  { flag: "TZ", title: "Tanzania (TNMC)", sub: "TNMC Licensure & EAC Track", to: "/nursing-tanzania" },
+  { flag: "AE", title: "UAE & Gulf (Prometric)", sub: "DHA, DOH, SCFHS & DataFlow", to: "/nursing-gulf" },
+  { flag: "UG", title: "Uganda (UHPAB / UNMC)", sub: "Certificate, Diploma & BScN", to: "/nursing-uganda" }
 ];
 
 const CATEGORY_CARDS = [
@@ -294,7 +294,7 @@ export default function HomePage() {
           <div className="nu-tab-intro" style={{ marginBottom: 16 }}>
             <div className="nu-section-head" style={{ marginBottom: 0 }}>
               <h2>Choose your nursing licensing &amp; study academy</h2>
-              <p>Localized exam roadmaps, SI ↔ US lab units, and 779 clinical study topics tailored to each country.</p>
+              <p>Per-country exam roadmaps and SI ↔ US lab units, over a shared library of 779 clinical study topics.</p>
             </div>
             <Link to="/global-nursing" className="nu-btn nu-btn-outline">
               Compare All 8 Countries

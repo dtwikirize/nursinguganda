@@ -137,45 +137,15 @@ for (const rootFile of [".htaccess", "manifest.webmanifest", "robots.txt", "llms
 }
 copyDirSafe(".well-known");
 
-// 4b. Generate sitemap-countries.xml (780+ URLs per country: UK, USA, Canada, Australia)
-try {
-  const lessonsPath = path.join(ROOT, "assets", "data", "canonical-lessons-index.json");
-  if (fs.existsSync(lessonsPath)) {
-    const lessons = JSON.parse(fs.readFileSync(lessonsPath, "utf8")) || [];
-    const today = new Date().toISOString().slice(0, 10);
-    const hubs = [
-      "/nursing-uk",
-      "/nursing-usa",
-      "/nursing-canada",
-      "/nursing-australia",
-      "/global-nursing/kenya-nck",
-      "/global-nursing/uganda-unmc-uhpab",
-      "/global-nursing/tanzania-tnmc",
-      "/global-nursing/gulf-dha-doh-scfhs"
-    ];
-    const urls = [
-      `  <url>\n    <loc>https://nursinguganda.com/nclex-rn</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.95</priority>\n  </url>`,
-      `  <url>\n    <loc>https://nursinguganda.com/nclex-rn/exams</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.90</priority>\n  </url>`
-    ];
-    for (const h of hubs) {
-      urls.push(`  <url>\n    <loc>https://nursinguganda.com${h}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.95</priority>\n  </url>`);
-      for (const t of lessons) {
-        if (t?.slug) {
-          urls.push(`  <url>\n    <loc>https://nursinguganda.com${h}/topics/${t.slug}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.75</priority>\n  </url>`);
-        }
-      }
-    }
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
-    fs.writeFileSync(path.join(DIST, "sitemap-countries.xml"), xml, "utf8");
-    console.log(`Generated dist/sitemap-countries.xml with ${urls.length} URLs.`);
-  }
-} catch (err) {
-  console.warn("Could not generate sitemap-countries.xml:", err.message);
-}
+// 4b. sitemap-countries.xml is deliberately no longer generated.
+// It used to publish 8 country hubs x 779 topics = 6,232 country topic URLs.
+// Those pages now canonicalise to /topics/<slug>, so listing them would ask
+// Google to index 6,232 duplicates of 779 articles. sitemap.xml already carries
+// the eight hubs and the 779 canonical topic articles.
 
 // 5. Static SEO landing folders for crawlers
 copyDirSafe("course");
 copyDirSafe("ebooks");
-copyDirSafe("global-nursing");
+copyDirSafe("seo");
 
 console.log("Finalized Hostinger dist/ package successfully.");

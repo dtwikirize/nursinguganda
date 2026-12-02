@@ -21,10 +21,34 @@ import {
   SLUG_TO_COUNTRY_KEY
 } from "../data/countryCurricula";
 
+
+/**
+ * The 779 lesson bodies are country-neutral: a country wrapper adds a drug-naming
+ * sidebar and localisation banner, not article text. So one neutral URL owns the
+ * content (/topics/<slug>) and all eight country wrappers canonicalise to it,
+ * instead of eight URLs each declaring itself canonical over the same body.
+ */
+const NEUTRAL_TOPIC_META = {
+  key: "global",
+  slug: "",
+  route: "/topics",
+  topicsBase: "/topics",
+  flag: "UG",
+  name: "Nursing Uganda",
+  shortName: "Clinical",
+  academy: "All Nursing Topics",
+  examBadge: "Core Clinical Notes",
+  unitLabel: "SI Units (mmol/L, g/dL, °C)",
+  drugConvention: "WHO generic names, with US equivalents shown alongside",
+  guidelineAuthority: "WHO · Uganda Clinical Guidelines 2023",
+  heroBg: "#1A1208"
+};
+
 export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
   const { topicSlug, countrySlug } = useParams();
-  const resolvedKey = forcedKey || SLUG_TO_COUNTRY_KEY[countrySlug] || "uk";
-  const meta = COUNTRY_META[resolvedKey] || COUNTRY_META.uk;
+  const resolvedKey = forcedKey || SLUG_TO_COUNTRY_KEY[countrySlug] || "global";
+  const isNeutral = resolvedKey === "global";
+  const meta = isNeutral ? NEUTRAL_TOPIC_META : COUNTRY_META[resolvedKey] || COUNTRY_META.uk;
   const curriculum = COUNTRY_CURRICULA[meta.slug];
 
   const [indexList, setIndexList] = useState([]);
@@ -92,12 +116,18 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
   useEffect(() => {
     if (!indexEntry) return;
     setPageSeo({
-      title: `${indexEntry.title} | ${meta.shortName} Nursing Notes (${meta.examBadge}) | Nursing Uganda`,
-      description: `${indexEntry.excerpt || indexEntry.title} | Adapted for ${meta.name} (${meta.examBadge}, ${meta.unitLabel}).`,
-      canonicalPath: `${meta.topicsBase}/${indexEntry.slug}`,
+      title: isNeutral
+        ? `${indexEntry.title} | Nursing Study Notes | Nursing Uganda`
+        : `${indexEntry.title} | ${meta.shortName} Nursing Notes (${meta.examBadge}) | Nursing Uganda`,
+      description: isNeutral
+        ? indexEntry.excerpt || indexEntry.title
+        : `${indexEntry.excerpt || indexEntry.title} | Adapted for ${meta.name} (${meta.examBadge}, ${meta.unitLabel}).`,
+      // Always the neutral URL: the eight country wrappers share one body, so they
+      // share one canonical rather than competing as duplicates.
+      canonicalPath: `/topics/${indexEntry.slug}`,
       type: "article"
     });
-  }, [indexEntry, meta]);
+  }, [indexEntry, meta, isNeutral]);
 
   if (loading) {
     return (
@@ -115,7 +145,7 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
         <div className="nu-container" style={{ maxWidth: 680 }}>
           <h1>Study topic not found</h1>
           <p style={{ color: "#475569" }}>
-            Browse all 779 localized {meta.shortName} nursing study topics in {meta.academy}.
+            Browse all 779 {isNeutral ? "" : "localized "}nursing study topics in {meta.academy}.
           </p>
           <Link to={`${meta.route}?tab=topics`} className="nu-btn nu-btn-primary">
             Browse {meta.shortName} Topics
@@ -145,7 +175,7 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               <span style={{ color: "rgba(255,255,255,0.9)" }}>{indexEntry.category}</span>
             </div>
 
-            {/* Switch Country Context for Same Topic */}
+            {/* Read the same topic adapted for a country */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {Object.values(COUNTRY_META).map((c) => {
                 const active = c.key === meta.key;
@@ -202,7 +232,8 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               {/* Country Clinical Localization Box */}
               <div style={{ background: "#f8fafc", border: "1px solid #cbd5e1", borderLeft: `4px solid ${meta.heroBg}`, borderRadius: 8, padding: "14px 16px", marginBottom: 22 }}>
                 <div style={{ fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: "#0f172a", marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
-                  <ShieldCheck size={15} /> {meta.shortName} Exam &amp; Clinical Localization
+                  <ShieldCheck size={15} />{" "}
+                  {isNeutral ? "Clinical Standards Used in These Notes" : `${meta.shortName} Exam & Clinical Localization`}
                 </div>
                 <div style={{ display: "grid", gap: 4, fontSize: "0.85rem", color: "#334155" }}>
                   <div><strong>Lab System:</strong> {meta.unitLabel}</div>
@@ -228,7 +259,7 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
                   </Link>
                 ) : (
                   <Link to={`${meta.route}?tab=topics`} className="nu-btn nu-btn-outline" style={{ fontSize: "0.82rem" }}>
-                    <ArrowLeft size={14} /> All {meta.shortName} Topics
+                    <ArrowLeft size={14} /> All {isNeutral ? "" : `${meta.shortName} `}Topics
                   </Link>
                 )}
                 {nextTopic && (
@@ -257,7 +288,7 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               {/* Quick Drug Naming Reference */}
               <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
                 <h3 style={{ margin: "0 0 10px", fontSize: "0.9rem", color: "#0f172a" }}>
-                  Quick Drug Naming ({meta.shortName})
+                  Quick Drug Naming{isNeutral ? "" : ` (${meta.shortName})`}
                 </h3>
                 <div style={{ display: "grid", gap: 6, fontSize: "0.78rem", color: "#334155" }}>
                   {DRUG_NAME_EQUIVALENTS.slice(0, 5).map((d) => (
@@ -276,7 +307,7 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               {relatedTopics.length > 0 && (
                 <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
                   <h3 style={{ margin: "0 0 10px", fontSize: "0.9rem", color: "#0f172a", display: "flex", alignItems: "center", gap: 6 }}>
-                    <BookOpen size={15} /> Related {meta.shortName} Topics
+                    <BookOpen size={15} /> Related {isNeutral ? "" : `${meta.shortName} `}Topics
                   </h3>
                   <div style={{ display: "grid", gap: 8 }}>
                     {relatedTopics.map((rt) => (
