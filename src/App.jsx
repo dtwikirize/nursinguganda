@@ -152,7 +152,7 @@ function ScrollToTop() {
     scrollTopNow();
     const t = setTimeout(scrollTopNow, 75);
     return () => clearTimeout(t);
-  }, [pathname, search, hash]);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -175,7 +175,8 @@ export default function App() {
   const location = useLocation();
   const isPlayer = location.pathname.startsWith("/learn/");
   const isAuthPage = location.pathname === "/login";
-  const hideChrome = isPlayer || isAuthPage;
+  const hideNav = isPlayer || isAuthPage;
+  const hideFooter = isAuthPage;
 
   useEffect(() => {
     if (location.pathname.startsWith("/nodadmin")) return;
@@ -200,7 +201,7 @@ export default function App() {
       <a className="nu-skip-link" href="#nu-main">
         Skip to main content
       </a>
-      {!hideChrome && <Navbar />}
+      {!hideNav && <Navbar />}
       <ContextOfferPopup />
       <AppErrorBoundary>
         <div id="nu-main" tabIndex={-1}>
@@ -284,7 +285,7 @@ export default function App() {
         </Suspense>
         </div>
       </AppErrorBoundary>
-      {!hideChrome && <Footer />}
+      {!hideFooter && <Footer />}
     </>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -208,14 +208,21 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const [glucoseDir, setGlucoseDir] = useState("si-to-us");
   const [drugSearch, setDrugSearch] = useState("");
 
+  const tabsRef = useRef(null);
+
   useEffect(() => {
     const qTab = searchParams.get("tab");
     if (qTab && qTab !== tab) setTab(qTab);
   }, [searchParams]);
 
-  const switchTab = (nextTab) => {
+  const switchTab = (nextTab, scrollToTabs = false) => {
     setTab(nextTab);
     setSearchParams(nextTab === "notes" ? {} : { tab: nextTab }, { replace: true });
+    if (scrollToTabs) {
+      requestAnimationFrame(() => {
+        tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   };
 
   useEffect(() => {
@@ -306,9 +313,11 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
 
   const [offlineSaved, setOfflineSaved] = useState(false);
   const [offlineSaving, setOfflineSaving] = useState(false);
+  const [offlineMsg, setOfflineMsg] = useState("");
 
   useEffect(() => {
     if (!targetSlug) return;
+    setOfflineMsg("");
     const urls = getCountryHubOfflineUrls(targetSlug, featuredPlates);
     isOfflinePackSaved(urls).then((res) => setOfflineSaved(Boolean(res?.saved)));
   }, [targetSlug, featuredPlates]);
@@ -316,16 +325,25 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const handleToggleOfflinePack = async () => {
     const urls = getCountryHubOfflineUrls(targetSlug, featuredPlates);
     setOfflineSaving(true);
+    setOfflineMsg("");
     try {
       if (offlineSaved) {
         await removeOfflinePack(urls);
         setOfflineSaved(false);
+        setOfflineMsg(`Removed ${country?.country || "hub"} offline pack from device storage.`);
       } else {
-        await saveOfflinePack(urls);
-        setOfflineSaved(true);
+        const res = await saveOfflinePack(urls);
+        const savedOk = Boolean(res?.saved || (res?.savedCount || 0) > 0);
+        setOfflineSaved(savedOk);
+        setOfflineMsg(
+          savedOk
+            ? `Saved ${res?.savedCount || urls.length} ${countryMeta?.shortName || ""} hub assets (notes index, plates & exams) offline.`
+            : "Offline caching is unavailable in this browser window."
+        );
       }
     } catch (e) {
       console.warn("Failed to toggle offline pack", e);
+      setOfflineMsg("Could not save offline right now.");
     } finally {
       setOfflineSaving(false);
     }
@@ -432,7 +450,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 {curriculum ? (
                   <button
                     type="button"
-                    onClick={() => switchTab("curriculum")}
+                    onClick={() => switchTab("curriculum", true)}
                     className="nu-btn nu-btn-primary"
                   >
                     <Layers size={16} /> Explore {curriculum.courses.length} Courses
@@ -440,7 +458,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => switchTab("roadmap")}
+                    onClick={() => switchTab("roadmap", true)}
                     className="nu-btn nu-btn-primary"
                   >
                     <MapPin size={16} /> View Licensure Roadmap
@@ -449,7 +467,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                 {countryMeta && (
                   <button
                     type="button"
-                    onClick={() => switchTab("topics")}
+                    onClick={() => switchTab("topics", true)}
                     className="nu-btn nu-btn-outline"
                   >
                     <BookOpen size={15} /> {countryMeta.shortName} Study Topics
@@ -473,6 +491,11 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   )}
                 </button>
               </div>
+              {offlineMsg && (
+                <div style={{ marginTop: 10, fontSize: "0.8rem", fontWeight: 600, color: offlineSaved ? "#15803d" : "#475569" }}>
+                  {offlineMsg}
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -513,7 +536,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
           )}
 
           {/* Udemy Underlined Tab Navigation */}
-          <div className="nu-hub-tabs-row">
+          <div ref={tabsRef} className="nu-hub-tabs-row" style={{ scrollMarginTop: 84 }}>
             <div className="nu-hub-tabs-list" role="tablist" aria-label="Country hub sections">
               {hub?.sections?.length > 0 && (
                 <button

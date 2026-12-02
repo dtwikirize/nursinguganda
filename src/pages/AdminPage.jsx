@@ -227,7 +227,7 @@ export default function AdminPage() {
 
   if (!user || !user.isAdmin) {
     return (
-      <main className="nu-section">
+      <main className="nu-section" style={{ minHeight: "56vh" }}>
         <div className="nu-container" style={{ maxWidth: 500 }}>
           <div style={{ border: "1px solid var(--nu-border)", padding: 28, background: "#fff", textAlign: "center", borderRadius: 10 }}>
             <Lock size={34} color="#A137F2" style={{ marginBottom: 10 }} />
@@ -252,7 +252,7 @@ export default function AdminPage() {
   const sliceRows = (arr) => (showAllRows || tableFilter ? arr : arr.slice(0, DEFAULT_ROW_CAP));
 
   return (
-    <main style={{ background: "#F8FAFC", minHeight: "82vh" }}>
+    <main style={{ background: "#F8FAFC", minHeight: "62vh" }}>
       {/* Compact Command Header */}
       <section className="nu-cl-hero" style={{ padding: "18px 0" }}>
         <div className="nu-container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>

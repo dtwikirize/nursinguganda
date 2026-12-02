@@ -112,7 +112,7 @@ export default function MyLearningPage() {
   };
 
   return (
-    <main style={{ background: "var(--nu-bg-subtle)", minHeight: "82vh" }}>
+    <main style={{ background: "var(--nu-bg-subtle)", minHeight: "62vh" }}>
       <section className="nu-cl-hero" style={{ padding: "24px 0" }}>
         <div className="nu-container">
           <h1 style={{ fontFamily: "var(--nu-font-serif)", fontSize: "2rem", marginBottom: 6 }}>

@@ -200,7 +200,8 @@ export default function Footer() {
               <li><Link to="/contact">Student Support &amp; Contact</Link></li>
               <li><Link to="/privacy-policy">Privacy &amp; Cookies Policy</Link></li>
               <li><Link to="/terms">Terms &amp; Medical Disclaimer</Link></li>
-              <li><Link to="/my-learning">My Learning &amp; Certificates</Link></li>
+              <li><Link to="/my-learning">User Dashboard &amp; Certificates</Link></li>
+              <li><Link to="/nodadmin">Admin Panel</Link></li>
               <li>
                 <a href="mailto:support@nursinguganda.com" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#C084FC", fontWeight: 600 }}>
                   <Mail size={14} /> support@nursinguganda.com
