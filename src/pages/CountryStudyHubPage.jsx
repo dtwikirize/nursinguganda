@@ -58,6 +58,70 @@ const COUNTRY_SWITCHER_LINKS = Object.values(COUNTRY_META).map((m) => ({
   to: m.route
 }));
 
+const COUNTRY_TOPIC_BLUEPRINTS = {
+  uk: {
+    focusLabel: "UK NMC CBT & OSCE Priority",
+    categories: ["Medical-Surgical Nursing", "Foundations of Nursing", "Mental Health & Psychology", "Leadership, Research & Ethics"],
+    keywords: ["vital", "sepsis", "stroke", "pneumonia", "diabetes", "insulin", "palliative", "safeguarding", "ethics", "documentation", "catheter", "hand", "infection", "cardiac", "heart failure", "anticoagulant", "oxygen", "hypertension", "pain"]
+  },
+  usa: {
+    focusLabel: "US NGN NCLEX-RN Priority",
+    categories: ["Medical-Surgical Nursing", "Pharmacology", "Midwifery & Maternal Health", "Paediatrics & Child Health"],
+    keywords: ["shock", "renal", "electrolyte", "cardiovascular", "heart", "respiratory", "asthma", "pneumonia", "labour", "pregnancy", "eclampsia", "pediatric", "insulin", "antibiotic", "emergency", "acid", "fluid", "neurolog"]
+  },
+  canada: {
+    focusLabel: "Canada NNAS & REx-PN Priority",
+    categories: ["Community & Public Health", "Mental Health & Psychology", "Leadership, Research & Ethics", "Foundations of Nursing"],
+    keywords: ["mental", "depression", "suicide", "anxiety", "communication", "counseling", "ethics", "legal", "community", "primary", "immunization", "palliative", "chronic", "family", "substance", "therapeutic", "management"]
+  },
+  australia: {
+    focusLabel: "Australia Ahpra / NSQHS Priority",
+    categories: ["Leadership, Research & Ethics", "Medical-Surgical Nursing", "Foundations of Nursing", "Anatomy & Physiology"],
+    keywords: ["safety", "quality", "infection", "wound", "burn", "fracture", "assessment", "shock", "first aid", "emergency", "hand hygiene", "transfusion", "medication", "pain", "respiratory", "cardiovascular"]
+  },
+  kenya: {
+    focusLabel: "Kenya NCK Licensure Priority",
+    categories: ["Midwifery & Maternal Health", "Paediatrics & Child Health", "Community & Public Health", "Pharmacology"],
+    keywords: ["malaria", "hiv", "tuberculosis", "imci", "immunization", "antenatal", "postpartum", "labour", "eclampsia", "diarrhoea", "newborn", "sick child", "typhoid", "cholera", "contraception"]
+  },
+  tanzania: {
+    focusLabel: "Tanzania TNMC Licensure Priority",
+    categories: ["Community & Public Health", "Midwifery & Maternal Health", "Paediatrics & Child Health", "Medical-Surgical Nursing"],
+    keywords: ["partograph", "cholera", "typhoid", "malaria", "tuberculosis", "newborn", "neonatal", "maternal", "primary health", "sanitation", "hiv", "immunization", "nutrition", "anaemia"]
+  },
+  gulf: {
+    focusLabel: "Gulf Prometric / JCI Safety Priority",
+    categories: ["Medical-Surgical Nursing", "Foundations of Nursing", "Pharmacology", "Midwifery & Maternal Health"],
+    keywords: ["infection", "sterilization", "isolation", "first aid", "emergency", "trauma", "shock", "burn", "surgical", "preoperative", "postoperative", "transfusion", "medication", "airway", "pain", "cardiac"]
+  },
+  uganda: {
+    focusLabel: "Uganda UHPAB / UNMC Priority",
+    categories: ["Anatomy & Physiology", "Foundations of Nursing", "Midwifery & Maternal Health", "Pharmacology"],
+    keywords: ["anatomy", "physiology", "first aid", "nursing", "midwives", "unmeb", "uhpab", "malaria", "hiv", "imci", "blood", "digestive", "reproductive"]
+  }
+};
+
+function scoreTopicForCountry(topic, countryKey) {
+  const bp = COUNTRY_TOPIC_BLUEPRINTS[countryKey];
+  if (!bp) return 0;
+  let score = 0;
+  const title = String(topic.title || "").toLowerCase();
+  const excerpt = String(topic.excerpt || "").toLowerCase();
+  const catIdx = bp.categories.indexOf(topic.category);
+  if (catIdx !== -1) score += 6 - catIdx;
+  for (const kw of bp.keywords) {
+    if (title.includes(kw)) score += 5;
+    else if (excerpt.includes(kw)) score += 2;
+  }
+  if (countryKey !== "uganda" && /^(module unit|unit [a-z]+-\d+)/i.test(topic.title || "")) {
+    score -= 4;
+  }
+  if (countryKey !== "uganda" && /\buganda\b/i.test(topic.title || "")) {
+    score -= 12;
+  }
+  return score;
+}
+
 const COUNTRY_FEATURED_PLATES = {
   "united-kingdom-nmc": [
     { src: "/assets/images/medical-illustrations/hub-uk-nmc-pathway-news2.webp", title: "NMC 4-Stage Pipeline & NEWS2 Scoring", tag: "NMC CBT · OSCE" },
@@ -130,9 +194,10 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const [submittedQuiz, setSubmittedQuiz] = useState(false);
   const [openModule, setOpenModule] = useState(1);
 
-  // Topics directory state (one shared library of 779 topics, shown per country)
+  // Topics directory state (country-prioritized focus + full clinical library option)
   const [allTopics, setAllTopics] = useState([]);
   const [topicsLoading, setTopicsLoading] = useState(false);
+  const [topicScope, setTopicScope] = useState("country");
   const [topicQuery, setTopicQuery] = useState("");
   const [topicCat, setTopicCat] = useState("all");
   const [topicPage, setTopicPage] = useState(1);
@@ -157,6 +222,9 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
     setLoading(true);
     setAnswers({});
     setSubmittedQuiz(false);
+    setTopicScope("country");
+    setTopicCat("all");
+    setTopicQuery("");
     setTopicPage(1);
     if (!searchParams.get("tab")) setTab("notes");
     Promise.all([
@@ -186,18 +254,32 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
       .finally(() => setTopicsLoading(false));
   }, [tab, allTopics.length, topicsLoading]);
 
+  const countryTopics = useMemo(() => {
+    if (!countryMeta || allTopics.length === 0) return [];
+    const scored = allTopics.map((t, idx) => ({
+      t,
+      idx,
+      score: scoreTopicForCountry(t, countryMeta.key)
+    }));
+    scored.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
+    const focused = scored.filter((x) => x.score >= 5).map((x) => x.t);
+    return focused.length >= 60 ? focused.slice(0, 180) : scored.slice(0, 180).map((x) => x.t);
+  }, [allTopics, countryMeta]);
+
+  const scopedTopics = topicScope === "country" && countryTopics.length > 0 ? countryTopics : allTopics;
+
   const topicCategories = useMemo(() => {
     const counts = new Map();
-    for (const t of allTopics) {
+    for (const t of scopedTopics) {
       const cat = t.category || "General Nursing";
       counts.set(cat, (counts.get(cat) || 0) + 1);
     }
     return Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
-  }, [allTopics]);
+  }, [scopedTopics]);
 
   const filteredTopics = useMemo(() => {
     const q = topicQuery.trim().toLowerCase();
-    return allTopics.filter((t) => {
+    return scopedTopics.filter((t) => {
       if (topicCat !== "all" && t.category !== topicCat) return false;
       if (q) {
         const hay = `${t.title} ${t.excerpt || ""} ${t.category || ""} ${t.courseTitle || ""}`.toLowerCase();
@@ -205,7 +287,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
       }
       return true;
     });
-  }, [allTopics, topicCat, topicQuery]);
+  }, [scopedTopics, topicCat, topicQuery]);
 
   const TOPIC_PAGE_SIZE = 24;
   const totalTopicPages = Math.max(1, Math.ceil(filteredTopics.length / TOPIC_PAGE_SIZE));
@@ -326,7 +408,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
         </div>
       </div>
 
-      {/* Udemy-Style Hero Banner with Real Country Nurse Photography & Floating White Card */}
+      {/* Udemy-Style 100% Full-Width Hero Banner with Dark Editorial Scrim & Floating White Card */}
       <div className="nu-country-hero-band">
         <section className="nu-country-hero">
           <img
@@ -337,57 +419,59 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             fetchPriority="high"
             className="nu-country-hero-img"
           />
-          <div className="nu-country-hero-card">
-            <div className="nu-country-hero-eyebrow">
-              <CountryFlag code={country.flag} width={18} />
-              <span>{hub?.eyebrow || `${country.region} · ${country.examRequired.split("(")[0].trim()}`}</span>
-            </div>
-            <h1>{hub?.headline || `Becoming a Registered Nurse in ${country.country}`}</h1>
-            <p>{hub?.subheadline || country.summary}</p>
-            <div className="nu-hero-actions">
-              {curriculum ? (
-                <button
-                  type="button"
-                  onClick={() => switchTab("curriculum")}
-                  className="nu-btn nu-btn-primary"
-                >
-                  <Layers size={16} /> Explore {curriculum.courses.length} Courses
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => switchTab("roadmap")}
-                  className="nu-btn nu-btn-primary"
-                >
-                  <MapPin size={16} /> View Licensure Roadmap
-                </button>
-              )}
-              {countryMeta && (
-                <button
-                  type="button"
-                  onClick={() => switchTab("topics")}
-                  className="nu-btn nu-btn-outline"
-                >
-                  <BookOpen size={15} /> 779 Study Topics
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={handleToggleOfflinePack}
-                disabled={offlineSaving}
-                className="nu-btn nu-btn-outline"
-                title="Cache this hub's notes and diagrams for offline ward use"
-              >
-                {offlineSaved ? (
-                  <>
-                    <CheckCircle2 size={15} color="#15803d" /> Saved Offline
-                  </>
+          <div className="nu-country-hero-inner">
+            <div className="nu-country-hero-card">
+              <div className="nu-country-hero-eyebrow">
+                <CountryFlag code={country.flag} width={18} />
+                <span>{hub?.eyebrow || `${country.region} · ${country.examRequired.split("(")[0].trim()}`}</span>
+              </div>
+              <h1>{hub?.headline || `Becoming a Registered Nurse in ${country.country}`}</h1>
+              <p>{hub?.subheadline || country.summary}</p>
+              <div className="nu-hero-actions">
+                {curriculum ? (
+                  <button
+                    type="button"
+                    onClick={() => switchTab("curriculum")}
+                    className="nu-btn nu-btn-primary"
+                  >
+                    <Layers size={16} /> Explore {curriculum.courses.length} Courses
+                  </button>
                 ) : (
-                  <>
-                    <Download size={15} /> {offlineSaving ? "Saving..." : "Save Offline"}
-                  </>
+                  <button
+                    type="button"
+                    onClick={() => switchTab("roadmap")}
+                    className="nu-btn nu-btn-primary"
+                  >
+                    <MapPin size={16} /> View Licensure Roadmap
+                  </button>
                 )}
-              </button>
+                {countryMeta && (
+                  <button
+                    type="button"
+                    onClick={() => switchTab("topics")}
+                    className="nu-btn nu-btn-outline"
+                  >
+                    <BookOpen size={15} /> {countryMeta.shortName} Study Topics
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={handleToggleOfflinePack}
+                  disabled={offlineSaving}
+                  className="nu-btn nu-btn-outline"
+                  title="Cache this hub's notes and diagrams for offline ward use"
+                >
+                  {offlineSaved ? (
+                    <>
+                      <CheckCircle2 size={15} color="#15803d" /> Saved Offline
+                    </>
+                  ) : (
+                    <>
+                      <Download size={15} /> {offlineSaving ? "Saving..." : "Save Offline"}
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -460,7 +544,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   onClick={() => switchTab("topics")}
                   className={`nu-hub-tab-btn ${tab === "topics" ? "is-active" : ""}`}
                 >
-                  779 Study Topics
+                  {countryMeta.shortName} Study Topics
                 </button>
               )}
               {(quizItems.length > 0 || curriculum) && (
@@ -688,10 +772,10 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                       }}
                     >
                       <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--nuc-ink-on-light)", textTransform: "uppercase", marginBottom: 4 }}>
-                        Full Clinical Library
+                        Exam-Tailored Notes
                       </div>
                       <div style={{ fontWeight: 700, color: "var(--nuc-ink)", fontSize: "0.96rem", marginBottom: 4 }}>
-                        779 {countryMeta.shortName} Study Topics
+                        {COUNTRY_TOPIC_BLUEPRINTS[countryMeta.key]?.focusLabel || `${countryMeta.shortName} Study Topics`}
                       </div>
                       <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--nuc-ink-muted)", lineHeight: 1.45 }}>
                         Search localized anatomy, pharmacology, paediatrics, OB/GYN &amp; med-surg topics.
@@ -856,14 +940,16 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             <div style={{ marginBottom: 32 }}>
               <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 20, marginBottom: 18 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
-                  <div>
-                    <h2 style={{ margin: "0 0 4px", fontSize: "1.3rem", color: "var(--nuc-ink)" }}>
-                      {countryMeta.shortName} Nursing Study Notes Library ({filteredTopics.length} Topics)
-                    </h2>
-                    <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--nuc-ink-muted)" }}>
-                      Every topic opens in a 2-column study layout, with the drug naming and lab units for <strong>{countryMeta.examBadge}</strong> ({countryMeta.unitLabel}) shown alongside.
-                    </p>
-                  </div>
+                    <div>
+                      <h2 style={{ margin: "0 0 4px", fontSize: "1.3rem", color: "#1c1d1f" }}>
+                        {topicScope === "country"
+                          ? `${COUNTRY_TOPIC_BLUEPRINTS[countryMeta.key]?.focusLabel || `${countryMeta.shortName} Exam Notes`} (${filteredTopics.length})`
+                          : `Full Clinical Study Library (${filteredTopics.length} Topics)`}
+                      </h2>
+                      <p style={{ margin: 0, fontSize: "0.86rem", color: "#6a6f73" }}>
+                        Curated for <strong>{countryMeta.examBadge}</strong> with localized drug names and {countryMeta.unitLabel}.
+                      </p>
+                    </div>
                   <div style={{ position: "relative", minWidth: 260, flex: "1 1 280px", maxWidth: 360 }}>
                     <Search size={15} color="var(--nuc-ink-faint)" style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)" }} />
                     <input
@@ -879,6 +965,32 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   </div>
                 </div>
 
+                {/* Exam Scope Switcher + Category Filter Chips */}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 12, paddingBottom: 10, borderBottom: "1px solid #e8ecef" }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTopicScope("country");
+                      setTopicCat("all");
+                      setTopicPage(1);
+                    }}
+                    className={`nu-hub-switch-pill ${topicScope === "country" ? "is-active" : ""}`}
+                  >
+                    {COUNTRY_TOPIC_BLUEPRINTS[countryMeta.key]?.focusLabel || `${countryMeta.shortName} Priority`} ({countryTopics.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTopicScope("all");
+                      setTopicCat("all");
+                      setTopicPage(1);
+                    }}
+                    className={`nu-hub-switch-pill ${topicScope === "all" ? "is-active" : ""}`}
+                  >
+                    All Clinical Topics ({allTopics.length})
+                  </button>
+                </div>
+
                 {/* Category Filter Chips */}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   <button
@@ -890,15 +1002,15 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     style={{
                       padding: "5px 11px",
                       borderRadius: 999,
-                      border: `1px solid ${topicCat === "all" ? "var(--nuc-accent)" : "var(--nuc-border)"}`,
-                      background: topicCat === "all" ? "var(--nuc-accent)" : "var(--nuc-surface-sunken)",
-                      color: topicCat === "all" ? "var(--nuc-on-accent)" : "var(--nuc-ink)",
+                      border: `1px solid ${topicCat === "all" ? "#1c1d1f" : "#d1d7dc"}`,
+                      background: topicCat === "all" ? "#1c1d1f" : "#ffffff",
+                      color: topicCat === "all" ? "#ffffff" : "#1c1d1f",
                       fontSize: "0.78rem",
                       fontWeight: 600,
                       cursor: "pointer"
                     }}
                   >
-                    All ({allTopics.length})
+                    All ({scopedTopics.length})
                   </button>
                   {topicCategories.map((c) => (
                     <button
@@ -1214,7 +1326,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     className="nu-btn nu-btn-outline"
                     style={{ width: "100%", justifyContent: "center" }}
                   >
-                    Try 779 Free Topics First
+                    Browse {countryMeta.shortName} Study Topics
                   </Link>
                 </div>
               </div>

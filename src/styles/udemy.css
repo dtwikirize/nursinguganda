@@ -2808,20 +2808,33 @@ img {
   font-weight: 700;
 }
 
-/* Udemy Editorial Nurse Photo Hero with Calm Floating White Card */
+/* Udemy Editorial Nurse Photo Hero (100% Full-Bleed + Premium Overlay & Floating Card) */
 .nu-country-hero-band {
-  background: #f7f9fa;
+  background: #1c1d1f;
   border-bottom: 1px solid var(--nu-border-light);
 }
 .nu-country-hero {
   position: relative;
-  max-width: var(--nu-max);
-  margin: 0 auto;
-  min-height: 410px;
-  background: #f5f3f7;
+  width: 100%;
+  max-width: none;
+  min-height: 450px;
+  background: #1c1d1f;
   overflow: hidden;
   display: flex;
   align-items: center;
+}
+.nu-country-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 17, 20, 0.72) 0%,
+    rgba(16, 17, 20, 0.42) 44%,
+    rgba(16, 17, 20, 0.14) 100%
+  );
 }
 .nu-country-hero-img {
   position: absolute;
@@ -2829,18 +2842,26 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center 14%;
+}
+.nu-country-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 16px;
 }
 .nu-country-hero-card {
   position: relative;
   z-index: 2;
-  margin: 34px 48px;
-  max-width: 500px;
+  margin: 0;
+  max-width: 490px;
   background: #ffffff;
-  border: 1px solid var(--nu-border-light);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 6px;
   padding: 28px 32px;
-  box-shadow: var(--nu-shadow-md);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
 }
 .nu-country-hero-eyebrow {
   display: inline-flex;
@@ -2876,10 +2897,16 @@ img {
     min-height: auto;
     background: #ffffff;
   }
+  .nu-country-hero::after {
+    display: none;
+  }
   .nu-country-hero-img {
     position: relative;
     height: 240px;
-    object-position: center 25%;
+    object-position: center 15%;
+  }
+  .nu-country-hero-inner {
+    padding: 0;
   }
   .nu-country-hero-card {
     margin: 0;
