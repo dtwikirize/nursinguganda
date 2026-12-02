@@ -1,0 +1,164 @@
+{
+  "slug": "surgical-shock",
+  "countryKey": "australia",
+  "category": "Midwifery & Maternal Health",
+  "title": "Surgical & Hypovolaemic Shock: Rapid Recognition, Resuscitation & NSQHS Standard 8",
+  "excerpt": "Recognise early compensatory shock before systolic blood pressure falls in surgical and obstetric patients. Master Australian NSQHS Standard 8 MET activation, Standard 7 Blood Management, Australian Approved Names (Adrenaline, Noradrenaline), and SI perfusion markers (lactate mmol/L, haemoglobin g/L).",
+  "wordCount": 801,
+  "readMinutes": 8,
+  "visualDomain": "emergency",
+  "headings": [
+    "Pathophysiology & Classification of Shock",
+    "Early Compensated Cues Versus Late Decompensated Red Flags",
+    "Immediate Resuscitation, Blood Management (NSQHS Std 7) & PBS Medicines",
+    "Shock Classification & Australian Resuscitation Table",
+    "ISBAR Handover, Post-Recovery Education & Ahpra OSCE Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Pathophysiology & Classification of Shock",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Shock** is a life-threatening state of acute circulatory failure characterised by **inadequate tissue perfusion and cellular hypoxia**, shifting metabolism from aerobic to anaerobic pathways and generating lactic acidosis. Crucially, shock is defined by cellular oxygen delivery failure—not merely a low blood pressure reading—meaning irreversible organ damage can begin while systolic BP still appears normal."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypovolaemic (and haemorrhagic) shock:** The most common surgical and obstetric cause, triggered by acute blood loss (for example, exceeding **1.2 L** or postpartum haemorrhage) or severe third-space/gastrointestinal fluid depletion."
+        },
+        {
+          "type": "bullet",
+          "text": "**Septic shock (distributive):** Infection-induced systemic vasodilation, capillary leak, and cellular dysfunction persisting despite fluid resuscitation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Cardiogenic shock:** Primary pump failure due to acute myocardial ischaemia, arrhythmias, or structural cardiac trauma; monitor carefully for pulmonary oedema and peripheral pitting oedema."
+        },
+        {
+          "type": "bullet",
+          "text": "**Anaphylactic and neurogenic shock (distributive):** Sudden IgE-mediated vasodilation and bronchospasm (**Adrenaline** emergency) or loss of sympathetic tone following spinal injury."
+        }
+      ]
+    },
+    {
+      "title": "Early Compensated Cues Versus Late Decompensated Red Flags",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NSQHS Standard 8 (Recognising and Responding to Acute Deterioration)** and the **Australasian Triage Scale (ATS Category 1–2)**, nurses must act on early sympathetic compensation rather than waiting for hypotension. Healthy surgical and obstetric patients can lose **15–30% of circulating blood volume** while maintaining systolic BP through tachycardia and peripheral vasoconstriction."
+        },
+        {
+          "type": "bullet",
+          "text": "**Early warning cues:** Restlessness or anxiety, **tachycardia (HR >= 100–129 bpm)**, **tachypnoea (RR >= 21–24 breaths/min)**, narrowed pulse pressure, delayed capillary refill (> 2 seconds), and cool, pale peripheries."
+        },
+        {
+          "type": "bullet",
+          "text": "**Late Red Zone MET triggers:** Falling **systolic BP < 90 mmHg** (or > 40 mmHg drop from baseline), **HR >= 130 bpm** or thready weak pulse, **RR >= 25 breaths/min**, **SpO2 <= 90%**, **oliguria (< 0.5 mL/kg/h)**, rising venous/arterial **lactate > 2.0 mmol/L**, and **altered consciousness (V, P, or U)**."
+        }
+      ]
+    },
+    {
+      "title": "Immediate Resuscitation, Blood Management (NSQHS Std 7) & PBS Medicines",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When surgical or obstetric shock is suspected, call a **Medical Emergency Team (MET) / Rapid Response** immediately, remain at the bedside, and apply structured **ABCDE** resuscitation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Airway, breathing, and positioning:** Maintain airway patency, administer high-flow oxygen via non-rebreather mask to target SpO2 >= 94% (unless COPD-modified), and nurse supine with legs flat or slightly elevated if tolerated—avoiding Trendelenburg head-down tilt."
+        },
+        {
+          "type": "bullet",
+          "text": "**Bleeding control and IV access:** Apply direct firm pressure to external haemorrhage, assess surgical wounds/drains and uterine tone, insert **two large-bore (14G–16G) IV cannulae**, and draw bloods for FBC (haemoglobin in **g/L**), UEC (creatinine in **µmol/L**), coagulation profile, **serum lactate (mmol/L)**, and **Group & Hold / Crossmatch**."
+        },
+        {
+          "type": "bullet",
+          "text": "**NSQHS Standard 7 (Blood Management) & PBS drugs:** Administer warmed balanced crystalloids (0.9% Sodium Chloride or Hartmann's solution) as ordered, activate the **Massive Transfusion Protocol (MTP)** for major haemorrhage with two-person blood product verification, and use **Australian Approved Names** for vasoactive support: **Adrenaline** (IM 0.5 mg in anaphylaxis; IV infusion in refractory shock/bradycardia) or **Noradrenaline** IV infusion via central/monitored access in septic shock, alongside **Paracetamol** or cautious IV opioids only once perfusion is stabilised."
+        }
+      ]
+    },
+    {
+      "title": "Shock Classification & Australian Resuscitation Table",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Shock Types, Haemodynamic & SI Profile, and Australian Emergency Priorities",
+          "headers": [
+            "Shock Type",
+            "Primary Pathophysiology & Cues",
+            "Key Australian SI Markers",
+            "First-Line Australian Emergency Care"
+          ],
+          "rows": [
+            [
+              "Hypovolaemic / Haemorrhagic",
+              "Loss of blood/ECF volume; tachycardia, cool clammy skin, flat neck veins, bleeding",
+              "Lactate > 2.0 mmol/L; falling Hb (g/L); urine < 0.5 mL/kg/h",
+              "Direct pressure / surgical control, 2x large-bore IV, Hartmann's/0.9% NaCl, NSQHS Std 7 MTP"
+            ],
+            [
+              "Septic (Distributive)",
+              "Vasodilation & capillary leak; fever >= 38.5 °C or < 35 °C, tachypnoea, warm then cold skin",
+              "Lactate >= 2.0–4.0 mmol/L; WCC abnormal; creatinine rising (µmol/L)",
+              "Blood cultures + IV broad-spectrum antibiotics within 60 min (eTG), crystalloid bolus, Noradrenaline IV"
+            ],
+            [
+              "Cardiogenic",
+              "Pump failure; chest pain, pulmonary crackles, raised JVP, peripheral pitting oedema",
+              "Elevated troponin; low cardiac output; lactate > 2.0 mmol/L",
+              "12-lead ECG, cautious small fluid challenges only if non-congested, inotropes/PCI escalation"
+            ],
+            [
+              "Anaphylactic",
+              "Airway oedema, stridor, bronchospasm, urticaria, sudden hypotension",
+              "Clinical diagnosis (do not delay for labs)",
+              "Immediate IM Adrenaline 0.5 mg (1:1000) into mid-lateral thigh, oxygen, IV crystalloid, Salbutamol if wheeze"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ISBAR Handover, Post-Recovery Education & Ahpra OSCE Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deliver a concise **ISBAR** handover to the surgical and intensive care teams, documenting exact blood loss volumes, fluid intake/output, blood product batch checks (**NSQHS Standard 7**), and observation trends. Following recovery, educate the patient and family on wound care, infection red flags (fever, rigors, wound erythema, dizziness), prescribed medicines, and when to call **000** or return urgently to the Emergency Department."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "Ahpra OSCE Emergency Vignette: Post-Operative Concealed Haemorrhage",
+          "text": "Two hours after an abdominal hysterectomy, a 46-year-old woman becomes anxious and restless. Observations show **RR 26 breaths/min**, **HR 128 beats/min**, **BP 88/54 mmHg**, **SpO2 93%**, temperature **36.1 °C**, cool clammy peripheries, and only **15 mL urine** in the past hour. Her abdominal dressing looks dry externally, but her abdomen is firm and distending. The candidate immediately presses the **MET call** button (NSQHS Std 8 Red Zone), applies 15 L/min oxygen via non-rebreather mask, checks patency of two large-bore IV lines, sends urgent FBC (Hb **g/L**), lactate (**mmol/L**), and crossmatch, prepares warmed 0.9% Sodium Chloride and **NSQHS Standard 7** blood transfusion checks, and presents a structured **ISBAR** handover requesting urgent surgical re-exploration."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "src-book-general-pathology-made-easy",
+      "title": "General Pathology Made Easy",
+      "citation": "Abuobieda Bala Abusharib, Mohammed Ahmed Abdulalha, Awad Elkarim Hassan AbdAllah. General Pathology Made Easy (202 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-cardiac-pharmacology",
+      "title": "Cardiac Pharmacology",
+      "citation": "Jassin Jouria, MD. Cardiac Pharmacology (139 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

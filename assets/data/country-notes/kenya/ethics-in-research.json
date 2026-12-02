@@ -1,0 +1,120 @@
+{
+  "slug": "ethics-in-research",
+  "countryKey": "kenya",
+  "category": "Leadership, Research & Ethics",
+  "title": "Nursing Research Ethics: NACOSTI Clearance, Informed Consent, and NCK Accountability",
+  "excerpt": "Apply the Belmont Report principles, Nuremberg Code, Declaration of Helsinki, and Kenya's NACOSTI/IREC ethical clearance rules to protect human participants. Essential for NCK BScN and KRCHN research methodology and professional ethics examinations.",
+  "wordCount": 595,
+  "readMinutes": 7,
+  "visualDomain": "leadership",
+  "headings": [
+    "Ethical Assessment and Core Research Principles",
+    "Kenya Regulatory Review: IREC and NACOSTI Thresholds",
+    "Informed Consent, Confidentiality, and Scientific Integrity",
+    "Protecting Vulnerable Populations and Reporting Misconduct",
+    "NCK Licensure Research Ethics Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Ethical Assessment and Core Research Principles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nursing research generates evidence to improve clinical care, but every study involving human participants must prioritise human dignity and safety above scientific curiosity. Grounded in the **Nuremberg Code (1947)**, the **Declaration of Helsinki**, the **Belmont Report**, and the **ICN Code of Ethics for Nurses**, Kenyan nurse researchers must demonstrate **autonomy (respect for persons)**, **beneficence**, **non-maleficence**, and **justice** before recruiting a single participant."
+        },
+        {
+          "type": "bullet",
+          "text": "**Ethical risk assessment:** Evaluate physical harm, psychological distress, breach of confidentiality (especially in HIV, mental health, or adolescent studies), coercion by clinical caregivers, and fair distribution of study burdens and benefits."
+        }
+      ]
+    },
+    {
+      "title": "Kenya Regulatory Review: IREC and NACOSTI Thresholds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under Kenyan law (**Science, Technology and Innovation Act**), health research cannot proceed on verbal permission alone. Student and clinical nurses must pass an accredited **Institutional Ethics Review Committee (IERC/IREC)**—such as KNH-UoN ERC or MTRH-Moi IREC—obtain a national research permit from **NACOSTI (National Commission for Science, Technology and Innovation)**, and secure administrative clearance from the **County Director of Health** and hospital Medical Superintendent."
+        },
+        {
+          "type": "table",
+          "title": "Core Ethical Principles and Kenyan Research Governance Safeguards",
+          "headers": [
+            "Ethical Principle / Standard",
+            "Research Application",
+            "Kenyan NCK / NACOSTI Safeguard"
+          ],
+          "rows": [
+            [
+              "Autonomy & Voluntary Consent",
+              "Participants receive full disclosure in Kiswahili, English, or local language and can withdraw anytime",
+              "Written/thumbprint informed consent; caregiver assent + parental consent for minors (< 18 years)"
+            ],
+            [
+              "Beneficence & Non-Maleficence",
+              "Minimise harm and maximise clinical or community benefit",
+              "IERC risk-benefit review; immediate clinical referral if distress or pathology is discovered"
+            ],
+            [
+              "Justice",
+              "Fair participant selection without exploiting vulnerable wards",
+              "Equitable inclusion/exclusion criteria; sharing findings with the host Kenyan community"
+            ],
+            [
+              "Confidentiality & Data Protection",
+              "Protect identity in records and publications",
+              "De-identified study codes, password-encrypted files, compliance with Kenya Data Protection Act"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Informed Consent, Confidentiality, and Scientific Integrity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Valid **informed consent** requires four elements: **disclosure** of purpose, procedures, risks, benefits, and alternatives; **comprehension** in plain language; **voluntariness** free from coercion (patients must know refusal will never affect routine care); and **competence**. Researchers must also uphold scientific integrity by strictly avoiding **research misconduct**: **fabrication** (inventing data), **falsification** (manipulating results), and **plagiarism** (stealing others' words or ideas)."
+        }
+      ]
+    },
+    {
+      "title": "Protecting Vulnerable Populations and Reporting Misconduct",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pregnant women, neonates, critically ill emergency patients, prisoners, and people with cognitive impairment require heightened protection. Under the **NCK Code of Ethics**, a nurse who witnesses coerced recruitment, unapproved protocol changes, or data falsification has an ethical duty to advocate for participants, halt unsafe data collection, and escalate concerns to the Principal Investigator, facility **IERC**, or **NACOSTI**."
+        }
+      ]
+    },
+    {
+      "title": "NCK Licensure Research Ethics Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCK BScN / KRCHN Research Ethics Vignette",
+          "text": "A nursing officer at a Level 5 County Referral Hospital is asked by a visiting researcher to distribute questionnaires on antiretroviral adherence to antenatal mothers in the waiting bay and record their clinic file numbers, even though **NACOSTI** clearance is still pending and no Kiswahili consent form is available. **Priority NCK Action:** Politely decline to recruit participants until valid **IERC** and **NACOSTI** permits plus County Health clearance are presented. Explain that collecting identifiable clinic numbers without approved written informed consent breaches **autonomy**, **confidentiality**, and Kenyan research governance law."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "src-book-the-icn-code-of-ethics-for-nurses",
+      "title": "The ICN Code of Ethics for Nurses",
+      "citation": "International Council of Nurses. The ICN Code of Ethics for Nurses (32 pp.). Free Reference Library; 2021.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-ethics-for-nurses-theory-and-practice",
+      "title": "Ethics for Nurses- Theory and Practice",
+      "citation": "Pam Cranmer, Jean Nhemachena. Ethics for Nurses- Theory and Practice (218 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

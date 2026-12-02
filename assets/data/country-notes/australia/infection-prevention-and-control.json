@@ -1,0 +1,160 @@
+{
+  "slug": "infection-prevention-and-control",
+  "countryKey": "australia",
+  "category": "Leadership, Research & Ethics",
+  "title": "Infection Prevention and Control: Standard & Transmission-Based Precautions (NSQHS Standard 3)",
+  "excerpt": "Apply the chain of infection, NHMRC Australian Infection Control Guidelines, and NSQHS Standard 3 in clinical practice. Master the 5 Moments for Hand Hygiene, Standard versus Transmission-Based Precautions (Contact, Droplet, Airborne), instrument reprocessing, and antimicrobial stewardship for the Ahpra OSCE.",
+  "wordCount": 711,
+  "readMinutes": 7,
+  "visualDomain": "adpie",
+  "headings": [
+    "Chain of Infection & NSQHS Standard 3 Governance",
+    "Standard Precautions & the 5 Moments for Hand Hygiene",
+    "Transmission-Based Precautions & PPE Selection Matrix",
+    "Cleaning, Disinfection, Sterilisation & Waste Management",
+    "Antimicrobial Stewardship, Emerging Pathogens & Ahpra OSCE Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Chain of Infection & NSQHS Standard 3 Governance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Infection** occurs when pathogenic micro-organisms successfully invade and multiply within a susceptible host, causing tissue injury or disease. Breaking any single link in the **chain of infection**—**infectious agent, reservoir, portal of exit, mode of transmission, portal of entry, and susceptible host**—prevents healthcare-associated infections (HAIs)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Australia, **NSQHS Standard 3 (Preventing and Controlling Infections)** and the **NHMRC Australian Guidelines for the Prevention and Control of Infection in Healthcare** govern every hospital and primary care setting. Standard 3 integrates infection surveillance, **Aseptic Non-Touch Technique (ANTT)**, reprocessing of reusable medical devices, and **antimicrobial stewardship (AMS)**."
+        }
+      ]
+    },
+    {
+      "title": "Standard Precautions & the 5 Moments for Hand Hygiene",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Standard Precautions** apply to every patient, regardless of suspected or confirmed infection status, treating all blood, body fluids (except sweat), non-intact skin, and mucous membranes as potentially infectious."
+        },
+        {
+          "type": "bullet",
+          "text": "**5 Moments for Hand Hygiene (Hand Hygiene Australia):** Perform hand hygiene (1) **before touching a patient**, (2) **before a procedure** (clean/aseptic), (3) **after a procedure or body fluid exposure risk**, (4) **after touching a patient**, and (5) **after touching a patient's surroundings**."
+        },
+        {
+          "type": "bullet",
+          "text": "**ABHR versus soap and water:** Use **alcohol-based hand rub (ABHR)** for routine decontamination when hands are visibly clean; use **soap and water** when hands are visibly soiled, after bathroom use, or when caring for patients with non-enveloped viruses (norovirus) or spore-forming bacteria (**Clostridioides difficile**)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Safe sharps and PPE:** Never recap used needles; dispose of sharps immediately at the point of use into Australian Standard rigid yellow sharps containers, and perform risk-assessed PPE donning and doffing."
+        }
+      ]
+    },
+    {
+      "title": "Transmission-Based Precautions & PPE Selection Matrix",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When Standard Precautions alone cannot interrupt spread, add **Transmission-Based Precautions** tailored to the organism's route of transmission, alongside clear door signage and **ISBAR** notification during transfers."
+        },
+        {
+          "type": "table",
+          "title": "Australian NHMRC / NSQHS Standard 3 Transmission-Based Precautions Matrix",
+          "headers": [
+            "Precaution Tier",
+            "Target Pathogens / Conditions",
+            "Room & Environmental Controls",
+            "Required PPE & Hand Hygiene Priority"
+          ],
+          "rows": [
+            [
+              "Contact",
+              "MRSA, VRE, Clostridioides difficile, Candida auris, norovirus, draining wounds",
+              "Single room + dedicated equipment; TGA-registered sporicidal clean for C. difficile / C. auris",
+              "Long-sleeved fluid-resistant gown + gloves before room entry; soap & water for C. difficile"
+            ],
+            [
+              "Droplet",
+              "Influenza, pertussis, meningococcal disease, RSV, COVID-19 (non-AGP)",
+              "Single room or >= 1.5 m spatial separation with curtains drawn; patient wears surgical mask on transfer",
+              "Surgical mask + eye protection (goggles/face shield) within 1.5 m; gown/gloves if splash risk"
+            ],
+            [
+              "Airborne",
+              "Pulmonary tuberculosis, measles, varicella-zoster (chickenpox), aerosol-generating procedures",
+              "Negative-pressure isolation room (door closed); HEPA filtration if negative pressure unavailable",
+              "Fit-checked P2 / N95 respirator before entry + eye protection; don/doff respirator outside room"
+            ],
+            [
+              "Protective / ANTT",
+              "Central venous access insertion, urinary catheterisation, severe neutropenia",
+              "Clean controlled environment; minimise traffic during sterile procedures",
+              "Surgical ANTT: sterile gloves, sterile drapes/field, 2% chlorhexidine in 70% alcohol skin prep"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cleaning, Disinfection, Sterilisation & Waste Management",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "As underscored in microbiology and surgical safety texts, **sterilisation cannot succeed on uncleaned instruments** because organic debris shields microbes from heat or chemical agents. Reusable medical devices follow **Spaulding's classification** and **AS 5369** reprocessing standards:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Cleaning first:** Physically remove visible soil, blood, and biofilm using neutral enzymatic detergent before disinfection or sterilisation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Disinfection versus sterilisation:** High-level disinfection eliminates most pathogens except high numbers of bacterial spores (semi-critical items such as endoscopes); **sterilisation** (steam autoclaving at 134 °C) destroys all micro-organisms including spores for critical surgical instruments."
+        },
+        {
+          "type": "bullet",
+          "text": "**Chemical & linen safety:** Handle blood-soiled linen in leak-proof clinical bags using gloves and apron, launder thermally at >= 71 °C for 25 minutes per protocol, and **never mix chlorine-based disinfectants with acids**, which releases toxic chlorine gas."
+        }
+      ]
+    },
+    {
+      "title": "Antimicrobial Stewardship, Emerging Pathogens & Ahpra OSCE Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NSQHS Standard 3**, nurses champion **antimicrobial stewardship (AMS)** aligned with **Australian Therapeutic Guidelines (eTG)**: obtaining microbiological cultures before starting empiric antibiotics (without delaying sepsis resuscitation), reviewing IV-to-oral switch criteria at 48 hours, and screening high-risk admissions for multidrug-resistant organisms such as **Candida auris** and carbapenemase-producing Enterobacterales (CPE)."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "Ahpra OSCE Vignette: Managing Clostridioides difficile Isolation & PPE Doffing",
+          "text": "A 68-year-old inpatient on broad-spectrum antibiotics develops profuse watery diarrhoea and abdominal cramps; stool PCR confirms **Clostridioides difficile**. On the OSCE station, the nurse places the patient under **Contact Precautions** in a single room with a dedicated commode, dons a gown and gloves before entering, and **washes hands with soap and running water** (not ABHR alone) after doffing gloves and gown because alcohol does not kill *C. difficile* spores. The nurse requests **TGA-listed sporicidal cleaning** of high-touch surfaces, escalates the positive result to the medical team via **ISBAR** for AMS antibiotic review, and educates the patient gently without stigma."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "src-book-microbiology",
+      "title": "Microbiology",
+      "citation": "Open Clinical / Medical Educational Authors. Microbiology (1314 pp.). Free Reference Library; 2017.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-fundamentals-2e",
+      "title": "Nursing Fundamentals 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Fundamentals 2e (1493 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

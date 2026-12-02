@@ -1,0 +1,151 @@
+{
+  "slug": "fluid-and-electrolyte-imbalance",
+  "countryKey": "canada",
+  "category": "Midwifery & Maternal Health",
+  "title": "Fluid & Electrolyte Imbalances in Canadian SI Units (NCLEX-RN / REx-PN)",
+  "excerpt": "Interpret fluid volume disturbances and sodium, potassium, calcium, and phosphate shifts using Canadian SI units (mmol/L, µmol/L). Prioritize ISMP Canada high-alert electrolyte safety, ECG monitoring, and RN/RPN escalation.",
+  "wordCount": 680,
+  "readMinutes": 9,
+  "visualDomain": "renal",
+  "headings": [
+    "Holistic Entry-to-Practice Assessment & Fluid Homeostasis",
+    "Clinical Reasoning & Canadian SI Electrolyte Parameters",
+    "Therapeutic Interventions & ISMP Canada High-Alert Safety",
+    "Interprofessional Scope, Maternal Care & Cultural Safety",
+    "Canadian SI Reference Table & Acute Care Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Holistic Entry-to-Practice Assessment & Fluid Homeostasis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Approximately **60% of a typical adult's body weight** consists of water and active electrolytes—positively charged **cations** (sodium, potassium, calcium, hydrogen) and negatively charged **anions** (chloride, bicarbonate, phosphate, sulfate, proteinate). Total body fluid varies with age, sex, and adipose tissue: infants and younger adults hold higher fluid proportions, whereas older adults and individuals with higher adiposity carry less fluid reserve."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nurses evaluate **intake and output (I&O)**, daily weights, mucous membranes, skin turgor, orthostatic vital signs, lung auscultation, and **sensible versus insensible water losses** (respiratory tract and skin). In maternal and perinatal care, rapid blood loss, hyperemesis, preeclampsia, or prolonged intravenous fluid administration can precipitate acute electrolyte and osmolar shifts."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Reasoning & Canadian SI Electrolyte Parameters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Canadian clinical laboratories report electrolytes exclusively in **SI units (mmol/L, µmol/L)**. **Sodium (135–145 mmol/L)** is the primary extracellular cation regulating plasma osmolality and water distribution; **hyponatremia (< 135 mmol/L)** risks cerebral edema and seizures, whereas hypernatremia causes cellular dehydration and confusion."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Potassium (3.5–5.0 mmol/L)** is the major intracellular cation governing myocardial and neuromuscular excitability. **Hypokalemia (< 3.5 mmol/L)** arises from **actual deficits** (vomiting, diarrhea, nasogastric suction, kidney injury, **Furosemide** or corticosteroid therapy) or **relative shifts** (alkalosis, hyperinsulinism, potassium-poor IV therapy). **Hypocalcemia (< 2.25 mmol/L)** and **hypophosphatemia (< 0.97 mmol/L)** further impair neuromuscular stability, bone integrity, and cellular ATP production."
+        }
+      ]
+    },
+    {
+      "title": "Therapeutic Interventions & ISMP Canada High-Alert Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Electrolyte replacements—especially concentrated **potassium chloride (KCl)** and hypertonic saline—are designated **high-alert medications by ISMP Canada**. Nurses must never administer concentrated KCl by direct intravenous push, as rapid bolus delivery causes fatal cardiac arrest."
+        },
+        {
+          "type": "bullet",
+          "text": "**Potassium Infusion Safety:** Confirm adequate urine output (**>= 30 mL/hr**) and check serum **creatinine (60–110 µmol/L)** before administering ordered IV potassium; use a smart infusion pump with an independent double-check."
+        },
+        {
+          "type": "bullet",
+          "text": "**Cardiac & Neuromuscular Monitoring:** Obtain a 12-lead ECG for **K+ < 3.5 mmol/L** (flattened T waves, U waves) or **K+ > 5.0 mmol/L** (peaked T waves); assess Chvostek and Trousseau signs and airway stridor in hypocalcemia."
+        },
+        {
+          "type": "bullet",
+          "text": "**Loop Diuretic Vigilance:** Clients receiving **Furosemide** require ongoing serum potassium, magnesium, and daily weight tracking alongside **Acetaminophen** or non-nephrotoxic analgesia rather than NSAIDs that worsen renal perfusion."
+        }
+      ]
+    },
+    {
+      "title": "Interprofessional Scope, Maternal Care & Cultural Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under Canadian provincial nursing frameworks (CNO, BCCNM, CRNA), an **RPN/LPN** may monitor stable clients receiving maintenance isotonic infusions, whereas acute dysrhythmias, severe hyponatremia with confusion, or complex **oxytocin** fluid overload require immediate **RN** assessment and interprofessional escalation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Culturally safe teaching adapts dietary potassium and hydration guidance—such as incorporating culturally familiar fish, legumes, leafy greens, and broths—to the client's food traditions, affordability, and literacy level without judgment."
+        }
+      ]
+    },
+    {
+      "title": "Canadian SI Reference Table & Acute Care Vignette",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Key Canadian SI Electrolyte Thresholds & Nursing Priorities",
+          "headers": [
+            "Electrolyte / Marker",
+            "Canadian SI Reference",
+            "Critical Nursing Cues & Safety Action"
+          ],
+          "rows": [
+            [
+              "Serum Sodium (Na+)",
+              "135 – 145 mmol/L",
+              "< 135 mmol/L: headache, confusion, seizures; institute seizure precautions and avoid overly rapid Na+ correction."
+            ],
+            [
+              "Serum Potassium (K+)",
+              "3.5 – 5.0 mmol/L",
+              "< 3.5 mmol/L: muscle weakness, U waves; never IV push KCl, verify urine output >= 30 mL/hr before infusion."
+            ],
+            [
+              "Total Serum Calcium (Ca2+)",
+              "2.25 – 2.62 mmol/L",
+              "< 2.25 mmol/L: paresthesia, tetany, laryngospasm; assess Trousseau/Chvostek signs and monitor ionized Ca2+."
+            ],
+            [
+              "Serum Phosphate (PO4)",
+              "0.97 – 1.45 mmol/L",
+              "< 0.97 mmol/L: muscle weakness, impaired ATP synthesis; review malnutrition and aluminum/magnesium antacid use."
+            ],
+            [
+              "Serum Creatinine (Adult)",
+              "60 – 110 µmol/L",
+              "Rising µmol/L indicates reduced renal clearance; hold K+ supplementation and notify prescriber immediately."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCLEX-RN / REx-PN Clinical Judgment Vignette",
+          "text": "A hospitalized client receiving IV **Furosemide** 40 mg twice daily for fluid overload develops new-onset leg cramps, premature ventricular contractions on telemetry, and a serum **K+ of 2.8 mmol/L** (creatinine **88 µmol/L**, urine output **45 mL/hr**). What is the nurse's priority action? Hold the next **Furosemide** dose, maintain continuous cardiac telemetry, notify the prescriber for potassium replacement, and infuse ordered IV **KCl** strictly via a smart pump rather than bolus injection."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-ismp-health-canada",
+      "citation": "Institute for Safe Medication Practices Canada (ISMP Canada) & Health Canada. High-Alert Medication & SI Laboratory Safety Bulletins. Toronto: ISMP Canada; 2024.",
+      "type": "Canadian Safety Authority"
+    },
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-care-of-children-principles-practice",
+      "title": "Nursing Care of Children- Principles & Practice",
+      "citation": "Susan Rowen James, Kristine Ann Nelson, Jean Weiler Ashwill. Nursing Care of Children- Principles & Practice (260 pp.). Free Reference Library; 2011.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

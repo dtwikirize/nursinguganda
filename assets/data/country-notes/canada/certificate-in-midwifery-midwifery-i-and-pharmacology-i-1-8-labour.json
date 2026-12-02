@@ -1,0 +1,133 @@
+{
+  "slug": "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-8-labour",
+  "countryKey": "canada",
+  "category": "Midwifery & Maternal Health",
+  "title": "Intrapartum Labour Care, Fetal Surveillance & Obstetric Safety (Canada)",
+  "excerpt": "Assess the 5 Ps and stages of labour, interpret partograph progress and fetal heart surveillance, and manage ISMP Canada high-alert oxytocin infusions. Integrate trauma-informed consent, cultural safety, and obstetric emergency escalation.",
+  "wordCount": 596,
+  "readMinutes": 9,
+  "visualDomain": "obstetric",
+  "headings": [
+    "Holistic Intrapartum Assessment: The 5 Ps & Maternal Physiology",
+    "Clinical Reasoning, Partograph Progress & Intrapartum Red Flags",
+    "Health Canada Pharmacotherapy & ISMP High-Alert Oxytocin Safety",
+    "Relational Care, Trauma-Informed Consent & Cultural Safety",
+    "Stages of Labour Table & Obstetric Emergency Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Holistic Intrapartum Assessment: The 5 Ps & Maternal Physiology",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Intrapartum nursing and midwifery care integrates maternal cardiovascular adaptation with the **5 Ps of labour**: **passenger** (fetal presentation, position, and size), **passage** (pelvic dimensions and soft tissue), **powers** (frequency, duration, and intensity of uterine contractions plus maternal bearing-down effort), **placenta**, and **psychology** (support, anxiety, and coping)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Physiologically, pregnancy increases cardiac output by **30–50%** through higher stroke volume while progesterone-mediated reductions in systemic vascular resistance lower mid-pregnancy blood pressure slightly. True labour is distinguished from false labour by **regular, painful contractions that progressively efface and dilate the cervix** alongside descent of the presenting part."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Reasoning, Partograph Progress & Intrapartum Red Flags",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Structured partograph documentation tracks cervical dilatation, fetal descent, contraction pattern, amniotic fluid color, bladder emptying, and maternal vital signs (**temperature in °C**, pulse, blood pressure) alongside **fetal heart rate (FHR) surveillance** (normal baseline **110–160 bpm**). Exclude placenta previa or undiagnosed bleeding before performing any vaginal examination."
+        },
+        {
+          "type": "bullet",
+          "text": "**Fetal Distress Red Flags:** Persistent FHR bradycardia (< 110 bpm), tachycardia (> 160 bpm), late decelerations, or thick meconium-stained liquor with non-reassuring FHR."
+        },
+        {
+          "type": "bullet",
+          "text": "**Maternal Emergency Cues:** Antepartum or postpartum hemorrhage, severe headache/visual disturbances or convulsions (eclampsia), maternal fever **>= 38.0 °C** (chorioamnionitis), or sudden respiratory collapse with hypotension and disseminated intravascular coagulation (**amniotic fluid embolism**)."
+        }
+      ]
+    },
+    {
+      "title": "Health Canada Pharmacotherapy & ISMP High-Alert Oxytocin Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Oxytocin** is classified as a **high-alert medication by ISMP Canada** for labour induction and augmentation. **Oxytocin must never be administered intravenously undiluted in high concentration**; it requires a standardized premixed solution delivered via a smart infusion pump, starting at low rates with incremental titration."
+        },
+        {
+          "type": "paragraph",
+          "text": "Excessive oxytocin triggers **uterine tachysystole** (> 5 contractions in 10 minutes), tetanic uterine contractions, fetal hypoxia, maternal hypertension or tachycardia, and **uterine rupture**. After birth, **active management of the third stage** with ordered oxytocin prevents uterine atony and postpartum hemorrhage; mild postpartum discomfort is commonly managed with **Acetaminophen** alongside non-pharmacologic comfort measures."
+        }
+      ]
+    },
+    {
+      "title": "Relational Care, Trauma-Informed Consent & Cultural Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Guided by Canadian Entry-to-Practice Competencies and the **CNA Code of Ethics**, nurses provide **trauma-informed, culturally safe perinatal care**. Always ask explicit verbal consent before every vaginal examination or procedure, maintain privacy, support upright or lateral laboring positions, encourage hydration and frequent voiding, and honor Indigenous and multicultural birth companions and traditions."
+        }
+      ]
+    },
+    {
+      "title": "Stages of Labour Table & Obstetric Emergency Vignette",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Stages of Labour, Intrapartum Surveillance & Canadian Safety Actions",
+          "headers": [
+            "Stage of Labour",
+            "Physiologic Milestones",
+            "Priority Nursing Surveillance & Safety"
+          ],
+          "rows": [
+            [
+              "First Stage (Latent & Active)",
+              "Regular contractions causing cervical effacement and full dilatation (0–10 cm)",
+              "Monitor FHR, contraction frequency/resting tone, maternal temp (°C)/BP, bladder care, hydration."
+            ],
+            [
+              "Second Stage",
+              "Full cervical dilatation (10 cm) to birth of the neonate",
+              "Continuous/frequent FHR assessment, support upright/side-lying pushing, prepare neonatal resuscitation."
+            ],
+            [
+              "Third Stage",
+              "Birth of baby to complete separation and expulsion of placenta and membranes",
+              "Administer ordered postpartum oxytocin, inspect placenta integrity, massage firm fundus, quantify blood loss (mL)."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCLEX-RN / REx-PN Intrapartum Oxytocin Vignette",
+          "text": "A laboring client at 39 weeks receiving an **IV oxytocin** induction develops **6 contractions in 10 minutes** with inadequate uterine resting tone and **recurrent late FHR decelerations** dropping to 95 bpm. What is the nurse's first priority action? **Stop the IV oxytocin infusion immediately**, turn the client to the **left lateral position** to relieve vena caval compression, administer oxygen per protocol, increase maintenance non-oxytocin isotonic IV fluids, assess maternal BP/cervix, and notify the obstetric provider."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-ismp-health-canada",
+      "citation": "Institute for Safe Medication Practices Canada (ISMP Canada) & Health Canada. High-Alert Medication & SI Laboratory Safety Bulletins. Toronto: ISMP Canada; 2024.",
+      "type": "Canadian Safety Authority"
+    },
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "title": "Pocket Book of Hospital Care for Obstetric Emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-obstetrics-a-study-guide",
+      "title": "Obstetrics- A Study Guide",
+      "citation": "Twist of Lemons. Obstetrics- A Study Guide (49 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

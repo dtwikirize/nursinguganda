@@ -1,0 +1,333 @@
+{
+  "countryKey": "canada",
+  "authority": "CNO / BCCNM / CRNA (NNAS, NCLEX-RN & REx-PN)",
+  "unitStandard": "Canadian SI Units (mmol/L, µmol/L, g/L, °C)",
+  "overview": "This Canadian licensure assessment suite prepares internationally educated and domestic candidates for NNAS competency evaluation, the NCLEX-RN, and the REx-PN using Health Canada drug nomenclature and Canadian SI laboratory units (mmol/L, µmol/L, g/L). Questions integrate ISMP Canada high-alert medication safety, provincial RN/RPN scope of practice, CNA Code of Ethics accountability, trauma-informed care, and Indigenous cultural safety.",
+  "papers": [
+    {
+      "id": "canada-paper-1",
+      "paperCode": "CA-NNAS-RN-1",
+      "title": "Canada NNAS & CNO Entry-to-Practice Acute & Pharmacology Paper",
+      "examFormat": "NNAS / NCLEX-RN SI",
+      "durationMinutes": 90,
+      "passMarkPct": 74,
+      "instructions": "Select the single best clinical or numeracy response using Canadian SI laboratory thresholds (mmol/L, µmol/L, g/L), Health Canada drug names, and ISMP Canada medication safety standards.",
+      "mcqs": [
+        {
+          "id": "canada-p1-q1",
+          "domain": "Endocrine & High-Alert Pharmacology",
+          "prompt": "A 24-year-old client with Type 1 diabetes arrives at an emergency department with vomiting, Kussmaul respirations, blood glucose 25.4 mmol/L, arterial pH 7.16, serum potassium 3.0 mmol/L, and serum creatinine 115 µmol/L. Orders include 1,000 mL of 0.9% sodium chloride IV bolus and an IV regular insulin infusion at 0.1 units/kg/hr. What is the nurse's priority action?",
+          "options": [
+            "Start the IV regular insulin infusion immediately to lower serum glucose below 13.9 mmol/L.",
+            "Infuse 0.9% sodium chloride immediately, hold the IV insulin temporarily, and notify the prescriber for potassium repletion first.",
+            "Administer IV Furosemide 40 mg to correct metabolic acidosis and stimulate renal clearance.",
+            "Administer 5% dextrose in water with concentrated potassium chloride by direct IV push."
+          ],
+          "answerIndex": 1,
+          "rationale": "In Diabetic Ketoacidosis (DKA), restoring intravascular volume with 0.9% sodium chloride comes first, and IV insulin must be held when baseline serum potassium is below 3.3 mmol/L because insulin shifts potassium intracellularly and can trigger fatal hypokalemic dysrhythmias. Under ISMP Canada high-alert rules, concentrated potassium chloride must never be given by direct IV push."
+        },
+        {
+          "id": "canada-p1-q2",
+          "domain": "Dosage Calculations & Sepsis Resuscitation",
+          "prompt": "An adult client weighing 176 lb is admitted with septic shock (serum lactate 4.1 mmol/L) and is prescribed an initial 0.9% sodium chloride crystalloid bolus of 30 mL/kg to infuse over 3 hours via a smart infusion pump. Using Canadian SI metric conversion (1 kg = 2.2 lb), what infusion rate in mL/hr should the nurse program?",
+          "options": [
+            "400 mL/hr",
+            "600 mL/hr",
+            "800 mL/hr",
+            "1,760 mL/hr"
+          ],
+          "answerIndex": 2,
+          "rationale": "First convert pounds to kilograms: 176 lb / 2.2 = 80 kg. Next calculate total ordered volume: 80 kg x 30 mL/kg = 2,400 mL. Divide total volume by infusion duration: 2,400 mL / 3 hours = 800 mL/hr. Reassess lung bases and perfusion after crystalloid administration."
+        },
+        {
+          "id": "canada-p1-q3",
+          "domain": "ISMP Canada Medication Safety",
+          "prompt": "While verifying newly transcribed medication orders on an acute medical unit, a nurse encounters two orders written as: 'Regular insulin 8U SC before meals' and 'Digoxin .125 mg PO daily.' Under ISMP Canada safe notation standards, what is the nurse's priority action?",
+          "options": [
+            "Clarify both orders with the prescriber before administration because 'U' risks a 10-fold overdose (80 units) and '.125 mg' omits a mandatory leading zero.",
+            "Administer both medications as written because the prescriber's intent is clinically standard.",
+            "Rewrite '8 units' and '0.125 mg' independently on the medication administration record without contacting the prescriber.",
+            "Administer the Digoxin now and hold only the insulin until an independent double-check is signed."
+          ],
+          "answerIndex": 0,
+          "rationale": "ISMP Canada 'Do Not Use' abbreviation and decimal standards prohibit 'U' (which can be misread as '0', causing an 80-unit overdose) and naked decimals without a leading zero ('.125 mg' risks misreading as 125 mg). Both high-alert orders must be clarified with the prescriber prior to administration."
+        },
+        {
+          "id": "canada-p1-q4",
+          "domain": "Acute Care & Surgical Shock",
+          "prompt": "Three hours following an abdominal hysterectomy, a client becomes restless and anxious. Assessment reveals T 36.1 °C, HR 126 bpm, RR 28/min, BP 98/64 mmHg (baseline 134/82 mmHg), SpO2 93% on room air, cool clammy skin, urine output 12 mL in the past hour, venous lactate 3.6 mmol/L, and stat hemoglobin 84 g/L. What is the nurse's priority intervention?",
+          "options": [
+            "Reassess vital signs in 30 minutes because systolic blood pressure remains above 90 mmHg.",
+            "Administer IV Furosemide 20 mg to stimulate hourly urine output above 30 mL/hr.",
+            "Elevate the head of the bed to 60 degrees and administer oral Acetaminophen 650 mg for restlessness.",
+            "Apply high-flow oxygen, establish two large-bore IV lines for isotonic crystalloid resuscitation, inspect for bleeding, and initiate an immediate SBAR call to the surgeon."
+          ],
+          "answerIndex": 3,
+          "rationale": "Tachycardia, tachypnea, narrowing pulse pressure, oliguria (< 30 mL/hr), elevated lactate (> 2.0 mmol/L), and falling hemoglobin (g/L) signal early compensated hemorrhagic shock before profound hypotension occurs. Immediate oxygenation, large-bore IV fluid resuscitation, hemorrhage control, and urgent SBAR escalation are required; Furosemide is contraindicated in hypovolemia."
+        },
+        {
+          "id": "canada-p1-q5",
+          "domain": "Cardiovascular & Hypertensive Emergency",
+          "prompt": "A 61-year-old client arrives at an emergency department reporting a sudden pounding occipital headache, blurred vision, and chest tightness. Standardized repeat cuff measurement confirms BP 216/124 mmHg, HR 104 bpm, SpO2 92%, bibasilar crackles, and serum creatinine 152 µmol/L. Which nursing action is most appropriate?",
+          "options": [
+            "Request sublingual short-acting nifedipine to normalize blood pressure within 15 minutes.",
+            "Initiate continuous cardiac telemetry, apply oxygen, establish IV access, obtain a 12-lead ECG, and prepare for controlled IV antihypertensive titration.",
+            "Place the client flat, encourage oral fluids, and recheck blood pressure after 2 hours of quiet rest.",
+            "Administer an initial dose of Ramipril PO and discharge once systolic pressure falls below 180 mmHg."
+          ],
+          "answerIndex": 1,
+          "rationale": "BP >= 180/120 mmHg accompanied by acute target-organ injury (encephalopathy symptoms, pulmonary crackles, rising creatinine in µmol/L) defines hypertensive emergency. Management requires continuous telemetry, oxygen, IV access, ECG/SI labs, and controlled IV titration; rapid uncontrolled drops risk cerebral or myocardial ischemia."
+        },
+        {
+          "id": "canada-p1-q6",
+          "domain": "Fluid, Electrolytes & High-Alert Infusions",
+          "prompt": "A client receiving IV Furosemide 40 mg twice daily for fluid overload develops leg cramps, flattened T waves with U waves on telemetry, and serum potassium 2.8 mmol/L (creatinine 86 µmol/L, urine output 46 mL/hr). The prescriber orders potassium chloride 40 mmol in 1,000 mL of 0.9% sodium chloride at 100 mL/hr. Which nursing action upholds ISMP Canada safety?",
+          "options": [
+            "Administer the ordered potassium chloride by slow direct IV push over 5 minutes to reverse ECG changes rapidly.",
+            "Withhold all potassium replacement until serum creatinine rises above 130 µmol/L.",
+            "Perform an independent double-check, program a smart infusion pump at 100 mL/hr, hold the next Furosemide dose, and maintain continuous telemetry.",
+            "Double the infusion rate to 200 mL/hr for the first 2 hours without telemetry monitoring."
+          ],
+          "answerIndex": 2,
+          "rationale": "Concentrated potassium chloride is an ISMP Canada high-alert medication and must never be given by IV push due to fatal cardiac arrest risk. After confirming adequate urine output (>= 30 mL/hr) and normal renal clearance (creatinine 60–110 µmol/L), the nurse performs an independent double-check, uses a smart pump, holds loop diuretics, and monitors telemetry."
+        },
+        {
+          "id": "canada-p1-q7",
+          "domain": "Pediatric Pharmacology & Numeracy",
+          "prompt": "A pediatric client weighing 16 kg is ordered oral Acetaminophen 15 mg/kg/dose every 6 hours PRN for postoperative pain. The pharmacy supplies Acetaminophen oral suspension labeled 160 mg / 5 mL. What single-dose volume in mL should the nurse administer, and does the ordered regimen stay within the pediatric daily ceiling of 75 mg/kg/day?",
+          "options": [
+            "3.0 mL; exceeds the 75 mg/kg/day ceiling.",
+            "5.0 mL; stays within the 75 mg/kg/day ceiling.",
+            "15.0 mL; exceeds the 75 mg/kg/day ceiling.",
+            "7.5 mL; stays within the 75 mg/kg/day ceiling (60 mg/kg/day)."
+          ],
+          "answerIndex": 3,
+          "rationale": "Single dose = 16 kg x 15 mg/kg = 240 mg. Using Desired / Have x Vehicle: (240 mg / 160 mg) x 5 mL = 1.5 x 5 mL = 7.5 mL measured in an oral syringe. Four doses in 24 hours equal 60 mg/kg/day (960 mg/day), which is safely within the 75 mg/kg/day Health Canada pediatric ceiling (1,200 mg/day)."
+        },
+        {
+          "id": "canada-p1-q8",
+          "domain": "Maternal & Obstetric Emergencies",
+          "prompt": "A postpartum client with severe preeclampsia is receiving a continuous IV Magnesium sulfate infusion. On focused reassessment, the nurse notes respiratory rate 10/min, absent patellar deep tendon reflexes, urine output 16 mL/hr, and serum creatinine 134 µmol/L. What is the nurse's immediate priority action?",
+          "options": [
+            "Stop the Magnesium sulfate infusion immediately, support airway and oxygenation, notify the prescriber stat, and prepare IV Calcium gluconate.",
+            "Decrease the Magnesium sulfate infusion rate by half and reassess deep tendon reflexes in 1 hour.",
+            "Administer IV Furosemide 40 mg independently without stopping the infusion.",
+            "Draw a repeat serum magnesium level and continue the current infusion until laboratory confirmation returns."
+          ],
+          "answerIndex": 0,
+          "rationale": "Bradypnea (< 12/min), loss of deep tendon reflexes, and oliguria (< 30 mL/hr) with elevated creatinine (µmol/L) indicate acute Magnesium sulfate toxicity risking respiratory and cardiac arrest. The nurse must stop the infusion immediately, protect airway/breathing, notify the prescriber, and prepare Calcium gluconate as the physiological antidote."
+        },
+        {
+          "id": "canada-p1-q9",
+          "domain": "Emergency Pharmacology & Anaphylaxis",
+          "prompt": "Five minutes after initiating an IV antibiotic infusion, a client develops sudden hoarseness, inspiratory stridor, generalized urticaria, SpO2 88%, and BP 82/50 mmHg. Under Health Canada drug nomenclature and resuscitation protocols, what is the nurse's immediate priority?",
+          "options": [
+            "Slow the antibiotic infusion rate and administer oral Diphenhydramine 25 mg.",
+            "Stop the antibiotic infusion immediately, administer Epinephrine 0.5 mg IM (1:1,000) into the anterolateral thigh, apply high-flow oxygen, and summon the emergency team.",
+            "Flush the IV tubing rapidly with 0.9% sodium chloride to clear residual antibiotic from the line.",
+            "Administer Epinephrine 0.5 mg by rapid undiluted IV bolus and place the client upright."
+          ],
+          "answerIndex": 1,
+          "rationale": "Anaphylactic shock requires stopping the offending trigger immediately and administering intramuscular Epinephrine 0.5 mg (1:1,000) into the vastus lateralis alongside airway/oxygen support and fluid resuscitation. Undiluted IV bolus Epinephrine risks lethal arrhythmias and severe hypertension."
+        },
+        {
+          "id": "canada-p1-q10",
+          "domain": "Postoperative Airway & Calcium Homeostasis",
+          "prompt": "Twelve hours after a total thyroidectomy, a client reports perioral numbness, tingling in the fingertips, and mild inspiratory stridor. Stat Canadian SI labs show total serum calcium 1.86 mmol/L (reference 2.25–2.62 mmol/L) and phosphate 1.58 mmol/L. Which nursing action is the highest priority?",
+          "options": [
+            "Encourage high-calcium dietary intake such as yogurt and leafy greens and reassess in 2 hours.",
+            "Administer oral Acetaminophen 500 mg for anxiety and apply warm blankets.",
+            "Assess airway patency immediately, keep an emergency tracheostomy tray and IV Calcium gluconate at the bedside, and notify the surgeon stat.",
+            "Administer IV Potassium chloride 20 mmol via smart pump to stabilize neuromuscular membranes."
+          ],
+          "answerIndex": 2,
+          "rationale": "Hypocalcemia (< 2.25 mmol/L) after thyroidectomy from parathyroid injury or removal causes neuromuscular irritability, paresthesia, tetany, and life-threatening laryngospasm (stridor). Protecting the airway, having emergency tracheostomy equipment and IV Calcium gluconate immediately available, and notifying the surgeon stat take top priority."
+        }
+      ],
+      "structuredPrompts": []
+    },
+    {
+      "id": "canada-paper-2",
+      "paperCode": "CA-REXPN-2",
+      "title": "REx-PN Community, Mental Health, Trauma-Informed & Ethics Paper",
+      "examFormat": "REx-PN / CNO Ethics",
+      "durationMinutes": 90,
+      "passMarkPct": 74,
+      "instructions": "Evaluate each scenario using CNO/BCCNM/CRNA Entry-to-Practice Competencies, the CNA Code of Ethics, trauma-informed cultural safety, and Canadian SI clinical thresholds.",
+      "mcqs": [
+        {
+          "id": "canada-p2-q1",
+          "domain": "Provincial Scope of Practice & Delegation",
+          "prompt": "Under Canadian provincial nursing regulatory standards (CNO, BCCNM, CRNA), a charge nurse is assigning four clients between an RN and an RPN/LPN at shift change. Which client must be assigned to the RN?",
+          "options": [
+            "A stable postoperative client 48 hours after laparoscopic cholecystectomy awaiting discharge teaching.",
+            "A client with acute upper gastrointestinal bleeding, hemoglobin 68 g/L, HR 128 bpm, and BP 86/52 mmHg requiring blood transfusion and rapid hemodynamic titration.",
+            "A client with well-controlled Type 2 diabetes (fasting glucose 5.4 mmol/L) receiving scheduled oral Metformin.",
+            "A resident with stable chronic hypertension requiring scheduled morning oral Ramipril and daily weight monitoring."
+          ],
+          "answerIndex": 1,
+          "rationale": "Canadian RN versus RPN/LPN assignment hinges on client predictability, complexity, and risk of rapid change. An RPN/LPN safely manages stable, predictable clients, whereas an acutely hemorrhaging, hypotensive client with severe anemia (Hb 68 g/L) requiring transfusion and rapid titration requires RN-level care."
+        },
+        {
+          "id": "canada-p2-q2",
+          "domain": "Indigenous Cultural Safety & Trauma-Informed Care",
+          "prompt": "An Indigenous client admitted for severe postoperative pain appears guarded, avoids eye contact, and declines a rushed standardized intake interview after describing previous dismissive experiences in healthcare. How does the nurse best apply trauma-informed and culturally safe care?",
+          "options": [
+            "Document that the client is non-compliant and proceed strictly through the intake checklist without pausing.",
+            "Inform the client that hospital policy requires all intake answers before Acetaminophen or analgesia can be considered.",
+            "Acknowledge the client's right to pace the conversation, speak calmly without judgment, offer an Indigenous patient navigator or traditional support, and assess pain respectfully.",
+            "Ask a family member in the waiting room to answer personal trauma history questions on the client's behalf."
+          ],
+          "answerIndex": 2,
+          "rationale": "Trauma-informed and culturally safe care under the CNA Code of Ethics and provincial Entry-to-Practice Competencies honors client autonomy, builds relational trust without coercion, recognizes systemic/historical healthcare harms, and integrates culturally safe supports such as Indigenous navigators."
+        },
+        {
+          "id": "canada-p2-q3",
+          "domain": "Mental Health Pharmacology & SI Monitoring",
+          "prompt": "A community mental health client taking Lithium carbonate for bipolar disorder presents with persistent vomiting, diarrhea, coarse hand tremor, ataxia, and slurred speech. Canadian SI labs reveal serum Lithium 1.9 mmol/L (therapeutic 0.6–1.2 mmol/L), sodium 129 mmol/L, and creatinine 138 µmol/L. What is the priority nursing action?",
+          "options": [
+            "Hold the next Lithium dose immediately, notify the prescriber stat, monitor neurological and cardiac status, and prepare for ordered IV isotonic hydration.",
+            "Instruct the client to take half the usual Lithium dose tonight and drink caffeinated beverages.",
+            "Administer IV Furosemide 40 mg to accelerate renal Lithium excretion.",
+            "Reassure the client that coarse tremor and ataxia are benign early effects that resolve with a low-sodium diet."
+          ],
+          "answerIndex": 0,
+          "rationale": "A serum Lithium level of 1.9 mmol/L with ataxia, slurred speech, GI loss, hyponatremia (129 mmol/L), and rising creatinine (138 µmol/L) indicates moderate-to-severe Lithium toxicity. Holding Lithium, escalating stat, monitoring neuro/cardiac status, and restoring sodium/volume safely are essential; diuretics and low-sodium diets worsen Lithium retention."
+        },
+        {
+          "id": "canada-p2-q4",
+          "domain": "Therapeutic Communication & Palliative Care",
+          "prompt": "A parent caring for a child receiving pediatric palliative care tells the nurse, 'I feel like a complete failure because I cannot take my child's pain away.' Which initial nursing response demonstrates therapeutic presence?",
+          "options": [
+            "Do not worry about that; everything is going to be fine once the next medication dose starts.",
+            "You should focus on staying strong right now because crying can upset your child.",
+            "Let me check the medication chart first and tell you which opioid dose is scheduled next.",
+            "It sounds heartbreaking to watch your child hurt when you love them so deeply. Tell me what symptoms are worrying you most right now."
+          ],
+          "answerIndex": 3,
+          "rationale": "Validating emotions with empathy and using open-ended exploration invites the parent's concerns without offering false reassurance, dismissing grief, or retreating immediately into task-focused checklists. Once feelings are acknowledged, the nurse collaborates on symptom relief with Acetaminophen, ordered opioids, and positioning."
+        },
+        {
+          "id": "canada-p2-q5",
+          "domain": "Research Ethics & Informed Consent",
+          "prompt": "An inpatient enrolled in a clinical trial on postoperative analgesia tells the nurse, 'I want to stop taking the study capsules because they make me dizzy, but I am afraid my surgeon will refuse to treat me.' Which action aligns with the CNA Code of Ethics and Canadian research standards?",
+          "options": [
+            "Encourage the client to complete the final 48 hours of the study so research data remain intact.",
+            "Reassure the client that withdrawing from research is their unconditional right without compromising standard care, offer prescribed standard Acetaminophen as ordered, document the withdrawal, and notify the research coordinator.",
+            "Inform the client they may withdraw only after obtaining written permission from the principal investigator.",
+            "Withhold all analgesics until the institutional Research Ethics Board meets to review the request."
+          ],
+          "answerIndex": 1,
+          "rationale": "Voluntary informed consent includes the ongoing right to withdraw at any stage without coercion or penalty to standard medical and nursing care. The nurse's primary duty is to the person receiving care, never to study recruitment or data quotas."
+        },
+        {
+          "id": "canada-p2-q6",
+          "domain": "Mental Health Crisis & Suicide Risk",
+          "prompt": "During a primary care clinic appointment, a 34-year-old client says, 'I gave my dog to my sister yesterday because I will not be here next week, and I already have enough pills saved at home.' What is the nurse's priority action?",
+          "options": [
+            "Keep the disclosure strictly secret to protect rapport and book a follow-up visit in 3 days.",
+            "Advise the client to call a community crisis line if distress increases after returning home.",
+            "Stay with the client continuously, conduct a structured suicide risk assessment, maintain a safe environment free of lethal means, and arrange immediate emergency psychiatric evaluation.",
+            "Ask the client to sign a verbal no-harm agreement before walking home alone."
+          ],
+          "answerIndex": 2,
+          "rationale": "Giving away cherished belongings and verbalizing a specific suicide plan represent imminent risk requiring continuous observation, lethal-means safety, and urgent psychiatric assessment. Nurses never promise secrecy or rely on no-harm contracts when imminent self-harm is disclosed."
+        },
+        {
+          "id": "canada-p2-q7",
+          "domain": "Community Harm Reduction & Opioid Toxicity",
+          "prompt": "A nurse in a Canadian community harm-reduction clinic finds an adult client unresponsive with respiratory rate 6/min, pinpoint pupils, cyanotic lips, and SpO2 81% following suspected fentanyl exposure. After activating emergency medical services, what are the nurse's priority interventions?",
+          "options": [
+            "Open the airway, provide rescue ventilation via bag-valve-mask with oxygen, administer Naloxone per Health Canada protocol, and monitor continuously for recurrent respiratory depression.",
+            "Administer oral Acetaminophen, sit the client upright, and observe for 15 minutes before giving Naloxone.",
+            "Apply physical restraints and wait for paramedics before initiating ventilation or Naloxone.",
+            "Leave the client briefly to obtain a blood draw before intervening."
+          ],
+          "answerIndex": 0,
+          "rationale": "Opioid toxicity kills through hypoxia and respiratory arrest. Immediate airway opening, rescue oxygenation/ventilation, and Naloxone administration reverse respiratory depression; ongoing surveillance is mandatory because synthetic opioids like fentanyl often outlast Naloxone's duration of action."
+        },
+        {
+          "id": "canada-p2-q8",
+          "domain": "Confidentiality & Language Access",
+          "prompt": "A nurse is preparing for a goals-of-care and prognosis discussion with an older adult client who speaks minimal English. Family members suggest having the client's 11-year-old grandson translate the physician's explanation. What is the nurse's most appropriate action?",
+          "options": [
+            "Accept the grandson's help because family involvement demonstrates cultural sensitivity.",
+            "Proceed without an interpreter using simplified hand gestures and written pamphlets.",
+            "Ask another visitor in the hallway who speaks the language to translate confidential clinical details.",
+            "Decline using the child as an interpreter and arrange a qualified medical interpreter to ensure accurate, confidential, trauma-informed communication."
+          ],
+          "answerIndex": 3,
+          "rationale": "Using minor children or untrained bystanders to translate serious diagnoses violates confidentiality, risks clinical distortion, and inflicts emotional trauma on the child. Canadian nursing standards require engaging a qualified medical interpreter."
+        },
+        {
+          "id": "canada-p2-q9",
+          "domain": "Ethical Accountability & Whistleblowing",
+          "prompt": "While reviewing unit records for a quality improvement pilot, an RPN discovers a colleague altering postoperative vital signs and back-dating participant consent forms. After confirming the discrepancy objectively, what is the nurse's ethical duty under provincial standards and the CNA Code of Ethics?",
+          "options": [
+            "Correct the consent dates quietly on behalf of the colleague to prevent audit embarrassment.",
+            "Document objective findings factually and escalate the concern through institutional leadership and Research Ethics Board channels in good faith.",
+            "Ignore the discrepancy unless a client experiences a documented physical injury.",
+            "Post an anonymous warning in the staff breakroom without notifying clinical leadership."
+          ],
+          "answerIndex": 1,
+          "rationale": "Falsifying clinical observations or consent documentation constitutes serious professional and research misconduct that endangers client safety and autonomy. The CNA Code of Ethics requires objective documentation and good-faith escalation through institutional, REB, or regulatory channels."
+        },
+        {
+          "id": "canada-p2-q10",
+          "domain": "Community Gerontology & Polypharmacy",
+          "prompt": "During a home-care visit, an 81-year-old client taking Furosemide 40 mg daily, Metoprolol 50 mg daily, and Lorazepam 1 mg at bedtime reports waking up dizzy and nearly falling twice. Supine BP is 138/78 mmHg (HR 64 bpm) dropping to standing BP 108/62 mmHg (HR 68 bpm), with recent serum K+ 3.3 mmol/L. What is the nurse's priority action?",
+          "options": [
+            "Instruct the client to take an extra dose of Metoprolol before rising from bed.",
+            "Encourage rapid standing exercises to build orthostatic tolerance.",
+            "Implement immediate fall-safety teaching (slow positional changes, safe footwear), assess hydration, and escalate to the prescriber for medication reconciliation and potassium review.",
+            "Advise stopping all three medications permanently without notifying the prescriber."
+          ],
+          "answerIndex": 2,
+          "rationale": "The client exhibits significant orthostatic hypotension (systolic drop >= 20 mmHg), mild hypokalemia (3.3 mmol/L) from Furosemide, and high fall risk compounded by Lorazepam sedation. Fall-prevention safety, hydration assessment, and prompt interprofessional medication reconciliation—without unsafe abrupt unilateral cessation—protect client safety."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "canada-p2-s1",
+          "marksLabel": "15 Marks · Clinical Judgment & Ethics Case",
+          "prompt": "An older adult newcomer to Canada who speaks minimal English is admitted 4 hours after hip arthroplasty. The client appears anxious and declines pain assessment from an unfamiliar clinician. Stat Canadian SI labs show Hb 86 g/L, serum K+ 3.1 mmol/L, and capillary blood glucose 3.4 mmol/L. On the chart, the nurse sees an unclear order written as 'Regular insulin 6U SC before supper' alongside a pending IV potassium chloride order. The client's 12-year-old grandchild offers to translate. Outline your prioritized nursing plan covering: (1) immediate physiological and SI laboratory priorities, (2) ISMP Canada medication safety actions, (3) culturally safe and trauma-informed communication, and (4) RN versus RPN/LPN scope of practice escalation.",
+          "rubricPoints": [
+            "Prioritizes acute hypoglycemia (3.4 mmol/L < 4.0 mmol/L): assesses consciousness/swallowing, gives 15 g fast-acting carbohydrate if alert (or IV dextrose if unable to swallow), and rechecks glucose in 15 minutes; monitors Hb 86 g/L for postoperative bleeding.",
+            "Applies ISMP Canada safety: holds and clarifies the unsafe '6U' insulin order (prohibited abbreviation 'U' plus current hypoglycemia) and enforces smart pump, independent double-check, and urine output verification (>= 30 mL/hr) before any IV potassium replacement for K+ 3.1 mmol/L.",
+            "Demonstrates trauma-informed cultural safety: declines using the 12-year-old grandchild as translator, engages a qualified medical interpreter, uses calm pacing and teach-back, and respects emotional/cultural safety.",
+            "Applies provincial RN/RPN scope accountability: recognizes unstable hypoglycemia, low Hb, and acute electrolyte correction require immediate RN assessment and SBAR escalation to the surgical/medical team."
+          ]
+        },
+        {
+          "id": "canada-p2-s2",
+          "marksLabel": "15 Marks · Community Mental Health & Numeracy Case",
+          "prompt": "During a community mental health outreach visit, a 46-year-old client (weight 70 kg) taking Lithium carbonate for bipolar disorder reports severe nausea, unsteady gait, and persistent back pain. Canadian SI laboratory results from this morning show serum Lithium 1.7 mmol/L (therapeutic 0.6–1.2 mmol/L), sodium 131 mmol/L, and serum creatinine 132 µmol/L. The client shows the nurse an over-the-counter bottle of extra-strength Acetaminophen 500 mg tablets and states, 'I have been taking 2 tablets every 4 hours around the clock for the last two days.' While speaking, the client adds softly, 'I feel exhausted and wonder if my family would be better off without me.' Calculate the client's 24-hour Acetaminophen intake against Health Canada's adult ceiling and outline your prioritized clinical, pharmacologic, and ethical response.",
+          "rubricPoints": [
+            "Performs accurate Acetaminophen numeracy: 2 tablets x 500 mg = 1,000 mg per dose; every 4 hours equals 6 doses/24 hr = 6,000 mg (6.0 g/24 hr), exceeding Health Canada's 4,000 mg (4.0 g/24 hr) adult maximum by 2,000 mg (2.0 g) and risking hepatotoxicity.",
+            "Identifies acute Lithium toxicity in Canadian SI units (1.7 mmol/L with ataxia, GI distress, hyponatremia 131 mmol/L, and elevated creatinine 132 µmol/L): advises holding Lithium and Acetaminophen immediately and arranges urgent medical evaluation for hydration and hepatic/renal monitoring.",
+            "Conducts immediate trauma-informed suicide risk screening in response to passive/active suicidal ideation: stays with client, asks directly about plan/intent and lethal means, avoids false reassurance or secrecy promises, and initiates crisis/emergency psychiatric referral.",
+            "Upholds CNA Code of Ethics and relational care: explains safety steps in plain language, preserves dignity without judgment, documents objective findings and calculations accurately, and coordinates safe interprofessional handover."
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "ca-ismp-health-canada",
+      "citation": "Institute for Safe Medication Practices Canada (ISMP Canada) & Health Canada. High-Alert Medication & SI Laboratory Safety Bulletins. Toronto: ISMP Canada; 2024.",
+      "type": "Canadian Safety Authority"
+    },
+    {
+      "id": "ca-cno-rnao-competencies",
+      "citation": "College of Nurses of Ontario (CNO) & Registered Nurses' Association of Ontario (RNAO). Entry-to-Practice Competencies for Registered Nurses and Registered Practical Nurses & Best Practice Guidelines. Toronto: CNO / RNAO; 2024.",
+      "type": "Canadian Provincial Regulatory & Practice Standard"
+    }
+  ]
+}

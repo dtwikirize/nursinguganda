@@ -1,0 +1,150 @@
+{
+  "slug": "certificate-in-midwifery-midwifery-i-and-pharmacology-i-1-8-labour",
+  "countryKey": "usa",
+  "category": "Midwifery & Maternal Health",
+  "title": "Intrapartum Care, Labor Stages & Obstetric Pharmacology (NGN)",
+  "excerpt": "Apply ACOG/AWHONN intrapartum standards and Next Generation NCLEX (NGN) obstetric judgment across the four stages of labor. Master VEAL CHOP electronic fetal monitoring interpretation, LION intrauterine resuscitation, high-alert IV Oxytocin and Magnesium Sulfate safety, and postpartum hemorrhage pharmacotherapy.",
+  "wordCount": 694,
+  "readMinutes": 9,
+  "visualDomain": "obstetric",
+  "headings": [
+    "1. Recognize Cues: The 5 Ps of Labor, Labor Stages & Fetal Baseline",
+    "2. Analyze Cues: VEAL CHOP Fetal Monitoring & Intrapartum Emergencies",
+    "3. Generate Solutions: High-Alert Obstetric Pharmacology & Delegation",
+    "4. Take Action: LION Intrauterine Resuscitation & Third-Stage Care",
+    "5. Evaluate Outcomes & NGN Obstetric Safety Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: The 5 Ps of Labor, Labor Stages & Fetal Baseline",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Safe intrapartum nursing integrates assessment of the **5 Ps of Labor**—**Passenger** (fetal presentation, position, station), **Passage** (maternal bony pelvis and soft tissue), **Powers** (uterine contraction frequency, duration, intensity, and maternal pushing), **Placenta**, and **Psychology** (support, anxiety, cultural preferences). True labor produces regular, progressive contractions with cervical **effacement (0–100%)** and **dilation (0–10 cm)**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Four US Labor Stages:** **First stage** (latent 0–5 cm, active 6–10 cm per ACOG); **Second stage** (10 cm complete dilation to birth of the neonate); **Third stage** (birth to placental expulsion, typically <= 30 min); **Fourth stage** (first 1–2 hours postpartum maternal stabilization)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Normal Fetal Heart Rate (FHR) baseline:** **110–160 bpm** with **moderate variability** (6–25 bpm). Red flags include late/prolonged decelerations, absent variability, thick meconium with non-reassuring tracing, maternal fever >= 100.4 °F (chorioamnionitis), or painless bright red bleeding (suspected **placenta previa—strictly NO digital vaginal exam**)."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues: VEAL CHOP Fetal Monitoring & Intrapartum Emergencies",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rapidly interpret Electronic Fetal Monitoring (EFM) strips using **VEAL CHOP** alongside maternal vitals. Also monitor for catastrophic emergencies such as **placental abruption** (painful dark bleeding, rigid board-like uterus), **umbilical cord prolapse** (sudden deep variable/bradycardia after membrane rupture—insert sterile gloved fingers to lift presenting part off cord while preparing STAT cesarean), and **amniotic fluid embolism** (sudden hypoxia, cardiovascular collapse, and DIC late in first stage)."
+        },
+        {
+          "type": "table",
+          "title": "VEAL CHOP Fetal Monitoring & High-Alert US Obstetric Medications",
+          "headers": [
+            "EFM Pattern / Drug",
+            "Underlying Physiology / Indication",
+            "Clinical Cues & Thresholds",
+            "Priority US Nursing Action"
+          ],
+          "rows": [
+            [
+              "**V**ariable Decelerations -> **C**ord Compression",
+              "Abrupt V/W/U drops in FHR from umbilical cord squeezing",
+              "Onset to nadir < 30 sec; variable timing with contractions",
+              "**Reposition mother** (left/right lateral or knee-chest); check for prolapsed cord if ROM just occurred; amnioinfusion if ordered"
+            ],
+            [
+              "**E**arly Decelerations -> **H**ead Compression",
+              "Mirror contractions symmetrically from vagal stimulation",
+              "Gradual onset/nadir >= 30 sec coinciding with contraction peak",
+              "**Benign finding** in active labor/pushing—continue routine observation"
+            ],
+            [
+              "**A**ccelerations -> **O**kay",
+              "Transient FHR rises >= 15 bpm x 15 sec (>= 32 wks)",
+              "Intact fetal oxygenation and autonomic reserve",
+              "**Reassuring**—document and maintain supportive care"
+            ],
+            [
+              "**L**ate Decelerations -> **P**lacental Insufficiency",
+              "Gradual FHR drop beginning after contraction peak and recovering late",
+              "Often linked to **uterine tachysystole** (> 5 contractions/10 min) or maternal hypotension",
+              "**STOP Oxytocin immediately!** Execute **LION**: Left lateral, IV **Lactated Ringer's** bolus, **O2 10 L/min non-rebreather**, Notify provider"
+            ],
+            [
+              "**Oxytocin (ISMP High-Alert)**",
+              "Labor induction/augmentation & PPH prevention",
+              "Never give undiluted IV bolus; risk of uterine rupture and fetal hypoxia",
+              "Administer via **secondary smart infusion pump** at lowest effective mU/min; discontinue for tachysystole or Category II/III FHR"
+            ],
+            [
+              "**Magnesium Sulfate**",
+              "Seizure prophylaxis in severe preeclampsia (BP >= 160/110 mmHg)",
+              "Therapeutic: **4.8–8.4 mg/dL (4–7 mEq/L)**. Toxicity: **absent DTRs, RR < 12/min, urine < 30 mL/hr**",
+              "Assess DTRs, RR, and Foley output hourly; keep **IV Calcium Gluconate** (antidote) at bedside"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: High-Alert Obstetric Pharmacology & Delegation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Verify **Group B Streptococcus (GBS)** status on admission and initiate **IV Penicillin G** (or Cefazolin/Clindamycin if allergic) >= 4 hours before birth when positive. Before **epidural analgesia** (**Lidocaine** test dose + Bupivacaine/Fentanyl), preload with **Lactated Ringer's** 500–1,000 mL to prevent maternal sympathetic hypotension and late decelerations; monitor for **Lidocaine** systemic toxicity (metallic taste, tinnitus, circumoral numbness). **Delegation:** Continuous EFM interpretation, sterile vaginal exams, and titration of **Oxytocin** or **Magnesium Sulfate** belong strictly to the **labor RN**; the **UAP** may assist with comfort measures, linens, and non-invasive maternal vitals on low-risk clients."
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: LION Intrauterine Resuscitation & Third-Stage Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During the **third and fourth stages**, prevent **postpartum hemorrhage (PPH—cumulative blood loss >= 1,000 mL per ACOG)** via active management: administer diluted **Oxytocin** infusion or 10 units IM after shoulder/infant delivery, perform **uterine fundal massage** every 15 minutes for the first 2 hours, empty the bladder (full bladder displaces the uterus and worsens boggy atony), and inspect the placenta for completeness. Second-line uterotonics include **Methylergonovine** (contraindicated in **hypertension/preeclampsia**), **Carboprost** (contraindicated in **asthma**), and **Misoprostol**."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Obstetric Safety Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Evaluate intrapartum safety through Category I FHR tracing (110–160 bpm, moderate variability, zero late/variable decelerations), firm midline fundus at or below the umbilicus postpartum, lochia rubra without large clots, and stable maternal vital signs."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NGN Obstetric Vignette: Oxytocin Tachysystole & Late Decelerations",
+          "text": "**Scenario:** A G2P1 client at 39 weeks receiving IV **Oxytocin** for labor augmentation has 7 contractions in 10 minutes (tachysystole), BP 108/66 mmHg, and recurrent **late decelerations** dropping to 92 bpm after each contraction peak. **NGN Priority Sequence:** (1) **Turn off the Oxytocin infusion immediately**, (2) turn the client to her **left lateral side**, (3) open the primary **Lactated Ringer's** IV bolus, (4) apply **10 L/min O2 via non-rebreather mask**, and (5) notify the obstetric provider via SBAR."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-for-nurses-part-ii",
+      "citation": "1208. Pharmacology for Nurses. Part II (118 pp.). Free Reference Library; 2014.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
  * accent (#8710d8 / #a137f2), so country pages feel cohesive rather than loud.
  */
 
-const CALM_PALETTE = {
+const UGANDA_PALETTE = {
   cardBg: "#ffffff",
   cardBorder: "#d1d7dc",
   switchIdleBg: "#ffffff",
@@ -24,15 +24,22 @@ const CALM_PALETTE = {
   tableHeadBg: "#f7f9fa"
 };
 
+const CLINICAL_BLUE_PALETTE = {
+  ...UGANDA_PALETTE,
+  inkOnLight: "#0b57d0",
+  badgeBg: "#e0f2fe",
+  badgeText: "#0c4a6e"
+};
+
 export const COUNTRY_THEMES = {
-  "united-kingdom-nmc": { ...CALM_PALETTE, key: "uk-nhs-navy", label: "UK NMC Pathway" },
-  "united-states-nclex": { ...CALM_PALETTE, key: "usa-crimson-navy", label: "USA NCLEX-RN Pathway" },
-  "canada-nnas-nclex": { ...CALM_PALETTE, key: "canada-maple-ink", label: "Canada NNAS Pathway" },
-  "australia-ahpra-nmba": { ...CALM_PALETTE, key: "australia-ochre-gold", label: "Australia Ahpra Pathway" },
-  "kenya-nck": { ...CALM_PALETTE, key: "kenya-savanna-green", label: "Kenya NCK Pathway" },
-  "uganda-unmc-uhpab": { ...CALM_PALETTE, key: "uganda-crane-gold", label: "Uganda UNMC Pathway" },
-  "tanzania-tnmc": { ...CALM_PALETTE, key: "tanzania-ocean-blue", label: "Tanzania TNMC Pathway" },
-  "gulf-dha-doh-scfhs": { ...CALM_PALETTE, key: "gulf-teal-sand", label: "UAE & Gulf Pathway" }
+  "united-kingdom-nmc": { ...CLINICAL_BLUE_PALETTE, key: "uk-nhs-navy", label: "UK NMC Pathway" },
+  "united-states-nclex": { ...CLINICAL_BLUE_PALETTE, key: "usa-crimson-navy", label: "USA NCLEX-RN Pathway" },
+  "canada-nnas-nclex": { ...CLINICAL_BLUE_PALETTE, key: "canada-maple-ink", label: "Canada NNAS Pathway" },
+  "australia-ahpra-nmba": { ...CLINICAL_BLUE_PALETTE, key: "australia-ochre-gold", label: "Australia Ahpra Pathway" },
+  "kenya-nck": { ...CLINICAL_BLUE_PALETTE, key: "kenya-savanna-green", label: "Kenya NCK Pathway" },
+  "uganda-unmc-uhpab": { ...UGANDA_PALETTE, key: "uganda-crane-gold", label: "Uganda UNMC Pathway" },
+  "tanzania-tnmc": { ...CLINICAL_BLUE_PALETTE, key: "tanzania-ocean-blue", label: "Tanzania TNMC Pathway" },
+  "gulf-dha-doh-scfhs": { ...CLINICAL_BLUE_PALETTE, key: "gulf-teal-sand", label: "UAE & Gulf Pathway" }
 };
 
 /** Canonical editorial clinical nurse photo for each country hub hero & card. */

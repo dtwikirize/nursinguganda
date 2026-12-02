@@ -1,0 +1,148 @@
+{
+  "slug": "fluid-and-electrolyte-imbalance",
+  "countryKey": "usa",
+  "category": "Midwifery & Maternal Health",
+  "title": "Fluid & Electrolyte Imbalances: US Reference Ranges & NGN Priorities",
+  "excerpt": "Master fluid homeostasis and critical serum electrolyte imbalances using US Conventional units (mEq/L, mg/dL). Apply Next Generation NCLEX (NGN) prioritization to cardiac arrhythmias, osmotic demyelination prevention, high-alert IV Potassium Chloride, and loop diuretic monitoring.",
+  "wordCount": 684,
+  "readMinutes": 8,
+  "visualDomain": "renal",
+  "headings": [
+    "1. Recognize Cues: Body Fluid Compartments & US Electrolyte Ranges",
+    "2. Analyze Cues: Cardiac, Neuromuscular & Osmotic Red Flags",
+    "3. Generate Solutions: ISMP High-Alert Safety & RN Delegation",
+    "4. Take Action: IV Replacement, Diuretics & Diet Teaching",
+    "5. Evaluate Outcomes & NGN Electrolyte Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Body Fluid Compartments & US Electrolyte Ranges",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Approximately **60% of a healthy adult's body weight** consists of water distributed between intracellular fluid (ICF) and extracellular fluid (ECF: intravascular plasma and interstitial spaces). Homeostasis depends on **cations**—principally sodium (Na+, major ECF cation), potassium (K+, major ICF cation), calcium (Ca2+), and magnesium (Mg2+)—balanced by **anions** such as chloride, bicarbonate, and phosphorus. On the **Next Generation NCLEX (NGN)**, fluid and electrolyte shifts are evaluated strictly in **US Conventional units (mEq/L and mg/dL)**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Fluid Volume Deficit (Hypovolemia) cues:** Tachycardia, orthostatic hypotension, dry mucous membranes, poor skin turgor, concentrated urine (specific gravity > 1.030), oliguria (< 30 mL/hr), and elevated hematocrit/BUN."
+        },
+        {
+          "type": "bullet",
+          "text": "**Fluid Volume Excess (Hypervolemia) cues:** Bounding pulse, hypertension, **jugular venous distention (JVD)**, crackles on lung auscultation, **pitting peripheral edema**, rapid weight gain (> 2 lb or 1 kg in 24 hours), and dyspnea."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues: Cardiac, Neuromuscular & Osmotic Red Flags",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Electrolyte disturbances become immediately life-threatening when they destabilize myocardial conduction, airway muscles, or cerebral cell volume. **Potassium** imbalances trigger lethal arrhythmias; **sodium** shifts cause cerebral edema or osmotic demyelination; and **calcium** deficits provoke tetany and laryngospasm. Note also the **inverse relationship between serum calcium and phosphorus**, and that **loop diuretics (Furosemide, Torsemide)** deplete both **potassium and magnesium**."
+        },
+        {
+          "type": "table",
+          "title": "US Serum Electrolyte Reference Ranges, Clinical Cues & Safety Thresholds",
+          "headers": [
+            "Electrolyte (US Normal)",
+            "Deficit (Hypo-) Cues",
+            "Excess (Hyper-) Cues",
+            "Priority US Nursing Safeguard"
+          ],
+          "rows": [
+            [
+              "**Sodium (Na+)** 135–145 mEq/L",
+              "**< 135 mEq/L:** Lethargy, confusion, nausea, **cerebral edema, seizures**",
+              "**> 145 mEq/L:** Intense thirst, dry sticky mucosa, agitation, tremors",
+              "Correct chronic hyponatremia slowly (**<= 8–10 mEq/L per 24 hr**) to prevent osmotic demyelination syndrome (ODS)"
+            ],
+            [
+              "**Potassium (K+)** 3.5–5.0 mEq/L",
+              "**< 3.5 mEq/L:** Muscle cramps, ileus, **flattened T waves, U waves**, PVCs",
+              "**> 5.0 mEq/L:** **Peaked T waves, widened QRS**, ascending flaccid paralysis",
+              "**NEVER give KCl IV push!** Verify urine output **>= 30 mL/hr** before K+ infusion; give **IV Calcium Gluconate** first for hyperkalemia ECG changes"
+            ],
+            [
+              "**Calcium (Ca2+)** 8.5–10.5 mg/dL",
+              "**< 8.5 mg/dL:** Paresthesias, **positive Chvostek's & Trousseau's signs**, tetany, laryngospasm",
+              "**> 10.5 mg/dL:** Bone pain, kidney stones, lethargy, shortened QT interval",
+              "Keep tracheostomy/airway kit & **IV Calcium Gluconate** ready post-thyroidectomy or after massive citrated blood transfusion"
+            ],
+            [
+              "**Magnesium (Mg2+)** 1.5–2.5 mg/dL (1.3–2.1 mEq/L)",
+              "**< 1.5 mg/dL:** Hyperreflexia, tremors, **Torsades de Pointes** (often coexists with low K+)",
+              "**> 2.5 mg/dL:** **Absent deep tendon reflexes (DTRs)**, RR < 12/min, hypotension",
+              "Monitor DTRs, RR, and urine output during obstetric IV Magnesium Sulfate; antidote is **Calcium Gluconate**"
+            ],
+            [
+              "**Phosphorus (PO4)** 3.0–4.5 mg/dL",
+              "**< 3.0 mg/dL:** Respiratory muscle weakness, hemolytic anemia, refeeding syndrome",
+              "**> 4.5 mg/dL:** Mirrors hypocalcemia (tetany, calcifications in CKD)",
+              "Give phosphate binders (e.g., Sevelamer) **with meals** in chronic kidney disease"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: ISMP High-Alert Safety & RN Delegation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The **Institute for Safe Medication Practices (ISMP)** designates concentrated **Potassium Chloride (KCl)** and hypertonic **3% Sodium Chloride** as **High-Alert Medications**. Store concentrated KCl off open unit shelves, infuse via programmable smart pump (typical peripheral maximum **10 mEq/hr**; central line with telemetry for higher rates), and assess the IV site frequently for phlebitis or infiltration."
+        },
+        {
+          "type": "bullet",
+          "text": "**Delegation (RN / LPN / UAP):** Only the **RN** administers IV electrolyte boluses, interprets cardiac telemetry, and titrates **Furosemide** or insulin-dextrose shifts. The **UAP** may measure daily weights (same scale, same time, same clothing), record oral intake/urine output, and assist stable clients with oral hydration."
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: IV Replacement, Diuretics & Diet Teaching",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Match IV fluids to tonicity needs: **isotonic** fluids (0.9% Sodium Chloride, Lactated Ringer's) expand intravascular volume; **hypotonic** fluids (0.45% NaCl) hydrate cells in hypernatremia; **hypertonic** fluids (3% NaCl) treat severe symptomatic hyponatremia under ICU monitoring. When potassium-wasting loop diuretics (**Furosemide**) are prescribed, teach clients to eat potassium-rich foods (bananas, potatoes, spinach, oranges) unless renal failure restricts potassium, and to change positions slowly to prevent orthostatic falls."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Electrolyte Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Evaluate stabilization by confirming normal sinus rhythm on telemetry, resolution of Chvostek's/Trousseau's signs or crackles, stable daily weight, urine output **>= 30 mL/hr**, and return of serum electrolytes to US reference ranges."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NGN Electrolyte Vignette: Loop Diuretics, Digoxin & Hypokalemia",
+          "text": "**Scenario:** A client with heart failure receiving IV **Furosemide** 40 mg twice daily and oral **Digoxin** 0.125 mg daily reports nausea, yellow-green halos, and leg cramps. Morning labs reveal **serum K+ 2.8 mEq/L** and **Mg2+ 1.2 mg/dL**; telemetry shows frequent PVCs and U waves. **NGN Priority Action:** **Hold the scheduled Digoxin** (hypokalemia and hypomagnesemia precipitate life-threatening **Digoxin toxicity**), verify urine output is >= 30 mL/hr, notify the provider via SBAR for **IV Potassium Chloride** and **Magnesium Sulfate** replacement via smart pump, and recheck serum Digoxin and electrolyte levels."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-cardiac-pharmacology",
+      "citation": "Jassin Jouria, MD. Cardiac Pharmacology (139 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

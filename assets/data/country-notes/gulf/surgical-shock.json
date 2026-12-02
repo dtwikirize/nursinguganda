@@ -1,0 +1,162 @@
+{
+  "slug": "surgical-shock",
+  "countryKey": "gulf",
+  "category": "Midwifery & Maternal Health",
+  "title": "Surgical & Haemorrhagic Shock: JCI IPSG Verification & Gulf Prometric Resuscitation",
+  "excerpt": "Recognise compensated surgical and obstetric shock before hypotension develops under DHA, DOH, and SCFHS Prometric emergency priorities. Integrates JCI International Patient Safety Goals (IPSG 1–6), Gulf SI perfusion thresholds (mmol/L, g/dL, µmol/L), and UAE MOHAP / Saudi FDA vasoactive protocols.",
+  "wordCount": 768,
+  "readMinutes": 8,
+  "visualDomain": "emergency",
+  "headings": [
+    "Acute Presentation & Rapid JCI IPSG Verification",
+    "Prometric Differential Priority & Gulf SI Lab Triggers",
+    "Shock Classification, Gulf SI Markers & Emergency Management",
+    "JCI Bedside Intervention & High-Alert Double Check",
+    "Escalation, Infection Prevention, Family Education & Prometric Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Acute Presentation & Rapid JCI IPSG Verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Shock** is a life-threatening state of acute circulatory collapse defined by **inadequate tissue perfusion and cellular oxygenation**, shifting metabolism to anaerobic glycolysis and causing progressive organ dysfunction. On DHA, DOH, and SCFHS Prometric examinations, shock is never synonymous with hypotension alone: healthy surgical and postpartum patients compensate through sympathetic vasoconstriction and tachycardia even after blood loss **exceeding 1.2 L** or **15–30%** of circulating volume."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 1 (Patient Identification):** Even during emergency resuscitation, verify **two patient identifiers** (full name and Medical Record Number or Emirates/National ID wristband) before drawing crossmatch samples or hanging blood products."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 2 & 4 (Communication & Post-Surgical Check):** Activate the hospital **Rapid Response Team (RRT) / Code Blue** immediately, inspect surgical dressings, abdominal girth, drains, and perineal pads for concealed bleeding, and perform structured **read-back** of verbal emergency orders."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 6 (Fall Safety):** Nurse dizzy or hypotensive patients supine (or left lateral tilt if > 20 weeks pregnant) with side rails raised to prevent syncopal falls."
+        }
+      ]
+    },
+    {
+      "title": "Prometric Differential Priority & Gulf SI Lab Triggers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Prometric clinical questions test rapid differentiation between **early compensated shock** (anxiety, restlessness, resting tachycardia > 100 bpm, tachypnoea >= 22 breaths/min, narrow pulse pressure, capillary refill > 2 seconds) and **late decompensated shock** (systolic BP < 90 mmHg, weak thready pulse, altered level of consciousness, cold clammy skin, and oliguria < 0.5 mL/kg/h)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypovolaemic / Haemorrhagic shock:** Driven by acute surgical blood loss, postpartum haemorrhage, or severe gastrointestinal fluid loss; presents with flat neck veins and falling haemoglobin."
+        },
+        {
+          "type": "bullet",
+          "text": "**Septic shock (distributive):** Triggered by bacterial or viral toxaemia causing systemic vasodilation, capillary leak, and persistent hypotension despite fluid resuscitation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Cardiogenic shock:** Primary pump failure from acute myocardial ischaemia or structural cardiac trauma; distinguished by raised jugular venous pressure, pulmonary crackles, and peripheral pitting oedema where excess fluids worsen pulmonary congestion."
+        },
+        {
+          "type": "bullet",
+          "text": "**Gulf SI laboratory triggers:** Escalate urgently for **serum lactate > 2.0 mmol/L**, acute drop in **haemoglobin (g/dL)** (normal adult: 12.0–15.5 g/dL female; 13.5–17.5 g/dL male), rising **serum creatinine (µmol/L)** indicating acute kidney injury, and core temperature < 36.0 °C or >= 38.5 °C."
+        }
+      ]
+    },
+    {
+      "title": "Shock Classification, Gulf SI Markers & Emergency Management",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Gulf Shock Triage, SI Perfusion Thresholds & MOHAP / Saudi FDA Priorities",
+          "headers": [
+            "Shock Category",
+            "Bedside Presentation & Pathophysiology",
+            "Gulf SI Lab Triggers",
+            "First-Line UAE MOHAP / Saudi FDA Care"
+          ],
+          "rows": [
+            [
+              "Hypovolaemic / Haemorrhagic",
+              "Tachycardia, pallor, cool clammy skin, flat JVP, surgical or vaginal bleeding",
+              "Lactate > 2.0 mmol/L; falling Hb (g/dL); urine < 0.5 mL/kg/h",
+              "Direct pressure (reinforce, do not strip initial pad); 2x 14G–16G IV; warmed 0.9% Sodium Chloride or Ringer's Lactate; Massive Transfusion Protocol + Tranexamic Acid 1 g IV"
+            ],
+            [
+              "Septic (Distributive)",
+              "Fever >= 38.5 °C or < 36.0 °C, tachypnoea, warm flushed early then cold mottled late",
+              "Lactate >= 2.0 mmol/L; rising creatinine (µmol/L); abnormal WBC",
+              "Blood cultures x2 before IV broad-spectrum antibiotics within 1 hour; 30 mL/kg crystalloid; Noradrenaline (Norepinephrine) IV infusion if refractory"
+            ],
+            [
+              "Cardiogenic",
+              "Ischaemic chest pain, basal lung crackles, raised JVP, peripheral pitting oedema",
+              "Elevated troponin; lactate > 2.0 mmol/L; SpO2 < 92%",
+              "12-lead ECG; cautious small fluid challenges only if non-congested; loop diuretic (Furosemide) or inotropic/PCI escalation"
+            ],
+            [
+              "Anaphylactic",
+              "Stridor, bronchospasm, urticaria, angioedema, rapid circulatory collapse",
+              "Clinical diagnosis; do not delay for labs",
+              "Immediate IM Adrenaline (Epinephrine) 0.5 mg (1:1,000) into mid-lateral thigh; high-flow O2; IV crystalloid; Salbutamol (Albuterol) nebuliser if bronchospasm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "JCI Bedside Intervention & High-Alert Double Check",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Apply **ABCDE resuscitation** without waiting for laboratory confirmation. Deliver high-flow oxygen (15 L/min via non-rebreather mask) to maintain SpO2 >= 94%, establish **two large-bore (14G–16G) peripheral IV cannulae**, and infuse warmed isotonic crystalloids while avoiding Trendelenburg head-down positioning."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 3 (High-Alert Medication & Blood Safety):** Vasoactive infusions such as **Noradrenaline (Norepinephrine)** and **Adrenaline (Epinephrine)**—as well as packed red blood cells—require an **independent two-nurse double check** for patient identity, concentration, smart-pump rate, and blood group compatibility. Never infuse potassium-containing or incompatible solutions alongside blood products."
+        },
+        {
+          "type": "bullet",
+          "text": "**Analgesia & temperature control:** Use active warming blankets and warmed fluids to prevent hypothermia-induced coagulopathy; administer **Paracetamol (Acetaminophen)** or titrated IV opioids only once haemodynamics are supported."
+        }
+      ]
+    },
+    {
+      "title": "Escalation, Infection Prevention, Family Education & Prometric Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Monitor continuous ECG, blood pressure, SpO2, hourly urine output via indwelling catheter, and serial **lactate (mmol/L)** clearance, communicating changes to the surgical and ICU team via **ISBAR (IPSG 2)**. Enforce **IPSG 5 (WHO 5 Moments of Hand Hygiene)** and sterile technique during central venous and urinary catheter insertion. Before discharge, educate the patient and family—using Arabic or English interpreter support as needed—on surgical wound hygiene, prescribed medicines, and urgent return triggers (collapse, fresh bleeding, fever, or breathlessness)."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "DHA / SCFHS Prometric Clinical Vignette: Concealed Post-Operative Haemorrhage",
+          "text": "Two hours following an emergency laparotomy, a 39-year-old patient becomes anxious and diaphoretic. Vital signs show **RR 25 breaths/min**, **HR 126 bpm**, **BP 102/76 mmHg**, **SpO2 94%** on room air, temperature **35.9 °C**, capillary refill **4 seconds**, and **12 mL urine** over the last hour. The abdominal dressing is dry, but the abdomen is tense and distended. **Prometric Priority:** Recognise **compensated hypovolaemic shock** despite a systolic BP above 90 mmHg; trigger the **Rapid Response Team**, apply **15 L/min O2**, verify patency of two large-bore IV lines, send urgent CBC (**Hb g/dL**), **lactate (mmol/L)**, and crossmatch using **IPSG 1** two-identifier checks, infuse warmed **0.9% Sodium Chloride / Ringer's Lactate**, and deliver an **ISBAR (IPSG 2)** escalation for urgent surgical re-exploration."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1–6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Specialist Prometric Examination Blueprint & Clinical Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "src-book-general-pathology-made-easy",
+      "title": "General Pathology Made Easy",
+      "citation": "Abuobieda Bala Abusharib, Mohammed Ahmed Abdulalha, Awad Elkarim Hassan AbdAllah. General Pathology Made Easy (202 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-cardiac-pharmacology",
+      "title": "Cardiac Pharmacology",
+      "citation": "Jassin Jouria, MD. Cardiac Pharmacology (139 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

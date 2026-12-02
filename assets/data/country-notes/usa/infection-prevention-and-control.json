@@ -1,0 +1,149 @@
+{
+  "slug": "infection-prevention-and-control",
+  "countryKey": "usa",
+  "category": "Leadership, Research & Ethics",
+  "title": "CDC Infection Prevention, Transmission-Based Isolation & Sterilization",
+  "excerpt": "Apply Centers for Disease Control and Prevention (CDC), OSHA Bloodborne Pathogens, and Joint Commission National Patient Safety Goal (NPSG) infection standards for NCLEX-RN readiness. Covers breaking the chain of infection, Contact/Droplet/Airborne PPE, C. difficile spore precautions, and Spaulding instrument reprocessing.",
+  "wordCount": 599,
+  "readMinutes": 8,
+  "visualDomain": "adpie",
+  "headings": [
+    "1. Recognize Cues: Breaking the Chain of Infection & Outbreak Pathogens",
+    "2. Analyze Cues: CDC Standard & Transmission-Based Precautions",
+    "3. Generate Solutions: PPE Donning/Doffing, Disinfection & Delegation",
+    "4. Take Action: Healthcare-Associated Infection (HAI) Bundles & OSHA Safety",
+    "5. Evaluate Outcomes & NGN Isolation Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Breaking the Chain of Infection & Outbreak Pathogens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Healthcare-associated infections (HAIs) occur when pathogens traverse the six links of the **chain of infection**: (1) infectious agent, (2) reservoir, (3) portal of exit, (4) mode of transmission, (5) portal of entry, and (6) susceptible host. Early cue recognition—such as fever **>= 100.4 °F**, productive cough with night sweats, foul-smelling watery diarrhea after antibiotic therapy (*Clostridioides difficile*), or colonization with multidrug-resistant fungi such as ***Candida auris***—allows the nurse to initiate immediate isolation before unit-wide transmission occurs."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hand hygiene (Joint Commission NPSG 07.01.01):** Single most effective measure to break transmission. Use **alcohol-based hand rub** (20–30 seconds until dry) for routine care, but **soap and water** (40–60 seconds) when hands are visibly soiled, after bathroom use, or when caring for **spore-forming *C. difficile*** or norovirus."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues: CDC Standard & Transmission-Based Precautions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**CDC Standard Precautions** apply to *every* patient regardless of diagnosis, treating all blood, body fluids (except sweat), non-intact skin, and mucous membranes as potentially infectious. Add **Transmission-Based Precautions** immediately upon suspicion—do not wait for final culture confirmation."
+        },
+        {
+          "type": "table",
+          "title": "CDC Isolation Precautions, Required PPE & Environmental Controls",
+          "headers": [
+            "Precaution Tier",
+            "Key US Pathogens",
+            "Room & Engineering Control",
+            "Mandatory PPE & Cleaning Rule"
+          ],
+          "rows": [
+            [
+              "**Contact**",
+              "MRSA, VRE, RSV, scabies, draining wounds, ***Candida auris***",
+              "Private room (or cohort same organism); dedicated BP cuff/stethoscope",
+              "**Gown + Gloves** before room entry; alcohol rub or soap/water on exit"
+            ],
+            [
+              "**Contact-Enteric (Spore)**",
+              "***Clostridioides difficile***, Norovirus",
+              "Private room with dedicated toilet; isolation sign on door",
+              "**Gown + Gloves**; **MUST wash hands with soap & water** (alcohol fails against spores); **EPA-registered bleach/sporicidal wipe**"
+            ],
+            [
+              "**Droplet** (> 5 µm particles)",
+              "Influenza, Pertussis, Meningococcal meningitis, Mumps, Group A Strep",
+              "Private room or >= 3–6 ft spatial separation with curtain drawn",
+              "**Surgical mask** within 3–6 ft (plus eye shield if splash risk); patient wears surgical mask during transport"
+            ],
+            [
+              "**Airborne** (<= 5 µm nuclei)",
+              "**Pulmonary Tuberculosis**, Measles (Rubeola), Varicella, Disseminated Zoster",
+              "**Negative-pressure AIIR room** (>= 6–12 air changes/hr), **door kept closed**",
+              "**Fit-tested N95 respirator** (or PAPR) before entering; surgical mask on patient only if transport is unavoidable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: PPE Donning/Doffing, Disinfection & Delegation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Follow CDC **PPE sequencing** to prevent self-contamination: **Don (put on)** Gown -> Mask/N95 -> Goggles/Face Shield -> Gloves (covering gown cuffs). **Doff (remove)** Gloves -> Goggles/Face Shield -> Gown -> Mask/N95 (remove N95 *outside* an airborne room after closing the door), followed immediately by hand hygiene."
+        },
+        {
+          "type": "subheading",
+          "text": "Cleaning, Disinfection & Sterilization (Spaulding Framework)"
+        },
+        {
+          "type": "bullet",
+          "text": "**Cleaning** removes visible soil and organic debris *before* disinfection or sterilization—because residual blood blocks sterilants."
+        },
+        {
+          "type": "bullet",
+          "text": "**Disinfection** destroys most pathogenic microbes on semi-critical items (e.g., endoscopes) and surfaces; **never mix chlorine/bleach with acids**, which releases toxic chlorine gas."
+        },
+        {
+          "type": "bullet",
+          "text": "**Sterilization** (steam autoclave, ethylene oxide, hydrogen peroxide plasma) destroys all microbes including bacterial spores on critical instruments entering sterile tissue or vasculature."
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: Healthcare-Associated Infection (HAI) Bundles & OSHA Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Implement US evidence-based HAI prevention bundles: **CLABSI** (chlorhexidine skin antisepsis, maximal sterile barriers, daily line-necessity review), **CAUTI** (sterile Foley insertion, closed drainage below bladder, prompt removal), and **VAP** (HOB 30–45 degrees, oral care). Under the **OSHA Bloodborne Pathogens Standard**, use needleless safety devices, **never recap used needles**, discard sharps when containers reach **2/3 to 3/4 full**, and double-bag blood-soaked linen in leak-proof biohazard bags (laundered at >= 160 °F / 71 °C)."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Isolation Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Evaluate infection control effectiveness through zero cross-transmission, normal WBC counts (4,000–11,000/mm³), afebrile status (< 100.4 °F), and documented unit hand-hygiene compliance. Report communicable diseases (such as active TB) to local/state public health departments per CDC/state law."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NGN Infection Control Vignette: Choosing Airborne vs Contact-Enteric",
+          "text": "**Scenario:** Two admissions arrive simultaneously: Client A has a 3-week productive cough, hemoptysis, night sweats, and temperature 101.6 °F; Client B has profuse foul-smelling watery diarrhea after 7 days of Clindamycin. **NGN Priority Action:** Place **Client A** immediately in a **negative-pressure Airborne Infection Isolation Room (AIIR)** with door closed and wear a **fit-tested N95 respirator**; place **Client B** on **Contact-Enteric precautions** with **soap-and-water handwashing** and bleach surface disinfection. Never assign an immunocompromised client to share a room with either patient."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC) & American Heart Association (AHA). Clinical Infection Prevention and Emergency Care Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    },
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "src-book-microbiology",
+      "citation": "Open Clinical / Medical Educational Authors. Microbiology (1314 pp.). Free Reference Library; 2017.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-fundamentals-2e",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Fundamentals 2e (1493 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

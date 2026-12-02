@@ -65,6 +65,8 @@ for (const f of dataFiles) {
   copyFileSafe(path.join("assets", "data", f));
 }
 copyDirSafe(path.join("assets", "data", "courses"));
+copyDirSafe(path.join("assets", "data", "country-notes"));
+copyDirSafe(path.join("assets", "data", "country-exams"));
 copyDirSafe(path.join("assets", "data", "books"));
 
 // 1b. Original publisher PDFs for the 79 imported textbooks (~420 MB).
@@ -91,6 +93,7 @@ copyDirSafe(path.join("assets", "images", "medical-illustrations"));
 // silently falls back to the curated set, because the manifest fetch 404s.
 copyDirSafe(path.join("assets", "images", "wikiversity"));
 copyDirSafe(path.join("assets", "images", "udemy"));
+copyDirSafe(path.join("assets", "images", "countries"));
 copyDirSafe(path.join("assets", "images", "pwa"));
 copyDirSafe(path.join("assets", "images", "medical-instruments"));
 for (const entry of fs.readdirSync(path.join(ROOT, "assets", "images"))) {

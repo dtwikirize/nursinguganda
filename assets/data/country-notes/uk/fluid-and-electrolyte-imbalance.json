@@ -1,0 +1,148 @@
+{
+  "slug": "fluid-and-electrolyte-imbalance",
+  "countryKey": "uk",
+  "category": "Midwifery & Maternal Health",
+  "title": "Fluid and Electrolyte Imbalance: NICE CG174 IV Therapy and UK SI Thresholds",
+  "excerpt": "Assess and manage fluid volume and electrolyte disorders using NICE Guideline CG174 (Intravenous Fluid Therapy in Adults) and UK SI laboratory reference ranges (mmol/L). Essential for NMC CBT Part B and UK OSCE fluid balance and NEWS2 escalation stations.",
+  "wordCount": 587,
+  "readMinutes": 7,
+  "visualDomain": "renal",
+  "headings": [
+    "APIE Assessment: Hydration Status, Fluid Balance, and UK SI Labs",
+    "Planning: NICE CG174 Five Rs and Daily Maintenance Targets",
+    "Implementation: Safe IV Fluid Resuscitation and Electrolyte Replacement",
+    "Evaluation, NEWS2 Monitoring, and SBAR Escalation",
+    "NMC Code Accountability and UK Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "APIE Assessment: Hydration Status, Fluid Balance, and UK SI Labs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Approximately 60% of adult body weight consists of water and electrolytes distributed across intracellular and extracellular compartments. Using **APIE Assessment**, the UK nurse evaluates hydration clinically—checking mucous membranes, skin turgor, capillary refill time (< 2 seconds), jugular venous pressure (JVP), peripheral or pulmonary oedema, daily weights, and accurate **24-hour fluid balance charts** (including insensible losses, drains, vomiting, and lochia or obstetric blood loss)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Urine output target:** Monitor hourly urine output via catheter when acutely unwell; minimum adult output is **≥ 0.5 mL/kg/hr** (approximately ≥ 30 mL/hr). Oliguria is an early warning sign of hypovolaemia or acute kidney injury (AKI)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Cardiac & ECG surveillance:** Assess for ECG changes in **potassium** disorders (peaked T waves and widened QRS in hyperkalaemia; flattened T waves and U waves in hypokalaemia) and **calcium** disorders (neuromuscular tetany, Chvostek's or Trousseau's signs)."
+        }
+      ]
+    },
+    {
+      "title": "Planning: NICE CG174 Five Rs and Daily Maintenance Targets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NICE Guideline CG174**, UK fluid prescribing and nursing review follow the **Five Rs**: **Resuscitation**, **Routine Maintenance**, **Replacement**, **Redistribution**, and **Reassessment**. Routine adult maintenance requires **25–30 mL/kg/day** of water, **1 mmol/kg/day** of sodium, potassium, and chloride, and **50–100 g/day** of glucose (reduced to 20–25 mL/kg/day in older, frail, or heart/renal failure patients)."
+        },
+        {
+          "type": "table",
+          "title": "UK SI Serum Electrolyte Reference Ranges and Clinical Alerts",
+          "headers": [
+            "Electrolyte (UK SI Unit)",
+            "Normal Adult Reference Range",
+            "Key Clinical Signs & NHS Safety Priority"
+          ],
+          "rows": [
+            [
+              "Sodium (Na+)",
+              "135 – 145 mmol/L",
+              "< 135 mmol/L Hyponatraemia (confusion, seizures) · > 145 mmol/L Hypernatraemia (thirst, lethargy); correct slowly to avoid osmotic demyelination"
+            ],
+            [
+              "Potassium (K+)",
+              "3.5 – 5.0 mmol/L",
+              "> 5.5 mmol/L Hyperkalaemia (arrhythmia risk: give IV Calcium Gluconate 10% + Insulin/Glucose per trust protocol) · Never give undiluted IV KCl"
+            ],
+            [
+              "Adjusted Calcium (Ca2+)",
+              "2.20 – 2.60 mmol/L",
+              "< 2.20 mmol/L Hypocalcaemia (paraesthesia, tetany, prolonged QT) · > 2.60 mmol/L Hypercalcaemia (polyuria, constipation, confusion)"
+            ],
+            [
+              "Magnesium (Mg2+)",
+              "0.70 – 1.00 mmol/L",
+              "Hypomagnesaemia causes refractory hypokalaemia; IV Magnesium Sulfate requires monitoring of reflexes and respiratory rate in obstetrics"
+            ],
+            [
+              "Phosphate (PO4)",
+              "0.80 – 1.50 mmol/L",
+              "< 0.80 mmol/L Hypophosphataemia (respiratory muscle weakness, refeeding syndrome risk)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: Safe IV Fluid Resuscitation and Electrolyte Replacement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During **Implementation**, administer crystalloids (**0.9% Sodium Chloride** or **Hartmann's solution**) via **ANTT** using a calibrated volumetric pump for maintenance or replacement infusions. For hypovolaemic resuscitation, NICE CG174 recommends a rapid **500 mL bolus** of crystalloid containing 130–154 mmol/L sodium over less than 15 minutes, followed by immediate ABCDE reassessment."
+        },
+        {
+          "type": "bullet",
+          "text": "**High-alert potassium rule:** Never administer **Potassium Chloride** by IV bolus. Use pre-mixed infusion bags (maximum 40 mmol/L peripheral concentration at ≤ 10–20 mmol/hr unless on a monitored HDU/ICU cardiac monitor per **BNF**)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Maternal & diuretic caution:** In pre-eclampsia or heart failure receiving **Furosemide** or **Oxytocin**, monitor closely for pulmonary oedema and dilutional hyponatraemia."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation, NEWS2 Monitoring, and SBAR Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** requires reassessing **NEWS2**, lung bases (crackles indicating fluid overload), capillary refill, serum urea/creatinine (**µmol/L**), and electrolytes (**mmol/L**) at least daily for patients on IV fluids. Discontinue IV fluids promptly once oral intake is adequate. Escalate rising lactate, persistent oliguria, or acute electrolyte shifts using **SBAR**."
+        }
+      ]
+    },
+    {
+      "title": "NMC Code Accountability and UK Exam Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NMC CBT High-Alert Electrolyte Vignette",
+          "text": "A post-operative patient on continuous IV fluids has a serum **potassium of 2.8 mmol/L** and **urine output of 15 mL/hr** over the past 2 hours. A prescription reads: '0.9% Sodium Chloride 500 mL + 40 mmol KCl over 2 hours.' **Priority UK Nursing Action:** Withhold the potassium infusion temporarily and escalate via **SBAR** to the surgical registrar—potassium replacement must **not** exceed 10–20 mmol/hr peripherally without cardiac monitoring, and infusing potassium into an oliguric patient (< 0.5 mL/kg/hr) risks fatal hyperkalaemia. Assess catheter patency and volume status first."
+        },
+        {
+          "type": "paragraph",
+          "text": "Under **The NMC Code (2018)**, administering high-alert electrolyte infusions safely requires verifying both the BNF safe rate and renal perfusion before starting."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

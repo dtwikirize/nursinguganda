@@ -1,0 +1,154 @@
+{
+  "slug": "tuberculosis",
+  "countryKey": "tanzania",
+  "category": "Pharmacology",
+  "title": "Tuberculosis Nursing & NTLP Pharmacology: Diagnostics, STG/NEMLIT Regimens & TNMC Control",
+  "excerpt": "Master pulmonary and extrapulmonary tuberculosis screening, Xpert MTB/RIF diagnostics, and first-line 2RHZE/4RH pharmacology for Tanzania Nursing and Midwifery Council (TNMC) licensure. Integrate NTLP Tanzania directly observed therapy, Tanzanian SI monitoring (g/dL, µmol/L, °C), HIV co-management, and airborne infection control.",
+  "wordCount": 724,
+  "readMinutes": 8,
+  "visualDomain": "pneumonia_tb",
+  "headings": [
+    "Clinical Recognition, Aetiology & Transmission",
+    "TNMC Differential & NTLP Tanzania Diagnostic Checks",
+    "Standard Treatment Guidelines (STG/NEMLIT) & NTLP Chemotherapy",
+    "First-Line Anti-TB Pharmacology & Monitoring Table",
+    "Airborne IPC, Regional Follow-Up & TNMC Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Clinical Recognition, Aetiology & Transmission",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Tuberculosis (TB)** is a chronic communicable bacterial infection caused by **Mycobacterium tuberculosis**, an aerobic, acid-fast, non-motile bacillus. It spreads primarily via **airborne droplet nuclei** expelled when a person with infectious pulmonary TB coughs, sneezes, or speaks, and may also disseminate haematogenously to cause **extrapulmonary TB** (lymph nodes, pleura, meninges, spine, or peritoneum)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Presumptive pulmonary TB cues:** Persistent cough for **>= 2 weeks** (or any duration in people living with HIV), evening **fever (>= 38.0 °C)**, drenching **night sweats**, unintended **weight loss**, anorexia, fatigue, and haemoptysis."
+        },
+        {
+          "type": "bullet",
+          "text": "**High-risk populations in Tanzania:** People living with **HIV**, household contacts (especially children under 5 years), people experiencing malnutrition, overcrowding, diabetes mellitus, or residence in congregate settings such as prisons and mines."
+        }
+      ]
+    },
+    {
+      "title": "TNMC Differential & NTLP Tanzania Diagnostic Checks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under the **National Tuberculosis and Leprosy Programme (NTLP) Tanzania** and **Ministry of Health STG/NEMLIT**, nurses screen every patient with respiratory symptoms promptly and collect quality sputum specimens in a well-ventilated outdoor or dedicated sputum booth:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Bacteriological confirmation:** Submit sputum for **Xpert MTB/RIF (GeneXpert)** as the priority rapid molecular test to detect *M. tuberculosis* DNA and **Rifampicin resistance**, alongside **AFB sputum smear microscopy** (for treatment response monitoring at months 2, 5, and 6) and chest radiography where indicated."
+        },
+        {
+          "type": "bullet",
+          "text": "**Baseline Tanzanian SI and comorbidity checks:** Document **body weight in kg** (to select the exact fixed-dose combination tablet band), **temperature (°C)**, respiratory severity (assessing inability to speak in sentences or tachypnoea), **haemoglobin (g/dL)**, baseline **liver enzymes and bilirubin (µmol/L)**, **creatinine (µmol/L)**, random blood glucose (**mmol/L**), and mandatory **provider-initiated HIV testing and counselling (PITC)**."
+        }
+      ]
+    },
+    {
+      "title": "Standard Treatment Guidelines (STG/NEMLIT) & NTLP Chemotherapy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Drug-susceptible pulmonary TB in Tanzania is treated with standardised **weight-banded Fixed-Dose Combinations (FDCs)** under **Directly Observed Therapy (DOT)** to ensure cure and prevent multidrug-resistant TB (MDR-TB):"
+        },
+        {
+          "type": "bullet",
+          "text": "**Intensive phase (2 months — 2RHZE):** Daily **Rifampicin (R)**, **Isoniazid (H)**, **Pyrazinamide (Z)**, and **Ethambutol (E)** for 2 months to achieve rapid bactericidal clearance."
+        },
+        {
+          "type": "bullet",
+          "text": "**Continuation phase (4 months — 4RH):** Daily **Rifampicin (R)** and **Isoniazid (H)** for 4 months (extended to 10 months continuation in TB meningitis or osteoarticular TB per STG/NTLP). Note that **Streptomycin** is avoided in pregnant women because of fetal ototoxicity, and modern NTLP regimens use all-oral **RHZE** unless specialised drug-resistant protocols apply."
+        },
+        {
+          "type": "bullet",
+          "text": "**Adjuvant and TB/HIV co-management:** Administer **Pyridoxine (Vitamin B6)** alongside Isoniazid to prevent peripheral neuropathy, especially in HIV, pregnancy, diabetes, or malnutrition. Initiate **Co-trimoxazole preventive therapy** and coordinate **Antiretroviral Therapy (ART)** within 2 weeks of starting TB treatment (or per NTLP timing for TB meningitis), watching for drug interactions between **Rifampicin** and protease inhibitors or oral contraceptives."
+        }
+      ]
+    },
+    {
+      "title": "First-Line Anti-TB Pharmacology & Monitoring Table",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Tanzania NTLP First-Line Anti-TB Medicines, Adverse Effects & Nursing Checks",
+          "headers": [
+            "Drug (WHO Generic)",
+            "Role in 2RHZE/4RH",
+            "Key Adverse Effects",
+            "TNMC Nursing & SI Monitoring"
+          ],
+          "rows": [
+            [
+              "Rifampicin (R)",
+              "Intensive & continuation (sterilising)",
+              "Harmless orange-red urine/tears; hepatotoxicity; CYP450 drug interactions",
+              "Reassure about urine colour; check bilirubin (µmol/L), jaundice, and ART/contraceptive interactions"
+            ],
+            [
+              "Isoniazid (H)",
+              "Intensive & continuation (bactericidal)",
+              "Peripheral neuropathy (numbness/tingling), hepatotoxicity",
+              "Give Pyridoxine (Vitamin B6); assess hands/feet sensation and nausea/right upper quadrant pain"
+            ],
+            [
+              "Pyrazinamide (Z)",
+              "Intensive phase (2 months)",
+              "Hepatotoxicity, hyperuricaemia/arthralgia, GI upset",
+              "Monitor liver toxicity signs (jaundice, vomiting) and joint pain; take with light food if nauseated"
+            ],
+            [
+              "Ethambutol (E)",
+              "Intensive phase (2 months)",
+              "Optic neuritis (reduced visual acuity, red-green colour loss)",
+              "Baseline and monthly visual acuity/colour check; stop and escalate immediately if vision blurs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Airborne IPC, Regional Follow-Up & TNMC Exam Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Airborne Infection Prevention, Referral & Community Control:** Triage coughing patients immediately to open-air waiting areas, provide a surgical mask to the patient, ensure cross-ventilation, and wear an **N95/FFP2 respirator** during high-risk procedures. Register every confirmed patient in the **NTLP facility TB register**, trace all household contacts (initiating **TB Preventive Therapy [TPT]** for asymptomatic exposed children under 5 and people living with HIV once active TB is excluded), and escalate **Rifampicin-resistant Xpert MTB/RIF** cases immediately to the **District TB and Leprosy Coordinator (DTLC)** and **Regional Referral Hospital MDR-TB unit**. Emphasise strict daily adherence for the full 6 months and immediate reporting of jaundice, severe rash, or visual changes."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "TNMC Pharmacology & IPC Vignette: Hepatotoxicity & Visual Screening on 2RHZE",
+          "text": "Four weeks after starting **2RHZE** and **Pyridoxine** for GeneXpert-confirmed pulmonary TB at a **District Hospital**, a 42-year-old man (weight **56 kg**) returns to the DOT clinic with **yellow sclerae**, persistent vomiting, dark tea-coloured urine, and blurred vision when reading clinic posters. His temperature is **37.2 °C** and **SpO2 is 96%**. What are the TNMC nurse's priority actions? **Hold all anti-TB medicines immediately**—do not give today's RHZE dose—because he shows classic **drug-induced hepatotoxicity** (from Rifampicin/Isoniazid/Pyrazinamide) and possible **Ethambutol-induced optic neuritis**. Collect urgent bloods for **serum bilirubin (µmol/L)**, liver transaminases, and **Hb (g/dL)**, maintain airborne mask precautions if still smear-positive, and **escalate immediately to the medical officer and DTLC** for inpatient liver recovery and supervised regimen re-introduction."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Examination Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines and National Essential Medicines List for Tanzania (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "src-book-pharmacology",
+      "title": "Pharmacology",
+      "citation": "Flora Or. Pharmacology (211 pp.). Free Reference Library; 2009.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-guidelines-diagnosis-and-treatment-manual",
+      "title": "Clinical Guidelines - Diagnosis and Treatment Manual",
+      "citation": "Médecins Sans Frontières. Clinical Guidelines - Diagnosis and Treatment Manual (409 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

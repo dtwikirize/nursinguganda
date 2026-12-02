@@ -1,0 +1,134 @@
+{
+  "slug": "fluid-and-electrolyte-imbalance",
+  "countryKey": "kenya",
+  "category": "Midwifery & Maternal Health",
+  "title": "Fluid and Electrolyte Imbalances: Kenyan SI Thresholds, IV Therapy, and NCK Monitoring",
+  "excerpt": "Assess dehydration, fluid overload, hyponatraemia, hyper/hypokalaemia, and hypocalcaemia using Kenyan SI mmol/L reference ranges and safe KEML crystalloid and electrolyte replacement protocols. Essential for NCK medical, surgical, and obstetric licensure.",
+  "wordCount": 635,
+  "readMinutes": 8,
+  "visualDomain": "renal",
+  "headings": [
+    "Clinical Assessment of Fluid Volume and Electrolyte Status",
+    "Kenyan SI Laboratory Thresholds and ECG Red Flags",
+    "First-Line Fluid Resuscitation and Electrolyte Replacement",
+    "Ward Fluid Balance Charting, Referral, and Safety Precautions",
+    "NCK Licensure Electrolyte Safety Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Clinical Assessment of Fluid Volume and Electrolyte Status",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Approximately **60%** of adult body weight consists of water and dissolved electrolytes—cations (**Na+, K+, Ca2+, Mg2+**) and anions (**Cl-, HCO3-, PO4 3-**)—regulated by antidiuretic hormone (ADH), aldosterone, and renal function. In Kenyan surgical, obstetric, and medical wards, acute diarrhoea, vomiting, hyperemesis gravidarum, postpartum haemorrhage, burns, loop diuretics, and acute kidney injury rapidly trigger life-threatening fluid and electrolyte shifts. Assess daily weight, skin turgor, mucous membranes, jugular venous pressure (JVP), lung bases, peripheral oedema, neuromuscular irritability, and strict **24-hour intake–output balance**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Fluid volume deficit vs overload:** Deficit causes thirst, dry tongue, sunken eyes, tachycardia, postural hypotension, and oliguria (< 0.5 mL/kg/hr); overload causes raised JVP, basal crackles, dyspnoea, pitting oedema, and weight gain."
+        }
+      ]
+    },
+    {
+      "title": "Kenyan SI Laboratory Thresholds and ECG Red Flags",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kenyan hospital laboratories report serum electrolytes in **mmol/L** (note that for monovalent ions such as Na+ and K+, 1 mmol/L equals 1 mEq/L). Always interpret serum levels alongside renal function (**urea in mmol/L and creatinine in µmol/L**) and cardiac rhythm."
+        },
+        {
+          "type": "table",
+          "title": "Kenyan SI Electrolyte Reference Ranges, Clinical Signs, and Priority Nursing Interventions",
+          "headers": [
+            "Electrolyte",
+            "Kenyan SI Normal Range",
+            "Key Clinical & ECG Red Flags",
+            "First-Line MoH / KEML Nursing Care"
+          ],
+          "rows": [
+            [
+              "Sodium (Na+)",
+              "135–145 mmol/L",
+              "Hyponatraemia (< 135): lethargy, confusion, seizures. Hypernatraemia (> 145): intense thirst, agitation, dry sticky mucosa",
+              "Correct slowly (≤ 8–10 mmol/L per 24 hr) to avoid osmotic demyelination; isotonic 0.9% Sodium Chloride or fluid restriction for SIADH"
+            ],
+            [
+              "Potassium (K+)",
+              "3.5–5.0 mmol/L",
+              "Hypokalaemia (< 3.5): muscle weakness, ileus, flat T waves, U waves. Hyperkalaemia (> 5.5): peaked T waves, widened QRS, cardiac arrest",
+              "Hypo: diluted IV KCl infusion (max 10–20 mmol/hr, NEVER IV push). Hyper: IV Calcium Gluconate 10% (10 mL over 2–5 min) for cardioprotection + Soluble Insulin/Dextrose + Salbutamol"
+            ],
+            [
+              "Calcium (Total Ca2+)",
+              "2.20–2.60 mmol/L (ionized 1.15–1.30 mmol/L)",
+              "Hypocalcaemia: paraesthesia, carpopedal spasm (Trousseau), Chvostek sign, laryngospasm, prolonged QT",
+              "Slow IV Calcium Gluconate 10% (monitor ECG); replace magnesium if co-depleted; oral Calcium + Vitamin D"
+            ],
+            [
+              "Bicarbonate (HCO3-)",
+              "22–26 mmol/L",
+              "Metabolic acidosis (< 22): Kussmaul breathing, confusion (DKA, sepsis, renal failure)",
+              "Treat underlying cause (rehydration, insulin in DKA, sepsis antibiotics) and monitor arterial/venous blood gas"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "First-Line Fluid Resuscitation and Electrolyte Replacement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Match the IV fluid from **KEMSA** to the physiological compartment lost: use **isotonic crystalloids** (**Ringer's Lactate / Hartmann's solution** or **0.9% Sodium Chloride**) for intravascular volume depletion, haemorrhage, and gastrointestinal losses; use **5% Dextrose** cautiously for free-water replacement or hypoglycaemia prevention (never for shock resuscitation); and use **WHO Low-Osmolarity Oral Rehydration Salts (ORS) plus Zinc** in mild-to-moderate diarrhoeal dehydration when the patient can drink."
+        },
+        {
+          "type": "bullet",
+          "text": "**Non-negotiable KCl safety rule:** Never administer **Potassium Chloride (KCl)** concentrate undiluted by IV bolus—it causes immediate fatal cardiac arrest. Always dilute thoroughly in an IV infusion bag, invert multiple times to mix, label clearly, and verify adequate urine output (> 30 mL/hr) before infusing."
+        }
+      ]
+    },
+    {
+      "title": "Ward Fluid Balance Charting, Referral, and Safety Precautions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Maintain an accurate **24-hour fluid balance chart** recording oral intake, IV fluids, nasogastric aspirates, wound drains, vomiting, diarrhoea, and hourly urine output. Patients with severe hyperkalaemia (> 6.5 mmol/L or ECG changes), anuria, or refractory pulmonary oedema at a **Level 3 Health Centre** or **Level 4 Sub-County Hospital** require emergency stabilisation (IV Calcium Gluconate and continuous monitoring) and urgent referral to a **Level 5 County Referral Hospital** or **Level 6 National Referral Hospital** with renal dialysis and ICU capability."
+        }
+      ]
+    },
+    {
+      "title": "NCK Licensure Electrolyte Safety Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCK Clinical Pharmacology & Renal Safety Vignette",
+          "text": "A 56-year-old woman with acute gastroenteritis and chronic kidney disease is admitted to a Level 4 Sub-County medical ward with severe weakness and palpitations. Labs return **serum K+ 6.8 mmol/L**, **Na+ 134 mmol/L**, **creatinine 420 µmol/L**, and the ECG monitor shows **tall peaked T waves**. **Priority NCK Action:** Recognise life-threatening **hyperkalaemia** with myocardial toxicity. Immediately summon the medical officer, keep the patient on continuous cardiac monitoring, prepare **10 mL of 10% Calcium Gluconate IV slowly over 2–5 minutes** to stabilise the cardiac membrane, followed by **10 units Soluble Insulin in 50 mL of 50% Dextrose IV** and nebulised **Salbutamol** to shift potassium intracellularly; withhold all potassium-containing fluids (including Ringer's Lactate) and arrange urgent referral to a **Level 5 County Referral Hospital** for haemodialysis."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines for Management and Referral of Common Conditions & Kenya Essential Medicines List. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-care-of-children-principles-practice",
+      "title": "Nursing Care of Children- Principles & Practice",
+      "citation": "Susan Rowen James, Kristine Ann Nelson, Jean Weiler Ashwill. Nursing Care of Children- Principles & Practice (260 pp.). Free Reference Library; 2011.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

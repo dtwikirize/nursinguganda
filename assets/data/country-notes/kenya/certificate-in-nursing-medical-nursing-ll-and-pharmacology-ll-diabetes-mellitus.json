@@ -1,0 +1,133 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-ll-and-pharmacology-ll-diabetes-mellitus",
+  "countryKey": "kenya",
+  "category": "Pharmacology",
+  "title": "Diabetes Mellitus and Hyperglycaemic Crises: Kenya MoH Thresholds, KEML Insulin, and NCK Care",
+  "excerpt": "Manage Type 1 and Type 2 diabetes, hypoglycaemia, and Diabetic Ketoacidosis (DKA) using Kenyan SI mmol/L blood glucose thresholds and KEML Soluble Insulin/Metformin regimens. Built for NCK medical nursing and pharmacology licensure.",
+  "wordCount": 650,
+  "readMinutes": 8,
+  "visualDomain": "endocrine",
+  "headings": [
+    "Clinical Assessment and NCK Classification of Diabetes",
+    "Kenya MoH SI Diagnostic and Crisis Thresholds",
+    "First-Line KEML Pharmacotherapy and Emergency DKA Care",
+    "County Chronic Clinic Follow-Up, Foot Care, and Prevention",
+    "NCK Licensure Diabetes Crisis Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Clinical Assessment and NCK Classification of Diabetes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Diabetes mellitus is a chronic metabolic disorder characterised by persistent hyperglycaemia due to absolute insulin deficiency (**Type 1**, autoimmune beta-cell destruction, typically presenting in children and young adults) or progressive insulin resistance with relative beta-cell failure (**Type 2**, commonly associated with visceral adiposity, hypertension, and family history), alongside **gestational diabetes mellitus (GDM)** in pregnancy. In NCK clinical assessment, elicit the classic triad—**polyuria, polydipsia, and unexplained weight loss**—plus blurred vision, recurrent skin or vaginal candidiasis, slow-healing foot ulcers, and peripheral neuropathy."
+        },
+        {
+          "type": "bullet",
+          "text": "**Acute crisis screening:** Always inspect for **Kussmaul (deep, rapid) respiration**, acetone ('fruity') breath, severe dehydration, abdominal pain, and altered consciousness indicating **Diabetic Ketoacidosis (DKA)**, versus sweating, tremor, confusion, and seizures indicating **hypoglycaemia**."
+        }
+      ]
+    },
+    {
+      "title": "Kenya MoH SI Diagnostic and Crisis Thresholds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kenyan laboratories and bedside glucometers report blood glucose in **mmol/L** (WHO/SI standard). Under **Kenya National Clinical Guidelines for Screening, Diagnosis and Management of Diabetes**, diabetes is diagnosed by fasting plasma glucose **≥ 7.0 mmol/L**, 2-hour OGTT or random plasma glucose **≥ 11.1 mmol/L** with classic symptoms, or **HbA1c ≥ 6.5%** (48 mmol/mol)."
+        },
+        {
+          "type": "table",
+          "title": "Kenyan SI Blood Glucose Thresholds and Acute Emergency Management",
+          "headers": [
+            "Clinical State",
+            "Kenyan SI Threshold (mmol/L)",
+            "Immediate MoH / KEML Nursing Action"
+          ],
+          "rows": [
+            [
+              "Normal Fasting / Target",
+              "Fasting 3.9–5.5 mmol/L (pre-meal diabetic target 4.0–7.0 mmol/L)",
+              "Continue balanced diet, physical activity, and adherence monitoring"
+            ],
+            [
+              "Hypoglycaemia",
+              "Blood glucose < 3.9 mmol/L (severe < 3.0 mmol/L or unconscious)",
+              "If conscious: 15–20 g fast oral glucose (3–4 teaspoons sugar in water), recheck in 15 min. If unconscious/vomiting: 50 mL of 50% Dextrose IV (or 2–5 mL/kg of 10% Dextrose in children)"
+            ],
+            [
+              "Impaired Fasting / Impaired Glucose Tolerance",
+              "Fasting 6.1–6.9 mmol/L or 2-hr OGTT 7.8–11.0 mmol/L",
+              "Structured nutrition counselling, weight reduction, 6–12 monthly re-screening"
+            ],
+            [
+              "Diabetic Ketoacidosis (DKA)",
+              "Glucose > 13.9 mmol/L (often > 11.0 mmol/L), ketonuria/ketonaemia (≥ 3+ or ≥ 3.0 mmol/L), acidosis (pH < 7.3 / HCO3 < 15 mmol/L)",
+              "Rapid 0.9% Sodium Chloride IV rehydration, IV Soluble Insulin infusion (0.1 units/kg/hr), potassium (KCl) replacement once urine output confirmed & K+ < 5.5 mmol/L, treat precipitating infection"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "First-Line KEML Pharmacotherapy and Emergency DKA Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For **Type 2 diabetes**, first-line **KEML** pharmacotherapy alongside Medical Nutrition Therapy and 150 minutes/week of moderate exercise is **Metformin** (starting 500 mg PO once or twice daily with meals to reduce gastrointestinal upset; contraindicated in severe renal impairment eGFR < 30 mL/min or acute hypoxic/septic shock due to lactic acidosis risk). Add a second-line agent such as **Glibenclamide** or **Gliclazide** (monitor for hypoglycaemia) or **SGLT2 inhibitor / insulin** per Kenya MoH stepped escalation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Type 1 & Insulin Safety:** Requires lifelong **Soluble (Regular) Insulin** and **NPH (Isophane) / Premixed 30/70 Insulin** supplied via **KEMSA**. Rotate subcutaneous injection sites (abdomen, anterolateral thigh, upper outer arm) to prevent lipohypertrophy, store unopened vials at **2°C–8°C**, and match prandial soluble insulin with meal intake."
+        },
+        {
+          "type": "bullet",
+          "text": "**DKA nursing priority:** Rehydrate with **0.9% Sodium Chloride** first (1 L over 1 hour, then 1 L over 2 hours) before starting fixed-rate IV **Soluble Insulin**; switch to **5% Dextrose** alongside saline when blood glucose falls below **14.0 mmol/L** to prevent cerebral oedema and hypoglycaemia while clearing ketones."
+        }
+      ]
+    },
+    {
+      "title": "County Chronic Clinic Follow-Up, Foot Care, and Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Stable patients are enrolled in **Level 3 Health Centre** or **Level 4 Sub-County Hospital Non-Communicable Disease (NCD) Clinics** with referral to **Level 5 County Referral Hospitals** for specialist endocrinology, ophthalmology retinal screening, and diabetic foot surgery. Teach daily foot inspection, wearing well-fitting closed shoes, never walking barefoot, sick-day rules (never omit insulin completely when ill; hydrate and test glucose 4-hourly), and annual **serum creatinine (µmol/L)**, **urea (mmol/L)**, lipid profile, BP, and urine albumin checks."
+        }
+      ]
+    },
+    {
+      "title": "NCK Licensure Diabetes Crisis Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCK Medical Nursing & Pharmacology Vignette: DKA vs Hypoglycaemia",
+          "text": "A 19-year-old man with Type 1 diabetes arrives at a Level 4 Sub-County Hospital casualty with 2 days of vomiting, abdominal pain, deep rapid Kussmaul breathing (RR **32/min**), dry mucous membranes, HR **128 bpm**, BP **92/58 mmHg**, random blood glucose **24.6 mmol/L**, and urine ketones **+++**. Serum potassium is **4.1 mmol/L**. **Priority NCK Action:** Diagnose **Diabetic Ketoacidosis (DKA)**. Immediately establish two IV lines, start **0.9% Sodium Chloride 1 L** over 1 hour, initiate **IV Soluble Insulin** at **0.1 units/kg/hr** after initial fluid bolus, add **Potassium Chloride (KCl)** to maintenance saline once urine output is confirmed (because insulin drives potassium intracellularly and risks fatal hypokalaemia), check capillary glucose hourly (**mmol/L**), and screen for precipitating infection."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines for Management and Referral of Common Conditions & Kenya Essential Medicines List. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "src-book-pharmacology",
+      "title": "Pharmacology",
+      "citation": "Flora Or. Pharmacology (211 pp.). Free Reference Library; 2009.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-for-nurses",
+      "title": "Pharmacology for Nurses",
+      "citation": "Open Clinical / Medical Educational Authors. Pharmacology for Nurses (1217 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

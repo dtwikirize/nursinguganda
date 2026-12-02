@@ -1,0 +1,156 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-ll-and-pharmacology-ll-diabetes-mellitus",
+  "countryKey": "tanzania",
+  "category": "Pharmacology",
+  "title": "Diabetes Mellitus & Acute Glycaemic Crises: TNMC Medical Nursing & STG/NEMLIT Care",
+  "excerpt": "Master Type 1 and Type 2 diabetes mellitus, diabetic ketoacidosis (DKA), and hypoglycaemia management for Tanzania Nursing and Midwifery Council (TNMC) licensure. Apply Tanzanian SI diagnostic thresholds (mmol/L, µmol/L), Tanzania STG/NEMLIT insulin and Metformin regimens, foot care, and regional NCD clinic follow-up.",
+  "wordCount": 806,
+  "readMinutes": 8,
+  "visualDomain": "endocrine",
+  "headings": [
+    "Clinical Recognition & Classification of Diabetes Mellitus",
+    "TNMC Differential & Tanzanian SI Diagnostic Thresholds",
+    "Standard Treatment Guidelines (STG/NEMLIT) Pharmacology & Crisis Care",
+    "Glycaemic Emergencies & STG/NEMLIT Management Table",
+    "Foot Care, Regional NCD Continuity & TNMC Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Clinical Recognition & Classification of Diabetes Mellitus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Diabetes mellitus** is a chronic metabolic disorder of persistent **hyperglycaemia** resulting from absolute insulin deficiency, defective insulin action, or both. Left poorly controlled, it disrupts fluid-electrolyte balance, impairs immunity, and drives acute crises alongside long-term microvascular and macrovascular organ damage."
+        },
+        {
+          "type": "bullet",
+          "text": "**Type 1 diabetes mellitus:** Autoimmune destruction of pancreatic beta cells causing absolute insulin deficiency; typically presents acutely in children, adolescents, and young adults with marked weight loss, polyuria, polydipsia, fatigue, and high risk of **diabetic ketoacidosis (DKA)**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Type 2 diabetes mellitus:** Progressive insulin resistance combined with relative insulin deficiency; strongly linked to genetic susceptibility, central adiposity, sedentary lifestyle, and ageing, though increasingly seen in younger adults. Often discovered incidentally or via slow-healing infections and neuropathy."
+        },
+        {
+          "type": "bullet",
+          "text": "**Gestational diabetes mellitus (GDM):** Glucose intolerance first recognised during pregnancy, increasing risks of macrosomia, pre-eclampsia, and neonatal hypoglycaemia."
+        }
+      ]
+    },
+    {
+      "title": "TNMC Differential & Tanzanian SI Diagnostic Thresholds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **TNMC** clinical assessment and **Ministry of Health Tanzania STG/NEMLIT**, evaluate polyuria, polydipsia, polyphagia, blurred vision, weight change, skin/foot ulcers, infection triggers (malaria, UTI, pneumonia, sepsis), and mental status using **Tanzanian SI units (mmol/L)**:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Diagnostic diabetes thresholds:** **Fasting plasma glucose >= 7.0 mmol/L** (after >= 8 hours fast), **random plasma glucose >= 11.1 mmol/L** with classic symptoms, **2-hour post-75 g OGTT >= 11.1 mmol/L**, or **HbA1c >= 6.5% (48 mmol/mol)**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Acute crisis triggers:** **Hypoglycaemia** is defined as blood glucose **< 3.9 mmol/L** (severe neuroglycopenia often **< 2.2–3.0 mmol/L** with sweating, tremor, confusion, seizures, or coma). **DKA** presents with **hyperglycaemia (> 11.1–13.9 mmol/L)**, **ketonuria/ketonaemia**, nausea, vomiting, dry skin, rapid thready pulse, **Kussmaul deep rapid breathing**, fruity acetone breath, and altered mentation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Organ and comorbidity screening:** Monitor **serum potassium (normal 3.5–5.0 mmol/L)**, **serum creatinine (µmol/L)** before and during **Metformin** therapy, **haemoglobin (g/dL)**, **blood pressure (mmHg)**, and **temperature (°C)**."
+        }
+      ]
+    },
+    {
+      "title": "Standard Treatment Guidelines (STG/NEMLIT) Pharmacology & Crisis Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Select and administer WHO generic medicines listed in **Tanzania STG/NEMLIT** while safeguarding nutrition, hydration, and injection technique:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Type 2 diabetes oral therapy:** **Metformin** is the first-line agent (taken with meals to reduce GI upset; contraindicated in severe renal impairment, sepsis, or DKA due to lactic acidosis risk). Add a sulfonylurea such as **Glibenclamide** or **Gliclazide** if glycaemic targets remain unmet, educating on hypoglycaemia risk."
+        },
+        {
+          "type": "bullet",
+          "text": "**Insulin therapy (Type 1, DKA, pregnancy, and severe Type 2):** Use **Soluble (Regular) Insulin** (short-acting, clear) before meals or via IV infusion in DKA, and **Isophane (NPH) Insulin** (intermediate-acting, cloudy) or premixed **30/70 insulin** subcutaneously. Rotate abdominal/thigh/upper-arm sites to prevent lipohypertrophy, store unopened vials at **2–8 °C**, and verify doses independently with a second nurse."
+        },
+        {
+          "type": "bullet",
+          "text": "**DKA and hypoglycaemia emergency protocols:** In DKA, give **IV 0.9% Sodium Chloride** rehydration first, infuse **Soluble (Regular) Insulin** at **0.1 units/kg/hour** (after confirming potassium is not dangerously low), add **Potassium Chloride** guided by hourly/4-hourly **serum K+ (mmol/L)** and urine output, and treat the precipitating infection. For conscious hypoglycaemia (< 3.9 mmol/L), give 15–20 g fast oral glucose/sugar drink; for unconscious **hypoglycaemic coma**, give **IV Dextrose 50% (25–50 mL)** or **10% Dextrose** safely and recheck glucose in **mmol/L** after 15 minutes."
+        }
+      ]
+    },
+    {
+      "title": "Glycaemic Emergencies & STG/NEMLIT Management Table",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Acute Diabetic Crises: Tanzanian SI Thresholds & STG/NEMLIT Nursing Priorities",
+          "headers": [
+            "Acute Condition",
+            "Key Clinical Cues",
+            "Tanzanian SI Thresholds",
+            "First-Line STG/NEMLIT Management"
+          ],
+          "rows": [
+            [
+              "Hypoglycaemia / Hypoglycaemic Coma",
+              "Sweating, tremor, confusion, slurred speech, seizures, coma",
+              "Blood glucose < 3.9 mmol/L (severe < 2.5 mmol/L)",
+              "Conscious: 15–20 g oral sugar; Unconscious: IV 50% or 10% Dextrose, airway protection, recheck at 15 min"
+            ],
+            [
+              "Diabetic Ketoacidosis (DKA)",
+              "Polyuria, vomiting, dry mucosa, Kussmaul breathing, acetone breath",
+              "Glucose > 11.1 mmol/L, ketonuria ++/+++, K+ (mmol/L) tracking",
+              "IV 0.9% Sodium Chloride, IV Soluble Insulin 0.1 units/kg/hr, KCl replacement per serum K+, treat infection"
+            ],
+            [
+              "Stable Type 2 Maintenance",
+              "Asymptomatic or mild fatigue/polyuria",
+              "Fasting target ~4.4–7.2 mmol/L; BP < 130/80 mmHg",
+              "Metformin PO with meals, diet & physical activity, annual creatinine (µmol/L) & foot/eye screen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Foot Care, Regional NCD Continuity & TNMC Exam Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Self-Management Education & Regional Referral:** Teach patients and families using culturally relevant **Kiswahili** meal examples (consistent portions of unrefined carbohydrates such as ugali or beans balanced with leafy vegetables, avoiding sugary drinks), daily foot inspection and well-fitting closed footwear (never walking barefoot), sick-day rules (never omit basal insulin completely when ill; hydrate and test glucose frequently), and immediate review for vomiting, Kussmaul breathing, or foot ulcers. Refer DKA, severe hypoglycaemia, or infected ischaemic diabetic foot ulcers promptly from a **Dispensary** to a **District Hospital** or **Regional Referral Hospital** NCD/surgical clinic."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "TNMC Medical Nursing Vignette: Differentiating DKA from Hypoglycaemia",
+          "text": "A 19-year-old woman with **Type 1 diabetes mellitus** is brought to a **District Hospital** emergency area after running out of insulin for 3 days and developing a urinary tract infection. She is drowsy, breathing deeply and rapidly (**RR 32 breaths/min**, fruity breath), with dry tongue, **HR 122 bpm**, **BP 92/58 mmHg**, **temperature 38.3 °C**, **random blood glucose 24.6 mmol/L**, and **urine ketones +++**. What is the TNMC nurse's priority sequence? **Confirm airway patency and administer oxygen if hypoxic**, insert two IV lines and begin **0.9% Sodium Chloride** rehydration immediately, draw blood for **serum potassium (mmol/L)** and **creatinine (µmol/L)** before starting an **IV Soluble (Regular) Insulin infusion**, insert a urinary catheter to monitor hourly urine output, administer prescribed antibiotics for the precipitating UTI, and perform hourly **mmol/L** capillary glucose checks to prevent rapid drops or hypokalaemia."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Examination Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines and National Essential Medicines List for Tanzania (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "src-book-pharmacology",
+      "title": "Pharmacology",
+      "citation": "Flora Or. Pharmacology (211 pp.). Free Reference Library; 2009.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nutrition-for-nurses",
+      "title": "Nutrition for Nurses",
+      "citation": "Open Clinical / Medical Educational Authors. Nutrition for Nurses (507 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

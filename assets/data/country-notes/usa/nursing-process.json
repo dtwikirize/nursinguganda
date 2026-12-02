@@ -1,0 +1,168 @@
+{
+  "slug": "nursing-process",
+  "countryKey": "usa",
+  "category": "Mental Health & Psychology",
+  "title": "The Nursing Process & NCSBN Clinical Judgment (NGN ADPIE)",
+  "excerpt": "Master the five-step ADPIE nursing process alongside the six-step Next Generation NCLEX (NGN) Clinical Judgment Measurement Model (CJMM). Learn US prioritization rules, NANDA-I versus ICD-10 distinctions, and RN/LPN/UAP delegation boundaries.",
+  "wordCount": 699,
+  "readMinutes": 8,
+  "visualDomain": "adpie",
+  "headings": [
+    "1. Recognize Cues: Holistic Assessment & Data Validation",
+    "2. Analyze Cues & Prioritize Hypotheses (NANDA-I vs Medical Diagnoses)",
+    "3. Generate Solutions & Plan Care (SMART Goals & Delegation)",
+    "4. Take Action: Evidence-Based Implementation & US Safety Standards",
+    "5. Evaluate Outcomes & NGN Clinical Judgment Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Holistic Assessment & Data Validation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The **nursing process** is a systematic, cyclic, dynamic, client-oriented, and universally applicable framework that guides registered nurses (RNs) in delivering safe, individualized care. Under the **National Council of State Boards of Nursing (NCSBN)** Next Generation NCLEX (NGN) Clinical Judgment Measurement Model (CJMM), traditional **Assessment** corresponds to **Recognizing Cues**—collecting, organizing, validating, and documenting subjective and objective patient data from the health history, focused physical exam, and electronic health record (EHR)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Subjective data (symptoms):** Information perceived and reported exclusively by the client or family, such as chest tightness, nausea, anxiety, suicidal ideation, or pain rated 8/10."
+        },
+        {
+          "type": "bullet",
+          "text": "**Objective data (signs):** Measurable, observable findings obtained through vital signs, physical inspection, auscultation, and US laboratory values (for example, diaphoresis, SpO2 89%, temperature 101.4 °F, or serum potassium 3.1 mEq/L)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Cue validation:** Always verify unexpected or abnormal findings—such as an automatic cuff blood pressure of 84/50 mmHg—by repeating the measurement manually and assessing perfusion before initiating therapy."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues & Prioritize Hypotheses (NANDA-I vs Medical Diagnoses)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the **Analyze Cues** and **Prioritize Hypotheses** steps, the RN clusters abnormal findings to identify actual or potential human responses. Unlike a **medical diagnosis** (classified via **ICD-10**, such as Major Depressive Disorder or Type 2 Diabetes Mellitus, which targets disease pathology and remains relatively static), a **NANDA International (NANDA-I) nursing diagnosis** describes the patient's holistic, dynamic response—for example, *Ineffective Airway Clearance* or *Risk for Self-Directed Violence*."
+        },
+        {
+          "type": "subheading",
+          "text": "NCLEX-RN Hypothesis Prioritization Frameworks"
+        },
+        {
+          "type": "bullet",
+          "text": "**ABCs (Airway, Breathing, Circulation):** Airway obstruction, hypoxia, and hemorrhagic or septic shock always supersede psychosocial or chronic concerns."
+        },
+        {
+          "type": "bullet",
+          "text": "**Maslow's Hierarchy of Needs:** Physiologic survival needs (oxygenation, fluid balance, thermoregulation) take priority before safety/security, love/belonging, and self-esteem—unless acute safety threats (suicidal intent or anaphylaxis) demand immediate intervention."
+        },
+        {
+          "type": "bullet",
+          "text": "**Least Restrictive / Least Invasive First:** When behavioral escalation occurs, use verbal de-escalation and environmental modification before chemical or physical restraints."
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions & Plan Care (SMART Goals & Delegation)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During **Planning** (**Generate Solutions**), the RN collaborates with the client, family, and interprofessional team to establish **SMART** outcomes—Specific, Measurable, Achievable, Realistic, and Time-bound (e.g., *Client will maintain SpO2 >= 94% on room air within 4 hours*). Safe planning in US acute care also requires applying the **Five Rights of Delegation** across RN, LPN/LVN, and Unlicensed Assistive Personnel (UAP) roles."
+        },
+        {
+          "type": "table",
+          "title": "ADPIE-to-NGN CJMM Crosswalk & US Scope of Practice Boundaries",
+          "headers": [
+            "ADPIE Phase",
+            "NGN CJMM Step(s)",
+            "RN Exclusive Duty",
+            "LPN / LVN or UAP Appropriate Task"
+          ],
+          "rows": [
+            [
+              "**Assessment**",
+              "1. Recognize Cues",
+              "Comprehensive admission assessment, psychiatric suicide risk screen, unstable vital interpretation",
+              "**UAP:** Routine vitals, weight, intake/output on stable clients; **LPN:** Focused data collection on predictable conditions"
+            ],
+            [
+              "**Diagnosis**",
+              "2. Analyze Cues & 3. Prioritize Hypotheses",
+              "Formulate NANDA-I diagnoses, cluster lab/telemetry trends, rank urgent ABCs",
+              "Never delegated to LPN or UAP"
+            ],
+            [
+              "**Planning**",
+              "4. Generate Solutions",
+              "Establish SMART goals, initiate care plans, determine fall/suicide precautions",
+              "LPN may contribute observations to care plan updates; UAP never plans care"
+            ],
+            [
+              "**Implementation**",
+              "5. Take Action",
+              "IV push meds, blood products, initial patient teaching, high-alert titration",
+              "**LPN:** Oral/IM/subcutaneous meds, sterile dressings; **UAP:** Ambulation, hygiene, specimen transport"
+            ],
+            [
+              "**Evaluation**",
+              "6. Evaluate Outcomes",
+              "Determine goal attainment, modify care plan, execute SBAR escalation",
+              "UAP reports abnormal vitals or pain complaints back to RN immediately"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: Evidence-Based Implementation & US Safety Standards",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Implementation** (**Take Action**) translates the care plan into independent, dependent (provider-ordered), and collaborative interventions grounded in **ANA Evidence-Based Practice (EBP)**—integrating best research evidence, clinical expertise, and patient values. Every bedside action must satisfy **The Joint Commission National Patient Safety Goals (NPSGs)**, including verifying two patient identifiers prior to medication administration or specimen collection and maintaining sterile or clean technique."
+        },
+        {
+          "type": "bullet",
+          "text": "**Documentation rule:** Chart objective observations, exact intervention times, medication doses (using USAN generic names such as Acetaminophen or Lorazepam), and client responses promptly—never pre-chart or document opinions."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Clinical Judgment Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** (**Evaluate Outcomes**) closes the cyclic loop by comparing actual client progress against SMART criteria. If an expected outcome is unmet—for example, agitation persists or temperature climbs above 100.4 °F—the RN returns to **Recognize Cues**, reassesses for underlying medical causes such as hypoxia or medication toxicity, and revises the plan."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NGN Clinical Judgment Vignette: Prioritization & Delegation",
+          "text": "**Scenario:** On an inpatient behavioral-medical unit, the RN receives four updates: (1) a client with depression who has a new order for Sertraline discharge teaching, (2) a post-op client reporting sudden restlessness with SpO2 88% and HR 118 bpm, (3) a stable client requesting morning hygiene, and (4) a routine fasting glucose check (expected 70–99 mg/dL). **NGN Priority:** **Evaluate the restless client with SpO2 88% first** (Analyze Cues: acute hypoxia overrides all other needs). Delegate morning hygiene and stable glucose fingerstick to the **UAP**; complete Sertraline teaching independently after stabilizing oxygenation."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "src-book-nursing-fundamentals-2e",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Fundamentals 2e (1493 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-care-of-children-principles-practice",
+      "citation": "Susan Rowen James, Kristine Ann Nelson, Jean Weiler Ashwill. Nursing Care of Children- Principles & Practice (260 pp.). Free Reference Library; 2011.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

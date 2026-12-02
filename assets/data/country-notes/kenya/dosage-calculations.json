@@ -1,0 +1,134 @@
+{
+  "slug": "dosage-calculations",
+  "countryKey": "kenya",
+  "category": "Pharmacology",
+  "title": "Clinical Dosage Calculations and Safe Medication Administration: NCK & KEML Standards",
+  "excerpt": "Master SI unit conversions, oral and parenteral dose formulas, paediatric weight-based dosing, and IV drip-rate calculations for NCK KRCHN/BScN licensure. Grounded in Kenya Essential Medicines List (KEML) generic drugs and double-check safety protocols.",
+  "wordCount": 620,
+  "readMinutes": 8,
+  "visualDomain": "pharmacology",
+  "headings": [
+    "Prescription Assessment and NCK Medication Safety Checks",
+    "Kenyan SI Metric Conversions and Formula Thresholds",
+    "First-Line Calculation Methods: Oral, Parenteral, and IV Infusions",
+    "High-Alert Double Checks, KEMSA Supply, and Error Prevention",
+    "NCK Licensure Dosage Calculation Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Prescription Assessment and NCK Medication Safety Checks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Accurate dosage calculation is a core **Nursing Council of Kenya (NCK)** licensure competency protecting patients from under-dosing and fatal toxicity. Before computing or administering any **KEML** medicine, verify a complete, legible prescription containing the patient's full name, inpatient number, **WHO generic drug name**, dose, route, frequency, duration, date, and prescriber signature. Assess patient weight (kg), age, allergies, renal/hepatic function, and baseline vital signs."
+        },
+        {
+          "type": "bullet",
+          "text": "**Right-patient & right-dose discipline:** Never guess unclear handwriting or trailing zeros (write **5 mg**, never 5.0 mg; write **0.5 mg**, never .5 mg). Clarify ambiguous orders directly with the prescribing clinician before administration."
+        }
+      ]
+    },
+    {
+      "title": "Kenyan SI Metric Conversions and Formula Thresholds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kenyan clinical pharmacology uses **SI metric units** exclusively. Always convert the prescribed dose and the stock strength on the **KEMSA** ampoule or tablet pack into identical units before dividing. Remember: **1 kg = 1,000 g**; **1 g = 1,000 mg**; **1 mg = 1,000 micrograms**; and **1 L = 1,000 mL**. Never abbreviate micrograms as 'ug' or 'mcg' on handwritten charts where misreading risks a 1,000-fold overdose—write **micrograms** in full."
+        },
+        {
+          "type": "table",
+          "title": "Essential NCK Licensure Dosage and Infusion Formulas",
+          "headers": [
+            "Calculation Type",
+            "Standard Clinical Formula",
+            "Kenyan KEML Worked Example"
+          ],
+          "rows": [
+            [
+              "Tablets / Capsules",
+              "(Dose Ordered ÷ Stock Strength) × 1 tablet",
+              "Ordered: Paracetamol 1 g PO. Stock: 500 mg tablets. Convert 1 g = 1,000 mg → 1,000 ÷ 500 = 2 tablets"
+            ],
+            [
+              "Liquid / Parenteral Dose",
+              "(Dose Ordered ÷ Stock Strength) × Stock Volume (mL)",
+              "Ordered: Benzylpenicillin 600,000 IU IV. Stock: 1,000,000 IU reconstituted in 5 mL → (600,000 ÷ 1,000,000) × 5 = 3.0 mL"
+            ],
+            [
+              "Weight-Based Paediatric Dose",
+              "Dose (mg/kg) × Weight (kg) = Total Dose per administration or per day",
+              "Child weighs 14 kg; ordered Amoxicillin 40 mg/kg/day in 2 divided doses → 40 × 14 = 560 mg/day = 280 mg every 12 hours"
+            ],
+            [
+              "IV Gravity Drip Rate (drops/min)",
+              "(Total Volume in mL × Drop Factor [drops/mL]) ÷ Time in minutes",
+              "Infuse 1,000 mL Ringer's Lactate over 8 hrs using standard 20 drops/mL giving set → (1,000 × 20) ÷ (8 × 60) = 20,000 ÷ 480 = 41.7 ≈ 42 drops/min"
+            ],
+            [
+              "Infusion Pump Rate (mL/hr)",
+              "Total Volume (mL) ÷ Time (hours)",
+              "Infuse 500 mL 0.9% Sodium Chloride over 4 hours → 500 ÷ 4 = 125 mL/hr"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "First-Line Calculation Methods: Oral, Parenteral, and IV Infusions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Apply the **'Desired over Have times Volume' (D/H × V)** or **dimensional analysis** method systematically. For **KEMSA** standard giving sets in Kenyan hospitals, confirm the package drop factor before calculating: standard macro-drip adult sets deliver **20 drops/mL** (or 15 drops/mL depending on brand), blood transfusion sets deliver **15 drops/mL**, and paediatric micro-drip burettes deliver **60 drops/mL** (where drops/min numerically equals mL/hr)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Check clinical plausibility:** After calculating, perform a common-sense check. If a calculation yields 12 tablets or 18 mL IM into a deltoid muscle, stop immediately—re-check your decimal point and unit conversion."
+        }
+      ]
+    },
+    {
+      "title": "High-Alert Double Checks, KEMSA Supply, and Error Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Independent two-nurse double checking is mandatory for **high-alert KEML medicines**: **Soluble Insulin** (100 IU/mL U-100 syringes only), **Potassium Chloride (KCl)** concentrate (never give undiluted IV push), **Magnesium Sulphate**, **Oxytocin**, **Heparin**, **Adrenaline**, **Morphine**, and all **paediatric/neonatal IV infusions**. Document exact time, dose, route, and batch monitoring, and report near misses through the hospital pharmacovigilance and Pharmacy and Poisons Board (PPB) reporting system."
+        }
+      ]
+    },
+    {
+      "title": "NCK Licensure Dosage Calculation Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCK Numeracy & Pharmacology Vignette: Paediatric Rehydration and Antibiotic Dose",
+          "text": "A 12 kg toddler admitted with pneumonia and moderate dehydration at a Level 4 Sub-County Hospital is prescribed **IV Ceftriaxone 50 mg/kg once daily** and **500 mL Ringer's Lactate over 4 hours** via a **60 drops/mL paediatric micro-drip burette**. The KEMSA Ceftriaxone vial contains **1 g** powder, reconstituted with sterile water to a final volume of **10 mL**. **Step-by-Step NCK Solution:** (1) Required Ceftriaxone dose = 50 mg × 12 kg = **600 mg**. (2) Convert 1 g stock to **1,000 mg** in 10 mL → (600 ÷ 1,000) × 10 = **6.0 mL** IV slowly or diluted per protocol. (3) Micro-drip rate = (500 mL × 60 drops/mL) ÷ (4 × 60 min) = **125 drops/min** (125 mL/hr). Perform an independent second-nurse check before infusing."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines for Management and Referral of Common Conditions & Kenya Essential Medicines List. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "src-book-nursing-pharmacology",
+      "title": "Nursing Pharmacology",
+      "citation": "Allan Rey Ramirez. Nursing Pharmacology (49 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-guidelines-diagnosis-and-treatment-manual",
+      "title": "Clinical Guidelines - Diagnosis and Treatment Manual",
+      "citation": "Médecins Sans Frontières. Clinical Guidelines - Diagnosis and Treatment Manual (409 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "dosage-calculations",
+  "countryKey": "gulf",
+  "category": "Pharmacology",
+  "title": "Dosage Calculations, Smart Pumps & JCI High-Alert Safety (Gulf Prometric)",
+  "excerpt": "Master clinical dosage calculations, SI mass conversions, weight-based paediatric dosing, and IV smart-pump programming for DHA, DOH, and SCFHS Prometric CBT exams. Integrates JCI IPSG 1–3 high-alert verification, dual-aware generic drug naming, and error-prevention standards.",
+  "wordCount": 798,
+  "readMinutes": 8,
+  "visualDomain": "pharmacology",
+  "headings": [
+    "Acute Verification & JCI IPSG 1–3 Pre-Administration Checks",
+    "Prometric Numeracy Formulas & Gulf SI Unit Conversions",
+    "Gulf Numeracy Formulas, SI Conversions & Worked Examples",
+    "JCI IPSG 3 High-Alert Double Checks & Aseptic Reconstitution",
+    "Evaluation, Error Reporting & Prometric Numeracy Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Acute Verification & JCI IPSG 1–3 Pre-Administration Checks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Accurate **dosage calculation** on DHA, DOH, and SCFHS Prometric exams begins long before arithmetic—with complete order verification and **JCI International Patient Safety Goals (IPSG)**. Every valid medication order must specify the patient's full identity, generic drug name (under **UAE MOHAP / Saudi FDA** formularies with **WHO, BNF, and USAN** dual-name awareness), exact dose, route, frequency, indication, and prescriber authentication."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 1 (Two Identifiers):** Verify full name and Medical Record Number / Emirates ID at the bedside and against the electronic Medication Administration Record (eMAR) before preparing or administering any drug."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 2 (Verbal Order Read-Back):** In emergencies, write down verbal or telephone orders, read them back verbatim to the prescriber, and confirm allergies and baseline Gulf SI parameters—such as **blood glucose (mmol/L)** before insulin, **serum potassium (mmol/L)** and **creatinine (µmol/L)** before diuretics or renally cleared antibiotics, and heart rate/BP before antihypertensives."
+        }
+      ]
+    },
+    {
+      "title": "Prometric Numeracy Formulas & Gulf SI Unit Conversions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Always convert prescribed and stock concentrations into **identical SI units** prior to calculating. Follow **JCI medication safety notation**: write **leading zeros** (`0.5 mg`, never `.5 mg`), eliminate **trailing zeros** (`5 mg`, never `5.0 mg`), and spell out **micrograms** or **units** in full rather than ambiguous abbreviations (`U` or `µg`) to prevent tenfold dosing errors."
+        },
+        {
+          "type": "bullet",
+          "text": "**Single-dose versus 24-hour total:** Read Prometric prompts carefully to distinguish whether the question requests **mL per dose**, **tablets per dose**, **total mg/24 hours**, or **mL/h** on an infusion pump."
+        },
+        {
+          "type": "bullet",
+          "text": "**Ratio-proportion & Desired-over-Have:** Both methods yield identical results when units match—for example, ordered **600,000 units** PO with **400,000 units per scored tablet** equals `600,000 ÷ 400,000 = 1.5 tablets`."
+        }
+      ]
+    },
+    {
+      "title": "Gulf Numeracy Formulas, SI Conversions & Worked Examples",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Prometric Dosage Calculation Formulas, SI Conversions & Worked Bedside Examples",
+          "headers": [
+            "Calculation Domain",
+            "Standard Formula / SI Rule",
+            "Worked Gulf Prometric Example"
+          ],
+          "rows": [
+            [
+              "SI Mass & Volume Conversions",
+              "1 kg = 1,000 g · 1 g = 1,000 mg · 1 mg = 1,000 mcg · 1 L = 1,000 mL",
+              "Convert 0.25 mg Digoxin to micrograms: 0.25 × 1,000 = 250 micrograms"
+            ],
+            [
+              "Oral Tablets & Liquid Suspensions",
+              "Amount = (Desired Dose ÷ Stock Dose) × Stock Volume (or 1 tablet)",
+              "Ordered: Amoxicillin 375 mg PO; stock: 250 mg / 5 mL -> (375 ÷ 250) × 5 = 7.5 mL via oral syringe"
+            ],
+            [
+              "Weight-Based Dosing (Paediatrics/ICU)",
+              "Single Dose = Prescribed (mg/kg) × Patient Weight (kg)",
+              "Ordered: Paracetamol (Acetaminophen) 15 mg/kg IV for 20 kg child -> 15 × 20 = 300 mg single dose"
+            ],
+            [
+              "Smart Infusion Pump Rate (mL/h)",
+              "Rate (mL/h) = Total Volume (mL) ÷ Infusion Time (hours)",
+              "Ordered: 0.9% Sodium Chloride 1,000 mL over 8 h -> 1,000 ÷ 8 = 125 mL/h"
+            ],
+            [
+              "Gravity IV Drip Rate (drops/min)",
+              "Drops/min = (Volume [mL] × Drop Factor [gtt/mL]) ÷ Time (minutes)",
+              "Ordered: Ringer's Lactate 500 mL over 4 h (240 min), 20 gtt/mL set -> (500 × 20) ÷ 240 = 41.7 -> 42 drops/min"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "JCI IPSG 3 High-Alert Double Checks & Aseptic Reconstitution",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **JCI IPSG 3**, **high-alert medications**—including **Insulin, IV Heparin, concentrated electrolytes (Potassium Chloride), vasoactive infusions (Adrenaline/Epinephrine, Noradrenaline/Norepinephrine), opioids, and weight-based paediatric doses**—require an **independent calculation and bedside verification by two licensed nurses** before administration."
+        },
+        {
+          "type": "bullet",
+          "text": "**Smart-pump & LASA safeguards:** Programme infusions using the hospital's **Dose Error Reduction System (DERS)** drug library, obey **tall-man lettering** for Look-Alike Sound-Alike pairs (e.g., *DOPamine* vs *DOBUTamine*), and never crush enteric-coated or modified-release tablets."
+        },
+        {
+          "type": "bullet",
+          "text": "**IPSG 5 aseptic preparation & ceiling checks:** Disinfect vial stoppers and needleless connectors before IV reconstitution, and verify 24-hour maximum ceilings—such as **Paracetamol (Acetaminophen) <= 4 g/24 h** in healthy adults (lower if weight < 50 kg or hepatic impairment)."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation, Error Reporting & Prometric Numeracy Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Document administration immediately in the eMAR—never pre-sign—and reassess therapeutic response at peak onset (e.g., pain score or temperature drop in **°C**). If a medication error or near miss occurs, assess the patient first, notify the prescriber via **ISBAR (IPSG 2)**, disclose transparently per JCI ethics, and file an **Occurrence Variance Report (OVR)**. Counsel patients and families on calibrated oral syringes, missed-dose instructions, and avoiding unreported herbal or over-the-counter duplicates."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "DHA / SCFHS Prometric Numeracy & IPSG 3 Vignette: Duplicate Analgesic & Pump Check",
+          "text": "A 60 kg post-operative patient is prescribed **Cefazolin 1 g IV** in 50 mL 0.9% Sodium Chloride over 30 minutes and maintenance **Ringer's Lactate 1,000 mL** over 8 hours. Reviewing the eMAR, you notice **Paracetamol (Acetaminophen) 1 g IV** was infused 90 minutes ago, while an overlapping PRN order for **Paracetamol 1 g PO** lacks a minimum 4-hour interval. **Prometric Priority:** Set the antibiotic pump rate to `50 ÷ 0.5 h = 100 mL/h` and maintenance fluid to `1,000 ÷ 8 = 125 mL/h`, verify no cephalosporin/penicillin allergy before infusing Cefazolin aseptically, **withhold the duplicate Paracetamol**, and contact the prescriber via **IPSG 2 read-back** to clarify intervals and protect the 4 g/24 h hepatic ceiling."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1–6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Specialist Prometric Examination Blueprint & Clinical Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "src-book-nursing-pharmacology",
+      "title": "Nursing Pharmacology",
+      "citation": "Allan Rey Ramirez. Nursing Pharmacology (49 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-guidelines-diagnosis-and-treatment-manual",
+      "title": "Clinical Guidelines - Diagnosis and Treatment Manual",
+      "citation": "Médecins Sans Frontières. Clinical Guidelines - Diagnosis and Treatment Manual (409 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

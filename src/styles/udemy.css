@@ -2809,6 +2809,15 @@ img {
 }
 
 /* Udemy Editorial Nurse Photo Hero (100% Full-Bleed + Premium Overlay & Floating Card) */
+.nu-country-hub:not(.nu-hub-theme--uganda-crane-gold),
+.nu-hub-blue,
+.nu-nclex-theme {
+  --nu-purple: #0056d2;
+  --nu-purple-hover: #00419e;
+  --nu-purple-text: #0b57d0;
+  --nu-purple-soft: #eff6ff;
+}
+
 .nu-country-hero-band {
   background: #1c1d1f;
   border-bottom: 1px solid var(--nu-border-light);

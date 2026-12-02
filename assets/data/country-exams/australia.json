@@ -1,0 +1,338 @@
+{
+  "countryKey": "australia",
+  "authority": "Australian Health Practitioner Regulation Agency (Ahpra) / Nursing and Midwifery Board of Australia (NMBA) & Australian Commission on Safety and Quality in Health Care (ACSQHC)",
+  "unitStandard": "Australian SI Units (mmol/L, g/L, µmol/L, °C, mL/kg/h)",
+  "overview": "This Australian licensure examination suite aligns with the Ahpra and NMBA Outcomes-Based Assessment (OBA) framework and the eight National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). All clinical vignettes, laboratory values, and prescribing scenarios use Australian SI units, Australian Approved Names (AAN), Pharmaceutical Benefits Scheme (PBS) governance, and ISBAR clinical communication.",
+  "papers": [
+    {
+      "id": "australia-paper-1",
+      "paperCode": "AU-OBA-1",
+      "title": "Ahpra OBA Stage 1 Clinical Theory & PBS Medication Safety",
+      "examFormat": "Ahpra OBA MCQ",
+      "durationMinutes": 90,
+      "passMarkPct": 72,
+      "instructions": "Select the single best response for each clinical vignette or calculation using Australian SI units, Australian Approved Names (AAN), and NSQHS Standard 4 medication safety rules.",
+      "mcqs": [
+        {
+          "id": "australia-p1-q1",
+          "domain": "Medication Safety & Infusion Calculation (NSQHS Std 4)",
+          "prompt": "A 64 kg adult recovering from an open laparotomy is prescribed IV Paracetamol 1 g in 100 mL to be infused over 15 minutes every 6 hours (maximum 4 g in 24 hours). What rate (in mL/h) should the registered nurse program on the electronic infusion pump?",
+          "options": [
+            "100 mL/h",
+            "200 mL/h",
+            "400 mL/h",
+            "600 mL/h"
+          ],
+          "answerIndex": 2,
+          "rationale": "Infusion rate (mL/h) = Volume (100 mL) divided by Time in hours (15 minutes = 0.25 hours), which equals 400 mL/h. Under Australian Therapeutic Guidelines (eTG) and PBS governance, the maximum adult dose of Paracetamol for patients >= 50 kg without hepatic impairment is 4 g per 24 hours, and all IV infusions require verification of three patient identifiers on the National Inpatient Medication Chart (NIMC)."
+        },
+        {
+          "id": "australia-p1-q2",
+          "domain": "Emergency Pharmacology & Anaphylaxis",
+          "prompt": "Five minutes after commencing an infusion of IV Amoxicillin, a 29-year-old inpatient develops generalised urticaria, audible expiratory wheeze, stridor, and hypotension (BP 82/48 mmHg, SpO2 90% on room air). Which immediate pharmacological intervention is first-line under Australian anaphylaxis guidelines?",
+          "options": [
+            "Adrenaline 0.5 mg (0.5 mL of 1:1000) IM into the mid-anterolateral thigh",
+            "Adrenaline 0.5 mg (5 mL of 1:10,000) rapid IV push over 30 seconds",
+            "Hydrocortisone 200 mg IV push followed by Promethazine 25 mg IM",
+            "Salbutamol 5 mg nebulised prior to stopping the antibiotic infusion"
+          ],
+          "answerIndex": 0,
+          "rationale": "Under Australasian Society of Clinical Immunology and Allergy (ASCIA) and Australian Resuscitation Council (ARC) guidelines, the immediate first-line drug for adult anaphylaxis is Adrenaline 0.5 mg (0.5 mL of 1:1000 solution) injected intramuscularly into the mid-anterolateral thigh (vastus lateralis) after stopping the suspected trigger and calling a Medical Emergency Team (MET). Unmonitored IV Adrenaline boluses carry high risk of fatal arrhythmias, and antihistamines or corticosteroids are second-line adjuncts only."
+        },
+        {
+          "id": "australia-p1-q3",
+          "domain": "Electrolytes & APINCH High-Alert Medicines",
+          "prompt": "A 48-year-old man receiving IV Furosemide has a serum potassium of 2.6 mmol/L (reference 3.5–5.0 mmol/L), serum sodium 138 mmol/L, and flattened T waves with prominent U waves on ECG. The medical officer charts 20 mmol Potassium Chloride in 100 mL 0.9% Sodium Chloride over 2 hours via a central venous access device (CVAD). Which action meets NSQHS Standard 4 APINCH safety requirements?",
+          "options": [
+            "Draw 20 mmol from a concentrated potassium chloride ampoule on the ward and inject it into a 100 mL 0.9% Sodium Chloride bag",
+            "Infuse the 100 mL potassium solution over 20 minutes by gravity to resolve the ECG U waves rapidly",
+            "Withhold the infusion until serum potassium drops below 2.5 mmol/L to prevent rebound hyperkalaemia",
+            "Infuse a commercially pre-mixed 20 mmol potassium bag at 50 mL/h via smart pump after an independent two-nurse check, with continuous ECG and urine output monitoring"
+          ],
+          "answerIndex": 3,
+          "rationale": "Potassium is an APINCH high-alert medicine under NSQHS Standard 4. ACSQHC high-risk medication alerts prohibit storing concentrated potassium ampoules on general wards and require commercially pre-mixed bags, an independent two-clinician double check, smart infusion pump delivery (100 mL / 2 h = 50 mL/h), continuous ECG telemetry, and confirmation of adequate urine output (>= 0.5 mL/kg/h) before and during replacement."
+        },
+        {
+          "id": "australia-p1-q4",
+          "domain": "Local Anaesthetic Toxicity & AAN Pharmacology",
+          "prompt": "A 70 kg adult undergoing bedside chest drain insertion receives subcutaneous infiltration of Lignocaine 1% (without Adrenaline). Given a maximum safe single dose of 3 mg/kg, what is the maximum safe dose in mg and volume in mL, and which early signs of local anaesthetic systemic toxicity (LAST) must the nurse monitor?",
+          "options": [
+            "210 mg (21 mL); monitor for circumoral numbness, metallic taste, and tinnitus",
+            "350 mg (35 mL); monitor for bradycardia and hyperglycaemia",
+            "210 mg (42 mL); monitor for deep tendon hyporeflexia and facial flushing",
+            "140 mg (14 mL); monitor for pinpoint pupils and respiratory depression"
+          ],
+          "answerIndex": 0,
+          "rationale": "Maximum dose = 3 mg/kg x 70 kg = 210 mg of Lignocaine (Australian Approved Name). Lignocaine 1% equals 10 mg/mL, so 210 mg / 10 mg/mL = 21 mL. Early central nervous system manifestations of LAST include perioral/circumoral numbness, metallic taste, tinnitus, dizziness, visual disturbance, and agitation prior to seizures or cardiovascular collapse."
+        },
+        {
+          "id": "australia-p1-q5",
+          "domain": "Endocrine Emergencies & PBS Pharmacotherapy",
+          "prompt": "A 58-year-old woman with Type 2 diabetes taking Metformin and Empagliflozin presents 2 days after emergency abdominal surgery with vomiting, Kussmaul respirations, venous pH 7.22, bicarbonate 12 mmol/L, blood ketones 4.1 mmol/L, and capillary blood glucose level (BGL) 9.4 mmol/L. What is the priority clinical interpretation and action?",
+          "options": [
+            "BGL is below 11.0 mmol/L so diabetic ketoacidosis is excluded; administer her morning Metformin dose with water",
+            "She has SGLT2-inhibitor-associated euglycaemic diabetic ketoacidosis; escalate urgently via ISBAR for 0.9% Sodium Chloride resuscitation, fixed-rate IV regular insulin infusion, and serum potassium monitoring",
+            "Apply the Rule of 15 with 15 g oral fast-acting carbohydrate because her BGL is under 10.0 mmol/L",
+            "Administer Empagliflozin promptly to enhance renal clearance of excess ketones"
+          ],
+          "answerIndex": 1,
+          "rationale": "Blood ketones >= 3.0 mmol/L, venous pH < 7.30, and bicarbonate < 15 mmol/L confirm DKA despite a BGL < 11.0 mmol/L—classic euglycaemic DKA precipitated by SGLT2 inhibitor therapy (Empagliflozin) and surgical stress. Under Australian eTG guidance, SGLT2 inhibitors should be withheld 3 days pre-operatively and during acute illness, and treatment requires urgent ISBAR/MET escalation, 0.9% Sodium Chloride rehydration, IV insulin infusion, and close monitoring of serum potassium (3.5–5.0 mmol/L)."
+        },
+        {
+          "id": "australia-p1-q6",
+          "domain": "Respiratory Care & Bronchodilator Dosing",
+          "prompt": "A 32-year-old man with no history of chronic lung disease presents with acute severe asthma (RR 30/min, SpO2 91% on room air, unable to complete full sentences). He is charted Salbutamol 5 mg via oxygen-driven nebuliser using Salbutamol 2.5 mg/2.5 mL nebules. How many nebules are required, and what oxygen saturation target applies?",
+          "options": [
+            "1 nebule (2.5 mL); titrate oxygen to target SpO2 88–92%",
+            "4 nebules (10 mL); deliver 100% oxygen via non-rebreather mask regardless of SpO2",
+            "2 nebules (5 mL); titrate oxygen to target SpO2 93–95%",
+            "2 nebules (5 mL); withhold supplemental oxygen unless arterial PaO2 falls below 60 mmHg"
+          ],
+          "answerIndex": 2,
+          "rationale": "A 5 mg dose using 2.5 mg/2.5 mL nebules requires 2 nebules (5 / 2.5 = 2 nebules, total 5 mL). Under National Asthma Council Australia and Thoracic Society of Australia and New Zealand (TSANZ) oxygen guidelines, supplemental oxygen in acute asthma without hypercapnic COPD risk should be titrated to maintain SpO2 93–95% rather than uncontrolled hyperoxia."
+        },
+        {
+          "id": "australia-p1-q7",
+          "domain": "Haematology, Anticoagulation & APINCH Safety",
+          "prompt": "A 71-year-old postoperative patient receiving an IV unfractionated heparin infusion has morning pathology showing haemoglobin 84 g/L (yesterday 118 g/L; female reference 115–165 g/L), platelets 68 x 10^9/L (yesterday 220 x 10^9/L), and aPTT 98 seconds (target 60–85 seconds). What is the nurse's priority action?",
+          "options": [
+            "Increase the heparin infusion rate by 2 mL/h to prevent microvascular thrombosis from low platelets",
+            "Stop the heparin infusion immediately, assess for signs of bleeding, and escalate urgently via ISBAR for suspected heparin-induced thrombocytopaenia (HIT) and acute blood loss",
+            "Switch the patient immediately to subcutaneous Enoxaparin 40 mg while awaiting haematology review",
+            "Continue the infusion and repeat full blood count in 24 hours because 84 g/L is within normal Australian SI adult limits"
+          ],
+          "answerIndex": 1,
+          "rationale": "A platelet drop exceeding 50% (220 to 68 x 10^9/L) during heparin therapy indicates potential heparin-induced thrombocytopaenia (HIT), compounded here by a supratherapeutic aPTT (98 s) and a 34 g/L fall in haemoglobin (84 g/L, well below 115–165 g/L). Under NSQHS Standard 4 (Heparin is an APINCH medicine), the nurse must immediately pause the infusion, perform a bleeding assessment, escalate via ISBAR, and never substitute low-molecular-weight heparin such as Enoxaparin due to cross-reactivity."
+        },
+        {
+          "id": "australia-p1-q8",
+          "domain": "Paediatric Resuscitation & Calculation",
+          "prompt": "A 4-year-old child weighing 16 kg presents lethargic with moderate-to-severe gastroenteritis dehydration (capillary refill 3 seconds, HR 148/min) and capillary BGL 2.2 mmol/L. Under Australian paediatric emergency guidelines, the medical officer orders an IV 0.9% Sodium Chloride bolus of 20 mL/kg and an IV 10% Glucose bolus of 2 mL/kg. What exact volumes should the nurse prepare?",
+          "options": [
+            "160 mL of 0.9% Sodium Chloride and 80 mL of IV 50% Glucose",
+            "320 mL of 5% Glucose and 16 mL of IV 50% Glucose",
+            "480 mL of 0.9% Sodium Chloride and 15 g oral glucose gel",
+            "320 mL of 0.9% Sodium Chloride and 32 mL of IV 10% Glucose"
+          ],
+          "answerIndex": 3,
+          "rationale": "Fluid bolus: 20 mL/kg x 16 kg = 320 mL of 0.9% Sodium Chloride. Hypoglycaemia bolus: 2 mL/kg x 16 kg = 32 mL of IV 10% Glucose. In Australian paediatric guidelines (RCH/APLS), 10% Glucose (not 50% Glucose) is used in young children to avoid hyperosmolar vascular injury, and oral gel is unsafe in a lethargic child."
+        },
+        {
+          "id": "australia-p1-q9",
+          "domain": "NIMC Governance & APINCH Insulin Safety",
+          "prompt": "While checking the National Subcutaneous Insulin Chart prior to breakfast, a nurse notices the morning order reads: 'Insulin Aspart 8 U subcut pre-breakfast.' Under NSQHS Standard 4 and ACSQHC safe medication documentation standards, what must the nurse do?",
+          "options": [
+            "Administer 8 units after confirming the patient's BGL is >= 5.0 mmol/L and breakfast has arrived",
+            "Cross out the letter 'U', write 'units' neatly next to it, and administer after a single-nurse check",
+            "Withhold administration and contact the prescriber to clarify and rewrite 'units' in full because 'U' is a prohibited error-prone abbreviation",
+            "Administer 80 units if the patient's pre-meal BGL exceeds 15.0 mmol/L"
+          ],
+          "answerIndex": 2,
+          "rationale": "ACSQHC Recommendations for Terminology, Abbreviations and Symbols used in Medicines Documentation strictly prohibit 'U' for units because it can be misread as '0' or '4' (turning 8U into 80 units). Nurses must never alter a prescriber's order themselves; the prescriber must rewrite 'units' in full, followed by an independent two-nurse double check for APINCH insulin."
+        },
+        {
+          "id": "australia-p1-q10",
+          "domain": "Renal Pharmacotherapy & Australian SI Interpretation",
+          "prompt": "An 80-year-old woman admitted with community-acquired pneumonia has serum creatinine 195 µmol/L (female reference 45–90 µmol/L), eGFR 23 mL/min/1.73 m2, serum albumin 26 g/L (reference 35–50 g/L), and total serum calcium 2.02 mmol/L (reference 2.10–2.60 mmol/L). She is charted regular Metformin 1000 mg BD and IV Gentamicin. Which nursing action is most appropriate?",
+          "options": [
+            "Administer Metformin 1000 mg BD as charted because her eGFR exceeds 15 mL/min/1.73 m2",
+            "Withhold Metformin due to severe renal impairment (eGFR < 30 mL/min/1.73 m2) and lactic acidosis risk, escalate renal function via ISBAR, and verify renal-adjusted Gentamicin dosing",
+            "Request an urgent IV Calcium Gluconate bolus because total calcium of 2.02 mmol/L always indicates severe hypocalcaemia regardless of albumin",
+            "Encourage 3 L/day oral fluids to lower creatinine before contacting the medical team"
+          ],
+          "answerIndex": 1,
+          "rationale": "Under Australian Therapeutic Guidelines (eTG), Metformin is contraindicated when eGFR is < 30 mL/min/1.73 m2 due to lactic acidosis risk, and Gentamicin requires weight- and renal-adjusted dosing with therapeutic drug monitoring. Furthermore, hypoalbuminaemia (26 g/L) lowers total serum calcium; corrected calcium [2.02 + 0.02 x (40 - 26) = 2.30 mmol/L] is actually normal."
+        }
+      ],
+      "structuredPrompts": []
+    },
+    {
+      "id": "australia-paper-2",
+      "paperCode": "AU-NSQHS-OSCE-2",
+      "title": "NSQHS 8 Standards, Acute Deterioration & ISBAR Handover OSCE Paper",
+      "examFormat": "NSQHS + OSCE",
+      "durationMinutes": 105,
+      "passMarkPct": 75,
+      "instructions": "Answer all 10 NSQHS scenario MCQs and complete both ISBAR OSCE structured stations demonstrating safe Australian clinical judgement, infection control, and cultural safety.",
+      "mcqs": [
+        {
+          "id": "australia-p2-q1",
+          "domain": "NSQHS Standard 8: Recognising & Responding to Acute Deterioration",
+          "prompt": "On Day 1 after abdominal surgery, an adult patient becomes newly agitated and has RR 28/min, SpO2 90% on 4 L/min nasal prongs, HR 124/min, BP 86/52 mmHg, and temperature 38.6 °C. Under NSQHS Standard 8, what is the nurse's immediate priority?",
+          "options": [
+            "Activate a Medical Emergency Team (MET) call immediately, perform an A–E primary survey with escalated oxygen therapy, and deliver an ISBAR handover at the bedside",
+            "Give Paracetamol 1 g orally for the fever and recheck vital signs in 30 minutes",
+            "Document the observations on the observation chart and await the afternoon surgical ward round",
+            "Encourage deep breathing exercises and increase oral fluids before calling the resident"
+          ],
+          "answerIndex": 0,
+          "rationale": "Multiple physiological abnormalities (tachypnoea RR 28/min, hypoxaemia SpO2 90%, tachycardia HR 124/min, hypotension BP 86/52 mmHg, and acute agitation) meet Australian MET/rapid response criteria under NSQHS Standard 8. Immediate MET activation, bedside A–E stabilisation, and structured ISBAR escalation are mandatory."
+        },
+        {
+          "id": "australia-p2-q2",
+          "domain": "NSQHS Standard 6: Communicating for Safety",
+          "prompt": "Prior to administering IV Ceftriaxone and transferring an inpatient from the Emergency Department to a medical ward, which identification and handover practice is mandated by NSQHS Standard 6?",
+          "options": [
+            "Verify the patient's full name and bed number against the medication chart, then leave written notes at the ward nurses' station",
+            "Confirm only the Medical Record Number on the wristband and send the patient with a porter",
+            "Verify at least three approved patient identifiers (full name, date of birth, and URN/MRN—never bed number) directly against the NIMC, and conduct a structured ISBAR bedside handover with the receiving nurse",
+            "Ask the accompanying family member to state the patient's diagnosis instead of checking the wristband"
+          ],
+          "answerIndex": 2,
+          "rationale": "NSQHS Standard 6 requires matching at least three approved patient identifiers (full name, date of birth, and Medical Record Number/URN; bed or room number is never an approved identifier) prior to any medicine or procedure, plus structured ISBAR clinical handover at transitions of care."
+        },
+        {
+          "id": "australia-p2-q3",
+          "domain": "NSQHS Standard 3: Preventing & Controlling Infections",
+          "prompt": "An inpatient receiving broad-spectrum Clindamycin develops profuse watery diarrhoea, and stool PCR confirms Clostridioides difficile. Which infection prevention bundle aligns with NSQHS Standard 3 and NHMRC Australian Guidelines?",
+          "options": [
+            "Standard Precautions only, using alcohol-based hand rub (ABHR) before and after room entry",
+            "Contact Precautions in a single room with dedicated toilet/commode, gown and gloves on entry, handwashing with soap and running water after doffing, and TGA-registered sporicidal cleaning",
+            "Airborne Precautions in a negative-pressure room with a fit-checked P2/N95 respirator",
+            "Droplet Precautions with surgical mask within 1.5 metres and routine neutral detergent wiping"
+          ],
+          "answerIndex": 1,
+          "rationale": "Clostridioides difficile requires Contact Precautions (single room, dedicated bathroom/commode, long-sleeved gown and gloves). Because alcohol does not destroy C. difficile spores, nurses must wash hands with soap and water after doffing PPE, and environmental services must use a TGA-registered sporicidal disinfectant."
+        },
+        {
+          "id": "australia-p2-q4",
+          "domain": "NSQHS Standard 3: Transmission-Based Precautions",
+          "prompt": "A patient presents with a 4-week productive cough, night sweats, haemoptysis, and apical chest X-ray cavitation suggestive of pulmonary tuberculosis. Which isolation and PPE protocol is required?",
+          "options": [
+            "Standard room with curtains drawn and surgical mask for staff within 1.5 metres",
+            "Contact Precautions with gown, gloves, and shoe covers only",
+            "Positive-pressure protective isolation room with sterile gloves",
+            "Negative-pressure isolation room with door closed under Airborne Precautions, fit-checked P2/N95 respirator and eye protection for staff, and surgical mask on the patient during essential transport"
+          ],
+          "answerIndex": 3,
+          "rationale": "Pulmonary tuberculosis spreads via airborne droplet nuclei and requires Airborne Precautions under NHMRC guidelines and NSQHS Standard 3: negative-pressure room (door closed), fit-checked P2/N95 respirator plus eye protection put on before entry and doffed outside the closed room, and a surgical mask on the patient if transport is unavoidable."
+        },
+        {
+          "id": "australia-p2-q5",
+          "domain": "NSQHS Standard 2 & NMBA Cultural Safety",
+          "prompt": "An Aboriginal Elder from a regional community is admitted with diabetic foot ulceration and appears hesitant when asked to sign a surgical debridement consent form alone. Under NSQHS Standard 2 (Partnering with Consumers) and NMBA Registered Nurse Standards for Practice, what is the most culturally safe action?",
+          "options": [
+            "Offer to involve an Aboriginal and Torres Strait Islander Health Worker or Liaison Officer and chosen family members, use plain language without jargon, and allow unhurried time for shared decision-making",
+            "Ask the surgical registrar to repeat the medical risks louder so the patient signs promptly before theatre",
+            "Proceed without consent under implied emergency authority because the ulcer is infected",
+            "Have the ward clerk witness the signature immediately to avoid delaying the operating list"
+          ],
+          "answerIndex": 0,
+          "rationale": "Culturally safe practice under NMBA Standards and NSQHS Standard 2 respects kinship, community decision-making, and self-determination. Offering an Aboriginal and Torres Strait Islander Health Worker/Liaison Officer, involving chosen family, using plain language (or an interpreter where needed), and avoiding coercion uphold valid informed consent."
+        },
+        {
+          "id": "australia-p2-q6",
+          "domain": "NSQHS Standard 5: Comprehensive Care (Delirium & Falls)",
+          "prompt": "An 82-year-old woman 24 hours post hip hemiarthroplasty becomes acutely disorientated, fluctuates in attention at 22:00, and tries to climb out of bed. Assessment shows serum Na+ 128 mmol/L and a bladder scan of 620 mL. Which NSQHS Standard 5 response is best?",
+          "options": [
+            "Apply bilateral bed rails and administer Haloperidol 5 mg IM immediately",
+            "Document that the patient has progressed to permanent dementia and continue routine hourly rounding",
+            "Recognise acute delirium driven by reversible triggers (urinary retention and hyponatraemia), escalate via ISBAR to treat the underlying causes, provide calm reorientation, and use low-bed/non-restraint falls strategies",
+            "Restrain the patient in a recliner chair at the nurses' station until morning"
+          ],
+          "answerIndex": 2,
+          "rationale": "Sudden fluctuating confusion with inattention indicates acute delirium (not dementia), commonly precipitated post-operatively by urinary retention (620 mL), hyponatraemia (Na+ 128 mmol/L), pain, or infection. NSQHS Standard 5 prioritises identifying and treating reversible causes, non-pharmacological reorientation, and minimising physical and chemical restraints."
+        },
+        {
+          "id": "australia-p2-q7",
+          "domain": "NSQHS Standard 7: Blood Management",
+          "prompt": "Fifteen minutes into a transfusion of packed red blood cells for Hb 68 g/L, a patient develops rigors, flank pain, fever rising from 36.8 °C to 38.9 °C, and BP 88/54 mmHg. What is the correct immediate nursing sequence?",
+          "options": [
+            "Slow the transfusion to 20 mL/h, give Paracetamol 1 g IV, and reassess in 15 minutes",
+            "Stop the transfusion immediately, maintain IV access with a new 0.9% Sodium Chloride giving set without flushing the blood tubing, escalate via MET/ISBAR, recheck patient and pack identifiers, and return the pack and samples to the blood bank",
+            "Flush the existing blood administration line with 20 mL 0.9% Sodium Chloride and restart a new blood unit",
+            "Complete the remaining blood slowly because rigors are an expected mild febrile response"
+          ],
+          "answerIndex": 1,
+          "rationale": "Fever > 38.5 °C (or rise >= 1.5 °C), rigors, flank pain, and hypotension suggest an acute haemolytic transfusion reaction or bacterial contamination. Under NSQHS Standard 7 and Australian & New Zealand Society of Blood Transfusion (ANZSBT) guidelines, stop the transfusion immediately, keep the vein open using a fresh 0.9% Sodium Chloride line (never flush blood left in tubing into the patient), call a MET/escalate via ISBAR, verify identifiers, and return the unit with post-transfusion blood and urine samples."
+        },
+        {
+          "id": "australia-p2-q8",
+          "domain": "NSQHS Standard 1: Clinical Governance & Open Disclosure",
+          "prompt": "A nurse discovers that a patient inadvertently received 10 mg IV Morphine instead of the charted 2.5 mg subcutaneous Morphine; the patient's respiratory rate falls to 8/min with pinpoint pupils. After immediately supporting the airway, triggering a MET, and administering Naloxone as directed, what does NSQHS Standard 1 require next?",
+          "options": [
+            "Avoid mentioning the error to the patient or family unless permanent harm occurs",
+            "Amend the original medication chart entry so it matches the 10 mg dose given",
+            "Discuss the error informally with colleagues only and omit it from the clinical notes",
+            "Conduct timely, factual Open Disclosure with the patient/family alongside senior clinicians, document objectively in the health record, and lodge a clinical incident report for system improvement"
+          ],
+          "answerIndex": 3,
+          "rationale": "Under NSQHS Standard 1 and the Australian Open Disclosure Framework, clinicians must provide prompt, honest, and compassionate open disclosure to the patient and family/carers following an adverse event, document facts objectively in the clinical record (never altering records), and submit an incident report to support non-punitive system safety learning."
+        },
+        {
+          "id": "australia-p2-q9",
+          "domain": "Emergency Triage: Australasian Triage Scale (ATS)",
+          "prompt": "A 62-year-old man walks into an Australian Emergency Department clutching his chest with severe central crushing chest pain (8/10) radiating to his jaw, diaphoresis, HR 108/min, BP 104/66 mmHg, and SpO2 94% on room air. Which Australasian Triage Scale (ATS) category and maximum waiting time apply?",
+          "options": [
+            "ATS Category 1 — immediate assessment and treatment (0 minutes)",
+            "ATS Category 2 — assessment and treatment within 10 minutes",
+            "ATS Category 3 — assessment and treatment within 30 minutes",
+            "ATS Category 4 — assessment and treatment within 60 minutes"
+          ],
+          "answerIndex": 1,
+          "rationale": "Under the Australasian College for Emergency Medicine (ACEM) Australasian Triage Scale (ATS), acute chest pain of likely cardiac nature in an alert patient with stable airway/breathing and no peri-arrest shock is classified as ATS Category 2 (imminently life-threatening / time-critical treatment such as 12-lead ECG within 10 minutes). ATS Category 1 is reserved for immediately life-threatening conditions such as cardiac/respiratory arrest, airway obstruction, or severe shock."
+        },
+        {
+          "id": "australia-p2-q10",
+          "domain": "NMBA Scope of Practice & Delegation",
+          "prompt": "As team leader on an acute medical ward, a Registered Nurse (RN) works alongside a medication-endorsed Enrolled Nurse (EN) and an Assistant in Nursing (AIN). Which delegation decision best aligns with NMBA Registered Nurse Standards for Practice?",
+          "options": [
+            "Delegate the initial admission comprehensive clinical assessment and care plan formulation to the AIN",
+            "Ask the EN to perform an independent Schedule 8 opioid double-check alone without an RN",
+            "Retain accountability for comprehensive assessment, clinical escalation, and care evaluation while delegating stable personal care to the AIN and scope-appropriate nursing tasks/medications to the EN with supervision",
+            "Delegate all unstable MET-criteria vital sign interpretations to the AIN while completing discharge summaries"
+          ],
+          "answerIndex": 2,
+          "rationale": "Under NMBA Standards for Practice, the RN retains ultimate accountability for comprehensive assessment, nursing diagnosis/care planning, evaluation, and management of clinically unstable patients. Stable hygiene/ADL support may be delegated to an AIN, and an EN practices within their educational scope (including medication administration if endorsed) under direct or indirect RN supervision."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "australia-p2-s1",
+          "marksLabel": "OSCE Station 1 · 10 mins (20 Marks)",
+          "prompt": "You are the Registered Nurse on a surgical ward caring for Mrs Margaret Reid (DOB 14/05/1960, URN 482910), Day 2 post-laparoscopic cholecystectomy. Documented allergy: Penicillin (anaphylaxis). At 14:15 she becomes newly confused (GCS 14) with RR 28/min, SpO2 90% on room air, HR 122/min, BP 88/54 mmHg, Temp 38.9 °C, and urine output 15 mL over the past 2 hours (weight 75 kg). Urgent pathology shows WCC 18.6 x 10^9/L, serum lactate 3.8 mmol/L, creatinine 168 µmol/L, and BGL 8.2 mmol/L. Outline your immediate A–E bedside stabilisation actions under NSQHS Standard 8 and deliver a structured ISBAR escalation call to the Surgical Registrar / MET team.",
+          "rubricPoints": [
+            "Safety & Identifiers: Confirms three approved patient identifiers (Margaret Reid, DOB 14/05/1960, URN 482910) and highlights documented Penicillin anaphylaxis before any antimicrobial order.",
+            "Immediate Primary Survey & NSQHS Std 8 Action: Initiates a MET/rapid response call, applies supplemental oxygen targeting SpO2 93–95%, ensures patent IV access, prepares blood cultures prior to empiric antibiotics without delaying sepsis treatment, and monitors urine output (< 0.5 mL/kg/h at 0.1 mL/kg/h).",
+            "ISBAR — Identify & Situation: Clearly states own name, role, and ward; identifies patient using 3 identifiers; states urgent situation (acute sepsis/clinical deterioration meeting MET criteria).",
+            "ISBAR — Background: Summarises Day 2 post-cholecystectomy history, baseline status, and critical Penicillin anaphylaxis allergy.",
+            "ISBAR — Assessment: Reports complete vital signs (RR 28/min, SpO2 90% RA, HR 122/min, BP 88/54 mmHg, Temp 38.9 °C, GCS 14), oliguria (15 mL in 2 h = 7.5 mL/h = 0.1 mL/kg/h), and Australian SI pathology (lactate 3.8 mmol/L, creatinine 168 µmol/L, WCC 18.6 x 10^9/L, BGL 8.2 mmol/L).",
+            "ISBAR — Recommendation & Read-Back: Requests immediate bedside review/MET attendance, IV 0.9% Sodium Chloride resuscitation, non-penicillin sepsis antibiotics per Australian eTG, repeat lactate, and confirms orders using closed-loop verbal read-back."
+          ]
+        },
+        {
+          "id": "australia-p2-s2",
+          "marksLabel": "OSCE Station 2 · 10 mins (20 Marks)",
+          "prompt": "You are caring for Uncle William Taylor (DOB 03/09/1972, URN 739204), a 54-year-old Aboriginal man admitted with lower-limb cellulitis (receiving IV Flucloxacillin) and Type 2 diabetes (usually on Metformin 1 g BD and Insulin Glargine 24 units nocte). At 11:30 he reports shakiness, sweating, and dizziness; he is alert with a safe swallow and capillary BGL 3.1 mmol/L. Reviewing his National Subcutaneous Insulin Chart, you notice tonight's order is written as 'Insulin Glargine 24U subcut nocte', and he is planned for discharge tomorrow to a regional town. Describe your acute hypoglycaemia management, APINCH/NIMC safety intervention, ISBAR notification, and culturally safe discharge plan under NSQHS Standards 2, 4, and 6.",
+          "rubricPoints": [
+            "Patient Verification & Swallow Safety: Verifies three approved identifiers (William Taylor, DOB 03/09/1972, URN 739204) and confirms alertness and intact swallow prior to oral carbohydrate administration.",
+            "Acute Hypoglycaemia Protocol (BGL < 4.0 mmol/L): Applies the Rule of 15—administers 15 g fast-acting oral carbohydrate (e.g. 150 mL regular soft drink or glucose tablets), remains with patient, rechecks capillary BGL in 15 minutes, and follows with a long-acting carbohydrate snack once BGL >= 4.0 mmol/L.",
+            "NSQHS Std 4 / APINCH Medication Safety: Identifies '24U' as an unsafe prohibited abbreviation on the National Subcutaneous Insulin Chart, does NOT amend the chart independently, withholds tonight's dose until rewritten as 'units' in full by the prescriber, and mandates a two-nurse double check.",
+            "ISBAR Medical Escalation: Contacts the treating medical officer via ISBAR reporting BGL 3.1 mmol/L, response to treatment, reduced oral intake/infection context, and requests both insulin dose review and correction of the '24U' order (without omitting basal insulin unnecessarily).",
+            "NSQHS Std 2 & NMBA Cultural Safety: Offers involvement of an Aboriginal and Torres Strait Islander Health Worker / Liaison Officer and chosen family, using respectful plain-language teach-back for hypoglycaemia and sick-day rules.",
+            "Discharge Continuity: Confirms National Diabetes Services Scheme (NDSS) consumables, PBS medication supply/written sick-day plan, and structured handover to his regional GP or Aboriginal Medical Service (AMS)."
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-etg-complete",
+      "citation": "Therapeutic Guidelines Limited. Therapeutic Guidelines (eTG complete): Antibiotic, Diabetes & Emergency Care Guidelines. Melbourne: Therapeutic Guidelines; 2024.",
+      "type": "Australian Clinical Guideline"
+    }
+  ]
+}

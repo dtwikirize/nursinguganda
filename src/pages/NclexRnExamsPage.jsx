@@ -158,13 +158,13 @@ export default function NclexRnExamsPage() {
                     padding: 16,
                     borderRadius: 6,
                     border: `1px solid ${isCurrent ? "#1c1d1f" : "#d1d7dc"}`,
-                    borderBottom: isCurrent ? "3px solid #8710d8" : "1px solid #d1d7dc",
+                    borderBottom: isCurrent ? "3px solid #0b57d0" : "1px solid #d1d7dc",
                     background: isCurrent ? "#f7f9fa" : "#ffffff",
                     color: "#1c1d1f",
                     cursor: "pointer"
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.74rem", fontWeight: 700, color: isCurrent ? "#8710d8" : "#6a6f73", marginBottom: 4 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.74rem", fontWeight: 700, color: isCurrent ? "#0b57d0" : "#6a6f73", marginBottom: 4 }}>
                     <span>{ex.questions.length} Qs · {ex.durationMinutes} mins</span>
                     {!unlocked && <Lock size={13} />}
                   </div>
@@ -191,7 +191,7 @@ export default function NclexRnExamsPage() {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                     {/* Countdown Timer Widget */}
                     <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 6, background: "#f7f9fa", border: "1px solid #d1d7dc", color: "#1c1d1f", fontSize: "0.82rem", fontWeight: 700 }}>
-                      <Clock size={14} color="#8710d8" />
+                      <Clock size={14} color="#0b57d0" />
                       <span>{formatSeconds(secondsLeft)}</span>
                       {!submitted && (
                         <>
@@ -225,7 +225,7 @@ export default function NclexRnExamsPage() {
                       className="nu-btn nu-btn-outline"
                       style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
                     >
-                      <FlaskConical size={14} color="#8710d8" /> US Labs &amp; Antidotes
+                      <FlaskConical size={14} color="#0b57d0" /> US Labs &amp; Antidotes
                     </button>
                   </div>
                 )}
@@ -267,7 +267,7 @@ export default function NclexRnExamsPage() {
 
               {!isExamUnlocked ? (
                 <div style={{ padding: "36px 20px", textAlign: "center", background: "#f7f9fa", borderRadius: 6, border: "1px solid #d1d7dc" }}>
-                  <Lock size={34} color="#8710d8" style={{ marginBottom: 10 }} />
+                  <Lock size={34} color="#0b57d0" style={{ marginBottom: 10 }} />
                   <h3 style={{ margin: "0 0 8px", color: "#1c1d1f" }}>Included with NCLEX-RN Preparation Course ($99)</h3>
                   <p style={{ margin: "0 auto 18px", maxWidth: 500, color: "#6a6f73", fontSize: "0.92rem" }}>
                     Exam 1 (75 Questions) is open as a free diagnostic preview. Enroll for $99 to unlock Exams 2, 3, and 4 plus all 16 weekly study units.
@@ -321,7 +321,7 @@ export default function NclexRnExamsPage() {
                             })}
                           </div>
                           {submitted && q.rationale && (
-                            <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 4, background: "#f7f9fa", borderLeft: "3px solid #8710d8", fontSize: "0.84rem", color: "#2d2f31" }}>
+                            <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 4, background: "#f7f9fa", borderLeft: "3px solid #0b57d0", fontSize: "0.84rem", color: "#2d2f31" }}>
                               <strong>Rationale:</strong> {q.rationale}
                             </div>
                           )}

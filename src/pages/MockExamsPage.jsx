@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   BookOpen,
   CheckCircle2,
@@ -17,10 +17,13 @@ import {
   XCircle
 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
+import CountryFlag from "../components/CountryFlag";
+import CountryPastExamsPanel from "../components/CountryPastExamsPanel";
 import EssayAnswerPanel from "../components/EssayAnswerPanel";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
 import { useApp } from "../context/AppContext";
+import { COUNTRY_META } from "../data/countryCurricula";
 import { UNMEB_PASS_ITEM, getAllAccessCartItem } from "../utils/offers";
 import { QUICK_SI_US_CHEATSHEET } from "../utils/labUnits";
 import { downloadPastPaperPdf, resolvePastPaper } from "../utils/pdfExport";
@@ -42,6 +45,11 @@ const WRONG_BADGE_BG = "#FEE2E2";
 export default function MockExamsPage() {
   const { catalog, enrollments, addToCart, user } = useApp();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const countryParam = searchParams.get("country") || "uganda";
+  const selectedCountry = COUNTRY_META[countryParam] ? countryParam : "uganda";
+  const isInternationalExam = selectedCountry !== "uganda";
+  const activeCountryMeta = COUNTRY_META[selectedCountry] || COUNTRY_META.uganda;
 
   const [data, setData] = useState(null);
   const [essayData, setEssayData] = useState(null);
@@ -205,8 +213,44 @@ export default function MockExamsPage() {
   }
 
   return (
-    <main>
-      <section className="nu-cl-hero">
+    <main className={isInternationalExam ? "nu-hub-blue" : ""}>
+      <div className="nu-hub-subnav">
+        <div className="nu-hub-subnav-inner">
+          <div className="nu-hub-breadcrumbs">
+            <span style={{ color: "#1c1d1f", fontWeight: 700 }}>Country Past Exams Archive:</span>
+          </div>
+          <div className="nu-hub-switcher" aria-label="Choose country past exams">
+            {Object.values(COUNTRY_META).map((c) => {
+              const active = c.key === selectedCountry;
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={() => setSearchParams(c.key === "uganda" ? {} : { country: c.key })}
+                  className={`nu-hub-switch-pill ${active ? "is-active" : ""}`}
+                >
+                  <CountryFlag code={c.flag} width={15} />
+                  <span>{c.key === "uganda" ? `Uganda (${rawPapers.length})` : c.shortName}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {isInternationalExam ? (
+        <section className="nu-section" style={{ background: "#ffffff", minHeight: "76vh" }}>
+          <div className="nu-container" style={{ maxWidth: 1120 }}>
+            <CountryPastExamsPanel
+              countryKey={selectedCountry}
+              countryName={activeCountryMeta.name}
+              examBadge={activeCountryMeta.examBadge}
+            />
+          </div>
+        </section>
+      ) : (
+        <>
+          <section className="nu-cl-hero">
         <div className="nu-container">
           <span className="nu-badge nu-badge-bestseller" style={{ marginBottom: 10 }}>
             UHPAB &amp; UNMEB Archive · {rawPapers.length}+ Past Papers
@@ -1035,6 +1079,8 @@ export default function MockExamsPage() {
           )}
         </div>
       </section>
+        </>
+      )}
     </main>
   );
 }

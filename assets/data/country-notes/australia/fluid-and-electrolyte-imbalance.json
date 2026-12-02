@@ -1,0 +1,158 @@
+{
+  "slug": "fluid-and-electrolyte-imbalance",
+  "countryKey": "australia",
+  "category": "Midwifery & Maternal Health",
+  "title": "Fluid & Electrolyte Imbalance: Australian SI Reference Ranges & Acute Care (NSQHS Std 4 & 8)",
+  "excerpt": "Master fluid homeostasis and major electrolyte disorders (sodium, potassium, calcium, phosphate, magnesium) using Australian SI units (mmol/L). Covers maternal and surgical fluid shifts, APINCH high-alert IV potassium safety under NSQHS Standard 4, and acute deterioration triggers under Standard 8.",
+  "wordCount": 684,
+  "readMinutes": 7,
+  "visualDomain": "renal",
+  "headings": [
+    "Body Fluid Homeostasis & Maternal/Surgical Shifts",
+    "Sodium & Water Balance: Hyponatraemia & Hypernatraemia",
+    "Potassium, Calcium & Phosphate Disorders in Australian SI Units",
+    "Australian SI Electrolyte Reference Ranges & APINCH Safety Table",
+    "Fluid Balance Monitoring, ISBAR Escalation & Ahpra OBA Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Body Fluid Homeostasis & Maternal/Surgical Shifts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Total body water comprises approximately **60% of adult body weight**, distributed across **intracellular fluid (ICF)** and **extracellular fluid (ECF)** (intravascular plasma and interstitial fluid). Homeostasis depends on **plasma osmolality (275–295 mOsm/kg)**, intact renal perfusion, antidiuretic hormone (ADH), and the renin-angiotensin-aldosterone system (RAAS)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In midwifery, obstetric, and perioperative nursing, rapid fluid shifts occur from hyperemesis gravidarum, postpartum haemorrhage, pre-eclampsia capillary leak, prolonged nasogastric suction, or high-volume IV infusions (such as diluted IV **Oxytocin** in balanced crystalloid). Nurses must track **sensible losses** (urine, vomitus, wound drains, diarrhoea) alongside **insensible losses** (respiratory tract and skin perspiration) on a strict 24-hour fluid balance chart."
+        }
+      ]
+    },
+    {
+      "title": "Sodium & Water Balance: Hyponatraemia & Hypernatraemia",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Sodium (Na+)** is the primary extracellular cation, normally maintained at **135–145 mmol/L** in Australian SI laboratories. Because sodium governs ECF osmolality and water movement across cell membranes, sodium disorders primarily manifest with **neurological symptoms** caused by cerebral cellular swelling or shrinkage."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hyponatraemia (< 135 mmol/L):** Caused by excess free water (water intoxication, SIADH, excessive 5% glucose or hypotonic fluids alongside IV **Oxytocin**), vomiting, diarrhoea, or diuretics. Look for headache, nausea, lethargy, confusion, and seizures."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypernatraemia (> 145 mmol/L):** Caused by unreplaced water loss (fever, insensible loss, diabetes insipidus, inadequate intake). Look for intense thirst, dry mucous membranes, poor skin turgor, agitation, and hyperreflexia."
+        },
+        {
+          "type": "bullet",
+          "text": "**Correction rate rule:** Rapid correction of chronic dysnatraemia risks osmotic demyelination syndrome or cerebral oedema; monitor serum sodium every 2–4 hours during active correction."
+        }
+      ]
+    },
+    {
+      "title": "Potassium, Calcium & Phosphate Disorders in Australian SI Units",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Potassium (K+)** is the major intracellular cation (Australian serum reference **3.5–5.0 mmol/L**) and regulates cardiac membrane excitability and neuromuscular conduction. Both **hypokalaemia (< 3.5 mmol/L)**—from loop diuretics such as **Furosemide**, vomiting, GI drainage, corticosteroids, or insulin-driven intracellular shift—and **hyperkalaemia (> 5.0 mmol/L)**—from acute kidney injury, tissue trauma, or metabolic acidosis—can precipitate fatal ventricular arrhythmias."
+        },
+        {
+          "type": "bullet",
+          "text": "**Calcium (Total Ca2+ 2.10–2.60 mmol/L; ionised 1.12–1.32 mmol/L):** Over 99% resides in bone; interpret total calcium alongside serum albumin (**35–50 g/L**). **Hypocalcaemia (< 2.10 mmol/L)** from hypoparathyroidism, massive citrated blood transfusion, malabsorption, or pancreatitis causes paraesthesia, **Chvostek** and **Trousseau** signs, tetany, and prolonged QT interval."
+        },
+        {
+          "type": "bullet",
+          "text": "**Phosphate (PO43- 0.75–1.50 mmol/L):** Essential for ATP synthesis, red blood cell oxygen delivery, and acid-base buffering. **Hypophosphataemia (< 0.75 mmol/L)** occurs in malnutrition/refeeding syndrome and excessive antacid use, causing profound muscle weakness and respiratory failure."
+        }
+      ]
+    },
+    {
+      "title": "Australian SI Electrolyte Reference Ranges & APINCH Safety Table",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Australian SI Electrolyte Thresholds, Deterioration Cues & NSQHS Std 4 Priorities",
+          "headers": [
+            "Electrolyte",
+            "Australian SI Range",
+            "Key Clinical & ECG Red Flags",
+            "Australian Nursing & APINCH Safety Priority"
+          ],
+          "rows": [
+            [
+              "Sodium (Na+)",
+              "135–145 mmol/L",
+              "Confusion, lethargy, seizures, coma (cerebral oedema or shrinkage)",
+              "Strict fluid balance chart; avoid rapid correction; monitor serum Na+ 2–4 hourly"
+            ],
+            [
+              "Potassium (K+)",
+              "3.5–5.0 mmol/L",
+              "Hypo: U waves, flat T waves, weakness. Hyper: peaked T waves, wide QRS, VF",
+              "APINCH High-Alert: use pre-mixed KCl bags via pump; NEVER give undiluted IV KCl bolus"
+            ],
+            [
+              "Calcium (Total / Ionised)",
+              "2.10–2.60 mmol/L (ionised 1.12–1.32 mmol/L)",
+              "Hypo: tetany, laryngospasm, Trousseau/Chvostek, long QT",
+              "Correct for serum albumin (g/L); monitor airway & cardiac rhythm during IV calcium gluconate"
+            ],
+            [
+              "Phosphate (PO43-)",
+              "0.75–1.50 mmol/L",
+              "Hypo: respiratory muscle weakness, haemolysis, refeeding syndrome",
+              "Screen malnutrition/refeeding risk; watch inverse calcium-phosphate relationship"
+            ],
+            [
+              "Magnesium (Mg2+)",
+              "0.70–1.10 mmol/L",
+              "Hypo: torsades de pointes, refractory hypokalaemia. Hyper: loss of reflexes in eclampsia Tx",
+              "Check patellar reflexes, RR >= 12/min, and urine output >= 30 mL/h on IV MgSO4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fluid Balance Monitoring, ISBAR Escalation & Ahpra OBA Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NSQHS Standard 4 (Medication Safety)**, concentrated potassium solutions are classified under **APINCH** high-risk medicines (Antimicrobials, **Potassium** and other electrolytes, Insulin, Narcotics/sedatives, Chemotherapeutic agents, Heparin/anticoagulants). Australian hospitals mandate pre-mixed potassium bags, independent two-clinician double checks, smart infusion pumps, and continuous ECG telemetry for severe hypokalaemia or hyperkalaemia."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "Ahpra OBA High-Alert Safety Vignette: Hypokalaemia & Pre-Mixed IV Potassium",
+          "text": "A 34-year-old woman admitted with severe hyperemesis gravidarum has persistent vomiting and receives IV **Furosemide** inadvertently prescribed elsewhere. Her pathology returns serum **K+ 2.7 mmol/L**, **Na+ 131 mmol/L**, and ECG shows flattened T waves and U waves. The nurse recognises the **NSQHS Standard 8** cardiac arrhythmia risk, places her on continuous cardiac monitoring, notifies the obstetric team via **ISBAR**, and prepares a **pre-mixed 0.9% Sodium Chloride with 20 mmol Potassium Chloride** bag verified by two nurses (3 identifiers + NIMC double-check) via an electronic infusion pump—never drawing from a concentrated KCl ampoule on the ward—while monitoring urine output (**>= 0.5 mL/kg/h**) before continuing potassium."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-care-of-children-principles-practice",
+      "title": "Nursing Care of Children- Principles & Practice",
+      "citation": "Susan Rowen James, Kristine Ann Nelson, Jean Weiler Ashwill. Nursing Care of Children- Principles & Practice (260 pp.). Free Reference Library; 2011.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

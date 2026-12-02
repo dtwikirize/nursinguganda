@@ -1,0 +1,357 @@
+{
+  "countryKey": "usa",
+  "authority": "National Council of State Boards of Nursing (NCSBN) & State Boards of Nursing",
+  "unitStandard": "US Conventional Units (mg/dL, mEq/L, g/dL, °F)",
+  "overview": "This practice examination aligns strictly with the Next Generation NCLEX-RN (NGN) Test Plan and the 6-step NCSBN Clinical Judgment Measurement Model (CJMM). All clinical vignettes, laboratory reference ranges, delegation scenarios, and pharmacological dosages follow US Conventional units (mg/dL, mEq/L, °F) and United States Adopted Names (USAN) drug standards.",
+  "papers": [
+    {
+      "id": "usa-paper-1",
+      "paperCode": "US-NGN-1",
+      "title": "Next-Gen NCLEX-RN: Prioritization, Delegation & USAN Pharmacology",
+      "examFormat": "NGN CAT Practice",
+      "durationMinutes": 90,
+      "passMarkPct": 75,
+      "instructions": "Select the single best nursing judgment or dosage calculation based on the NCSBN 6-step Clinical Judgment Measurement Model, US Conventional laboratory units, and USAN generic pharmacology.",
+      "mcqs": [
+        {
+          "id": "usa-p1-q1",
+          "domain": "Management of Care — Delegation (RN / LPN / UAP)",
+          "prompt": "An RN on a medical-surgical telemetry unit is delegating morning tasks to an LPN/LVN and an Unlicensed Assistive Personnel (UAP) for four assigned clients:\n- Client A: 68-year-old, post-op day 1 right total hip arthroplasty with stable vital signs (98.4 °F), requiring morning vital signs and ambulation with a walker.\n- Client B: 54-year-old with Type 2 diabetes requiring pre-breakfast capillary blood glucose monitoring and subcutaneous Insulin Lispro.\n- Client C: 72-year-old admitted 30 minutes ago from the emergency department with acute decompensated heart failure, bilateral crackles, and an order for IV push Furosemide 40 mg.\n- Client D: 61-year-old with chronic osteoarthritis requesting scheduled oral Acetaminophen 650 mg.\n\nWhich assignment best adheres to the NCSBN Five Rights of Delegation?",
+          "options": [
+            "Assign the UAP to obtain morning vital signs and assist Client A with ambulation using a walker.",
+            "Assign the LPN/LVN to perform the initial admission respiratory assessment and administer IV push Furosemide 40 mg for Client C.",
+            "Assign the UAP to perform the capillary blood glucose check and administer subcutaneous Insulin Lispro to Client B.",
+            "Assign the LPN/LVN to complete the initial admission assessment for Client C and delegate oral Acetaminophen 650 mg for Client D to the UAP."
+          ],
+          "answerIndex": 0,
+          "rationale": "Under the NCSBN and ANA Five Rights of Delegation, routine vital signs and ambulation for a clinically stable post-operative client (Client A) are within UAP scope under RN supervision. Initial admission assessments, unstable acute evaluations, and IV push medications (Client C) remain strictly RN responsibilities, and UAPs may never administer medications such as Insulin Lispro or Acetaminophen."
+        },
+        {
+          "id": "usa-p1-q2",
+          "domain": "Prioritization — Recognize & Analyze Cues (ABCs)",
+          "prompt": "A charge RN receives shift handoff on four adult clients on a surgical step-down unit. Which client should the RN assess first?",
+          "options": [
+            "A client 2 days post-laparoscopic cholecystectomy reporting incisional pain of 6/10 and requesting oral Acetaminophen-Oxycodone.",
+            "A client with heart failure receiving oral Furosemide 40 mg daily whose morning serum potassium is 3.4 mEq/L and telemetry shows normal sinus rhythm at 78 bpm.",
+            "A client 6 hours post-total thyroidectomy reporting circumoral tingling, exhibiting a positive Chvostek's sign, and demonstrating mild inspiratory stridor.",
+            "A client with lower-extremity cellulitis whose oral temperature is 100.8 °F and who is scheduled for IV Vancomycin in 30 minutes."
+          ],
+          "answerIndex": 2,
+          "rationale": "Applying ABCs and the NCSBN CJMM Prioritize Hypotheses step, circumoral paresthesia, a positive Chvostek's sign, and inspiratory stridor after thyroidectomy signal acute hypocalcemia progressing to tetany and laryngospasm—an immediate airway emergency requiring emergency airway readiness and IV Calcium Gluconate."
+        },
+        {
+          "id": "usa-p1-q3",
+          "domain": "ISMP High-Alert Pharmacology & Dosage Calculation",
+          "prompt": "A client with an acute pulmonary embolism is prescribed a continuous IV Heparin infusion at 1,200 units/hr. Pharmacy supplies a premixed bag labeled Heparin 25,000 units in 250 mL of 0.45% Sodium Chloride. At what rate in mL/hr should the RN program the smart infusion pump?",
+          "options": [
+            "8 mL/hr",
+            "12 mL/hr",
+            "15 mL/hr",
+            "24 mL/hr"
+          ],
+          "answerIndex": 1,
+          "rationale": "Calculate concentration first: 25,000 units / 250 mL = 100 units/mL. Divide the prescribed hourly dose by the concentration: 1,200 units/hr / 100 units/mL = 12 mL/hr. Because Heparin is an ISMP High-Alert medication, perform an independent two-RN pump check before initiating."
+        },
+        {
+          "id": "usa-p1-q4",
+          "domain": "Pharmacological Safety — Digoxin Toxicity & Electrolytes",
+          "prompt": "A client with chronic systolic heart failure receives oral Digoxin 0.125 mg daily and IV Furosemide 40 mg twice daily. This morning the client reports nausea, anorexia, and yellow-green visual halos. Morning labs show: Sodium 138 mEq/L, Potassium 2.9 mEq/L, Calcium 9.2 mg/dL, Magnesium 1.4 mg/dL, and Creatinine 1.1 mg/dL. Telemetry reveals frequent premature ventricular contractions (PVCs) and U waves. Which action should the RN take first?",
+          "options": [
+            "Administer the scheduled Digoxin 0.125 mg and request a repeat serum potassium level in 4 hours.",
+            "Administer IV Potassium Chloride 40 mEq via rapid IV push over 2 minutes.",
+            "Administer the scheduled IV Furosemide 40 mg first to prevent pulmonary edema before calling the provider.",
+            "Hold the scheduled Digoxin dose, verify urine output is >= 30 mL/hr, and notify the provider via SBAR for potassium and magnesium replacement."
+          ],
+          "answerIndex": 3,
+          "rationale": "Loop diuretic-induced hypokalemia (K+ 2.9 mEq/L < 3.5 mEq/L) and hypomagnesemia (Mg2+ 1.4 mg/dL < 1.5 mg/dL) precipitate life-threatening Digoxin toxicity (nausea, yellow-green halos, PVCs, U waves). The RN must hold Digoxin immediately, confirm adequate renal perfusion (urine output >= 30 mL/hr) before potassium infusion, and escalate via SBAR. Concentrated Potassium Chloride must never be given IV push."
+        },
+        {
+          "id": "usa-p1-q5",
+          "domain": "Endocrine Emergency — DKA Insulin & Potassium Safety",
+          "prompt": "A 24-year-old client with Type 1 diabetes mellitus presents to the emergency department with Diabetic Ketoacidosis (DKA). Vital signs: T 99.1 °F, HR 118 bpm, BP 94/58 mmHg, RR 28/min (Kussmaul respirations). Labs: blood glucose 510 mg/dL, arterial pH 7.18, HCO3- 12 mEq/L, serum potassium 3.0 mEq/L, positive serum ketones. Orders include 1 L 0.9% Sodium Chloride IV bolus, Regular Insulin IV infusion at 0.1 units/kg/hr, and IV Potassium Chloride 20 mEq/hr. Which action sequence is safest?",
+          "options": [
+            "Start the IV Regular Insulin infusion immediately to lower blood glucose below 250 mg/dL, then infuse Potassium Chloride.",
+            "Begin the 0.9% Sodium Chloride bolus and infuse IV Potassium Chloride first while holding the Regular Insulin infusion until serum K+ reaches >= 3.3 mEq/L.",
+            "Administer subcutaneous Insulin Glargine 20 units and start D5-0.45% Sodium Chloride immediately.",
+            "Administer IV Sodium Bicarbonate 50 mEq push first, followed immediately by an IV Regular Insulin bolus."
+          ],
+          "answerIndex": 1,
+          "rationale": "Per American Diabetes Association (ADA) DKA guidelines and NGN safety standards, initiate isotonic 0.9% Sodium Chloride resuscitation first and evaluate serum potassium before starting IV Regular Insulin. Because K+ is 3.0 mEq/L (< 3.3 mEq/L), insulin must be held until potassium is replaced to >= 3.3 mEq/L to prevent insulin-driven intracellular K+ shift and fatal ventricular arrhythmias."
+        },
+        {
+          "id": "usa-p1-q6",
+          "domain": "Pediatric USAN Pharmacology & Weight-Based Calculation",
+          "prompt": "A pediatric client weighing 35.2 lb has a fever of 102.6 °F and is prescribed oral Acetaminophen 15 mg/kg every 6 hours as needed. The pharmacy dispenses Acetaminophen oral suspension 160 mg/5 mL. How many mL should the RN administer for a single dose?",
+          "options": [
+            "5.0 mL",
+            "6.5 mL",
+            "7.5 mL",
+            "9.5 mL"
+          ],
+          "answerIndex": 2,
+          "rationale": "Convert weight from pounds to kilograms: 35.2 lb / 2.2 lb/kg = 16 kg. Multiply weight by prescribed USAN Acetaminophen dose: 16 kg x 15 mg/kg = 240 mg. Calculate volume using suspension strength (160 mg/5 mL): (240 mg / 160 mg) x 5 mL = 1.5 x 5 mL = 7.5 mL."
+        },
+        {
+          "id": "usa-p1-q7",
+          "domain": "CDC Infection Prevention & Isolation Precautions",
+          "prompt": "An RN on a medical unit reviews isolation orders for four newly admitted clients. Which nursing action aligns with CDC Transmission-Based Precautions and Joint Commission NPSG 07.01.01?",
+          "options": [
+            "Place a client with confirmed Clostridioides difficile diarrhea on Contact Precautions and cleanse hands exclusively with alcohol-based hand rub on exit.",
+            "Place a client with active pulmonary tuberculosis in a negative-pressure Airborne Infection Isolation Room (AIIR) and don a fit-tested N95 respirator before room entry.",
+            "Place a client with meningococcal meningitis on Airborne Precautions and leave the door propped open for visual monitoring.",
+            "Place a client with methicillin-resistant Staphylococcus aureus (MRSA) wound drainage on Droplet Precautions using a surgical mask only."
+          ],
+          "answerIndex": 1,
+          "rationale": "Active pulmonary tuberculosis spreads via droplet nuclei (<= 5 micrometers) and requires a negative-pressure AIIR (6–12 air changes/hr, door kept closed) plus a fit-tested N95 respirator or PAPR prior to entry. C. difficile spores require soap and water handwashing plus EPA-registered sporicidal disinfection, meningococcal meningitis requires Droplet Precautions, and draining MRSA wounds require Contact Precautions (gown and gloves)."
+        },
+        {
+          "id": "usa-p1-q8",
+          "domain": "Emergency Pharmacology — Anaphylaxis (USAN)",
+          "prompt": "Five minutes after starting an IV Ceftriaxone infusion in an outpatient clinic, a client develops facial flushing, lip angioedema, inspiratory wheezing, and a blood pressure of 82/48 mmHg. Which medication and route is the immediate first-line priority?",
+          "options": [
+            "Diphenhydramine 50 mg IV push over 2 minutes.",
+            "Albuterol 2.5 mg via nebulizer over 10 minutes.",
+            "Methylprednisolone 125 mg IV push.",
+            "Epinephrine 0.3 mg intramuscularly into the anterolateral thigh."
+          ],
+          "answerIndex": 3,
+          "rationale": "Per AHA emergency anaphylaxis standards, intramuscular Epinephrine (0.3–0.5 mg of 1 mg/mL concentration) into the anterolateral thigh (vastus lateralis) is the immediate life-saving first-line therapy to reverse bronchospasm, laryngeal edema, and distributive hypotension. Antihistamines, nebulized Albuterol, and corticosteroids are secondary adjuncts."
+        },
+        {
+          "id": "usa-p1-q9",
+          "domain": "Pharmacological Safety — Lidocaine Systemic Toxicity (LAST)",
+          "prompt": "A client receiving continuous epidural analgesia initiated with a Lidocaine test dose and bupivacaine suddenly reports a metallic taste, tinnitus, circumoral numbness, and agitation. Vital signs reveal HR 116 bpm and BP 154/92 mmHg. What is the RN's priority interpretation and action?",
+          "options": [
+            "Recognize early Local Anesthetic Systemic Toxicity (LAST), stop the infusion immediately, maintain airway and oxygenation, and prepare IV 20% Lipid Emulsion therapy.",
+            "Reassure the client that these symptoms are transient expected sensory effects of epidural block and reassess in 15 minutes.",
+            "Administer Naloxone 0.4 mg IV push for opioid toxicity and place the client in Trendelenburg position.",
+            "Administer an IV bolus of Lidocaine 1 mg/kg to prevent ventricular arrhythmias."
+          ],
+          "answerIndex": 0,
+          "rationale": "Metallic taste, tinnitus, circumoral numbness, and CNS excitation are classic early manifestations of Local Anesthetic Systemic Toxicity (LAST) from systemic Lidocaine/bupivacaine absorption. Immediately stop the infusion, call for help, support airway/100% oxygen, and prepare IV 20% Lipid Emulsion rescue; administering additional Lidocaine would worsen toxicity."
+        },
+        {
+          "id": "usa-p1-q10",
+          "domain": "Ethical & Legal Practice — Informed Consent",
+          "prompt": "A competent 66-year-old client scheduled for an elective cardiac catheterization signed the procedural consent form at 08:00. At 09:30, after receiving IV Lorazepam 1 mg for pre-procedure anxiety, the client tells the RN, 'I changed my mind; I still don't understand why they are putting a catheter in my groin, and I don't want this today.' What is the RN's most appropriate action?",
+          "options": [
+            "Explain the catheterization risks in detail and remind the client that the signed consent form remains legally binding.",
+            "Proceed with transport to the catheterization lab because Lorazepam has caused mild sedation.",
+            "Halt transport immediately, notify the performing cardiologist that the client withdrew consent and has unanswered questions, and document objectively.",
+            "Ask the client's spouse to sign a revised consent form on the client's behalf before transport."
+          ],
+          "answerIndex": 2,
+          "rationale": "Under ANA ethical standards and US informed consent law, a client retains the right to withdraw consent at any point prior to the procedure. Because the client withdrew consent and received a sedative (Lorazepam), the RN must halt transport, notify the performing provider to address questions or cancel the procedure, and document the client's statement objectively."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "usa-p1-s1",
+          "marksLabel": "NGN Case Study · 15 Marks",
+          "prompt": "An RN on a cardiac step-down unit cares for a 69-year-old client admitted with decompensated heart failure who is receiving IV Furosemide 40 mg every 12 hours and oral Digoxin 0.125 mg daily. Morning assessment reveals crackles at both bases, +2 pitting edema, nausea, yellow halos in vision, serum K+ 2.8 mEq/L, Mg2+ 1.3 mg/dL, Creatinine 1.2 mg/dL, and urine output of 40 mL/hr. Telemetry shows frequent PVCs. Using the 6-step NCSBN CJMM, outline your priority clinical actions, ISMP High-Alert IV Potassium Chloride safeguards, and RN/LPN/UAP delegation plan.",
+          "rubricPoints": [
+            "Recognize & Analyze Cues: Identify hypokalemia (2.8 mEq/L < 3.5 mEq/L), hypomagnesemia (1.3 mg/dL < 1.5 mg/dL), visual halos, nausea, and PVCs as acute Digoxin toxicity triggered by loop diuretic therapy.",
+            "Prioritize & Take Action: Hold scheduled Digoxin immediately, verify urine output >= 30 mL/hr (40 mL/hr meets safety threshold), and escalate via SBAR for IV Potassium Chloride, Magnesium Sulfate, and serum Digoxin level.",
+            "ISMP High-Alert Safety: Never administer KCl IV push; infuse via programmable smart pump (typical peripheral limit <= 10 mEq/hr, continuous telemetry for higher central rates) and monitor IV site for phlebitis/infiltration.",
+            "Delegation (RN/LPN/UAP): RN administers IV electrolytes, interprets telemetry, and communicates SBAR; LPN may assist with stable oral/SQ meds; UAP may obtain daily weight (same scale/time/clothing) and record strict I&O."
+          ]
+        },
+        {
+          "id": "usa-p1-s2",
+          "marksLabel": "NGN Pharmacology & Math · 15 Marks",
+          "prompt": "A 70-kg adult with Type 1 diabetes presents in Diabetic Ketoacidosis (DKA) with blood glucose 480 mg/dL, arterial pH 7.16, HCO3- 11 mEq/L, and serum K+ 3.1 mEq/L. Prescribed orders: (1) 0.9% Sodium Chloride 1,000 mL IV over 1 hr; (2) Regular Insulin IV infusion at 0.1 units/kg/hr (supplied as 100 units in 100 mL 0.9% NaCl); (3) Potassium Chloride 20 mEq/hr IV. Calculate the Regular Insulin pump rate in mL/hr, state when insulin may be safely started, and describe when to transition to dextrose-containing fluids.",
+          "rubricPoints": [
+            "Dosage Calculation: 0.1 units/kg/hr x 70 kg = 7 units/hr. At 100 units / 100 mL (1 unit/mL), program the Regular Insulin infusion at 7 mL/hr once cleared to start.",
+            "Potassium-Before-Insulin Rule: Start 0.9% Sodium Chloride bolus and IV Potassium Chloride first; HOLD the Regular Insulin infusion until serum K+ rises to >= 3.3 mEq/L to prevent fatal hypokalemic arrest.",
+            "Glucose Transition Safeguard: When blood glucose falls to <= 200–250 mg/dL, add dextrose-containing fluid (e.g., D5-0.45% NaCl) while continuing Regular Insulin until the anion gap closes and HCO3- >= 18 mEq/L.",
+            "Subcutaneous Overlap: Overlap IV Regular Insulin with the first subcutaneous basal insulin dose by 1–2 hours before stopping the IV drip to prevent rebound ketosis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usa-paper-2",
+      "paperCode": "US-NGN-2",
+      "title": "NGN Clinical Simulation: Med-Surg, OB & Critical Care",
+      "examFormat": "NGN Clinical Simulation",
+      "durationMinutes": 90,
+      "passMarkPct": 75,
+      "instructions": "Apply the 6-step NCSBN Clinical Judgment Measurement Model (CJMM) to acute medical-surgical, obstetric, and critical care simulations using US Conventional units and USAN drug nomenclature.",
+      "mcqs": [
+        {
+          "id": "usa-p2-q1",
+          "domain": "Obstetric Nursing — Intrapartum Fetal Monitoring",
+          "prompt": "A G2P1 client at 39 weeks gestation is receiving an IV Oxytocin infusion at 12 mU/min for labor augmentation. Electronic fetal monitoring shows 7 uterine contractions in 10 minutes and recurrent late decelerations dropping from a baseline of 140 bpm to 95 bpm after each contraction peak. Maternal BP is 102/64 mmHg. Which action should the RN execute first?",
+          "options": [
+            "Turn off the IV Oxytocin infusion immediately.",
+            "Perform a sterile vaginal examination to check cervical dilation.",
+            "Increase the Oxytocin rate by 2 mU/min to expedite delivery.",
+            "Document the decelerations as benign fetal head compression and continue routine monitoring."
+          ],
+          "answerIndex": 0,
+          "rationale": "More than 5 contractions in 10 minutes defines uterine tachysystole, causing uteroplacental insufficiency and late decelerations (VEAL CHOP: Late = Placental insufficiency). Stopping the IV Oxytocin infusion is the immediate priority, followed by LION intrauterine resuscitation (Left lateral positioning, IV Lactated Ringer's bolus, Oxygen 10 L/min via non-rebreather, Notify provider)."
+        },
+        {
+          "id": "usa-p2-q2",
+          "domain": "Obstetric Critical Care — Severe Preeclampsia & Magnesium Toxicity",
+          "prompt": "A postpartum client with severe preeclampsia is receiving a continuous IV Magnesium Sulfate infusion at 2 g/hr. On hourly assessment, the RN finds BP 138/86 mmHg, respiratory rate 10/min, absent patellar deep tendon reflexes (DTRs), and Foley urine output of 20 mL over the past 2 hours. A stat serum magnesium level returns at 9.6 mg/dL. What is the RN's priority action?",
+          "options": [
+            "Decrease the Magnesium Sulfate infusion to 1 g/hr and recheck DTRs in 1 hour.",
+            "Stop the Magnesium Sulfate infusion immediately, support airway/oxygenation, notify the provider, and prepare IV Calcium Gluconate.",
+            "Administer IV Furosemide 40 mg push to increase urine output before adjusting the drip.",
+            "Administer a 500 mL bolus of 0.9% Sodium Chloride and place the client in high-Fowler's position."
+          ],
+          "answerIndex": 1,
+          "rationale": "Therapeutic Magnesium Sulfate for seizure prophylaxis is 4.8–8.4 mg/dL (4–7 mEq/L). Absent DTRs, respiratory depression (RR < 12/min), oliguria (< 30 mL/hr), and serum Mg2+ 9.6 mg/dL indicate life-threatening Magnesium toxicity. Stop the infusion immediately, maintain airway/oxygen, and administer the antidote IV Calcium Gluconate."
+        },
+        {
+          "id": "usa-p2-q3",
+          "domain": "Obstetric Pharmacology — Postpartum Hemorrhage Contraindications",
+          "prompt": "Thirty minutes after a spontaneous vaginal birth, a client with moderate persistent asthma and chronic hypertension (BP 156/96 mmHg) develops a boggy uterus displaced above and to the right of the umbilicus with cumulative blood loss of 1,100 mL. After initiating fundal massage, bladder emptying, and IV Oxytocin, uterine atony persists. Which pair of second-line uterotonic orders should the RN question?",
+          "options": [
+            "Misoprostol 800 mcg rectally and IV Lactated Ringer's bolus.",
+            "Tranexamic acid (TXA) 1 g IV over 10 minutes and type-and-crossmatch for 2 units PRBCs.",
+            "Methylergonovine 0.2 mg IM and Carboprost tromethamine 250 mcg IM.",
+            "Additional diluted IV Oxytocin infusion titrated per ACOG postpartum hemorrhage protocol."
+          ],
+          "answerIndex": 2,
+          "rationale": "Per ACOG postpartum hemorrhage pharmacology standards, Methylergonovine (an ergot alkaloid) is contraindicated in hypertension/preeclampsia because it causes severe vasoconstriction and hypertensive crisis, and Carboprost (prostaglandin F2-alpha) is contraindicated in asthma because it triggers severe bronchospasm."
+        },
+        {
+          "id": "usa-p2-q4",
+          "domain": "Critical Care Electrolytes — Hyperkalemia ECG Emergency",
+          "prompt": "A client with acute kidney injury (serum creatinine 4.6 mg/dL, urine output 15 mL/hr) has a morning serum potassium of 6.8 mEq/L. Cardiac telemetry displays peaked T waves and a widened QRS complex. Which medication should the RN administer first?",
+          "options": [
+            "Sodium Zirconium Cyclosilicate 10 g orally.",
+            "Regular Insulin 10 units IV push with Dextrose 50% (D50W) 25 g IV.",
+            "Albuterol 10 mg via continuous nebulizer.",
+            "Calcium Gluconate 10% (1 g) IV slowly over 2–5 minutes with continuous ECG monitoring."
+          ],
+          "answerIndex": 3,
+          "rationale": "When hyperkalemia produces acute ECG changes (peaked T waves, widened QRS), the immediate priority is myocardial membrane stabilization with IV Calcium Gluconate (acts within 1–3 minutes). Once the myocardium is stabilized, IV Regular Insulin plus D50W and nebulized Albuterol shift potassium intracellularly, followed by potassium-binding resins or dialysis for elimination."
+        },
+        {
+          "id": "usa-p2-q5",
+          "domain": "Critical Care — Septic Shock Vasopressor Selection",
+          "prompt": "A 70-kg adult in the ICU with urosepsis (Temp 102.2 °F, WBC 21,400/mm³, BUN 42 mg/dL, Creatinine 2.1 mg/dL) has received 2,100 mL (30 mL/kg) of isotonic Lactated Ringer's, yet blood pressure remains 78/44 mmHg (MAP 55 mmHg). Which medication is the first-line vasopressor to restore a target MAP >= 65 mmHg?",
+          "options": [
+            "Dopamine continuous IV infusion.",
+            "Norepinephrine continuous IV infusion.",
+            "Epinephrine 1 mg IV push every 3–5 minutes.",
+            "Nitroprusside continuous IV infusion."
+          ],
+          "answerIndex": 1,
+          "rationale": "Per Surviving Sepsis Campaign and US critical care guidelines, continuous IV Norepinephrine (USAN) is the first-line vasopressor for septic shock refractory to 30 mL/kg crystalloid resuscitation, titrated to maintain MAP >= 65 mmHg. Epinephrine 1 mg IV push is reserved for pulseless cardiac arrest."
+        },
+        {
+          "id": "usa-p2-q6",
+          "domain": "Critical Care Dosage Calculation — Weight-Based Norepinephrine",
+          "prompt": "A client in septic shock weighing 176 lb is prescribed a continuous IV Norepinephrine infusion starting at 0.05 mcg/kg/min. The ICU pharmacy supplies Norepinephrine 4 mg in 250 mL of D5W. At what rate in mL/hr should the RN program the smart infusion pump?",
+          "options": [
+            "7.5 mL/hr",
+            "12 mL/hr",
+            "15 mL/hr",
+            "30 mL/hr"
+          ],
+          "answerIndex": 2,
+          "rationale": "Convert weight to kg: 176 lb / 2.2 lb/kg = 80 kg. Calculate dose in mcg/min: 0.05 mcg/kg/min x 80 kg = 4 mcg/min, or 4 x 60 = 240 mcg/hr. Calculate bag concentration: 4 mg (4,000 mcg) / 250 mL = 16 mcg/mL. Divide hourly dose by concentration: 240 mcg/hr / 16 mcg/mL = 15 mL/hr."
+        },
+        {
+          "id": "usa-p2-q7",
+          "domain": "Medical-Surgical — ABG Interpretation & COPD Oxygenation",
+          "prompt": "A client with COPD and chronic CO2 retention is admitted with community-acquired pneumonia. Vital signs: T 101.4 °F, HR 108 bpm, RR 28/min, SpO2 88% on room air. Arterial blood gas (ABG) results: pH 7.28, PaCO2 62 mmHg, HCO3- 28 mEq/L, PaO2 56 mmHg. Which interpretation and oxygen target is most accurate?",
+          "options": [
+            "Uncompensated respiratory alkalosis; apply a non-rebreather mask at 15 L/min to target SpO2 100%.",
+            "Partially compensated respiratory acidosis; deliver controlled oxygen titrated to target SpO2 88–92%.",
+            "Fully compensated metabolic acidosis; administer IV Sodium Bicarbonate 50 mEq push immediately.",
+            "Partially compensated metabolic alkalosis; coach the client to breathe slowly into a paper bag."
+          ],
+          "answerIndex": 1,
+          "rationale": "pH 7.28 (< 7.35) indicates acidosis, PaCO2 62 mmHg (> 45 mmHg) confirms respiratory etiology, and elevated HCO3- 28 mEq/L (> 26 mEq/L) shows partial renal compensation without normalized pH (partially compensated respiratory acidosis). In acute COPD exacerbation, titrate controlled oxygen (e.g., Venturi mask or low-flow nasal cannula) to SpO2 88–92% to prevent worsening hypercapnia."
+        },
+        {
+          "id": "usa-p2-q8",
+          "domain": "Critical Care Cardiology — AHA ACLS Pulseless Arrest",
+          "prompt": "While monitoring a client with an acute anterior STEMI, telemetry alarms and displays coarse ventricular fibrillation (VF). The client is unresponsive, apneic, and pulseless. Following AHA ACLS guidelines, what is the correct immediate sequence?",
+          "options": [
+            "Initiate high-quality CPR immediately, deliver an unsynchronized defibrillation shock as soon as ready, resume CPR for 2 minutes, and prepare Epinephrine 1 mg IV/IO after the second shock.",
+            "Administer Epinephrine 1 mg IV push first, reassess the rhythm in 2 minutes, and then deliver synchronized cardioversion at 100 J.",
+            "Administer Lidocaine 100 mg IV push before initiating chest compressions, then intubate prior to defibrillation.",
+            "Obtain a 12-lead ECG and perform a 60-second carotid pulse check before turning on the defibrillator."
+          ],
+          "answerIndex": 0,
+          "rationale": "Under the AHA ACLS Cardiac Arrest Algorithm for shockable rhythms (VF/pVT), start high-quality chest compressions immediately, deliver an unsynchronized biphasic shock as soon as the defibrillator is charged, immediately resume CPR for 2 minutes before the next rhythm check, and administer Epinephrine 1 mg IV/IO every 3–5 minutes starting after the second shock."
+        },
+        {
+          "id": "usa-p2-q9",
+          "domain": "Neurocritical Care — Acute Ischemic Stroke & Alteplase",
+          "prompt": "A 64-year-old client arrives at the emergency department with sudden-onset right facial droop, right arm weakness, and expressive aphasia beginning 75 minutes ago. A stat non-contrast head CT rules out intracranial hemorrhage. Vital signs: HR 86 bpm, BP 196/108 mmHg, blood glucose 134 mg/dL, platelets 210,000/mm³, INR 1.0. Which intervention is required prior to administering IV Alteplase (tPA)?",
+          "options": [
+            "Administer Aspirin 325 mg orally immediately and delay IV Alteplase for 24 hours.",
+            "Infuse Dextrose 50% (D50W) 25 mL IV because blood glucose is below 150 mg/dL.",
+            "Repeat the non-contrast head CT in 4 hours before initiating thrombolytic therapy.",
+            "Administer IV Labetalol or Nicardipine to gently lower blood pressure below 185/110 mmHg."
+          ],
+          "answerIndex": 3,
+          "rationale": "Per AHA/ASA Acute Ischemic Stroke guidelines, clients within the 3–4.5 hour IV thrombolytic window without hemorrhage must have blood pressure lowered safely below 185/110 mmHg using IV Labetalol or Nicardipine before Alteplase administration (and kept < 180/105 mmHg afterward) to minimize hemorrhagic transformation. Aspirin is withheld for 24 hours after Alteplase."
+        },
+        {
+          "id": "usa-p2-q10",
+          "domain": "Medical-Surgical Electrolytes — SIADH & Osmotic Demyelination",
+          "prompt": "A client with Syndrome of Inappropriate Antidiuretic Hormone (SIADH) is admitted to the ICU with confusion, lethargy, and a serum sodium of 116 mEq/L. Hypertonic 3% Sodium Chloride is initiated via central line. Which parameter reflects safe correction to prevent osmotic demyelination syndrome (ODS)?",
+          "options": [
+            "Increase serum sodium rapidly by at least 18 mEq/L within the first 12 hours to reverse confusion.",
+            "Limit serum sodium correction to <= 8–10 mEq/L within any 24-hour period while checking serum Na+ every 2–4 hours.",
+            "Co-infuse 0.45% Sodium Chloride boluses alongside 3% Sodium Chloride to expand intracellular volume.",
+            "Encourage 3,000 mL/day of oral free water once serum sodium reaches 118 mEq/L."
+          ],
+          "answerIndex": 1,
+          "rationale": "Overly rapid correction of chronic or severe hyponatremia causes fluid shifts out of brain cells, triggering irreversible osmotic demyelination syndrome (ODS). US critical care standards limit serum sodium rise to <= 8–10 mEq/L per 24 hours, accompanied by frequent sodium checks, fluid restriction in SIADH, and seizure precautions."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "usa-p2-s1",
+          "marksLabel": "NGN OB Simulation · 15 Marks",
+          "prompt": "A G3P2 client at 40 weeks gestation receiving IV Oxytocin at 14 mU/min develops 6 contractions in 10 minutes with recurrent late decelerations to 90 bpm. Two hours after delivery, her uterus becomes boggy and displaced right of midline, cumulative blood loss reaches 1,150 mL, BP drops from 148/92 mmHg (chronic hypertension) to 98/58 mmHg, and she has a documented history of asthma. Detail your immediate intrapartum LION resuscitation sequence and your safe postpartum hemorrhage pharmacotherapy choices.",
+          "rubricPoints": [
+            "Intrapartum Tachysystole Priority: Turn off IV Oxytocin immediately, reposition client to left lateral side, infuse primary Lactated Ringer's IV bolus, apply O2 10 L/min via non-rebreather mask, and notify obstetric provider via SBAR.",
+            "Postpartum Uterine Atony Management: Perform firm bimanual/fundal massage, empty the bladder (urinary retention displaces uterus), establish two large-bore IVs, and infuse diluted Oxytocin + Tranexamic acid (TXA) 1 g IV.",
+            "Contraindication Screening: Withhold Methylergonovine (contraindicated in chronic hypertension/preeclampsia) and Carboprost (contraindicated in asthma); Misoprostol 800 mcg rectally is a safe second-line alternative.",
+            "Evaluation Metrics: Confirm Category I FHR tracing intrapartum and firm midline fundus, lochia rubra without large clots, urine output >= 30 mL/hr, and restored hemodynamic stability postpartum."
+          ]
+        },
+        {
+          "id": "usa-p2-s2",
+          "marksLabel": "NGN Critical Care Simulation · 15 Marks",
+          "prompt": "A 75-kg ICU client with septic shock and acute kidney injury remains hypotensive (BP 76/42 mmHg, MAP 53 mmHg) after a 2,250 mL (30 mL/kg) Lactated Ringer's bolus. Temp is 102.4 °F, serum creatinine is 3.9 mg/dL, urine output is 12 mL/hr, and serum potassium is 6.6 mEq/L with peaked T waves and widened QRS complexes on telemetry. Outline your priority sequence for myocardial stabilization, potassium shifting, and Norepinephrine initiation.",
+          "rubricPoints": [
+            "Cardiac Stabilization First: Administer IV Calcium Gluconate 10% (1 g) over 2–5 minutes under continuous telemetry to stabilize the myocardial membrane against lethal arrhythmias.",
+            "Intracellular Potassium Shift: Administer IV Regular Insulin 10 units with Dextrose 50% (D50W) 25 g IV (monitor point-of-care glucose closely) and nebulized Albuterol 10–20 mg, while preparing potassium removal (diuresis if responsive or emergent hemodialysis).",
+            "Septic Shock Hemodynamics: Initiate continuous IV Norepinephrine via central line (or verified proximal large-bore IV temporarily) and titrate to MAP >= 65 mmHg.",
+            "Infection & Reassessment: Confirm blood cultures obtained prior to broad-spectrum IV antibiotics, monitor hourly Foley output, lactate clearance, and telemetry resolution of peaked T waves/widened QRS."
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC) & American Heart Association (AHA). Clinical Infection Prevention and Emergency Care Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    }
+  ]
+}

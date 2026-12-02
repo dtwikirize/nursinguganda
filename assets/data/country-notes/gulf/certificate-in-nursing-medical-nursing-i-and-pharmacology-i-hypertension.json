@@ -1,0 +1,154 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-hypertension",
+  "countryKey": "gulf",
+  "category": "Pharmacology",
+  "title": "Hypertension & Hypertensive Crisis: Gulf SI Monitoring & Prometric Pharmacology",
+  "excerpt": "Differentiate chronic hypertension management from life-threatening hypertensive crisis for DHA, DOH, and SCFHS Prometric examinations. Covers standardised BP measurement, UAE MOHAP / Saudi FDA antihypertensive classes, Gulf SI metabolic & renal labs (mmol/L, µmol/L), and culturally sensitive adherence education.",
+  "wordCount": 786,
+  "readMinutes": 8,
+  "visualDomain": "cardiovascular",
+  "headings": [
+    "Acute Presentation & Rapid JCI IPSG Verification",
+    "Prometric Differential Priority: Primary, Secondary, Pregnancy & Crisis Thresholds",
+    "Antihypertensive Pharmacology & Gulf SI Monitoring",
+    "JCI Bedside Intervention & High-Alert Antihypertensive Safety",
+    "Escalation, Cultural Lifestyle Education & Prometric Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Acute Presentation & Rapid JCI IPSG Verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Hypertension** is persistently elevated systemic arterial blood pressure that drives progressive arterial wall thickening, narrowed vascular lumen diameter, and left ventricular hypertrophy—dramatically increasing risk of **stroke, ischaemic heart disease, heart failure, retinopathy, and chronic kidney disease**. Because early hypertension is typically asymptomatic, Prometric questions emphasise both accurate outpatient confirmation and immediate emergency triage when end-organ symptoms appear."
+        },
+        {
+          "type": "bullet",
+          "text": "**Standardised measurement rule:** Unless acute danger signs are present, never diagnose or escalate from a single hurried reading. Seat the patient quietly for 5 minutes with feet flat, back supported, correct cuff size, and arm supported at heart level; repeat and document time, arm, and posture."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 1 & 2 verification:** Confirm two patient identifiers before antihypertensive dosing or blood draws, and immediately notify the physician via **ISBAR** with read-back when severe hypertension (`>= 180/120 mmHg`) coincides with acute target-organ symptoms."
+        }
+      ]
+    },
+    {
+      "title": "Prometric Differential Priority: Primary, Secondary, Pregnancy & Crisis Thresholds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Prometric clinical scenarios distinguish chronic control from acute crises and evaluate cardiovascular risk factors alongside Gulf SI metabolic laboratories."
+        },
+        {
+          "type": "bullet",
+          "text": "**Primary (essential) vs secondary hypertension:** Primary hypertension (~90–95%) has no single identifiable cause and relates to age, family history, obesity, sedentary habits, high dietary sodium, and diabetes. Secondary hypertension stems from renal artery disease, chronic kidney disease, endocrine disorders (hyperaldosteronism, phaeochromocytoma), or sleep apnoea."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypertensive urgency vs emergency:** Both show BP **>= 180/120 mmHg**. **Hypertensive urgency** has no acute organ damage and is lowered gradually with oral therapy; **hypertensive emergency** presents WITH red flags—**severe headache, blurred vision, chest pain, dyspnoea, focal neurological deficit, or rising serum creatinine (µmol/L)**—requiring ICU admission and titrated IV therapy."
+        },
+        {
+          "type": "bullet",
+          "text": "**Pregnancy & Gulf SI risk screening:** In pregnancy, evaluate mother and fetus together for preeclampsia red flags (headache, epigastric pain, visual changes, proteinuria). Screen cardiometabolic risk using **Gulf SI units**: fasting **plasma glucose (normal 3.9–5.5 mmol/L)**, **total cholesterol (< 5.2 mmol/L)**, **serum potassium (3.5–5.0 mmol/L)**, and **serum creatinine (60–110 µmol/L)**."
+        }
+      ]
+    },
+    {
+      "title": "Antihypertensive Pharmacology & Gulf SI Monitoring",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "UAE MOHAP / Saudi FDA Antihypertensive Classes & Prometric Watchpoints",
+          "headers": [
+            "Drug Class & Generic Examples",
+            "Mechanism & Clinical Role",
+            "Gulf SI Lab & Bedside Nursing Watchpoints"
+          ],
+          "rows": [
+            [
+              "ACE Inhibitors\n(Enalapril, Lisinopril, Captopril)",
+              "Inhibit angiotensin II formation; first-line in diabetes, CKD, and heart failure",
+              "Monitor serum K+ (hyperkalaemia > 5.0 mmol/L) and creatinine (µmol/L); watch for dry cough or angioedema; contraindicated in pregnancy"
+            ],
+            [
+              "Angiotensin II Receptor Blockers\n(Valsartan, Losartan)",
+              "Block AT1 receptors; alternative when ACE inhibitor causes cough",
+              "Monitor K+ (mmol/L) and renal function (µmol/L); strictly teratogenic (avoid in pregnancy)"
+            ],
+            [
+              "Calcium Channel Blockers\n(Amlodipine; Diltiazem)",
+              "Arterial vasodilation; dihydropyridines preferred in uncomplicated HTN",
+              "Assess ankle oedema, flushing, dizziness; avoid combining non-dihydropyridines (Diltiazem/Verapamil) with beta-blockers due to severe bradycardia"
+            ],
+            [
+              "Cardioselective Beta-Blockers\n(Nebivolol, Bisoprolol, Metoprolol)",
+              "Block beta-1 receptors, lowering HR and cardiac workload (e.g., Nebivolol 5 mg PO daily)",
+              "Hold and notify prescriber if HR < 50–60 bpm or systolic BP low; never stop abruptly (rebound angina/hypertension)"
+            ],
+            [
+              "Thiazide & Loop Diuretics\n(Hydrochlorothiazide, Furosemide)",
+              "Promote sodium/water excretion; Furosemide reserved for fluid overload/CKD",
+              "Check serum K+ (< 3.5 mmol/L), Na+ (mmol/L), glucose (mmol/L), and daily weights; administer in morning to prevent nocturia"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "JCI Bedside Intervention & High-Alert Antihypertensive Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In **hypertensive emergency**, intravenous titrated infusions—such as **Labetalol IV**, **Nicardipine IV**, or **Glyceryl Trinitrate (GTN)**—are managed as **JCI IPSG 3 high-alert medications** requiring an **independent two-RN double check**, smart infusion pump programming, and frequent arterial or automated BP monitoring."
+        },
+        {
+          "type": "bullet",
+          "text": "**Controlled BP reduction target:** Lower Mean Arterial Pressure (MAP) by **no more than 20–25% in the first hour** (unless aortic dissection requires rapid reduction); precipitous BP drops trigger cerebral or renal ischaemia."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 6 (Fall Precautions):** Teach patients starting vasodilators, ACE inhibitors, or diuretics to rise slowly from lying to sitting to standing to prevent first-dose orthostatic syncope."
+        }
+      ]
+    },
+    {
+      "title": "Escalation, Cultural Lifestyle Education & Prometric Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sustained control requires daily adherence even when feeling well, reduced dietary sodium, weight management, smoking cessation, and regular aerobic activity. In Gulf clinical practice, collaborate with the physician and clinical pharmacist before **Ramadan** so once-daily antihypertensives and diuretics are safely scheduled around **Suhoor and Iftar** without risking daytime dehydration or orthostatic hypotension."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "DHA / DOH / SCFHS Prometric Vignette: Hypertensive Emergency Triage",
+          "text": "A 56-year-old man with poorly controlled hypertension arrives in the Emergency Department reporting a sudden occipital headache, blurred vision, and substernal chest tightness. Observations show **BP 214/126 mmHg**, **HR 98 bpm**, **RR 22 breaths/min**, **SpO2 95%**, and serum **creatinine 168 µmol/L**. **Prometric Priority:** Recognise **hypertensive emergency** with acute target-organ damage (neurological, ocular, cardiac, and renal). Do not simply give oral Captopril and discharge; place on continuous ECG and pulse oximetry, obtain an immediate **12-lead ECG** and troponin, establish IV access, perform an **ISBAR (IPSG 2)** escalation for ICU admission and titrated IV antihypertensive therapy (with **IPSG 3** two-RN smart-pump verification), and target gradual MAP reduction (<= 25% in hour 1) while monitoring neurological status and hourly urine output."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1–6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Specialist Prometric Examination Blueprint & Clinical Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "src-book-cardiac-pharmacology",
+      "title": "Cardiac Pharmacology",
+      "citation": "Jassin Jouria, MD. Cardiac Pharmacology (139 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-prevention-of-cardiovascular-disease",
+      "title": "Prevention of Cardiovascular Disease",
+      "citation": "Open Clinical / Medical Educational Authors. Prevention of Cardiovascular Disease (92 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

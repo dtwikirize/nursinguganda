@@ -1,0 +1,147 @@
+{
+  "slug": "infection-prevention-and-control",
+  "countryKey": "uk",
+  "category": "Leadership, Research & Ethics",
+  "title": "Infection Prevention and Control: NHS Standard Precautions, ANTT, and Chain of Infection",
+  "excerpt": "Apply the NHS National Infection Prevention and Control Manual (NIPCM), WHO 5 Moments for Hand Hygiene, and Aseptic Non-Touch Technique (ANTT) for NMC CBT and UK OSCE assessments. Covers transmission-based precautions, decontamination, and NEWS2 sepsis escalation.",
+  "wordCount": 681,
+  "readMinutes": 7,
+  "visualDomain": "adpie",
+  "headings": [
+    "APIE Assessment: Breaking the Chain of Infection",
+    "Planning: NHS Standard and Transmission-Based Precautions",
+    "Implementation: ANTT, Hand Hygiene, and Decontamination",
+    "Evaluation, Outbreak Surveillance, and SBAR Escalation",
+    "NMC Code Accountability and UK OSCE Vignette"
+  ],
+  "sections": [
+    {
+      "title": "APIE Assessment: Breaking the Chain of Infection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Healthcare-associated infections (HCAIs) such as **MRSA**, **Clostridioides difficile**, and **Candida auris** pose major risks to patient safety across NHS acute and community settings. Using **APIE Assessment**, the UK nurse evaluates both host susceptibility (immunosuppression, indwelling devices, surgical wounds, malnutrition) and environmental transmission risks across the six links in the **chain of infection**: infectious agent, reservoir, portal of exit, mode of transmission, portal of entry, and susceptible host."
+        },
+        {
+          "type": "bullet",
+          "text": "**Clinical risk screening:** On admission, screen patients per **NICE** and NHS trust policy for MRSA colonisation, diarrhoea (stool chart and C. difficile toxin testing), respiratory symptoms, or carbapenemase-producing Enterobacterales (CPE) exposure."
+        },
+        {
+          "type": "bullet",
+          "text": "**Bare Below the Elbows:** Before any clinical contact, assess compliance with the NHS **Bare Below the Elbows** dress code—short sleeves, no wristwatch, no stoned rings, and clean fingernails without varnish or extensions."
+        }
+      ]
+    },
+    {
+      "title": "Planning: NHS Standard and Transmission-Based Precautions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Planning infection control follows the **NHS National Infection Prevention and Control Manual (NIPCM)**, dividing care into **Standard Infection Control Precautions (SICPs)** for every patient and **Transmission-Based Precautions (TBPs)** based on the suspected route of spread."
+        },
+        {
+          "type": "table",
+          "title": "UK NIPCM Transmission-Based Precautions and PPE Selection",
+          "headers": [
+            "Precaution Category",
+            "Key Pathogens / Clinical Triggers",
+            "Required NHS Placement and PPE"
+          ],
+          "rows": [
+            [
+              "Contact Precautions",
+              "MRSA, C. difficile, Norovirus, CPE, draining wounds",
+              "Single room en-suite; disposable apron and gloves; wash hands with soap and water for spore-forming C. difficile or viral gastroenteritis"
+            ],
+            [
+              "Droplet Precautions",
+              "Influenza, Pertussis, Meningococcal disease, RSV",
+              "Single room or cohort bay (at least 1–2 metres separation); Fluid-Resistant Surgical Mask (FRSM Type IIR), eye protection if splash risk, apron, gloves"
+            ],
+            [
+              "Airborne Precautions",
+              "Pulmonary Tuberculosis (TB), Measles, Varicella (chickenpox)",
+              "Negative-pressure isolation room (or single room with closed door); fit-tested FFP3 respirator, eye protection, long-sleeved gown, and gloves"
+            ],
+            [
+              "Decontamination & Waste",
+              "Blood/body fluid spills, sharps, infectious linen",
+              "Orange/yellow clinical waste stream; alginate soluble bag for infectious linen (laundered at ≥ 71°C); never recap needles; use sharps bin below fill line"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: ANTT, Hand Hygiene, and Decontamination",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Hand hygiene** is the single most effective intervention to break the chain of infection. Follow the **WHO 5 Moments for Hand Hygiene** (before touching a patient, before clean/aseptic procedures, after body fluid exposure risk, after touching a patient, and after touching patient surroundings) using alcohol-based hand rub (20–30 seconds) or liquid soap and water (40–60 seconds) when hands are visibly soiled or when caring for **C. difficile** or **Norovirus**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Aseptic Non-Touch Technique (ANTT):** Protect **Key-Parts** (e.g., needle hubs, IV ports, urinary catheter tips) and **Key-Sites** (e.g., insertion sites, open wounds) from contamination using clean tray fields, micro-critical aseptic fields, or sterile gloves for surgical ANTT."
+        },
+        {
+          "type": "bullet",
+          "text": "**Cleaning before disinfection/sterilisation:** Remove visible organic debris with detergent and water before applying chemical disinfectants (such as chlorine-releasing solutions at 1,000–10,000 ppm available chlorine per trust policy; never mix hypochlorite with acids due to toxic chlorine gas release) or sending reusable surgical instruments to sterile services."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation, Outbreak Surveillance, and SBAR Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** monitors clinical outcomes such as absence of pyrexia (temperature > 38.0°C or < 36.0°C), clean dry wound edges, normal **white cell count (4.0–11.0 × 10⁹/L)** and **CRP (< 5 mg/L)**, and timely removal of invasive devices (cannulae and urinary catheters). Any sudden cluster of diarrhoea, pyrexia, or rising **NEWS2** score triggers immediate **SBAR** escalation to the Infection Prevention and Control (IPC) team and medical registrar."
+        },
+        {
+          "type": "bullet",
+          "text": "**Antimicrobial stewardship:** Under **NICE** guidance, collect blood or wound cultures before starting IV antibiotics whenever safe, and review IV-to-oral switch at 48–72 hours to reduce C. difficile and resistance."
+        }
+      ]
+    },
+    {
+      "title": "NMC Code Accountability and UK OSCE Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "UK OSCE & NMC CBT Infection Control Vignette",
+          "text": "A 78-year-old inpatient treated with broad-spectrum **Co-amoxiclav** develops three episodes of watery, foul-smelling diarrhoea and a temperature of **38.2°C**. While leaving the bay, a colleague reaches for the alcohol hand rub dispenser before removing their apron. **Priority UK Nursing Action:** Isolate the patient in a single en-suite room under **Contact Precautions**, send a stool sample for *C. difficile* testing, stop unnecessary antibiotics in discussion with the medical team, and remind your colleague to remove gloves and apron inside the room and wash hands thoroughly with **soap and water**—alcohol gel does not kill *C. difficile* spores."
+        },
+        {
+          "type": "paragraph",
+          "text": "Under **The NMC Code (2018)**, nurses have a duty to practise in line with best evidence, act without delay if infection risks compromise patient safety, and challenge poor IPC practice constructively."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "src-book-microbiology",
+      "title": "Microbiology",
+      "citation": "Open Clinical / Medical Educational Authors. Microbiology (1314 pp.). Free Reference Library; 2017.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-fundamentals-2e",
+      "title": "Nursing Fundamentals 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Fundamentals 2e (1493 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

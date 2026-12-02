@@ -1,0 +1,139 @@
+{
+  "slug": "surgical-shock",
+  "countryKey": "uk",
+  "category": "Midwifery & Maternal Health",
+  "title": "Surgical and Hypovolaemic Shock: ABCDE, NEWS2, and NHS Emergency Resuscitation",
+  "excerpt": "Recognise early compensatory shock and execute immediate UK ABCDE resuscitation, Major Haemorrhage Protocol activation, and NICE NG51 Sepsis 6 bundles. Tailored for NMC CBT Part B and UK OSCE emergency escalation scenarios using BNF drugs and SI units.",
+  "wordCount": 610,
+  "readMinutes": 7,
+  "visualDomain": "emergency",
+  "headings": [
+    "APIE Assessment: ABCDE Primary Survey and Shock Classification",
+    "Planning: NHS Resuscitation Targets and Major Haemorrhage Protocol",
+    "Implementation: Immediate Oxygen, Vascular Access, and BNF Drugs",
+    "Evaluation, NEWS2 Escalation, and SBAR Handover",
+    "NMC Code Accountability and UK Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "APIE Assessment: ABCDE Primary Survey and Shock Classification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shock is acute circulatory failure resulting in inadequate cellular oxygen delivery and tissue hypoxia—**not** merely hypotension. In healthy surgical or obstetric patients, compensatory tachycardia and peripheral vasoconstriction maintain systolic blood pressure until 25%–30% of circulating blood volume is lost. Using **APIE Assessment** and the Resuscitation Council UK **ABCDE approach**, the nurse evaluates airway patency, respiratory rate and SpO2, heart rate, capillary refill time (> 2 seconds), skin temperature, wound or vaginal bleeding, **ACVPU** consciousness, and arterial/venous **lactate (normal < 2.0 mmol/L)**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Early vs decompensated red flags:** Early shock presents with anxiety, tachypnoea, resting tachycardia (> 100 bpm), narrow pulse pressure, and oliguria (< 0.5 mL/kg/hr). Late decompensated shock presents with systolic BP < 90 mmHg, confusion, cold clammy extremities, and rising lactate."
+        }
+      ]
+    },
+    {
+      "title": "Planning: NHS Resuscitation Targets and Major Haemorrhage Protocol",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Planning emergency shock care in the NHS relies on simultaneous senior escalation (**2222** emergency call or Major Haemorrhage Protocol activation) and rapid reversal of the underlying cause—haemorrhage, sepsis, pump failure, anaphylaxis, or tension pneumothorax."
+        },
+        {
+          "type": "table",
+          "title": "UK Shock Classification, Bedside Cues, and First-Line BNF Interventions",
+          "headers": [
+            "Shock Type",
+            "Key Bedside & SI Lab Cues",
+            "Immediate UK NHS / BNF Management"
+          ],
+          "rows": [
+            [
+              "Hypovolaemic / Haemorrhagic",
+              "Tachycardia, pallor, cool clammy skin, falling Hb (normal: 115–165 g/L women; 130–180 g/L men)",
+              "Apply direct pressure to haemorrhage; two large-bore (14G–16G) cannulae; 500 mL Hartmann's or 0.9% Sodium Chloride bolus; Tranexamic Acid 1 g IV + O-neg / crossmatched blood"
+            ],
+            [
+              "Septic Shock (NICE NG51)",
+              "NEWS2 ≥ 5, pyrexia or hypothermia (< 36.0°C), warm vasodilated early, lactate ≥ 2.0 mmol/L",
+              "Sepsis 6 within 1 hour: O2, blood cultures, broad-spectrum IV antibiotics (e.g., Co-amoxiclav/Piperacillin-tazobactam), IV crystalloid, lactate & urine output; Noradrenaline if fluid-refractory"
+            ],
+            [
+              "Cardiogenic Shock",
+              "Hypotension with raised JVP, basal pulmonary crackles, chest pain, SpO2 < 92%",
+              "Sit upright if tolerated, cautious small fluid challenges only if not overloaded, urgent ECG, cardiology/ITU escalation"
+            ],
+            [
+              "Anaphylactic Shock",
+              "Stridor, bronchospasm, urticaria/angioedema, sudden hypotension",
+              "Adrenaline 500 micrograms (0.5 mL of 1 in 1,000) IM into anterolateral thigh STAT; repeat after 5 min if needed; high-flow O2 + IV crystalloid"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: Immediate Oxygen, Vascular Access, and BNF Drugs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During **Implementation**, position the patient flat (or **left lateral tilt** in pregnant patients beyond 20 weeks gestation to relieve aortocaval compression), administer **15 L/min high-flow oxygen** via a non-rebreathe mask, and secure two wide-bore IV cannulae using **ANTT**. Draw urgent bloods for full blood count (**g/L**), group and crossmatch, urea and electrolytes (**mmol/L**), coagulation screen, and venous lactate."
+        },
+        {
+          "type": "bullet",
+          "text": "**Surgical haemorrhage control:** Inspect abdominal dressings, surgical drains, and perineal pads; never remove a saturated initial pressure dressing—reinforce on top while preparing for theatre."
+        },
+        {
+          "type": "bullet",
+          "text": "**Avoid hypothermia:** Use warmed IV fluids and active warming blankets because hypothermia impairs coagulation and worsens metabolic acidosis."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation, NEWS2 Escalation, and SBAR Handover",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** involves continuous monitoring of pulse, BP, SpO2, respiratory rate, **NEWS2**, hourly urine output (≥ 0.5 mL/kg/hr), and serial lactate clearance. Deliver a concise **SBAR** handover to the surgical registrar, anaesthetist, or Critical Care Outreach Team detailing blood loss estimated, fluids infused, and response."
+        }
+      ]
+    },
+    {
+      "title": "NMC Code Accountability and UK Exam Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NMC CBT & UK OSCE Surgical Shock Vignette",
+          "text": "Two hours after emergency Caesarean section, a patient feels dizzy and anxious. Observations show HR **126 bpm**, BP **96/64 mmHg**, RR **24/min**, SpO2 **95%** on air, temperature **35.8°C**, and capillary refill **4 seconds**. Her wound dressing is clean, but a large clot is passed vaginally. **Priority UK Nursing Action:** Do not wait for systolic BP to drop below 90 mmHg—recognise **compensated haemorrhagic shock** (NEWS2 ≥ 7), pull the emergency buzzer / activate **2222 Obstetric Haemorrhage Call**, give 15 L/min O2, infuse a rapid **500 mL Hartmann's solution** bolus via wide-bore IV access, massage the uterine fundus, prepare **Oxytocin** and **Tranexamic Acid 1 g IV** as prescribed, and escalate via **SBAR**."
+        },
+        {
+          "type": "paragraph",
+          "text": "Acting promptly on early physiological cues reflects the **NMC Code (2018)** duty to prioritise people and respond without delay to clinical emergencies."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "src-book-general-pathology-made-easy",
+      "title": "General Pathology Made Easy",
+      "citation": "Abuobieda Bala Abusharib, Mohammed Ahmed Abdulalha, Awad Elkarim Hassan AbdAllah. General Pathology Made Easy (202 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

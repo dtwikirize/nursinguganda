@@ -1,0 +1,160 @@
+{
+  "slug": "dosage-calculations",
+  "countryKey": "uk",
+  "category": "Pharmacology",
+  "title": "Dosage Calculations and Medicines Management (NMC CBT Part A & OSCE)",
+  "excerpt": "Master NHS medicines numeracy, unit conversions, and IV infusion calculations required for the NMC Computer Based Test Part A and UK OSCE drug administration station. Grounded in the British National Formulary (BNF), NMC Code (2018), and MHRA prescribing safety standards.",
+  "wordCount": 796,
+  "readMinutes": 7,
+  "visualDomain": "pharmacology",
+  "headings": [
+    "APIE Assessment and Prescription Verification",
+    "Planning and UK Numeracy Conversion Standards",
+    "Implementation: BNF Calculations, IV Rates, and ANTT Safety",
+    "Evaluation, Incident Reporting, and SBAR Escalation",
+    "NMC Code Accountability and UK Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "APIE Assessment and Prescription Verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Safe medicines administration in the NHS begins with structured **APIE Assessment** before any calculation is performed. Under the **NMC Code (2018)** and Royal Pharmaceutical Society guidance, the registered nurse must verify the patient's identity (full name, date of birth, and NHS or hospital number), allergy status, current weight in kilograms (kg), renal or hepatic function, and clinical indication."
+        },
+        {
+          "type": "bullet",
+          "text": "**Prescription validity check:** Confirm the drug is written using its approved **British National Formulary (BNF)** generic name (such as **Paracetamol**, **Co-amoxiclav**, or **Furosemide**), with an unambiguous dose, route, frequency, start date, and prescriber signature."
+        },
+        {
+          "type": "bullet",
+          "text": "**Clinical appropriateness:** Cross-check baseline observations—for instance, verify **blood glucose** in **mmol/L** before insulin, **blood pressure** and **heart rate** before antihypertensives, and **NEWS2** score before opioids."
+        },
+        {
+          "type": "bullet",
+          "text": "**NMC CBT Part A rule:** Read whether the question asks for a single dose or a total 24-hour dose, and check required rounding precision (whole tablets, nearest 0.1 mL, or whole drops per minute)."
+        }
+      ]
+    },
+    {
+      "title": "Planning and UK Numeracy Conversion Standards",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During the **Planning** phase, convert all prescribed and stock strengths into identical SI units before applying a formula. In UK clinical practice, the BNF advises writing **micrograms** or **nanograms** in full on prescriptions rather than abbreviations to prevent tenfold dosing errors."
+        },
+        {
+          "type": "table",
+          "title": "UK BNF Numeracy Formulas and SI Unit Conversions",
+          "headers": [
+            "Calculation Domain",
+            "Standard UK Formula / Conversion",
+            "NHS Clinical Safety Watchpoint"
+          ],
+          "rows": [
+            [
+              "SI Mass Conversions",
+              "1 kg = 1,000 g · 1 g = 1,000 mg · 1 mg = 1,000 micrograms (mcg)",
+              "Move decimal point 3 places right when converting down (e.g., 0.25 mg = 250 micrograms)"
+            ],
+            [
+              "Oral Tablets & Liquids",
+              "Volume or Tablets = (Dose Prescribed ÷ Dose Available) × Stock Volume",
+              "For scored tablets, confirm with BNF/pharmacy whether splitting is licensed; never crush modified-release tablets"
+            ],
+            [
+              "Weight-Based Dosing",
+              "Total Dose = Prescribed Dose (mg/kg or micrograms/kg) × Patient Weight (kg)",
+              "Use actual body weight unless local NHS trust policy specifies ideal body weight in obesity"
+            ],
+            [
+              "Gravity IV Drip Rate",
+              "Drops/min = (Volume in mL × Drop Factor [20 gtt/mL clear; 15 gtt/mL blood]) ÷ Time in minutes",
+              "Round gravity drops/min to the nearest whole number; use a volumetric infusion pump (mL/hr) for high-risk infusions"
+            ],
+            [
+              "Infusion Pump Rate",
+              "Rate (mL/hr) = Total Volume (mL) ÷ Total Hours (hr)",
+              "Standard NHS Hartmann's or 0.9% Sodium Chloride 500 mL bolus over 15–30 minutes requires direct monitoring"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: BNF Calculations, IV Rates, and ANTT Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During **Implementation**, apply **Aseptic Non-Touch Technique (ANTT)** when reconstituting parenteral medicines and perform an independent two-person check for high-alert drugs (such as **IV Potassium Chloride**, **Insulin**, **Heparin**, **Morphine**, and paediatric doses). Never administer a medicine if the prescription is illegible or if the calculated volume exceeds practical clinical limits."
+        },
+        {
+          "type": "bullet",
+          "text": "**Worked tablet example:** Prescribed **Paracetamol 1 g** PO every 6 hours; stock is 500 mg tablets. Convert 1 g to 1,000 mg; 1,000 ÷ 500 = **2 tablets**. Verify total daily dose does not exceed **4 g in 24 hours** (or reduced maximum in adults under 50 kg or with hepatic impairment per BNF)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Worked IV drip rate example:** Prescribed **0.9% Sodium Chloride 1,000 mL** over 8 hours using a standard UK clear-fluid giving set (20 drops/mL). Drops/min = (1,000 × 20) ÷ (8 × 60) = 20,000 ÷ 480 = **41.67 → 42 drops/min**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Worked liquid example:** Prescribed **Amoxicillin 375 mg** PO; stock suspension is 250 mg in 5 mL. Volume = (375 ÷ 250) × 5 = **7.5 mL** measured with an enteral oral syringe."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation, Incident Reporting, and SBAR Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** involves signing the electronic or paper drug chart immediately after witnessing administration, recording batch numbers and expiry dates for controlled or biological products, and reassessing the patient's therapeutic response (e.g., pain score or temperature in **°C**). If a prescription error, calculation discrepancy, or adverse drug reaction occurs, hold the dose and escalate promptly using **SBAR**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Duty of Candour & MHRA:** Under the **NMC Code (2018)**, nurses must be open and honest with the patient if a medication error occurs, complete an NHS trust incident report (e.g., Datix) to support learning, and report suspected adverse drug reactions via the **MHRA Yellow Card** scheme."
+        }
+      ]
+    },
+    {
+      "title": "NMC Code Accountability and UK Exam Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NMC CBT Numeracy & OSCE Safety Vignette",
+          "text": "A post-operative patient weighing 70 kg is prescribed **Co-amoxiclav 1.2 g IV** every 8 hours and **Hartmann's solution 500 mL** over 4 hours via an infusion pump. On inspecting the drug chart, you notice **Paracetamol 1 g IV** was given 2 hours ago, yet the prescriber has also written **Paracetamol 1 g PO** PRN with no minimum 4-hour interval specified. **Priority UK Nursing Action:** Calculate the pump rate as 500 ÷ 4 = **125 mL/hr**, administer Co-amoxiclav using ANTT after confirming no penicillin allergy, withhold duplicate Paracetamol, and use **SBAR** to ask the prescriber to clarify the interval and maximum 24-hour dose (4 g/24 hr) before signing."
+        },
+        {
+          "type": "paragraph",
+          "text": "For UK OSCE success, verbalise every step clearly: check patient identity, allergies, expiry dates, calculation independently, and explain the medicine's purpose and side effects to the patient before administration."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "src-book-nursing-pharmacology",
+      "title": "Nursing Pharmacology",
+      "citation": "Allan Rey Ramirez. Nursing Pharmacology (49 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "title": "Pocket Book of Hospital Care for Obstetric Emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

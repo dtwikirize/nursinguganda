@@ -1,0 +1,132 @@
+{
+  "slug": "leadership-introduction",
+  "countryKey": "usa",
+  "category": "Leadership, Research & Ethics",
+  "title": "Nursing Leadership, Delegation & Quality Improvement (NCLEX Management of Care)",
+  "excerpt": "Master NCLEX-RN Management of Care competencies, including transformational versus autocratic leadership, bases of nursing power, and the NCSBN Five Rights of Delegation across RN, LPN/LVN, and UAP teams. Integrates SBAR handoffs, Just Culture, and IHI Plan-Do-Study-Act (PDSA) quality improvement.",
+  "wordCount": 575,
+  "readMinutes": 8,
+  "visualDomain": "leadership",
+  "headings": [
+    "1. Recognize Cues: Leadership vs Management & Bases of Power",
+    "2. Analyze Cues: Matching Leadership Styles to Clinical Acuity",
+    "3. Generate Solutions: NCSBN Five Rights of Delegation (RN / LPN / UAP)",
+    "4. Take Action: SBAR Handoffs, Just Culture & PDSA Quality Improvement",
+    "5. Evaluate Outcomes & NGN Management of Care Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Leadership vs Management & Bases of Power",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In US healthcare systems, **Management of Care** represents the largest NCLEX-RN test category. While **management** relies on formal organizational authority to coordinate staffing, budgets, and policies, **leadership** is the relational process of influencing, inspiring, and empowering interprofessional teams toward safe, high-quality patient outcomes. Both **formal leaders** (nurse managers, charge RNs) and **informal leaders** (experienced bedside RNs who mentor peers) shape unit safety culture through **authenticity, analytical judgment, adaptability, and ethical accountability**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Position power bases:** *Legitimate* (formal title), *Reward* (scheduling/recognition), and *Coercive* (disciplinary authority)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Personal power bases:** *Expert* (clinical competence and EBP mastery) and *Referent* (trust and respect)—the strongest drivers of sustained nursing engagement."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues: Matching Leadership Styles to Clinical Acuity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Effective nurse leaders adapt their leadership style to clinical urgency rather than relying on one rigid approach. **Transformational leadership** (shared governance, Magnet excellence, staff empowerment) drives long-term quality and retention, whereas **autocratic (directive) leadership** is life-saving during an acute **Code Blue** or mass-casualty triage when rapid, unambiguous commands are essential. **Democratic (participative) leadership** works best for unit scheduling or workflow redesign, while **laissez-faire** leadership fails on acute inpatient units."
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: NCSBN Five Rights of Delegation (RN / LPN / UAP)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When assigning patient care, the RN applies the **NCSBN and ANA Five Rights of Delegation**: (1) **Right Task**, (2) **Right Circumstance** (stable, predictable client), (3) **Right Person** (verified competence and state Nurse Practice Act scope), (4) **Right Direction/Communication** (clear, specific expectations and reporting parameters), and (5) **Right Supervision/Evaluation** (monitoring completion and patient response). Remember: **the RN retains ultimate accountability** for the delegated outcome."
+        },
+        {
+          "type": "table",
+          "title": "US Acute Care Delegation Matrix: RN vs LPN/LVN vs UAP",
+          "headers": [
+            "Clinical Role",
+            "Appropriate Delegable Tasks (Stable Clients)",
+            "Tasks That CANNOT Be Delegated to This Role",
+            "RN Supervision Requirement"
+          ],
+          "rows": [
+            [
+              "**Registered Nurse (RN)**",
+              "Initial & ongoing unstable assessments, **TAPE** duties (**T**eaching, **A**ssessment, **P**lanning, **E**valuation), IV push meds, blood transfusions",
+              "Cannot practice outside state Nurse Practice Act or prescribe independently without APRN licensure",
+              "Accountable for overall care plan and clinical judgment"
+            ],
+            [
+              "**LPN / LVN**",
+              "Oral, IM, subcutaneous, and topical meds (e.g., **Acetaminophen**, insulin, **Albuterol** MDI); sterile dressing changes; Foley catheterization; reinforcing RN teaching",
+              "Initial admission assessment, IV push medications, blood/chemotherapy administration, unstable triage, care plan initiation",
+              "RN validates abnormal cues reported by LPN and handles acute escalations"
+            ],
+            [
+              "**UAP (CNA / Tech)**",
+              "Routine vital signs on stable clients, intake/output, daily weights, ambulation, ADLs, bedmaking, specimen transport, capillary blood glucose if facility-trained",
+              "Any sterile procedure, medication administration, feeding clients with dysphagia/aspiration risk, interpreting vital trends",
+              "Give exact numeric thresholds to report (e.g., *'Notify me if SBP < 100 or temp >= 100.4 °F'*)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: SBAR Handoffs, Just Culture & PDSA Quality Improvement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To satisfy **The Joint Commission** communication goals, standardize escalation and shift handoffs using **SBAR** (*Situation, Background, Assessment, Recommendation*) with closed-loop read-back. When a near-miss or safety event occurs, US nursing leaders apply **Just Culture**—distinguishing human error (system redesign and coaching) and at-risk behavior from reckless disregard—rather than punitive blame. Test workflow fixes using the **Plan-Do-Study-Act (PDSA)** quality improvement cycle before scaling unit-wide."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Management of Care Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Evaluate leadership effectiveness through measurable patient safety metrics—reduced fall rates, lower HAI incidence, timely medication administration, staff retention, and closed-loop resolution of **Sentinel Events** or near-miss safety reports."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NGN Management of Care Vignette: Charge RN Delegation & Safety",
+          "text": "**Scenario:** A charge RN assigns morning duties across an RN, LPN, and UAP on a medical-surgical unit: (1) stable client 2 days post-op needing an abdominal dressing change and oral **Acetaminophen**, (2) stable heart failure client needing daily weight and morning vitals, (3) newly admitted client with acute GI bleed (HR 118 bpm, Hgb 6.8 g/dL) needing packed RBC transfusion, and (4) diabetic client needing initial insulin self-injection teaching. **NGN Delegation Solution:** Assign Task 1 to the **LPN**, Task 2 to the **UAP** (with instructions to report weight gain > 2 lb or SpO2 < 92%), and retain Tasks 3 and 4 for the **RN** (blood transfusion and initial teaching)."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "src-book-textbook-of-patient-safety-and-clinical-risk-management",
+      "citation": "Liam Donaldson, Walter Ricciardi, Susan Sheridan, Riccardo Tartaglia. Textbook of Patient Safety and Clinical Risk Management (493 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-quality-improvement-theory-and-practice-in-healthcare",
+      "citation": "Ruth Boaden, Gill Harvey et al.. Quality Improvement- Theory and Practice in Healthcare (152 pp.). Free Reference Library; 2008.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

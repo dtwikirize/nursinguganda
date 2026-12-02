@@ -1,0 +1,156 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-ll-and-pharmacology-ll-diabetes-mellitus",
+  "countryKey": "australia",
+  "category": "Pharmacology",
+  "title": "Diabetes Mellitus: Glycaemic Emergencies, Pharmacology & Person-Centred Care (Australian PBS & SI)",
+  "excerpt": "Master Type 1 and Type 2 diabetes mellitus using Australian SI blood glucose targets (mmol/L), PBS pharmacology, and APINCH high-alert insulin safety under NSQHS Standards 4 and 8. Covers the Rule of 15 for hypoglycaemia, DKA/HHS resuscitation, sick-day plans, and culturally safe NDSS education.",
+  "wordCount": 783,
+  "readMinutes": 8,
+  "visualDomain": "endocrine",
+  "headings": [
+    "Pathophysiology, Classification & Australian SI Diagnostic Targets",
+    "Acute Glycaemic Emergencies: Hypoglycaemia, DKA & HHS",
+    "Australian PBS Pharmacotherapy & APINCH Insulin Safety (NSQHS Std 4)",
+    "Australian SI Glycaemic & Pharmacology Safety Table",
+    "Culturally Safe Self-Management, NDSS & Ahpra OBA Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Pathophysiology, Classification & Australian SI Diagnostic Targets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Diabetes mellitus** is a chronic metabolic disorder characterised by sustained hyperglycaemia resulting from absolute insulin deficiency (**Type 1**, autoimmune beta-cell destruction), progressive insulin resistance with relative beta-cell failure (**Type 2**), or **gestational diabetes mellitus (GDM)** arising in pregnancy."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Australia, all blood glucose levels (BGLs) are reported strictly in **mmol/L**. Diagnosis in non-pregnant adults is confirmed by **fasting plasma glucose >= 7.0 mmol/L**, **2-hour OGTT >= 11.1 mmol/L**, **random plasma glucose >= 11.1 mmol/L** with classic symptoms (polyuria, polydipsia, unexplained weight loss), or **HbA1c >= 6.5% (48 mmol/mol)**. Inpatient general glycaemic targets typically sit at **5.0–10.0 mmol/L** to avoid both acute hypoglycaemia and osmotic diuresis."
+        }
+      ]
+    },
+    {
+      "title": "Acute Glycaemic Emergencies: Hypoglycaemia, DKA & HHS",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Infection, trauma, missed insulin, corticosteroid therapy, or surgical stress can precipitate life-threatening metabolic decompensation requiring urgent **NSQHS Standard 8** escalation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypoglycaemia (BGL < 4.0 mmol/L):** Manifests with autonomic cues (diaphoresis, tremor, palpitations, hunger) progressing to neuroglycopenia (confusion, slurred speech, seizures, coma). If conscious with safe swallow, apply the **Rule of 15**: give **15 g fast-acting carbohydrate** (for example, 150 mL regular soft drink or 4 glucose tablets), recheck BGL in **15 minutes**, and follow with a long-acting carbohydrate snack once **>= 4.0 mmol/L**. If unconscious or unable to swallow safely, maintain airway and give **IV 10% or 50% glucose** or **Glucagon 1 mg IM**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Diabetic Ketoacidosis (DKA):** Driven by severe insulin deficiency—typically **BGL > 11.0 mmol/L** (note **euglycaemic DKA** can occur with normal BGL on SGLT2 inhibitors), **blood ketones >= 3.0 mmol/L**, **venous pH < 7.30**, and **bicarbonate < 15 mmol/L**, accompanied by nausea, vomiting, abdominal pain, **Kussmaul deep rapid breathing**, acetone breath, and dehydration. Priority management: **0.9% Sodium Chloride** rehydration, fixed-rate **IV soluble/regular insulin infusion** (never omit basal insulin without specialist protocol), and close **serum potassium (3.5–5.0 mmol/L)** monitoring because insulin drives K+ intracellularly."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hyperosmolar Hyperglycaemic State (HHS):** Seen mainly in older adults with Type 2 diabetes; profound hyperglycaemia (**BGL > 30.0 mmol/L**), severe dehydration, and hyperosmolality without significant ketonaemia or acidosis."
+        }
+      ]
+    },
+    {
+      "title": "Australian PBS Pharmacotherapy & APINCH Insulin Safety (NSQHS Std 4)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Insulin** is an **APINCH high-risk medicine** under **NSQHS Standard 4 (Medication Safety)**. Australian hospitals use the **National Subcutaneous Insulin Chart** and mandate independent two-nurse double checks for insulin doses, clear distinction of units (write *units* in full, never *U*), and rotation of injection sites."
+        },
+        {
+          "type": "bullet",
+          "text": "**Metformin (first-line Type 2):** Suppresses hepatic gluconeogenesis without causing monotherapy hypoglycaemia; withhold per **eTG** during acute hypoxia, sepsis, severe dehydration, or for 48 hours around iodinated IV contrast if renal function is impaired (**eGFR < 30 mL/min/1.73 m2** contraindicated) due to lactic acidosis risk."
+        },
+        {
+          "type": "bullet",
+          "text": "**SGLT2 inhibitors (Empagliflozin, Dapagliflozin):** Provide cardiorenal protection; **withhold 3 days pre-operatively** and during acute illness (*sick-day plan*) to prevent **euglycaemic DKA**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Sulfonylureas (Gliclazide) & GLP-1 RAs (Semaglutide, Dulaglutide):** Gliclazide carries sustained hypoglycaemia risk in older or fasting patients; check nutritional intake before dosing."
+        }
+      ]
+    },
+    {
+      "title": "Australian SI Glycaemic & Pharmacology Safety Table",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Australian SI Diabetes Thresholds, Emergencies & PBS Medication Safety",
+          "headers": [
+            "Condition / Medicine",
+            "Australian SI Diagnostic / Alert Threshold",
+            "Key Assessment Cues",
+            "Priority Nursing & NSQHS Action"
+          ],
+          "rows": [
+            [
+              "Hypoglycaemia",
+              "BGL < 4.0 mmol/L (severe if unconscious)",
+              "Tremor, diaphoresis, confusion, irritability, coma",
+              "Conscious: 15 g fast carbs + recheck 15 min. Unconscious: IV glucose or Glucagon 1 mg IM"
+            ],
+            [
+              "Diabetic Ketoacidosis (DKA)",
+              "BGL > 11.0 mmol/L (or lower if on SGLT2i), ketones >= 3.0 mmol/L, pH < 7.30",
+              "Kussmaul respirations, vomiting, tachycardia, dry mucosa",
+              "MET/ISBAR escalation, 0.9% NaCl fluid resuscitation, IV regular insulin infusion, monitor K+ (3.5–5.0 mmol/L)"
+            ],
+            [
+              "Insulin (APINCH High-Alert)",
+              "Inpatient target 5.0–10.0 mmol/L",
+              "Verify meal tray arrival for rapid-acting analogues; check lipohypertrophy",
+              "Two-clinician double-check on National Subcutaneous Insulin Chart; never omit basal insulin in Type 1"
+            ],
+            [
+              "Metformin & SGLT2 Inhibitors",
+              "Check creatinine (µmol/L), eGFR & blood ketones (mmol/L)",
+              "GI upset, lactic acidosis risk in hypoxia/AKI; DKA symptoms even at normal BGL",
+              "Apply SADMANS sick-day withholding rule; hold SGLT2i 3 days before major surgery"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Culturally Safe Self-Management, NDSS & Ahpra OBA Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Long-term microvascular and macrovascular protection requires annual foot, retinal, renal (urine albumin-to-creatinine ratio), blood pressure, and HbA1c review. Under **NSQHS Standard 2**, link eligible consumers with the **National Diabetes Services Scheme (NDSS)** for subsidised needles, test strips, and continuous glucose monitoring (CGM), and co-design culturally safe nutrition and sick-day education with **Aboriginal and Torres Strait Islander Health Workers** and diabetes educators."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "Ahpra OBA Clinical Vignette: Acute Hypoglycaemia & Basal Insulin Continuity",
+          "text": "At 16:30 on an Australian medical ward, a 26-year-old woman with Type 1 diabetes reports dizziness, sweating, and shakiness before dinner. Her capillary **BGL is 2.9 mmol/L**, HR 112 beats/min, BP 118/74 mmHg, and she is alert with an intact swallow. The nurse immediately gives **15 g fast-acting oral carbohydrate** (150 mL lemonade), remains with her, rechecks BGL after **15 minutes** (now **4.6 mmol/L**), provides a complex carbohydrate snack (wholegrain sandwich), notifies the medical team via **ISBAR** to review her afternoon rapid-acting insulin dose, and ensures her scheduled evening **basal insulin** is NOT omitted once normoglycaemic so rebound DKA is prevented."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "au-acsqhc-nsqhs",
+      "citation": "Australian Commission on Safety and Quality in Health Care (ACSQHC). National Safety and Quality Health Service (NSQHS) Standards (2nd ed.). Sydney: ACSQHC; 2021.",
+      "type": "Australian Safety Standard",
+      "url": "https://www.safetyandquality.gov.au/"
+    },
+    {
+      "id": "au-nmba-standards",
+      "citation": "Nursing and Midwifery Board of Australia (NMBA). Registered Nurse Standards for Practice & Code of Conduct. Melbourne: Ahpra; 2016.",
+      "type": "Australian Regulatory Standard",
+      "url": "https://www.nursingmidwiferyboard.gov.au/"
+    },
+    {
+      "id": "src-book-pharmacology",
+      "title": "Pharmacology",
+      "citation": "Flora Or. Pharmacology (211 pp.). Free Reference Library; 2009.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-for-nurses",
+      "title": "Pharmacology for Nurses",
+      "citation": "Open Clinical / Medical Educational Authors. Pharmacology for Nurses (1217 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

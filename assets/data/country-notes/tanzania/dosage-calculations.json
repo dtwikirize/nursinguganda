@@ -1,0 +1,158 @@
+{
+  "slug": "dosage-calculations",
+  "countryKey": "tanzania",
+  "category": "Pharmacology",
+  "title": "Clinical Dosage Calculations & Rational Drug Safety (TNMC & STG/NEMLIT)",
+  "excerpt": "Master oral, weight-based, and intravenous infusion calculations in Tanzanian SI units for Tanzania Nursing and Midwifery Council (TNMC) licensure exams. Apply Tanzania STG/NEMLIT WHO generic naming, safe zero-error decimal notation, gravity drip rates, and independent double-checking on hospital wards.",
+  "wordCount": 800,
+  "readMinutes": 8,
+  "visualDomain": "pharmacology",
+  "headings": [
+    "Pre-Administration Assessment & Prescription Verification",
+    "TNMC SI Metric Conversions & Core Calculation Methods",
+    "STG/NEMLIT Safe Notation, High-Alert Checks & Administration",
+    "Tanzanian Dosage Formulas & Safety Guardrails Table",
+    "Ward Monitoring, Patient Teaching & TNMC Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Pre-Administration Assessment & Prescription Verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Safe medication administration begins before any calculation. Under **TNMC** professional standards and **Ministry of Health Tanzania STG/NEMLIT** rational drug use principles, the nurse verifies a complete prescription—**patient identity, WHO generic medicine name, dose, route, frequency, duration, and prescriber signature**—and pauses whenever an order conflicts with the patient's clinical condition."
+        },
+        {
+          "type": "bullet",
+          "text": "**Clinical baseline checks:** Verify allergies, pregnancy or breastfeeding status, exact **body weight in kg** (essential for paediatric and critical care dosing), vital signs (**temperature °C**, BP, pulse, respiratory rate), and renal/hepatic markers (**serum creatinine in µmol/L**, **electrolytes in mmol/L**) where ordered."
+        },
+        {
+          "type": "bullet",
+          "text": "**WHO generic naming:** Confirm **Tanzania NEMLIT** generic names carefully—such as **Paracetamol**, **Adrenaline**, **Salbutamol**, **Furosemide**, **Amoxicillin**, **Gentamicin**, and **Oxytocin**—so different brand packages never cause accidental double-dosing."
+        }
+      ]
+    },
+    {
+      "title": "TNMC SI Metric Conversions & Core Calculation Methods",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TNMC licensure numeracy relies on **Tanzanian SI metric conversions** (**1 kg = 1000 g; 1 g = 1000 mg; 1 mg = 1000 mcg; 1 L = 1000 mL**) and systematic problem-solving so units cancel cleanly before arithmetic:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Oral tablets and liquids (Desired / Available x Vehicle, or Ratio-Proportion):** Convert both desired and available strengths to the same unit first. For example, if **600,000 units** of oral penicillin are prescribed every 6 hours and **400,000 units per scored tablet** are stocked, solving `600,000 / 400,000 = 1.5 tablets` (or cross-multiplying `400,000x = 600,000`) ensures the exact dose."
+        },
+        {
+          "type": "bullet",
+          "text": "**Paediatric weight-based dosing:** Multiply **Weight (kg) x Ordered mg/kg/day**, divide by the number of daily doses, and check against **STG/NEMLIT** maximum ceiling limits before converting to **mL** of oral suspension or injectable vial."
+        },
+        {
+          "type": "bullet",
+          "text": "**Gravity IV drip rate (gtt/min) and pump rate (mL/hr):** On Tanzanian wards using gravity giving sets, calculate `[Volume (mL) x Drop Factor (gtt/mL)] / Time (minutes)`, rounding to the nearest whole drop (standard adult macrodrip is typically **20 gtt/mL**; paediatric burette microdrip is **60 gtt/mL**). For an initial **500 mL** bolus of **Ringer's Lactate** in hypovolaemic shock infused over **30 minutes** via a **20 gtt/mL** set, `(500 x 20) / 30 = 333 gtt/min` (wide open with continuous reassessment after each 500 mL bolus, avoiding overload in heart failure)."
+        }
+      ]
+    },
+    {
+      "title": "STG/NEMLIT Safe Notation, High-Alert Checks & Administration",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Prevent 10-fold calculation and transcription errors during prescribing, dispensing, and bedside preparation:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Zero-error decimal and unit rules:** Always use a **leading zero** (`0.5 mg`, never `.5 mg`), never use a **trailing zero** (`5 mg`, never `5.0 mg`), and write **\"units\"** in full instead of `U` or `IU` (to prevent misreading `10U` as `100`)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Independent double-checks:** High-alert medicines—including **Soluble/Isophane Insulin**, **Oxytocin**, **Magnesium sulphate**, **Adrenaline**, **Gentamicin**, and **morphine**—must be calculated independently by two qualified nurses or a nurse and prescriber before administration."
+        },
+        {
+          "type": "bullet",
+          "text": "**Rights of administration & cold-chain/storage:** Apply the rights of medication safety (right patient, medicine, dose, route, time, documentation, and response), protect heat-sensitive items like **Oxytocin** and **Insulin** in monitored refrigeration (**2–8 °C**), and never administer expired or discoloured stock."
+        }
+      ]
+    },
+    {
+      "title": "Tanzanian Dosage Formulas & Safety Guardrails Table",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Core TNMC Dosage Formulas & STG/NEMLIT Safety Checks",
+          "headers": [
+            "Calculation Type",
+            "Standard Formula",
+            "Worked Tanzanian Ward Example",
+            "Safety Guardrail"
+          ],
+          "rows": [
+            [
+              "Tablets / Oral Liquid",
+              "(Desired Dose / Stock Dose) x Stock Volume",
+              "Amoxicillin 500 mg ordered; 250 mg/5 mL stocked -> (500/250) x 5 = 10 mL",
+              "Verify oral syringe mL calibration; shake suspensions well"
+            ],
+            [
+              "IV Gravity Drip Rate",
+              "[Volume (mL) x Drop Factor (gtt/mL)] / Time (min)",
+              "1000 mL Ringer's Lactate over 8 hr (480 min), 20 gtt/mL -> (1000x20)/480 = 42 gtt/min",
+              "Confirm drop factor printed on the giving-set pack; reassess lung bases"
+            ],
+            [
+              "Paediatric Weight Dose",
+              "Weight (kg) x Dose (mg/kg) / Concentration",
+              "12 kg child ordered Paracetamol 15 mg/kg -> 180 mg; 120 mg/5 mL -> 7.5 mL",
+              "Never exceed max 60 mg/kg/day (or STG ceiling) for Paracetamol"
+            ],
+            [
+              "Infusion Pump Rate",
+              "Total Volume (mL) / Total Time (hours)",
+              "500 mL 0.9% Sodium Chloride over 4 hours -> 500 / 4 = 125 mL/hr",
+              "Re-check remaining volume hourly against intake-output chart"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ward Monitoring, Patient Teaching & TNMC Exam Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Monitoring, Incident Reporting & Teach-Back:** Observe the patient at the medicine's expected onset and peak—not only at shift handover—documenting vital signs, blood glucose (**mmol/L**), and therapeutic response. Report medication errors or near misses transparently through hospital pharmacovigilance channels to strengthen ward systems. At discharge from a **Dispensary**, **District Hospital**, or **Regional Referral Hospital**, teach patients using **teach-back** in plain **Kiswahili** to use measured **mL** spoons/syringes (never household teaspoons), complete antibiotic courses, avoid unverified herbal mixing, and store medicines away from children and heat."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "TNMC Numeracy & Safety Vignette: Paediatric Microdrip & Unsafe Insulin Order",
+          "text": "On a **District Hospital** paediatric ward, a 10 kg child with severe dehydration requires **500 mL of Ringer's Lactate over 5 hours** using a **60 gtt/mL paediatric microdrip set**. On the neighbouring adult bed, a chart reads **\"Soluble insulin 8U SC before lunch.\"** What should the TNMC nurse do? First, calculate the child's drip rate: `(500 mL x 60 gtt/mL) / (5 x 60 min) = 30,000 / 300 = 100 gtt/min`, while monitoring pulse, capillary refill, and lung fields for fluid overload. Second, **hold the adult insulin order and contact the prescriber** to rewrite **\"8 units\"** in full—never guessing abbreviations like `\"U\"` that risk an 80-unit hypoglycaemic overdose—and perform an **independent two-nurse check** alongside baseline **blood glucose (mmol/L)** before administration."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Examination Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines and National Essential Medicines List for Tanzania (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "src-book-nursing-pharmacology",
+      "title": "Nursing Pharmacology",
+      "citation": "Allan Rey Ramirez. Nursing Pharmacology (49 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "title": "Pocket Book of Hospital Care for Obstetric Emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

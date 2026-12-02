@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
 import CountryFlag from "../components/CountryFlag";
+import CountryPastExamsPanel from "../components/CountryPastExamsPanel";
 import NursingLoader from "../components/NursingLoader";
 import { setPageSeo } from "../components/RouteSeo";
 import { LessonSections } from "../components/TopicVisuals";
@@ -555,7 +556,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   onClick={() => switchTab("practice")}
                   className={`nu-hub-tab-btn ${tab === "practice" || tab === "quiz" ? "is-active" : ""}`}
                 >
-                  Practice &amp; Lab Converter
+                  {countryMeta?.shortName ? `${countryMeta.shortName} Past Exams` : "Past Exams"} &amp; Labs
                 </button>
               )}
               <button
@@ -862,7 +863,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 16px", borderTop: "1px solid #e8ecef", fontSize: "0.78rem", color: "#6a6f73" }}>
                       <span>{course.level} · {course.topicsCount} topics</span>
-                      <span style={{ color: "#8710d8", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                      <span style={{ color: "var(--nu-purple-text)", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}>
                         Start <ArrowRight size={13} />
                       </span>
                     </div>
@@ -921,7 +922,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                                   textDecoration: "none"
                                 }}
                               >
-                                <BookOpen size={13} color="#8710d8" />
+                                <BookOpen size={13} color="var(--nu-purple-text)" />
                                 {slug.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase())}
                               </Link>
                             ))}
@@ -1106,9 +1107,34 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             </div>
           )}
 
-          {/* Tab 4: Interactive Practice Check + Live Unit & Drug Converter */}
+          {/* Tab 4: Country-Specific Past Exams + Practice Check + Live Unit & Drug Converter */}
           {(tab === "practice" || tab === "quiz") && (
             <div style={{ display: "grid", gap: 22, marginBottom: 28 }}>
+              {countryMeta?.key && countryMeta.key !== "uganda" ? (
+                <CountryPastExamsPanel
+                  countryKey={countryMeta.key}
+                  countryName={country.country}
+                  examBadge={countryMeta.examBadge}
+                />
+              ) : (
+                <div className="nu-udemy-box" style={{ padding: 24, display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+                  <div style={{ flex: "1 1 360px" }}>
+                    <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--nu-purple-text)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4 }}>
+                      UNMEB &amp; UHPAB Official Archive
+                    </div>
+                    <h2 style={{ margin: "0 0 6px", fontSize: "1.24rem", color: "#1c1d1f" }}>
+                      109 Ugandan Nursing &amp; Midwifery Past Papers (2019–2025)
+                    </h2>
+                    <p style={{ margin: 0, fontSize: "0.88rem", color: "#6a6f73", lineHeight: 1.5 }}>
+                      Open complete Section A MCQs, Section B short essays, and Section C clinical scenario marking guides with instant PDF export.
+                    </p>
+                  </div>
+                  <Link to="/mock-exams" className="nu-btn nu-btn-primary">
+                    Open 109 Uganda Past Papers <ArrowRight size={15} />
+                  </Link>
+                </div>
+              )}
+
               {quizItems.length > 0 && (
                 <div style={{ background: "var(--nuc-surface)", border: "1px solid var(--nuc-border)", borderRadius: 12, padding: 24 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 18 }}>
@@ -1338,7 +1364,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
             <div>
               <div className="nu-udemy-box" style={{ padding: 24, marginBottom: 20 }}>
                 <h2 style={{ marginTop: 0, color: "#1c1d1f", display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={18} color="#8710d8" /> Step-by-Step Registration Roadmap ({country.country})
+                  <MapPin size={18} color="var(--nu-purple-text)" /> Step-by-Step Registration Roadmap ({country.country})
                 </h2>
                 <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10, lineHeight: 1.65 }}>
                   {(country.steps || []).map((st, idx) => (
@@ -1350,7 +1376,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 20, marginBottom: 28 }}>
                 <div className="nu-udemy-box" style={{ padding: 22 }}>
                   <h3 style={{ marginTop: 0, color: "#1c1d1f", display: "flex", alignItems: "center", gap: 8 }}>
-                    <FileCheck2 size={17} color="#8710d8" /> Required Document Checklist
+                    <FileCheck2 size={17} color="var(--nu-purple-text)" /> Required Document Checklist
                   </h3>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8, lineHeight: 1.55 }}>
                     {(country.documents || []).map((doc, i) => (
@@ -1361,7 +1387,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
 
                 <div className="nu-udemy-box" style={{ background: "#f7f9fa" }}>
                   <h3 style={{ marginTop: 0, color: "#1c1d1f", display: "flex", alignItems: "center", gap: 8 }}>
-                    <CheckCircle2 size={17} color="#8710d8" /> Study Hubs to Prepare
+                    <CheckCircle2 size={17} color="var(--nu-purple-text)" /> Study Hubs to Prepare
                   </h3>
                   <div style={{ display: "grid", gap: 10 }}>
                     {(country.recommendedHubs || []).map((h) => (
@@ -1383,7 +1409,7 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                         }}
                       >
                         <span>{h.label}</span>
-                        <ArrowRight size={15} color="#8710d8" />
+                        <ArrowRight size={15} color="var(--nu-purple-text)" />
                       </Link>
                     ))}
                   </div>

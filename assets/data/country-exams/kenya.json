@@ -1,0 +1,355 @@
+{
+  "countryKey": "kenya",
+  "authority": "Nursing Council of Kenya (NCK)",
+  "unitStandard": "Kenyan SI Units (mmol/L, µmol/L, g/dL, °C)",
+  "overview": "This Kenyan licensure suite mirrors the Nursing Council of Kenya (NCK) KRCHN and BScN licensing examinations, integrating Paper I Adult Medical-Surgical, Emergency, and KEML Pharmacology with Paper II Maternal, Child IMCI, Malaria, HIV, and Community Health competencies. All clinical thresholds, SI laboratory values, facility referral tiers, and essential medicines strictly follow Ministry of Health Kenya Clinical Guidelines, KEMSA/KEML generics, and NASCOP protocols.",
+  "papers": [
+    {
+      "id": "kenya-paper-1",
+      "paperCode": "NCK-PAPER-1",
+      "title": "NCK Licensure Paper I: Adult Medical-Surgical, Emergency & KEML Pharmacology",
+      "examFormat": "NCK Paper I MCQ & Essays",
+      "durationMinutes": 150,
+      "passMarkPct": 60,
+      "instructions": "Answer all 10 multiple-choice questions and both 15-mark Section B short-essay scenarios using Nursing Council of Kenya (NCK) standards, Kenyan SI units, and Kenya Essential Medicines List (KEML) protocols.",
+      "mcqs": [
+        {
+          "id": "kenya-p1-q1",
+          "domain": "Endocrine Emergencies & KEML Insulin",
+          "prompt": "A 21-year-old man with Type 1 diabetes arrives at a Level 4 Sub-County Hospital casualty with vomiting, abdominal pain, Kussmaul respiration (RR **32 breaths/min**), BP **90/56 mmHg**, HR **126 bpm**, random blood glucose **26.4 mmol/L**, and urine ketones **+++**. Serum potassium is **3.8 mmol/L** and urine output via catheter is **45 mL/hr**. After starting the first **1,000 mL of 0.9% Sodium Chloride** IV over 1 hour, what is the priority pharmacological step?",
+          "options": [
+            "Administer 50 mL of 50% Dextrose IV push and start oral Metformin 500 mg.",
+            "Initiate a fixed-rate IV **Soluble Insulin** infusion at **0.1 units/kg/hr** and add **Potassium Chloride (KCl)** to maintenance 0.9% Sodium Chloride bags because insulin shifts potassium intracellularly.",
+            "Administer **NPH (Isophane) Insulin 30 units** subcutaneously immediately and withhold potassium until serum K+ drops below 2.5 mmol/L.",
+            "Infuse 5% Dextrose 1,000 mL rapidly over 30 minutes and omit insulin until ketonuria clears."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under **Kenya National Clinical Guidelines for Diabetes**, Diabetic Ketoacidosis (glucose > 13.9 mmol/L, ketonuria +++, acidosis/Kussmaul breathing) requires initial **0.9% Sodium Chloride** resuscitation followed by fixed-rate IV **Soluble Insulin** (0.1 units/kg/hr). Because insulin drives potassium into cells and serum K+ is **3.8 mmol/L** (< 5.5 mmol/L) with confirmed urine output (**45 mL/hr**), **Potassium Chloride (KCl)** must be added to prevent fatal hypokalaemia."
+        },
+        {
+          "id": "kenya-p1-q2",
+          "domain": "KEML Fluid Therapy & Gravity Drip Calculation",
+          "prompt": "A 64 kg adult inpatient with septic shock is prescribed **Ringer's Lactate 1,500 mL** IV to be infused over **6 hours** via a standard **KEMSA clear-fluid gravity giving set** (drop factor **20 drops/mL**). What drip rate (in **drops/min**, rounded to the nearest whole number) should you regulate?",
+          "options": [
+            "63 drops/min",
+            "83 drops/min",
+            "125 drops/min",
+            "250 drops/min"
+          ],
+          "answerIndex": 1,
+          "rationale": "Gravity drip rate (drops/min) = (Total Volume in mL × Drop Factor) ÷ Time in minutes. Convert 6 hours to minutes: 6 × 60 = 360 minutes. Compute (1,500 × 20) ÷ 360 = 30,000 ÷ 360 = 83.33, which rounds to **83 drops/min**. Note that 63 drops/min erroneously uses a 15 drops/mL blood transfusion giving set."
+        },
+        {
+          "id": "kenya-p1-q3",
+          "domain": "Parenteral Weight-Based KEML Dosing",
+          "prompt": "An adult patient weighing **64 kg** with severe Gram-negative sepsis and normal renal function (serum creatinine **78 µmol/L**) is prescribed **IV Gentamicin 5 mg/kg** once daily. The ward stocks **KEMSA Gentamicin 80 mg in 2 mL** ampoules. What total volume in **mL** must you draw up for dilution prior to administration?",
+          "options": [
+            "2.0 mL",
+            "4.0 mL",
+            "8.0 mL",
+            "16.0 mL"
+          ],
+          "answerIndex": 2,
+          "rationale": "First calculate the weight-based dose: 5 mg/kg × 64 kg = **320 mg**. Next apply the D/H × V formula using stock strength 80 mg in 2 mL: (320 mg ÷ 80 mg) × 2 mL = 4 × 2 mL = **8.0 mL** (4 ampoules). Verify baseline creatinine (µmol/L) and urine output before administering aminoglycosides."
+        },
+        {
+          "id": "kenya-p1-q4",
+          "domain": "Surgical & Hypovolaemic Shock Assessment",
+          "prompt": "Two hours after an emergency laparotomy at a Level 5 County Referral Hospital, a 34-year-old woman reports dizziness and thirst. Observations show HR **122 bpm**, BP **102/68 mmHg**, RR **26 breaths/min**, capillary refill **4 seconds**, and a blood-soaked surgical dressing. Haemoglobin results are pending. Why must the nurse initiate urgent shock resuscitation immediately despite a systolic BP above 90 mmHg?",
+          "options": [
+            "Compensatory sympathetic vasoconstriction and tachycardia maintain arterial pressure until 25%–30% of blood volume is lost, making hypotension a late sign of decompensated shock.",
+            "A systolic BP above 90 mmHg confirms cardiogenic shock, requiring immediate IV Furosemide 40 mg.",
+            "Post-operative thirst, tachycardia, and delayed capillary refill are normal anaesthetic recovery findings.",
+            "The nurse must wait for the laboratory haemoglobin result (g/dL) before inserting a second wide-bore cannula or escalating."
+          ],
+          "answerIndex": 0,
+          "rationale": "Under **Ministry of Health Kenya Clinical Guidelines** and **NCK** surgical competencies, tachycardia (> 100 bpm), tachypnoea, delayed capillary refill (> 2 seconds), and thirst indicate **compensated hypovolaemic (haemorrhagic) shock**. Waiting for systolic BP to drop below 90 mmHg or for lab Hb delays life-saving haemorrhage control, wide-bore IV **Ringer's Lactate** resuscitation, and surgical re-exploration."
+        },
+        {
+          "id": "kenya-p1-q5",
+          "domain": "Anaphylactic Shock Emergency Management",
+          "prompt": "Five minutes after starting an IV Ceftriaxone infusion in a medical ward, a 29-year-old patient develops generalised urticaria, lip oedema, inspiratory stridor, SpO2 **88%**, and BP **76/44 mmHg**. After stopping the infusion and calling for emergency help, what is the immediate first-line drug, dose, and route under **KEML** emergency protocols?",
+          "options": [
+            "**Hydrocortisone 200 mg** slow IV push as monotherapy",
+            "**Adrenaline 1 mg (10 mL of 1:10,000)** rapid IV bolus on a general ward",
+            "**Chlorpheniramine 10 mg** orally with sips of water",
+            "**Adrenaline 0.5 mg (0.5 mL of 1:1,000)** intramuscularly into the anterolateral thigh"
+          ],
+          "answerIndex": 3,
+          "rationale": "First-line emergency treatment for adult anaphylaxis in Kenya is **Adrenaline 0.5 mg (0.5 mL of 1:1,000)** administered **intramuscularly (IM)** into the anterolateral thigh STAT (repeatable every 5 minutes as needed), alongside high-flow oxygen and rapid IV **0.9% Sodium Chloride**. Hydrocortisone and antihistamines are secondary adjuncts and never replace IM Adrenaline."
+        },
+        {
+          "id": "kenya-p1-q6",
+          "domain": "Acute Kidney Injury & Hyperkalaemia",
+          "prompt": "A 58-year-old man admitted with acute kidney injury has serum **creatinine 310 µmol/L**, serum **urea 24.5 mmol/L**, serum **potassium 6.8 mmol/L**, and peaked T waves on the ECG. Which emergency IV agent must be administered first to stabilise the myocardium immediately?",
+          "options": [
+            "**Potassium Chloride 20 mmol** in 500 mL 0.9% Sodium Chloride over 4 hours",
+            "**Enalapril 10 mg** orally STAT",
+            "**Calcium Gluconate 10% (10 mL)** slow IV over 5–10 minutes under ECG monitoring",
+            "**50% Dextrose 50 mL** IV push alone without Soluble Insulin"
+          ],
+          "answerIndex": 2,
+          "rationale": "Severe hyperkalaemia (K+ ≥ 6.5 mmol/L) with ECG changes (peaked T waves) threatens fatal ventricular arrhythmia. Immediate myocardial membrane stabilisation requires **Calcium Gluconate 10% (10 mL)** slow IV, followed promptly by **Soluble Insulin 10 units in 50 mL of 50% Dextrose IV** and nebulised **Salbutamol** to shift potassium intracellularly."
+        },
+        {
+          "id": "kenya-p1-q7",
+          "domain": "Acute Severe Asthma Management",
+          "prompt": "A 26-year-old woman with known asthma arrives at casualty unable to speak in full sentences, with RR **30 breaths/min**, HR **124 bpm**, SpO2 **89%** on room air, and bilateral expiratory wheezes. Which initial combination represents first-line **Kenya MoH / KEML** care?",
+          "options": [
+            "Oxygen to maintain SpO2 **94%–98%**, **Salbutamol 5 mg** via oxygen-driven nebuliser, and **Hydrocortisone 100–200 mg IV** (or **Prednisolone 40–50 mg PO** if able to swallow)",
+            "IV **Diazepam 10 mg** to relieve respiratory distress alongside oral **Amoxicillin 500 mg**",
+            "Oral **Propranolol 40 mg** to lower heart rate below 100 bpm before bronchodilator therapy",
+            "**Aminophylline 250 mg** rapid IV push over 1 minute without supplemental oxygen"
+          ],
+          "answerIndex": 0,
+          "rationale": "Acute severe asthma requires immediate controlled oxygen (SpO2 94%–98%), high-dose nebulised **Salbutamol 5 mg** (with **Ipratropium bromide 0.5 mg** if poor response), and early systemic corticosteroids (**Hydrocortisone IV** or **Prednisolone PO**). Sedatives and beta-blockers (Propranolol) are strictly contraindicated as they precipitate fatal respiratory arrest and bronchospasm."
+        },
+        {
+          "id": "kenya-p1-q8",
+          "domain": "Kenya MoH IPC & Needlestick PEP",
+          "prompt": "While clearing a procedure tray in a Level 4 Sub-County Hospital surgical ward, a nurse sustains a deep needlestick injury from a used hollow-bore cannula stylet. Which immediate first-aid step, **NASCOP Post-Exposure Prophylaxis (PEP)** regimen, and correct sharps container rule apply under **Kenya MoH IPC Guidelines**?",
+          "options": [
+            "Squeeze the puncture vigorously, disinfect the wound with 0.5% chlorine, start PEP within 7 days, and discard recapped needles in a **Yellow Bin**.",
+            "Wash with alcohol hand rub only, await source viral load before PEP, and discard the stylet in a **Red Bin**.",
+            "Apply a digital tourniquet, recap needles using two hands, and dispose in a **Black Bin**.",
+            "Wash immediately with soap and running water without squeezing or bleaching, report to the IPC focal person, start **TDF/3TC/DTG** PEP ideally within **2 hours** (within 72 hours) for **28 days**, and discard uncapped sharps immediately into a puncture-proof **Yellow Safety Box**."
+          ],
+          "answerIndex": 3,
+          "rationale": "Under **Kenya National IPC** and **NASCOP** guidelines, wash needlestick wounds gently with soap and running water (never squeeze or apply bleach/chlorine to tissue), perform baseline testing, and initiate oral **TDF/3TC/DTG** PEP within **2 hours** (maximum 72 hours) for **28 days**. All uncapped sharps go immediately at point of use into a puncture-proof **Yellow Safety Box** sealed at three-quarters full."
+        },
+        {
+          "id": "kenya-p1-q9",
+          "domain": "Acute Stroke Nursing & Pre-CT Priorities",
+          "prompt": "A 62-year-old man presents to a Level 5 County Referral Hospital with sudden left-sided hemiparesis and slurred speech, BP **212/118 mmHg**, random blood glucose **6.2 mmol/L**, and SpO2 **96%**. A cranial CT scan is awaited. Which nursing intervention is safest before CT imaging differentiates ischaemic from haemorrhagic stroke?",
+          "options": [
+            "Give **Aspirin 300 mg** orally immediately and drop BP rapidly to 110/70 mmHg using sublingual Nifedipine.",
+            "Administer **50 mL of 50% Dextrose IV** because 6.2 mmol/L indicates severe hypoglycaemia.",
+            "Keep the patient **nil by mouth (NBM)** until a formal swallow screen is passed, nurse with head elevated **30°**, avoid precipitous BP lowering, and withhold **Aspirin** until haemorrhage is excluded by CT.",
+            "Start **Heparin** anticoagulation immediately in casualty prior to neuroimaging."
+          ],
+          "answerIndex": 2,
+          "rationale": "Before CT excludes intracerebral haemorrhage, antiplatelets (**Aspirin**) and anticoagulants must be withheld. Because dysphagia is common, maintain **NBM** until a formal bedside swallow screen passes to prevent aspiration pneumonia, elevate the head of the bed 30°, and avoid rapid aggressive BP reduction that compromises cerebral perfusion. Blood glucose **6.2 mmol/L** is normal."
+        },
+        {
+          "id": "kenya-p1-q10",
+          "domain": "NCK Scope & Safe Blood Transfusion",
+          "prompt": "An adult patient with symptomatic anaemia (**Hb 5.4 g/dL**) is prescribed 1 unit (**300 mL**) of crossmatched packed red blood cells. Which procedure satisfies **Nursing Council of Kenya (NCK)** and **Kenya National Blood Transfusion Service (KNBTS)** safety standards?",
+          "options": [
+            "Single-nurse check of the bag number, infuse via a 20 drops/mL clear-fluid set over 6 hours, and check vitals only at completion.",
+            "Independent two-person bedside check of patient identity, ABO/Rh group, unit number, and expiry date; infuse via a **15 drops/mL blood transfusion set**; record baseline vitals, observe closely for the first **15 minutes** at a slow initial rate, and complete within **4 hours**.",
+            "Warm the blood bag in warm tap water and piggyback **Ringer's Lactate** into the same IV cannula lumen.",
+            "Administer **Furosemide 80 mg IV** before starting regardless of fluid status and waive patient consent."
+          ],
+          "answerIndex": 1,
+          "rationale": "Safe blood transfusion under NCK and KNBTS standards requires informed consent, an independent two-person bedside check, a **15 drops/mL blood filter giving set** (never Ringer's Lactate in the same line due to calcium-citrate clotting), baseline and **15-minute** post-start vital signs to catch acute haemolytic reactions early, and completion within **4 hours** to prevent bacterial proliferation."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "kenya-p1-s1",
+          "marksLabel": "NCK Section B · Question 1 (15 Marks)",
+          "prompt": "A 24-year-old woman (weight **60 kg**) is admitted to a **Level 4 Sub-County Hospital** casualty with 2 days of polyuria, vomiting, abdominal pain, deep rapid Kussmaul breathing (**RR 32 breaths/min**), dry mucous membranes, **BP 92/58 mmHg**, **HR 124 bpm**, **Temp 37.9°C**, capillary blood glucose **25.8 mmol/L**, urine ketones **+++**, and serum potassium **4.2 mmol/L** (urine output **40 mL/hr** via urinary catheter).\n\n1. State the definitive diagnosis and identify **4 clinical or Kenyan SI biochemical criteria** confirming this emergency. *(3 Marks)*\n2. Calculate her fixed-rate **IV Soluble Insulin** dose (**units/hr**) and the **gravity drip rate (drops/min)** for the second **1,000 mL bag of 0.9% Sodium Chloride** prescribed over **2 hours** using a **20 drops/mL** KEMSA giving set. *(4 Marks)*\n3. Outline the **Kenya MoH / KEML** nursing management over the first 6 hours, including fluid adjustment when glucose drops below **14.0 mmol/L**, **Potassium Chloride** rules, and monitoring. *(5 Marks)*\n4. State **3 patient education and county NCD clinic follow-up** priorities before discharge. *(3 Marks)*",
+          "rubricPoints": [
+            "Diagnosis & Criteria (3 Marks): Correctly diagnoses Diabetic Ketoacidosis (DKA) and cites 4 criteria—hyperglycaemia (25.8 mmol/L, > 13.9 mmol/L), ketonuria (+++), clinical acidosis signs (Kussmaul respiration RR 32/min, vomiting, abdominal pain), and severe hypovolaemia/tachycardia (BP 92/58 mmHg, HR 124 bpm).",
+            "Calculations (4 Marks): (a) Fixed-rate IV Soluble Insulin = 0.1 units/kg/hr × 60 kg = 6.0 units/hr (prepared e.g. 50 units Soluble Insulin in 50 mL 0.9% Sodium Chloride at 6.0 mL/hr); (b) Gravity drip rate = (1,000 mL × 20 drops/mL) ÷ (2 × 60 min) = 20,000 ÷ 120 = 166.7 ≈ 167 drops/min.",
+            "First 6 Hours MoH/KEML Management (5 Marks): Secures two wide-bore IV lines and gives initial 1 L 0.9% Sodium Chloride over 1 hour before starting IV Soluble Insulin; adds Potassium Chloride (e.g., 20 mmol/L) to subsequent saline bags since serum K+ is 4.2 mmol/L (< 5.5 mmol/L) and urine output is adequate (40 mL/hr); switches/adds 5% Dextrose once blood glucose falls below 14.0 mmol/L while continuing insulin to clear ketones; monitors capillary glucose hourly (mmol/L), hourly urine output, vitals, neurological status, and treats precipitating infection.",
+            "Education & County Follow-Up (3 Marks): Teaches sick-day rules (never omit insulin when ill; hydrate and test glucose 4-hourly), proper insulin storage (2°C–8°C) and site rotation to prevent lipohypertrophy, recognition of hypoglycaemia (< 3.9 mmol/L) and DKA warning signs, and enrolment in the Level 3 Health Centre or Level 4 Sub-County Hospital NCD clinic."
+          ]
+        },
+        {
+          "id": "kenya-p1-s2",
+          "marksLabel": "NCK Section B · Question 2 (15 Marks)",
+          "prompt": "At a **Level 3 Health Centre**, a 30-year-old woman 1 hour post-evacuation for incomplete abortion develops heavy vaginal bleeding, restlessness, pallor, **HR 128 bpm**, **BP 88/54 mmHg**, **RR 28 breaths/min**, **SpO2 91%** on room air, capillary refill **4 seconds**, and point-of-care haemoglobin **6.8 g/dL**.\n\n1. Identify the stage of shock and justify your answer using **4 clinical or SI indicators**. *(3 Marks)*\n2. Detail immediate **ABCDE resuscitation** and **KEML emergency pharmacotherapy** within the Level 3 Health Centre scope. *(5 Marks)*\n3. Explain the **Kenya KEPH referral protocol** for safe emergency transfer to a **Level 4 Sub-County Hospital** with CEmONC and blood bank services. *(4 Marks)*\n4. Describe **Kenya MoH IPC** healthcare waste segregation and decontamination actions after managing blood spills and used IV cannulae. *(3 Marks)*",
+          "rubricPoints": [
+            "Shock Classification & Indicators (3 Marks): Identifies decompensated hypovolaemic (haemorrhagic) shock justified by hypotension (BP 88/54 mmHg, systolic < 90 mmHg), marked tachycardia (HR 128 bpm), tachypnoea/hypoxaemia (RR 28/min, SpO2 91%), prolonged capillary refill (4 seconds), restlessness/pallor, and low Hb (6.8 g/dL).",
+            "ABCDE & KEML Resuscitation (5 Marks): Calls for help, positions flat with legs slightly elevated, clears airway and administers high-flow oxygen via non-rebreathe mask (target SpO2 ≥ 94%); inserts two wide-bore (14G–16G) IV cannulae and infuses warmed Ringer's Lactate or 0.9% Sodium Chloride rapid 500–1,000 mL boluses; performs bimanual uterine massage/compression, checks for retained tissue/cervical tears, empties bladder, and gives KEML uterotonics (Oxytocin 10 IU IM / IV infusion or Misoprostol 800 micrograms sublingually) plus Tranexamic Acid 1 g IV over 10 minutes; keeps patient warm and monitors vitals/urine output.",
+            "Kenya KEPH Referral Protocol (4 Marks): Alerts the receiving Level 4 Sub-County Hospital maternity/casualty team by telephone prior to departure; secures patent wide-bore IV fluids running en route with emergency uterotonics and oxygen; accompanies patient with a qualified nurse/midwife and complete written referral note detailing vital signs, blood loss, Hb (6.8 g/dL), and exact time/dose of all KEML medicines given.",
+            "Kenya MoH IPC & Waste Segregation (3 Marks): Performs WHO 5 Moments hand hygiene; wears heavy-duty utility gloves and apron to cover blood spills with 0.5% chlorine (sodium hypochlorite) for 10 minutes before wiping; discards uncapped needles/cannula stylets immediately into a puncture-proof Yellow Safety Box, blood-soaked swabs/gloves into a Yellow Bin, and anatomical/placental tissue into a Red Bin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kenya-paper-2",
+      "paperCode": "NCK-PAPER-2",
+      "title": "NCK Licensure Paper II: Maternal/Child IMCI, Malaria, HIV & Community Health",
+      "examFormat": "NCK Paper II MCQ & Essays",
+      "durationMinutes": 150,
+      "passMarkPct": 60,
+      "instructions": "Answer all 10 multiple-choice questions and both 15-mark Section B essay scenarios grounded in NCK midwifery and community competencies, Kenya MoH IMCI, NASCOP HIV/PMTCT, and National Malaria Control guidelines.",
+      "mcqs": [
+        {
+          "id": "kenya-p2-q1",
+          "domain": "Severe Malaria & IV Artesunate Calculation",
+          "prompt": "A 3-year-old child weighing **14 kg** is admitted to a Level 4 Sub-County Hospital with convulsions, prostration, blood glucose **4.2 mmol/L**, and a positive *Plasmodium falciparum* malaria slide. Under **Kenya National Malaria Treatment Guidelines**, **IV Artesunate** is prescribed at **3.0 mg/kg** (for children < 20 kg) at 0, 12, and 24 hours. When a **60 mg** vial is reconstituted for IV use to a final volume of **6 mL** (**10 mg/mL**), what volume in **mL** must you administer for the 0-hour dose?",
+          "options": [
+            "2.1 mL",
+            "3.4 mL",
+            "4.2 mL",
+            "6.0 mL"
+          ],
+          "answerIndex": 2,
+          "rationale": "Children weighing < 20 kg receive **IV Artesunate 3.0 mg/kg** per dose: 3.0 mg/kg × 14 kg = **42 mg**. Using the IV reconstituted concentration of **10 mg/mL** (60 mg in 6 mL total volume): 42 mg ÷ 10 mg/mL = **4.2 mL** given as a slow IV bolus over 1–2 minutes. Always double-check that 20 mg/mL (3 mL dilution) is reserved for IM use, not IV."
+        },
+        {
+          "id": "kenya-p2-q2",
+          "domain": "Uncomplicated Malaria & Patient Counselling",
+          "prompt": "A 28-year-old non-pregnant woman (weight **58 kg**) tests positive on malaria RDT for uncomplicated *Plasmodium falciparum* malaria at a Level 3 Health Centre. Which **KEML** regimen and counselling instruction follow **Kenya MoH Malaria Guidelines**?",
+          "options": [
+            "**Artemether-Lumefantrine (AL 20/120 mg)**, 4 tablets twice daily for 3 days (6 doses total), taken with a fatty meal or milk to enhance absorption",
+            "**Sulfadoxine-Pyrimethamine (SP)** 3 tablets as a single curative dose",
+            "**Chloroquine** 600 mg daily for 3 days taken on an empty stomach",
+            "**Oral Quinine 600 mg** every 8 hours for 3 days as routine first-line therapy"
+          ],
+          "answerIndex": 0,
+          "rationale": "**Artemether-Lumefantrine (AL 20/120 mg)** is Kenya's first-line treatment for uncomplicated malaria (4 tablets per dose for adults > 35 kg at 0, 8, 24, 36, 48, and 60 hours). Lumefantrine is lipophilic, so taking doses with milk or food containing fat significantly improves bioavailability; patients must repeat a dose if vomiting occurs within 30 minutes. SP is reserved for IPTp in pregnancy."
+        },
+        {
+          "id": "kenya-p2-q3",
+          "domain": "IMCI Diarrhoea Classification & Plan B Calculation",
+          "prompt": "Under **Kenya MoH IMCI** guidelines, an 18-month-old toddler weighing **10 kg** presents to a Level 2 Dispensary with watery diarrhoea for 2 days. On assessment, the child is restless and irritable, has sunken eyes, drinks eagerly, and a skin pinch returns slowly (< 2 seconds). What is the IMCI classification, 4-hour **ORS** volume, and **Zinc** dose?",
+          "options": [
+            "**No Dehydration (Plan A)**; give 100 mL ORS after each stool at home without Zinc",
+            "**Some Dehydration (Plan B)**; administer **750 mL** of low-osmolarity **ORS** over 4 hours (75 mL/kg) plus **Zinc sulphate 20 mg** orally once daily for 10–14 days",
+            "**Severe Dehydration (Plan C)**; infuse **1,000 mL Ringer's Lactate** IV rapidly over 30 minutes",
+            "**Some Dehydration (Plan B)**; give **300 mL** ORS over 4 hours and routine **Ciprofloxacin** for all watery diarrhoea"
+          ],
+          "answerIndex": 1,
+          "rationale": "Restlessness/irritability, sunken eyes, and eager drinking (two or more IMCI signs without lethargy or very slow skin pinch) classify as **Some Dehydration (Plan B)**. IMCI Plan B specifies **75 mL/kg** over 4 hours: 75 mL/kg × 10 kg = **750 mL ORS**, alongside **Zinc sulphate 20 mg/day** for 10–14 days (for children ≥ 6 months) and continued feeding."
+        },
+        {
+          "id": "kenya-p2-q4",
+          "domain": "IMCI Paediatric Pneumonia Cut-Offs",
+          "prompt": "A **14-month-old** child presents to a Level 3 Health Centre with cough for 3 days. There are no general danger signs, no stridor, and **no lower chest indrawing**, and the respiratory rate is **46 breaths/min**. Applying **Kenya MoH IMCI** fast-breathing thresholds (12 months to 5 years: **≥ 40 breaths/min**), what is the correct classification and first-line **KEML** treatment?",
+          "options": [
+            "**No Pneumonia (Cough or Cold)**; advise home soothing remedies only because fast breathing begins at ≥ 50 breaths/min at 14 months.",
+            "**Severe Pneumonia**; administer IM Benzylpenicillin plus Gentamicin and refer immediately to a Level 4 Sub-County Hospital.",
+            "**Pneumonia**; prescribe **Cotrimoxazole** syrup for 10 days as first-line IMCI therapy.",
+            "**Pneumonia**; prescribe oral **Amoxicillin dispersible tablets (DT)** (40 mg/kg/dose twice daily) for 5 days, counsel caregiver on danger signs, and schedule follow-up."
+          ],
+          "answerIndex": 3,
+          "rationale": "For children aged **12 months to 5 years**, IMCI defines fast breathing as **≥ 40 breaths/min**. A respiratory rate of 46 breaths/min without chest indrawing or general danger signs classifies as **Pneumonia**, treated on an outpatient basis with **Amoxicillin dispersible tablets (DT)** (40 mg/kg/dose twice daily for 5 days) under Kenya MoH IMCI guidelines."
+        },
+        {
+          "id": "kenya-p2-q5",
+          "domain": "Eclampsia & Magnesium Sulphate Safety",
+          "prompt": "A woman at 34 weeks gestation arrives at a Level 3 Health Centre having an eclamptic fit, with **BP 172/114 mmHg** and **+++ proteinuria**. The midwife prepares the **Kenya MoH Pritchard Magnesium Sulphate (MgSO4)** loading dose prior to urgent ambulance referral. What is the correct loading regimen and mandatory bedside safety check before maintenance doses?",
+          "options": [
+            "**10 g IV** rapid bolus over 1 minute; monitor random blood glucose 6-hourly only",
+            "**Diazepam 20 mg IV** as the preferred first-line anticonvulsant over Magnesium Sulphate in pregnancy",
+            "**4 g IV** slowly over 5–10 minutes (20% solution) plus **10 g IM** (5 g of 50% solution into each buttock); assess **patellar reflexes**, **respiratory rate (≥ 16/min)**, and **urine output (≥ 30 mL/hr)** prior to each maintenance dose",
+            "**4 g IM** total loading dose; keep **Adrenaline** at the bedside as the specific MgSO4 antidote"
+          ],
+          "answerIndex": 2,
+          "rationale": "The **Kenya MoH Pritchard regimen** delivers a total **14 g loading dose** (**4 g IV** 20% solution over 5–10 min + **10 g IM** 50% solution split 5 g into each buttock). Before every 5 g IM 4-hourly maintenance dose, confirm present **patellar reflexes**, **RR ≥ 16 breaths/min**, and **urine output ≥ 30 mL/hr**; keep **10% Calcium Gluconate (10 mL IV)** available as the specific antidote."
+        },
+        {
+          "id": "kenya-p2-q6",
+          "domain": "Intrapartum Care & AMTSL",
+          "prompt": "Following spontaneous vaginal delivery of a vigorous 3.2 kg term newborn and after palpating the abdomen to exclude an undiagnosed second twin, which action correctly initiates **Active Management of the Third Stage of Labour (AMTSL)** under **Kenya National Obstetric Guidelines**?",
+          "options": [
+            "Administer **Oxytocin 10 IU IM** within 1 minute of birth, perform **controlled cord traction** during a uterine contraction with suprapubic counter-traction, and massage the uterine fundus after placental expulsion.",
+            "Apply vigorous fundal pressure before giving **Ergometrine 0.5 mg IM** regardless of maternal blood pressure.",
+            "Clamp and cut the umbilical cord within 5 seconds of birth in all vigorous infants and omit uterotonics.",
+            "Administer **Oxytocin 10 IU IM** only after placental expulsion and dispose of the placenta in a **Black Bin**."
+          ],
+          "answerIndex": 0,
+          "rationale": "AMTSL prevents postpartum haemorrhage through three evidence-based steps: (1) **Oxytocin 10 IU IM** within 1 minute of birth (after ruling out a second twin), (2) **controlled cord traction** with counter-traction once the uterus contracts, and (3) **uterine massage** after placental delivery. Delayed cord clamping (1–3 minutes) is recommended for vigorous newborns, and the placenta goes into a **Red Bin**."
+        },
+        {
+          "id": "kenya-p2-q7",
+          "domain": "NASCOP HIV / PMTCT & Early Infant Diagnosis",
+          "prompt": "A woman newly diagnosed with HIV at 32 weeks gestation begins antiretroviral therapy in an antenatal clinic and delivers a 3.0 kg term infant at a Level 4 Sub-County Hospital. Which maternal regimen and newborn **PMTCT** follow-up plan align with **NASCOP Kenya HIV Guidelines**?",
+          "options": [
+            "Delay maternal ART until weaning at 12 months and give the infant **TDF/3TC/EFV** from day 1.",
+            "Prohibit breastfeeding for all HIV-exposed infants in Kenya regardless of maternal viral load suppression.",
+            "Use a rapid HIV antibody test at 6 weeks of age to confirm infant HIV status.",
+            "Initiate maternal **TDF/3TC/DTG** once daily; provide infant **Zidovudine (AZT) + Nevirapine (NVP)** prophylaxis from birth, start **Cotrimoxazole** prophylaxis at **6 weeks**, and perform **DNA-PCR Early Infant Diagnosis (EID)** testing at **6 weeks** (or birth if high-risk criteria apply)."
+          ],
+          "answerIndex": 3,
+          "rationale": "Under **NASCOP Kenya Guidelines**, pregnant women living with HIV receive **TDF/3TC/DTG** (Tenofovir/Lamivudine/Dolutegravir) lifelong ART. HIV-exposed infants receive combined **AZT + NVP** prophylaxis from birth, start **Cotrimoxazole** preventive therapy at **6 weeks**, undergo **DNA-PCR** virological testing (EID—never antibody testing in infants < 18 months due to maternal antibodies), and are exclusively breastfed for 6 months while maternal viral suppression is monitored."
+        },
+        {
+          "id": "kenya-p2-q8",
+          "domain": "KEPI Immunisation & Cold-Chain Standards",
+          "prompt": "A mother brings her **6-week-old** infant (who received BCG and OPV 0 at birth) to a Level 3 Health Centre Maternal and Child Health (MCH) clinic. Which vaccines are due at **6 weeks** under the **Kenya Expanded Programme on Immunisation (KEPI)**, and at what temperature must the clinic vaccine refrigerator be maintained?",
+          "options": [
+            "**Measles-Rubella 1 and Yellow Fever**; store all Pentavalent vials frozen at **−20°C**",
+            "**OPV 1, Pentavalent 1 (DPT-HepB-Hib), PCV 10 (1st dose), and Rotavirus 1**; maintain refrigerator temperature between **+2°C and +8°C**",
+            "**BCG booster and HPV**; store vials at **20°C–25°C** room temperature",
+            "**IPV only**; place vaccine vials directly onto frozen ice packs"
+          ],
+          "answerIndex": 1,
+          "rationale": "At **6 weeks**, Kenya's **KEPI** schedule administers **OPV 1**, **Pentavalent 1** (DPT-HepB-Hib), **PCV 10 (dose 1)**, and **Rotavirus 1**. All routine clinic vaccines (especially freeze-sensitive Pentavalent and PCV 10) must be stored strictly between **+2°C and +8°C**, never frozen."
+        },
+        {
+          "id": "kenya-p2-q9",
+          "domain": "Tuberculosis DOTS & Airborne IPC",
+          "prompt": "A 35-year-old man with a 3-week productive cough, night sweats, and weight loss tests **GeneXpert (Xpert MTB/RIF)** positive for *Mycobacterium tuberculosis* without rifampicin resistance. Which **Kenya National TB Programme (NTLD-P)** regimen and airborne precaution apply?",
+          "options": [
+            "Treat with **Rifampicin monotherapy** for 2 months to prevent hepatotoxicity.",
+            "Administer **Amoxicillin + Gentamicin** for 14 days before ordering sputum testing.",
+            "Initiate **2RHZE / 4RH** (2 months Rifampicin, Isoniazid, Pyrazinamide, Ethambutol intensive phase, then 4 months Rifampicin and Isoniazid continuation phase) with **Pyridoxine** as indicated; nurse in a well-ventilated space with **N95 respirators** for staff and surgical mask for the patient.",
+            "Isolate the patient in an unventilated room alongside immunocompromised patients using cloth masks only."
+          ],
+          "answerIndex": 2,
+          "rationale": "Drug-susceptible pulmonary TB in Kenya is treated under DOTS with **2RHZE / 4RH** (6-month standard regimen) plus **Pyridoxine** to prevent Isoniazid-induced peripheral neuropathy. Airborne IPC requires natural or mechanical cross-ventilation, sputum cough etiquette, a surgical mask on the infectious patient during transport, and fit-checked **N95 respirators** for staff."
+        },
+        {
+          "id": "kenya-p2-q10",
+          "domain": "Community Health Strategy & IDSR Outbreak Control",
+          "prompt": "During home visits linked to a **Level 2 Dispensary**, a **Community Health Promoter (CHP)** identifies 4 neighbours in one household developing profuse 'rice-water' diarrhoea, vomiting, and sunken eyes within 24 hours. What is the priority public health and nursing response under Kenya's **Community Health Strategy** and **IDSR** guidelines?",
+          "options": [
+            "Wait 14 days for stool culture confirmation before informing Sub-County health authorities.",
+            "Treat immediately as suspected **cholera** (immediately notifiable under **IDSR** within 24 hours), initiate **ORS/Ringer's Lactate** rehydration (Plan B/C), isolate in a dedicated treatment area with **0.5%–2% chlorine** disinfection, and coordinate safe water/sanitation tracing with the Sub-County Public Health Officer and CHPs.",
+            "Instruct the household to withhold all fluids until vomiting stops and bury soiled linen untreated.",
+            "Distribute **Loperamide** tablets to all household members to halt diarrhoea."
+          ],
+          "answerIndex": 1,
+          "rationale": "Acute profuse 'rice-water' diarrhoea clustering in a household indicates suspected **cholera**, an immediately notifiable disease under Kenya's **Integrated Disease Surveillance and Response (IDSR)** framework. Immediate priorities are aggressive fluid resuscitation (ORS/IV **Ringer's Lactate**), isolation and chlorine disinfection of excreta/vomitus, 24-hour notification to the Sub-County Disease Surveillance Coordinator, and CHP-supported water/hygiene education."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "kenya-p2-s1",
+          "marksLabel": "NCK Section B · Question 1 (15 Marks)",
+          "prompt": "A 26-year-old primigravida at 39 weeks gestation is monitored in active labour at a **Level 4 Sub-County Hospital**. At 08:00, cervical dilatation is **5 cm**, **FHR 142 bpm**, clear liquor, and **BP 130/84 mmHg**. At 12:00, cervical dilatation remains **5 cm** (crossing the **Alert Line** on the **Kenya MoH Partograph**), contractions are 2 in 10 minutes lasting 25 seconds, **FHR is 104 bpm** with late decelerations, **BP is 164/108 mmHg** with **++ proteinuria**, and she reports severe frontal headache and blurred vision.\n\n1. Interpret **3 abnormal partograph and maternal clinical findings** from the 12:00 assessment. *(3 Marks)*\n2. Detail immediate intrapartum stabilisation, **KEML pharmacotherapy** (**Magnesium Sulphate** Pritchard regimen and antihypertensive care), and preparation for emergency delivery. *(6 Marks)*\n3. Outline **newborn resuscitation readiness** and **Essential Newborn Care** immediately after birth. *(3 Marks)*\n4. State **3 Respectful Maternity Care (RMC)** and **NASCOP PMTCT / postnatal** nursing actions. *(3 Marks)*",
+          "rubricPoints": [
+            "Partograph & Clinical Interpretation (3 Marks): Identifies (1) Secondary arrest / primary dysfunctional labour crossing the Alert Line (0 cm dilatation over 4 hours with inadequate contractions); (2) Acute fetal distress (bradycardia FHR 104 bpm < 110 bpm with late decelerations); and (3) Severe pre-eclampsia with imminent eclampsia (BP 164/108 mmHg ≥ 160/110 mmHg, ++ proteinuria, frontal headache, and blurred vision).",
+            "Stabilisation, KEML Pharmacotherapy & Delivery Prep (6 Marks): Places mother in left lateral tilt, administers high-flow oxygen, inserts wide-bore IV cannula with cautious Ringer's Lactate (avoiding fluid overload in severe pre-eclampsia), and monitors catheter urine output; administers Kenya MoH Pritchard Magnesium Sulphate loading dose (4 g IV 20% over 5–10 min + 10 g IM 50%, 5 g each buttock) with 10% Calcium Gluconate antidote ready; starts oral Nifedipine 10–20 mg or IV Hydralazine per MoH severe hypertension protocol; obtains informed consent, checks Hb (g/dL)/blood group, and expedites emergency Caesarean section.",
+            "Newborn Resuscitation & Essential Care (3 Marks): Prepares warm resuscitation corner with bag-valve-mask, suction, and dry towels before delivery; dries and stimulates immediately (initiating positive-pressure ventilation within the Golden Minute if apnoeic/HR < 100 bpm); provides delayed cord clamping (1–3 min) if vigorous, skin-to-skin warmth, Chlorhexidine 7.1% cord gel, Tetracycline 1% eye ointment, and Vitamin K1 1 mg IM.",
+            "RMC & NASCOP Postnatal Actions (3 Marks): Explains clinical urgency calmly to the woman and her birth companion while respecting dignity and consent; verifies maternal HIV/syphilis/HepB status and provides NASCOP PMTCT prophylaxis/EID linkage if positive; monitors postpartum BP, lochia, patellar reflexes, RR, and urine output closely for 24–48 hours post-delivery (continuing MgSO4 for 24 hours post-delivery/last fit)."
+          ]
+        },
+        {
+          "id": "kenya-p2-s2",
+          "marksLabel": "NCK Section B · Question 2 (15 Marks)",
+          "prompt": "A 2-year-old boy weighing **12 kg** is brought to a **Level 3 Health Centre** following referral by a **Community Health Promoter (CHP)**. He has had fever (**39.4°C**) and cough for 3 days, became lethargic today, and had one convulsion this morning. Assessment shows **RR 54 breaths/min** with **lower chest indrawing**, **SpO2 88%** on room air, capillary refill **2 seconds**, random blood glucose **2.6 mmol/L**, **Hb 6.4 g/dL**, and positive *Plasmodium falciparum* malaria RDT.\n\n1. Classify the child's conditions under **Kenya MoH IMCI** citing the clinical and Kenyan SI criteria. *(3 Marks)*\n2. Calculate the exact emergency **KEML** doses and volumes for: (a) **10% Dextrose IV** at **5 mL/kg**; (b) **IV Artesunate** at **3.0 mg/kg** using reconstituted **10 mg/mL** IV solution; and (c) **IV Benzylpenicillin** at **50,000 IU/kg** using a **1,000,000 IU** vial reconstituted in **5 mL** sterile water. *(6 Marks)*\n3. Outline immediate **oxygen, antipyretic, and safe pre-referral stabilisation** to a **Level 4 Sub-County Hospital**. *(3 Marks)*\n4. Describe **3 community prevention and follow-up measures** coordinated with the **Level 1 Community Health Promoter (CHP)**. *(3 Marks)*",
+          "rubricPoints": [
+            "IMCI Classification (3 Marks): Classifies (1) Very Severe Febrile Disease / Severe Malaria (lethargy, convulsion, Temp 39.4°C, positive P. falciparum RDT, severe anaemia Hb 6.4 g/dL); (2) Severe Pneumonia (RR 54/min ≥ 40/min for 12–59 months plus lower chest indrawing, hypoxaemia SpO2 88%, and general danger signs lethargy/convulsions); and (3) Hypoglycaemia (blood glucose 2.6 mmol/L, < 3.0 mmol/L threshold in a severely ill child).",
+            "Emergency KEML Calculations (6 Marks): (a) 10% Dextrose IV = 5 mL/kg × 12 kg = 60 mL slow IV over 2–3 minutes (recheck capillary glucose in 15–30 min); (b) IV Artesunate = 3.0 mg/kg × 12 kg = 36 mg → 36 mg ÷ 10 mg/mL = 3.6 mL slow IV; (c) IV Benzylpenicillin = 50,000 IU/kg × 12 kg = 600,000 IU → (600,000 ÷ 1,000,000) × 5 mL = 3.0 mL IV/IM (plus IM/IV Gentamicin 7.5 mg/kg × 12 = 90 mg per IMCI severe pneumonia protocol).",
+            "Pre-Referral Stabilisation (3 Marks): Maintains patent airway in recovery position and gives humidified oxygen via nasal prongs to keep SpO2 ≥ 90%–94%; administers Paracetamol 15 mg/kg (180 mg) PR/PO if safe for fever/comfort; arranges urgent ambulance transfer with nurse escort, continuous oxygen, glucose monitoring, and detailed IMCI referral note to Level 4 Sub-County Hospital for inpatient paediatric care and blood grouping/transfusion assessment.",
+            "Community Prevention & CHP Follow-Up (3 Marks): Coordinates with Level 1 CHP to reinforce sleeping under long-lasting insecticidal nets (LLINs), verify KEPI immunisation completeness (PCV 10, Pentavalent, Measles-Rubella), improve household nutrition/handwashing/indoor ventilation, and educate caregivers on danger signs (convulsions, lethargy, fast breathing, inability to drink) for early care-seeking."
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines for Management and Referral of Common Conditions & Kenya Essential Medicines List. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "ke-nascop-guidelines",
+      "citation": "National AIDS & STI Control Programme (NASCOP), Ministry of Health Republic of Kenya. Kenya HIV Prevention and Treatment Guidelines. Nairobi: MoH Kenya; 2022.",
+      "type": "Kenya National HIV & PMTCT Guideline"
+    }
+  ]
+}

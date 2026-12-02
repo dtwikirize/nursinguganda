@@ -1,0 +1,146 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-ll-and-pharmacology-ll-diabetes-mellitus",
+  "countryKey": "canada",
+  "category": "Pharmacology",
+  "title": "Diabetes Mellitus, DKA & Insulin Safety in Canadian SI Units (NCLEX-RN / REx-PN)",
+  "excerpt": "Manage Type 1 and Type 2 diabetes mellitus, diabetic ketoacidosis (DKA), and hypoglycemia using Canadian SI glucose thresholds (mmol/L). Apply Health Canada insulin safety, ISMP Canada double-checks, and culturally safe self-management education.",
+  "wordCount": 680,
+  "readMinutes": 9,
+  "visualDomain": "endocrine",
+  "headings": [
+    "Holistic Entry-to-Practice Assessment & Glycemic Recognition",
+    "Clinical Reasoning: Hypoglycemia vs. Diabetic Ketoacidosis (SI)",
+    "Therapeutic Interventions & ISMP Canada Insulin Safety",
+    "Relational Care, Cultural Safety & Self-Management Teaching",
+    "Canadian SI Glycemic Table & Acute Care Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Holistic Entry-to-Practice Assessment & Glycemic Recognition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Diabetes mellitus is a chronic endocrine disorder affecting carbohydrate, protein, and lipid metabolism, fluid homeostasis, and microvascular and macrovascular integrity. **Type 1 diabetes** results from autoimmune beta-cell destruction and absolute insulin deficiency, whereas **Type 2 diabetes** involves insulin resistance and progressive beta-cell dysfunction."
+        },
+        {
+          "type": "paragraph",
+          "text": "During holistic Canadian nursing assessment, evaluate polyuria, polydipsia, polyphagia, unintentional weight loss, fatigue, blurred vision, foot neuropathy, slow-healing ulcers, and occult infection. All Canadian point-of-care and laboratory glucose values use **SI units (mmol/L)**: normal fasting glucose is **3.9–5.5 mmol/L**, diabetes is diagnosed at **>= 7.0 mmol/L** fasting (or HbA1c **>= 6.5%**), and acute **hypoglycemia** is defined below **4.0 mmol/L**."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Reasoning: Hypoglycemia vs. Diabetic Ketoacidosis (SI)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Acute glycemic emergencies demand rapid differentiation. **Hypoglycemic coma** develops abruptly from excess insulin or oral sulfonylureas (such as **Glyburide**), missed meals, or unaccustomed exercise, causing diaphoresis, tremor, tachycardia, confusion, seizures, and coma when blood glucose drops below **4.0 mmol/L**."
+        },
+        {
+          "type": "paragraph",
+          "text": "By contrast, **Diabetic Ketoacidosis (DKA)** reflects severe insulin deficiency—often triggered by infection, missed insulin, or physiologic stress—producing marked hyperglycemia (typically **> 13.9 mmol/L**), ketonemia, metabolic acidosis (**pH < 7.30**), osmotic dehydration, headache, nausea, vomiting, dry skin, **Kussmaul deep rapid respirations**, fruity acetone breath, and altered mentation."
+        }
+      ]
+    },
+    {
+      "title": "Therapeutic Interventions & ISMP Canada Insulin Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DKA resuscitation prioritizes restoring intravascular volume before aggressive insulin lowering: infuse ordered **0.9% sodium chloride** first to stabilize perfusion, followed by a continuous **regular (soluble) IV insulin infusion** via a smart pump and **potassium replacement** guided by serial SI electrolytes."
+        },
+        {
+          "type": "bullet",
+          "text": "**Potassium Before Insulin Check:** Insulin drives potassium intracellularly; if baseline serum **K+ is < 3.3 mmol/L**, hold IV insulin and notify the prescriber for potassium repletion first to prevent fatal dysrhythmias."
+        },
+        {
+          "type": "bullet",
+          "text": "**ISMP Canada Insulin Guardrails:** Insulin is a top high-alert medication. Perform an **independent double-check** of dose, concentration, and pump rate; always spell out **\"units\"** (never `U`), and monitor hourly capillary glucose (**mmol/L**)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypoglycemia Rescue:** If the client is awake and able to swallow with glucose **< 4.0 mmol/L**, give **15 g fast-acting carbohydrate** and recheck in 15 minutes; if unconscious or unable to swallow, administer ordered IV dextrose or IM glucagon—never force oral fluids."
+        }
+      ]
+    },
+    {
+      "title": "Relational Care, Cultural Safety & Self-Management Teaching",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Effective diabetes teaching respects cultural food practices, socioeconomic realities, and Indigenous and newcomer health experiences without blame. Rather than banning traditional foods, collaborate with dietitians to adapt portioning and carbohydrate counting to the client's everyday meals."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use **teach-back** to confirm sick-day rules (never omit basal insulin completely without guidance, check ketones if ill, maintain hydration), daily foot inspection, safe lancet/sharps disposal, and recognition of danger signs requiring urgent care."
+        }
+      ]
+    },
+    {
+      "title": "Canadian SI Glycemic Table & Acute Care Vignette",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Canadian SI Differentiation: Hypoglycemia vs. DKA",
+          "headers": [
+            "Clinical Parameter",
+            "Hypoglycemia (< 4.0 mmol/L)",
+            "Diabetic Ketoacidosis (DKA)"
+          ],
+          "rows": [
+            [
+              "Blood Glucose (SI)",
+              "< 4.0 mmol/L (severe neuroglycopenia < 2.8 mmol/L)",
+              "Usually > 13.9 mmol/L with positive serum/urine ketones"
+            ],
+            [
+              "Respirations & Skin",
+              "Normal breathing; cool, clammy diaphoretic skin",
+              "Kussmaul deep rapid breathing; flushed, dry dehydrated skin"
+            ],
+            [
+              "Potassium (K+) Risk",
+              "Usually stable; monitor if severe adrenergic surge",
+              "Total body K+ depleted; serum K+ drops rapidly once IV insulin starts"
+            ],
+            [
+              "Priority Nursing Action",
+              "15 g oral glucose if alert; IV dextrose / glucagon if altered mentation",
+              "0.9% NaCl fluid resuscitation, verify K+ >= 3.3 mmol/L, then regular IV insulin"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCLEX-RN / REx-PN Endocrine Vignette",
+          "text": "A 22-year-old with Type 1 diabetes arrives in the emergency department with vomiting, deep rapid respirations, dry mucous membranes, blood glucose **24.6 mmol/L**, arterial **pH 7.18**, serum **K+ 3.1 mmol/L**, and creatinine **118 µmol/L**. Orders include 1 L 0.9% NaCl bolus and an IV **regular insulin** infusion at 0.1 units/kg/hr. What is the nurse's priority action? **Start the 0.9% NaCl infusion immediately, hold the IV insulin temporarily, and contact the prescriber to infuse potassium first**, because starting insulin with a serum **K+ of 3.1 mmol/L** can precipitate life-threatening hypokalemia and cardiac arrest."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-ismp-health-canada",
+      "citation": "Institute for Safe Medication Practices Canada (ISMP Canada) & Health Canada. High-Alert Medication & SI Laboratory Safety Bulletins. Toronto: ISMP Canada; 2024.",
+      "type": "Canadian Safety Authority"
+    },
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "src-book-pharmacology",
+      "title": "Pharmacology",
+      "citation": "Flora Or. Pharmacology (211 pp.). Free Reference Library; 2009.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-for-nurses",
+      "title": "Pharmacology for Nurses",
+      "citation": "Open Clinical / Medical Educational Authors. Pharmacology for Nurses (1217 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

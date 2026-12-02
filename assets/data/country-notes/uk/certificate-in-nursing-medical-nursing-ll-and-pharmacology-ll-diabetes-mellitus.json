@@ -1,0 +1,136 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-ll-and-pharmacology-ll-diabetes-mellitus",
+  "countryKey": "uk",
+  "category": "Pharmacology",
+  "title": "Diabetes Mellitus and Glycaemic Emergencies: NICE NG17/NG28, JBDS DKA, and UK SI Targets",
+  "excerpt": "Manage Type 1 and Type 2 diabetes mellitus, hypoglycaemia ('4 is the floor'), and Diabetic Ketoacidosis (DKA) using UK SI units (mmol/L, mmol/mol), NICE NG17/NG28, and BNF insulin/oral pharmacotherapy. Built for NMC CBT and UK OSCE diabetes stations.",
+  "wordCount": 616,
+  "readMinutes": 8,
+  "visualDomain": "endocrine",
+  "headings": [
+    "APIE Assessment: Glycaemic Cues, Ketones, and Foot/Renal Screening",
+    "Planning: UK SI Diagnostic Criteria and NICE Glycaemic Targets",
+    "Implementation: BNF Antidiabetic Pharmacology and JBDS Emergency Care",
+    "Evaluation: Sick-Day Rules, Foot Protection, and SBAR Escalation",
+    "NMC Code Accountability and UK Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "APIE Assessment: Glycaemic Cues, Ketones, and Foot/Renal Screening",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Diabetes mellitus causes chronic hyperglycaemia from absolute insulin deficiency (**Type 1**, autoimmune beta-cell destruction) or progressive insulin resistance and relative deficiency (**Type 2**). During **APIE Assessment**, check point-of-care **capillary blood glucose (mmol/L)**, **capillary blood ketones (mmol/L)** if unwell or Type 1, hydration status, Kussmaul respiration, acetone breath, **NEWS2** score, injection-site lipohypertrophy, and daily foot inspection (ulcers, neuropathy, pedal pulses)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypoglycaemia vs DKA recognition:** Tremor, sweating, pallor, and confusion signal **hypoglycaemia (< 4.0 mmol/L)**; polyuria, polydipsia, nausea/vomiting, abdominal pain, dehydration, deep Kussmaul breathing, and capillary ketones **≥ 3.0 mmol/L** signal **Diabetic Ketoacidosis (DKA)**."
+        }
+      ]
+    },
+    {
+      "title": "Planning: UK SI Diagnostic Criteria and NICE Glycaemic Targets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the UK, **HbA1c** is reported exclusively in IFCC units (**mmol/mol**), and blood glucose and ketones are measured in **mmol/L**. Under **NICE NG17 (Type 1)** and **NICE NG28 (Type 2)**, diabetes is diagnosed at **HbA1c ≥ 48 mmol/mol** (or fasting plasma glucose **≥ 7.0 mmol/L**), with individualised treatment targets balancing microvascular protection against hypoglycaemia risk."
+        },
+        {
+          "type": "table",
+          "title": "UK SI Glycaemic Thresholds, BNF Therapies, and Emergency Protocols",
+          "headers": [
+            "Clinical State / Drug Class",
+            "UK SI Threshold / BNF Example",
+            "NHS / NICE / JBDS Nursing Action"
+          ],
+          "rows": [
+            [
+              "Adult Target Control (NICE)",
+              "HbA1c 48–53 mmol/mol · Pre-meal 4.0–7.0 mmol/L",
+              "Inpatient safe target generally 6.0–10.0 mmol/L (accept up to 12.0 mmol/L) to avoid severe hypoglycaemia"
+            ],
+            [
+              "Hypoglycaemia ('4 is the floor')",
+              "Capillary glucose < 4.0 mmol/L",
+              "Conscious: 15–20 g fast-acting carbohydrate (e.g., 150–200 mL pure fruit juice or 4–5 glucose tablets), recheck in 15 min, follow with long-acting carb. Unconscious/NPO: 150–200 mL 10% Glucose IV or Glucagon 1 mg IM"
+            ],
+            [
+              "Diabetic Ketoacidosis (JBDS-IP)",
+              "Glucose > 11.0 mmol/L (or known DM) + Ketones ≥ 3.0 mmol/L + Venous pH < 7.30 / HCO3- < 15 mmol/L",
+              "Start 0.9% Sodium Chloride IV resuscitation + Fixed-Rate Intravenous Insulin Infusion (0.1 units/kg/hr); add KCl once serum K+ < 5.5 mmol/L and passing urine; continue basal subcutaneous insulin"
+            ],
+            [
+              "Metformin (Biguanide)",
+              "First-line Type 2 DM (BNF)",
+              "Check renal function (withhold if eGFR < 30 mL/min/1.73 m²); pause during acute illness/AKI or iodinated contrast (lactic acidosis risk)"
+            ],
+            [
+              "SGLT2 Inhibitors & Sulfonylureas",
+              "Dapagliflozin, Empagliflozin · Gliclazide",
+              "SGLT2i carry risk of euglycaemic DKA during acute illness/fasting ('sick-day rules'); Gliclazide carries hypoglycaemia risk"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: BNF Antidiabetic Pharmacology and JBDS Emergency Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During **Implementation**, administer **insulin** strictly using dedicated **insulin syringes** or **pre-filled pen devices**—never draw insulin from a pen cartridge with a standard syringe, and always spell out **'units'** in full (never 'U' or 'IU' per NHS never-event prevention). Rotate subcutaneous injection sites across the abdomen or outer thigh to prevent lipohypertrophy. In **DKA**, switch IV fluids to include **10% Glucose** alongside 0.9% Sodium Chloride once blood glucose falls below **14.0 mmol/L** to allow continued insulin clearance of ketones without causing hypoglycaemia."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation: Sick-Day Rules, Foot Protection, and SBAR Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** tracks capillary glucose recovery after hypoglycaemia, resolution of acidosis in DKA (ketones < 0.6 mmol/L, venous pH > 7.30, eating and drinking), and patient competence in **NHS sick-day rules**—never omit basal insulin when unwell, hydrate regularly, test glucose and ketones 2–4 hourly, and pause **Metformin** and **SGLT2 inhibitors** during vomiting, diarrhoea, or sepsis. Escalate rising ketones, falling GCS, or persistent hyperglycaemia via **SBAR**."
+        }
+      ]
+    },
+    {
+      "title": "NMC Code Accountability and UK Exam Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NMC CBT & UK OSCE Diabetes Vignette",
+          "text": "A 24-year-old with Type 1 diabetes presents with vomiting, abdominal pain, respiratory rate **28/min**, capillary blood glucose **19.4 mmol/L**, capillary ketones **4.8 mmol/L**, venous pH **7.18**, and serum **potassium 4.2 mmol/L**. **Priority UK Nursing Action:** Recognise **Diabetic Ketoacidosis (DKA)**, initiate immediate **0.9% Sodium Chloride IV** fluid replacement (prioritising fluids before insulin), commence a **Fixed-Rate Intravenous Insulin Infusion (0.1 units/kg/hr)** using an infusion pump, add **Potassium Chloride** to subsequent fluid bags once urine output is confirmed (since insulin drives K+ intracellularly), monitor hourly glucose and ketones, and escalate via **SBAR** to the diabetes/acute medical team."
+        },
+        {
+          "type": "paragraph",
+          "text": "Under **The NMC Code (2018)**, empowering patients through structured diabetes education (such as DAFNE or DESMOND programmes) is essential for safe long-term self-management."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "src-book-pharmacology",
+      "title": "Pharmacology",
+      "citation": "Flora Or. Pharmacology (211 pp.). Free Reference Library; 2009.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

@@ -23,10 +23,10 @@ import {
 
 
 /**
- * The 779 lesson bodies are country-neutral: a country wrapper adds a drug-naming
- * sidebar and localisation banner, not article text. So one neutral URL owns the
- * content (/topics/<slug>) and all eight country wrappers canonicalise to it,
- * instead of eight URLs each declaring itself canonical over the same body.
+ * Country Topic Reader: loads country-authored curriculum notes from
+ * `/assets/data/country-notes/<countryKey>/<topicSlug>.json` first when present,
+ * falling back to the shared course archive for non-regenerated topics.
+ * Country-authored articles self-canonicalize to `/nursing-<country>/topics/<slug>`.
  */
 const NEUTRAL_TOPIC_META = {
   key: "global",
@@ -53,6 +53,7 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
 
   const [indexList, setIndexList] = useState([]);
   const [courseData, setCourseData] = useState(null);
+  const [countryLesson, setCountryLesson] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const indexEntry = useMemo(
@@ -64,13 +65,27 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
     let active = true;
     setLoading(true);
     setCourseData(null);
+    setCountryLesson(null);
 
-    fetch("/assets/data/canonical-lessons-index.json")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((arr) => {
+    const countryNotePromise =
+      !isNeutral && resolvedKey && resolvedKey !== "uganda"
+        ? fetch(`/assets/data/country-notes/${resolvedKey}/${topicSlug}.json`)
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null)
+        : Promise.resolve(null);
+
+    Promise.all([
+      countryNotePromise,
+      fetch("/assets/data/canonical-lessons-index.json").then((r) => (r.ok ? r.json() : [])).catch(() => [])
+    ])
+      .then(([nativeNote, arr]) => {
         if (!active) return null;
         const list = Array.isArray(arr) ? arr : [];
         setIndexList(list);
+        if (nativeNote && Array.isArray(nativeNote.sections) && nativeNote.sections.length > 0) {
+          setCountryLesson(nativeNote);
+          return null;
+        }
         const match = list.find((t) => t.slug === topicSlug);
         if (!match?.courseSlug) return null;
         return fetch(`/assets/data/courses/${match.courseSlug}.json`).then((r) => (r.ok ? r.json() : null));
@@ -86,15 +101,17 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
     return () => {
       active = false;
     };
-  }, [topicSlug]);
+  }, [topicSlug, resolvedKey, isNeutral]);
 
+  const isCountryNative = Boolean(countryLesson);
   const lesson = useMemo(() => {
+    if (countryLesson) return countryLesson;
     if (!courseData?.lessons) return null;
     if (Array.isArray(courseData.lessons)) {
       return courseData.lessons.find((l) => l.slug === topicSlug) || null;
     }
     return courseData.lessons[topicSlug] || null;
-  }, [courseData, topicSlug]);
+  }, [countryLesson, courseData, topicSlug]);
 
   const relatedTopics = useMemo(() => {
     if (!indexEntry) return [];
@@ -114,20 +131,22 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
   }, [indexList, indexEntry]);
 
   useEffect(() => {
-    if (!indexEntry) return;
+    if (!indexEntry && !lesson) return;
+    const titleBase = lesson?.title || indexEntry?.title || topicSlug;
+    const descBase = lesson?.excerpt || indexEntry?.excerpt || titleBase;
     setPageSeo({
       title: isNeutral
-        ? `${indexEntry.title} | Nursing Study Notes | Nursing Uganda`
-        : `${indexEntry.title} | ${meta.shortName} Nursing Notes (${meta.examBadge}) | Nursing Uganda`,
+        ? `${titleBase} | Nursing Study Notes | Nursing Uganda`
+        : `${titleBase} | ${meta.shortName} Nursing Notes (${meta.examBadge}) | Nursing Uganda`,
       description: isNeutral
-        ? indexEntry.excerpt || indexEntry.title
-        : `${indexEntry.excerpt || indexEntry.title} | Adapted for ${meta.name} (${meta.examBadge}, ${meta.unitLabel}).`,
-      // Always the neutral URL: the eight country wrappers share one body, so they
-      // share one canonical rather than competing as duplicates.
-      canonicalPath: `/topics/${indexEntry.slug}`,
+        ? descBase
+        : `${descBase} | Adapted for ${meta.name} (${meta.examBadge}, ${meta.unitLabel}).`,
+      canonicalPath: isCountryNative
+        ? `${meta.topicsBase}/${lesson?.slug || topicSlug}`
+        : `/topics/${indexEntry?.slug || topicSlug}`,
       type: "article"
     });
-  }, [indexEntry, meta, isNeutral]);
+  }, [indexEntry, lesson, meta, isNeutral, isCountryNative, topicSlug]);
 
   if (loading) {
     return (
@@ -139,13 +158,13 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
     );
   }
 
-  if (!indexEntry || !lesson) {
+  if (!lesson) {
     return (
       <main className="nu-section">
         <div className="nu-container" style={{ maxWidth: 680 }}>
           <h1>Study topic not found</h1>
           <p style={{ color: "#475569" }}>
-            Browse all 779 {isNeutral ? "" : "localized "}nursing study topics in {meta.academy}.
+            Browse curated {isNeutral ? "" : `${meta.shortName} `}nursing study topics in {meta.academy}.
           </p>
           <Link to={`${meta.route}?tab=topics`} className="nu-btn nu-btn-primary">
             Browse {meta.shortName} Topics
@@ -158,7 +177,7 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
   const headings = Array.isArray(lesson.headings) ? lesson.headings.slice(0, 10) : [];
 
   return (
-    <main style={{ background: "#f8fafc", minHeight: "82vh" }}>
+    <main className={!isNeutral && meta.key !== "uganda" ? "nu-hub-blue" : ""} style={{ background: "#f8fafc", minHeight: "82vh" }}>
       {/* Clean Udemy-Style Category Sub-Header */}
       <div className="nu-hub-subnav">
         <div className="nu-hub-subnav-inner">
@@ -167,9 +186,9 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               <ArrowLeft size={14} /> {meta.academy}
             </Link>
             <span>›</span>
-            <Link to={`${meta.route}?tab=topics`}>779 Study Topics</Link>
+            <Link to={`${meta.route}?tab=topics`}>{isNeutral ? "779 Study Topics" : `${meta.shortName} Study Topics`}</Link>
             <span>›</span>
-            <span>{indexEntry.category}</span>
+            <span>{indexEntry?.category || lesson.category || "Clinical Study"}</span>
           </div>
 
           <div className="nu-hub-switcher">
@@ -213,10 +232,14 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               </h1>
 
               {/* Country Clinical Localization Box */}
-              <div style={{ background: "#f8fafc", border: "1px solid #cbd5e1", borderLeft: `4px solid ${meta.heroBg}`, borderRadius: 8, padding: "14px 16px", marginBottom: 22 }}>
-                <div style={{ fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: "#0f172a", marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
+              <div style={{ background: "#f7f9fa", border: "1px solid #d1d7dc", borderLeft: `4px solid ${!isNeutral && meta.key !== "uganda" ? "#0b57d0" : "#8710d8"}`, borderRadius: 6, padding: "14px 16px", marginBottom: 22 }}>
+                <div style={{ fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: !isNeutral && meta.key !== "uganda" ? "#0b57d0" : "#1c1d1f", marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
                   <ShieldCheck size={15} />{" "}
-                  {isNeutral ? "Clinical Standards Used in These Notes" : `${meta.shortName} Exam & Clinical Localization`}
+                  {isNeutral
+                    ? "Clinical Standards Used in These Notes"
+                    : isCountryNative
+                      ? `Country-Authored for ${meta.shortName} (${meta.examBadge})`
+                      : `${meta.shortName} Exam & Clinical Localization`}
                 </div>
                 <div style={{ display: "grid", gap: 4, fontSize: "0.85rem", color: "#334155" }}>
                   <div><strong>Lab System:</strong> {meta.unitLabel}</div>

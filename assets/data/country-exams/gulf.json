@@ -1,0 +1,355 @@
+{
+  "countryKey": "gulf",
+  "authority": "Dubai Health Authority (DHA), Department of Health Abu Dhabi (DOH) & Saudi Commission for Health Specialties (SCFHS)",
+  "unitStandard": "Gulf SI Units (mmol/L, g/dL, µmol/L, °C, mL/kg/h)",
+  "overview": "This UAE and Gulf licensure suite aligns with DHA, DOH Abu Dhabi, and SCFHS Prometric Computer-Based Testing (CBT) blueprints and Joint Commission International (JCI) International Patient Safety Goals (IPSG 1–6). All clinical vignettes, high-alert double checks, and laboratory thresholds use Gulf SI units and UAE MOHAP / Saudi FDA generic formularies with WHO, BNF, and USAN dual-name awareness.",
+  "papers": [
+    {
+      "id": "gulf-paper-1",
+      "paperCode": "GULF-DHA-DOH-1",
+      "title": "DHA / DOH Prometric Registered Nurse Licensing Paper",
+      "examFormat": "DHA/DOH Prometric CBT",
+      "durationMinutes": 120,
+      "passMarkPct": 65,
+      "instructions": "Select the single best UAE/Gulf evidence-based response for each Prometric CBT item using JCI IPSG 1–6 standards, Gulf SI units (mmol/L, g/dL, µmol/L, °C), and high-alert medication safeguards.",
+      "mcqs": [
+        {
+          "id": "gulf-p1-q1",
+          "domain": "JCI IPSG 1: Two-Identifier Blood Transfusion Safety",
+          "prompt": "A post-colectomy patient with haemoglobin **7.4 g/dL** (reference 13.5–17.5 g/dL) is prescribed 1 unit of packed red blood cells (PRBCs). At the bedside, a visitor offers to confirm the patient's name, and during your two-nurse check you notice the Medical Record Number (MRN) printed on the blood bank compatibility tag differs by one digit from the patient's wristband, even though the patient's name matches. Under **JCI IPSG 1** and **IPSG 3**, what is the priority nursing action?",
+          "options": [
+            "Accept the visitor's verbal confirmation because the patient's name matches the compatibility tag, and start the transfusion slowly at 50 mL/h.",
+            "Correct the single-digit MRN on the blood compatibility tag with a pen so the transfusion is not delayed.",
+            "Halt the transfusion immediately, never use a visitor as an identifier, notify the blood bank and prescriber, and return the unit until two matching patient identifiers (full name and MRN / Emirates ID) are verified directly against the wristband.",
+            "Hang 0.9% Sodium Chloride with Potassium Chloride 20 mmol in the same line while awaiting a new crossmatch."
+          ],
+          "answerIndex": 2,
+          "rationale": "**JCI IPSG 1 (Identify Patients Correctly)** requires verifying at least **two patient identifiers** (such as full name and MRN or Emirates/National ID) directly with the alert patient and wristband before blood transfusion, and never relying on a visitor or bed number. Any discrepancy in MRN mandates immediately halting administration and returning the unit to the blood bank."
+        },
+        {
+          "id": "gulf-p1-q2",
+          "domain": "JCI IPSG 2: Critical Lab Read-Back & Hyperkalaemia",
+          "prompt": "While caring for a 62-year-old surgical ICU step-down patient with acute kidney injury (serum creatinine **248 µmol/L**, reference 60–110 µmol/L), the laboratory calls with a critical serum potassium of **6.6 mmol/L** (reference 3.5–5.0 mmol/L). Continuous telemetry shows peaked T waves and QRS widening. What is the priority **JCI IPSG 2** and acute care sequence?",
+          "options": [
+            "Ask the laboratory technician to repeat the potassium sample in 2 hours to rule out haemolysis before notifying the physician.",
+            "Write down the critical result, perform a verbatim read-back to the laboratory caller, escalate immediately to the physician via ISBAR, and prepare an independent two-RN check of IV Calcium Gluconate 10% followed by IV Regular Insulin with Dextrose and nebulised Salbutamol (Albuterol).",
+            "Administer oral Furosemide 40 mg immediately and document the verbal laboratory report at the end of the shift.",
+            "Start a pre-mixed Potassium Chloride infusion at 10 mmol/h to stabilise the cardiac membrane."
+          ],
+          "answerIndex": 1,
+          "rationale": "**JCI IPSG 2 (Improve Effective Communication)** mandates writing down and performing a verbatim **read-back** of critical laboratory values before acting. Serum potassium of 6.6 mmol/L with peaked T waves and QRS widening requires urgent **ISBAR** escalation and immediate myocardial stabilisation with **IV Calcium Gluconate 10%**, followed by potassium-shifting therapy (IV Insulin/Dextrose and nebulised **Salbutamol/Albuterol**)."
+        },
+        {
+          "id": "gulf-p1-q3",
+          "domain": "JCI IPSG 3: High-Alert Concentrated Electrolyte Infusion",
+          "prompt": "A **70 kg** adult recovering from bowel surgery has serum potassium **2.7 mmol/L** (reference 3.5–5.0 mmol/L), serum creatinine **82 µmol/L**, and urine output **55 mL/h**. The physician prescribes a commercially pre-mixed infusion of **Potassium Chloride 40 mmol in 500 mL 0.9% Sodium Chloride** over **4 hours** via a smart pump into an 18G peripheral cannula. What infusion rate (**mL/h**), potassium delivery rate (**mmol/h**), and **JCI IPSG 3** safeguard apply?",
+          "options": [
+            "125 mL/h (10 mmol/h); complete an independent two-RN verification of the pre-mixed bag and smart-pump Dose Error Reduction System (DERS) limits while confirming urine output >= 0.5 mL/kg/h and monitoring the cannula site.",
+            "100 mL/h (8 mmol/h); withdraw 40 mmol from a concentrated Potassium Chloride ampoule stored on the medical-surgical ward and inject it into a 500 mL bag.",
+            "250 mL/h (20 mmol/h); infuse peripherally over 2 hours to correct hypokalaemia rapidly.",
+            "125 mL/h (10 mmol/h); administer the first 10 mmol as a slow IV bolus over 5 minutes prior to starting the pump."
+          ],
+          "answerIndex": 0,
+          "rationale": "Pump rate = 500 mL ÷ 4 h = **125 mL/h**; potassium delivery rate = 40 mmol ÷ 4 h = **10 mmol/h**, within standard peripheral safety limits (<= 10 mmol/h), and urine output (55 mL/h) exceeds the 0.5 mL/kg/h threshold (35 mL/h). Under **JCI IPSG 3**, concentrated KCl vials are removed from general ward stock; nurses must use pre-mixed bags, perform an **independent two-RN double check**, programme smart-pump DERS limits, and never give KCl by IV push."
+        },
+        {
+          "id": "gulf-p1-q4",
+          "domain": "JCI IPSG 3: ICU Vasopressor Smart-Pump Calculation",
+          "prompt": "A **75 kg** patient in the surgical ICU with fluid-refractory septic shock (serum lactate **3.6 mmol/L**, MAP **56 mmHg**) is prescribed a continuous **Noradrenaline (Norepinephrine)** infusion at **0.08 micrograms/kg/min** via a central venous catheter. Pharmacy supplies **Noradrenaline 4 mg in 50 mL** 5% Dextrose. What syringe pump rate (in **mL/h**) must two licensed nurses independently verify?",
+          "options": [
+            "0.45 mL/h",
+            "2.25 mL/h",
+            "9.0 mL/h",
+            "4.5 mL/h"
+          ],
+          "answerIndex": 3,
+          "rationale": "Dose per minute = 0.08 micrograms/kg/min × 75 kg = 6.0 micrograms/min. Dose per hour = 6.0 × 60 = 360 micrograms/h. Stock concentration = 4,000 micrograms ÷ 50 mL = 80 micrograms/mL. Pump rate = 360 micrograms/h ÷ 80 micrograms/mL = **4.5 mL/h**. Under **JCI IPSG 3**, vasoactive infusions require an independent two-RN calculation check and smart-pump verification."
+        },
+        {
+          "id": "gulf-p1-q5",
+          "domain": "JCI IPSG 3: Error-Prone Medication Notation",
+          "prompt": "During evening medication reconciliation on a DHA surgical ward, a nurse reviews four prescriptions on the Medication Administration Record. Which order violates **JCI IPSG 3** safe medication notation and must be clarified with the prescriber before administration?",
+          "options": [
+            "Paracetamol (Acetaminophen) 0.5 g PO every 6 hours as needed for pain (maximum 4 g/24 h)",
+            "Insulin Glargine 18 units subcutaneously once daily at 22:00",
+            "Digoxin .25 mg PO once daily; hold if apical pulse < 60 bpm",
+            "Enoxaparin 40 mg subcutaneously once daily for VTE prophylaxis"
+          ],
+          "answerIndex": 2,
+          "rationale": "Writing **`.25 mg`** without a **leading zero** (`0.25 mg`) violates JCI IPSG 3 and ISMP safe medication notation because a faint or overlooked decimal point can cause a tenfold overdose (25 mg instead of 0.25 mg). The other prescriptions correctly use leading zeros, avoid trailing zeros, and spell out `units` in full."
+        },
+        {
+          "id": "gulf-p1-q6",
+          "domain": "JCI IPSG 4: Universal Protocol & Safe Surgery",
+          "prompt": "A 49-year-old woman is scheduled for an elective **right total knee arthroplasty** in a DOH Abu Dhabi hospital. In the pre-operative holding area, the theatre coordinator calls for immediate transfer, but you note that the surgical site has **not yet been marked** by the operating surgeon. Under **JCI IPSG 4 (Ensure Safe Surgery)**, what is your priority action?",
+          "options": [
+            "Transfer the patient to the operating theatre immediately so the circulating nurse can mark the knee with an 'X' before induction.",
+            "Hold theatre transfer, notify the operating surgeon to verify the consent and imaging and place an unambiguous site mark (avoiding 'X') with the patient awake/involved prior to transfer, and ensure a full Time-Out occurs before skin incision.",
+            "Mark the right knee yourself using a washable marker after checking the electronic theatre list.",
+            "Skip surgical site marking because total knee arthroplasty laterality is obvious on the consent form."
+          ],
+          "answerIndex": 1,
+          "rationale": "**JCI IPSG 4** enforces the Universal Protocol: (1) Pre-procedure verification, (2) **Unambiguous site marking** by the person performing the procedure (never using an ambiguous 'X') with the patient involved prior to sedation/transfer, and (3) a formal **Time-Out** immediately before skin incision."
+        },
+        {
+          "id": "gulf-p1-q7",
+          "domain": "JCI IPSG 5: CLABSI Prevention & Sepsis Bundle",
+          "prompt": "An ICU patient with a right internal jugular central venous catheter (CVC) develops new fever (**38.8 °C**), rigors, and insertion-site erythema. Which set of actions aligns with **JCI IPSG 5 (Reduce Health Care-Associated Infections)** and Gulf sepsis protocols?",
+          "options": [
+            "Perform WHO 5 Moments hand hygiene, scrub needleless connectors with 2% chlorhexidine in 70% alcohol for 15–30 seconds and allow full air-drying, draw paired peripheral and catheter blood cultures prior to empiric IV antibiotics, and escalate for CVC removal evaluation.",
+            "Flush the CVC briskly with 20 mL 0.9% Sodium Chloride to clear luminal biofilm and delay blood cultures for 24 hours.",
+            "Wipe the catheter hub briefly with sterile water, start IV Vancomycin before obtaining blood cultures, and keep the transparent dressing unchanged for 14 days.",
+            "Exchange the CVC over a guidewire at the bedside without maximal sterile barrier precautions."
+          ],
+          "answerIndex": 0,
+          "rationale": "**JCI IPSG 5** mandates strict WHO hand hygiene and hub disinfection ('scrub the hub' with 2% chlorhexidine in 70% alcohol and full air-drying). Suspected catheter-related bloodstream infection requires **paired blood cultures** (peripheral + CVC) prior to prompt broad-spectrum IV antibiotics and clinical evaluation for catheter removal."
+        },
+        {
+          "id": "gulf-p1-q8",
+          "domain": "JCI IPSG 6: Fall Prevention & Orthostatic Precautions",
+          "prompt": "A 74-year-old man on Day 1 post-transurethral resection of the prostate (TURP) is receiving **Furosemide 40 mg IV** and **Tamsulosin 0.4 mg PO**, and his serum sodium is **131 mmol/L** (reference 135–145 mmol/L). At 03:00 he attempts to climb out of bed unassisted to void. Which **JCI IPSG 6** nursing intervention is most appropriate?",
+          "options": [
+            "Apply bilateral wrist restraints and raise all four bed side rails continuously to prevent ambulation.",
+            "Independently discontinue Tamsulosin and Furosemide until discharge.",
+            "Restrict all oral fluids after 18:00 despite ongoing continuous bladder irrigation.",
+            "Update his fall-risk score, place the bed in the lowest locked position with upper rails only (avoiding 4-rail restraint), position the call bell and urinal within reach, apply non-slip footwear, and supervise slow postural changes due to alpha-blocker orthostasis and mild hyponatraemia."
+          ],
+          "answerIndex": 3,
+          "rationale": "**JCI IPSG 6 (Reduce the Risk of Patient Harm Resulting from Falls)** requires ongoing risk reassessment and targeted environmental/pharmacological precautions. Raising all four bed rails acts as a physical restraint that increases serious climbing-fall injuries; instead, use a low locked bed, reachable call bell/urinal, non-slip footwear, and assisted slow dangling to counter **Tamsulosin** orthostasis and **hyponatraemia**."
+        },
+        {
+          "id": "gulf-p1-q9",
+          "domain": "ICU Diabetic Ketoacidosis & Potassium Threshold",
+          "prompt": "A 26-year-old man with Type 1 diabetes is admitted to the ICU with diabetic ketoacidosis (DKA): venous **pH 7.16**, **bicarbonate 10 mmol/L**, **blood glucose 24.5 mmol/L**, **serum potassium 3.2 mmol/L** (reference 3.5–5.0 mmol/L), and **creatinine 134 µmol/L**. Two nurses complete a **JCI IPSG 3** check on a **Regular Insulin** infusion (50 units in 50 mL 0.9% Sodium Chloride). What is the immediate priority before starting the insulin infusion?",
+          "options": [
+            "Start the IV insulin infusion immediately because blood glucose exceeds 20.0 mmol/L.",
+            "Hold the IV insulin infusion temporarily, escalate via ISBAR, and begin IV 0.9% Sodium Chloride resuscitation with Potassium Chloride replacement first because serum potassium is below 3.3–3.5 mmol/L.",
+            "Administer IV Sodium Bicarbonate 100 mmol rapidly to raise venous pH above 7.35.",
+            "Infuse 5% Dextrose at 250 mL/h without potassium or insulin."
+          ],
+          "answerIndex": 1,
+          "rationale": "In DKA, insulin drives extracellular potassium into cells. Because the patient's serum potassium is **3.2 mmol/L** (< 3.3–3.5 mmol/L), initiating IV insulin before potassium replacement risks profound hypokalaemia and fatal ventricular arrhythmias. Hold insulin briefly, escalate via **ISBAR**, and infuse **0.9% Sodium Chloride with KCl** until potassium reaches safe threshold."
+        },
+        {
+          "id": "gulf-p1-q10",
+          "domain": "Surgical Fluid Balance & Acute Kidney Injury",
+          "prompt": "Over a 12-hour ICU shift, a **60 kg** post-laparotomy patient receives **Ringer's Lactate 1,200 mL** IV, two doses of **Metronidazole 500 mg in 100 mL** IV, and **150 mL** of nasogastric water flushes. Measured outputs over 12 hours are **210 mL** urine, **480 mL** nasogastric aspirate, and **160 mL** surgical drain fluid. Morning serum creatinine rose from **78 µmol/L** to **156 µmol/L**. What is the 12-hour net fluid balance, urine output in **mL/kg/h**, and priority nursing action?",
+          "options": [
+            "+850 mL net balance; urine output 0.58 mL/kg/h (adequate renal perfusion; continue current plan)",
+            "-700 mL net balance; urine output 0.29 mL/kg/h (normal post-operative diuresis)",
+            "+700 mL net balance; urine output 0.29 mL/kg/h (oliguria < 0.5 mL/kg/h with doubled serum creatinine indicating Acute Kidney Injury — escalate urgently via ISBAR)",
+            "+500 mL net balance; urine output 1.75 mL/kg/h (polyuria requiring fluid restriction)"
+          ],
+          "answerIndex": 2,
+          "rationale": "Total 12-hour intake = 1,200 + (2 × 100) + 150 = **1,550 mL**. Total 12-hour output = 210 + 480 + 160 = **850 mL**. Net balance = 1,550 − 850 = **+700 mL**. Hourly urine output = 210 mL ÷ 12 h = 17.5 mL/h; weight-adjusted = 17.5 ÷ 60 kg = **0.29 mL/kg/h** (oliguria < 0.5 mL/kg/h). Combined with a **doubled creatinine** (78 to 156 µmol/L), this signals Stage 2 Acute Kidney Injury requiring immediate **ISBAR** escalation."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "gulf-p1-s1",
+          "marksLabel": "Prometric Structured Case 1 · JCI IPSG 1–6 & ICU Safety (15 Marks)",
+          "prompt": "You are the ICU nurse caring for **Mr Tariq Al-Mansoori (MRN 409821, DOB 11/04/1962, weight 80 kg)**, Day 1 post-emergency laparotomy for perforated diverticulitis. Allergies: **Penicillin (anaphylaxis)**. At 09:30 his vitals deteriorate: **Temp 38.9 °C**, **HR 124 bpm**, **BP 84/50 mmHg (MAP 61 mmHg)**, **RR 26 breaths/min**, **SpO2 91%** on room air, and urine output **20 mL** over the past 1 hour. STAT Gulf SI labs show: **lactate 3.9 mmol/L**, **K+ 3.0 mmol/L**, **creatinine 162 µmol/L**, and **haemoglobin 9.2 g/dL**. The physician gives a verbal order for: (1) **Piperacillin-Tazobactam 4.5 g IV**, (2) **Noradrenaline (Norepinephrine) 4 mg in 50 mL** at **0.05 micrograms/kg/min**, and (3) **KCl 20 mmol in 250 mL 0.9% Sodium Chloride** over 2 hours.\n\n1. Identify the **JCI IPSG 1, 2, 3, and 5** safeguards and the **critical prescribing hazard** in the verbal orders.\n2. Calculate the exact **Noradrenaline** rate (**mL/h**) and **KCl** infusion rate (**mL/h** and **mmol/h**).\n3. Present a concise **ISBAR** escalation to the ICU intensivist.",
+          "rubricPoints": [
+            "JCI IPSG 1 & 2 Verification: Confirms two identifiers (Tariq Al-Mansoori, MRN 409821 / DOB 11/04/1962), writes down and performs verbatim read-back of verbal emergency orders, and flags documented Penicillin anaphylaxis—halting Piperacillin-Tazobactam immediately before administration.",
+            "Noradrenaline Calculation (IPSG 3 High-Alert): 0.05 micrograms/kg/min × 80 kg = 4 micrograms/min = 240 micrograms/h; stock = 4,000 micrograms ÷ 50 mL = 80 micrograms/mL; pump rate = 240 ÷ 80 = 3.0 mL/h, verified independently by two RNs on a smart pump.",
+            "Potassium Calculation & Safety Check: Pump rate = 250 mL ÷ 2 h = 125 mL/h; K+ rate = 20 mmol ÷ 2 h = 10 mmol/h; uses pre-mixed bag with two-RN check and notes oliguria (20 mL/h = 0.25 mL/kg/h, below 0.5 mL/kg/h) and rising creatinine (162 µmol/L) requiring close telemetry and prescriber confirmation.",
+            "IPSG 5 & ISBAR Escalation: Applies supplemental O2 (SpO2 >= 94%), draws paired blood cultures via ANTT/chlorhexidine hub scrub prior to a safe non-penicillin broad-spectrum antibiotic, and delivers a structured ISBAR requesting immediate bedside review, fluid challenge, and safe antibiotic substitution."
+          ]
+        },
+        {
+          "id": "gulf-p1-s2",
+          "marksLabel": "Prometric Structured Case 2 · Surgical Numeracy & Universal Protocol (15 Marks)",
+          "prompt": "You are preparing a **55 kg** adult patient for laparoscopic appendicectomy in a DHA surgical ward. Pre-operative orders include: (A) **Metronidazole 500 mg in 100 mL** IV over **30 minutes**; (B) **Paracetamol (Acetaminophen) 15 mg/kg** IV (supplied as **1,000 mg in 100 mL**) over **15 minutes**; and (C) pre-operative marking and **JCI IPSG 4 / IPSG 6** safety checks.\n\n1. Calculate the **Metronidazole** smart-pump rate (**mL/h**).\n2. Calculate the patient's **Paracetamol** dose (**mg**), volume to infuse (**mL**), and smart-pump rate (**mL/h**), verifying the 24-hour maximum adult ceiling.\n3. Outline the mandatory **JCI IPSG 4** surgical checklist and **IPSG 6** pre-operative fall precautions.",
+          "rubricPoints": [
+            "Metronidazole Infusion Rate: 100 mL ÷ 0.5 hours (30 min) = 200 mL/h via smart pump after confirming two patient identifiers (IPSG 1) and allergy status.",
+            "Paracetamol Dose & Rate: 15 mg/kg × 55 kg = 825 mg; volume from 1,000 mg/100 mL (10 mg/mL) vial = 82.5 mL (discarding 17.5 mL prior to infusion so only 82.5 mL is infused); pump rate over 15 min (0.25 h) = 82.5 ÷ 0.25 = 330 mL/h; checks cumulative 24-hour Paracetamol does not exceed 4 g/24 h.",
+            "JCI IPSG 4 Universal Protocol: Confirms signed informed consent, fasting status, imaging availability, unambiguous surgeon site marking (never an 'X') while awake, and prepares for Sign-In and Time-Out before incision.",
+            "JCI IPSG 6 Fall Safety: Screens fall risk after pre-medication/analgesia, locks bed at lowest height with upper rails only, provides call bell, and supervises ambulation or uses trolley transfer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gulf-paper-2",
+      "paperCode": "GULF-SCFHS-2",
+      "title": "SCFHS Nursing Specialist Acute, Obstetric & Emergency Paper",
+      "examFormat": "SCFHS Prometric CBT",
+      "durationMinutes": 120,
+      "passMarkPct": 65,
+      "instructions": "Select the single best clinical priority for each SCFHS Nursing Specialist Prometric CBT scenario using Saudi FDA / UAE MOHAP generic formularies, Gulf SI thresholds, and acute, obstetric, or emergency protocols.",
+      "mcqs": [
+        {
+          "id": "gulf-p2-q1",
+          "domain": "Obstetric Emergency: Severe Preeclampsia & Magnesium Sulfate",
+          "prompt": "A 31-year-old primigravida at 35 weeks' gestation presents to an emergency obstetric unit with BP **172/114 mmHg**, severe frontal headache, visual scotomata, epigastric pain, and **3+ proteinuria**. She is prescribed **Magnesium Sulfate 4 g in 100 mL** IV loading dose over **20 minutes**, followed by **1 g/h** maintenance infusion. What pump rate (**mL/h**) is required for the loading dose, and which toxicity signs mandate stopping the infusion and preparing **IV Calcium Gluconate 10%**?",
+          "options": [
+            "300 mL/h; stop infusion and prepare IV Calcium Gluconate 10% if patellar reflexes disappear, respiratory rate falls < 12 breaths/min, or urine output drops < 30 mL/h.",
+            "200 mL/h; stop infusion and prepare IV Naloxone if maternal BP falls below 140/90 mmHg.",
+            "300 mL/h; stop infusion and prepare IV Protamine Sulfate if maternal heart rate exceeds 100 bpm.",
+            "120 mL/h; continue infusion regardless of respiratory rate to prevent eclamptic seizures."
+          ],
+          "answerIndex": 0,
+          "rationale": "Loading pump rate = 100 mL ÷ (20/60 h) = 100 × 3 = **300 mL/h**. Magnesium sulfate is a **JCI IPSG 3 high-alert medication** cleared renally; **loss of deep tendon (patellar) reflexes**, **respiratory depression (< 12 breaths/min)**, or **oliguria (< 30 mL/h)** signal magnesium toxicity requiring immediate cessation and **IV Calcium Gluconate 10%** as the antidote."
+        },
+        {
+          "id": "gulf-p2-q2",
+          "domain": "Obstetric Emergency: Postpartum Haemorrhage (PPH)",
+          "prompt": "Twenty minutes after vaginal delivery of a 4.2 kg neonate, a multiparous mother develops brisk vaginal bleeding (estimated blood loss **1,100 mL**), a soft boggy uterine fundus palpable above the umbilicus, HR **124 bpm**, and BP **92/58 mmHg**. What is the immediate priority nursing sequence?",
+          "options": [
+            "Document the estimated blood loss, place the bed in Trendelenburg head-down position, and recheck vital signs in 30 minutes.",
+            "Activate the obstetric emergency team (Code Pink / RRT), perform firm fundal uterine massage while supporting the lower uterine segment, establish two large-bore (14G–16G) IV cannulae for warmed crystalloid resuscitation, empty the urinary bladder, and prepare IV Oxytocin infusion and Tranexamic Acid 1 g IV.",
+            "Administer IV Methylergometrine rapidly without checking blood pressure and pack the vagina before massaging the fundus.",
+            "Offer oral fluids, apply a perineal ice pack, and check serum haemoglobin in 4 hours."
+          ],
+          "answerIndex": 1,
+          "rationale": "Uterine atony is the leading cause of primary **postpartum haemorrhage (PPH)**. Immediate priorities follow ABCDE resuscitation and uterotonic protocol: call the emergency team, perform **fundal massage** (supporting the lower segment), secure **two 14G–16G IV lines** for warmed isotonic crystalloids and blood crossmatch, catheterise/empty a distended bladder, and administer **Oxytocin** plus **Tranexamic Acid 1 g IV** within 3 hours of birth."
+        },
+        {
+          "id": "gulf-p2-q3",
+          "domain": "Acute Coronary Syndrome: Inferior STEMI Safeguards",
+          "prompt": "A 54-year-old man with diabetes arrives in the emergency department with crushing central chest pain, diaphoresis, BP **102/64 mmHg**, HR **98 bpm**, and SpO2 **95%** on room air. A 12-lead ECG obtained within 5 minutes shows **3 mm ST-segment elevation in leads II, III, and aVF**. What is the priority nursing interpretation and pharmacological safeguard?",
+          "options": [
+            "Apply 15 L/min oxygen via non-rebreather mask immediately despite SpO2 95% and administer sublingual Glyceryl Trinitrate (GTN) without further ECG leads.",
+            "Delay activation of the cardiac catheterisation laboratory for 3 hours until serial troponin I results confirm myocardial injury.",
+            "Recognise acute inferior STEMI (with potential right ventricular involvement); withhold routine oxygen while SpO2 >= 90–94%, obtain right-sided ECG leads (V4R) before administering Glyceryl Trinitrate (GTN) or Morphine to avoid severe hypotension, give chewed Aspirin 300 mg, and activate primary PCI.",
+            "Administer IM Adrenaline 0.5 mg and oral Furosemide 80 mg before cardiology review."
+          ],
+          "answerIndex": 2,
+          "rationale": "ST elevation in leads II, III, and aVF indicates an **inferior STEMI**, which frequently involves the **right ventricle** (preload-dependent). Nurses must obtain **right-sided lead V4R** and avoid nitrates (**GTN**) if RV infarction or hypotension is present, avoid unnecessary hyperoxia when SpO2 >= 90–94%, administer antiplatelet therapy (**Aspirin 300 mg chewed**), and expedite primary PCI."
+        },
+        {
+          "id": "gulf-p2-q4",
+          "domain": "Emergency Anaphylaxis: First-Line Pharmacotherapy",
+          "prompt": "Five minutes into an IV Ceftriaxone infusion, a 36-year-old inpatient develops hoarseness, inspiratory stridor, generalised urticaria, bronchospasm, and BP **78/46 mmHg**. Which immediate intervention is first-line under SCFHS and Gulf emergency protocols?",
+          "options": [
+            "Slow the Ceftriaxone infusion by half and administer IV Hydrocortisone 100 mg as the primary drug.",
+            "Administer Adrenaline (Epinephrine) 1 mg (1:10,000) as a rapid IV bolus before stopping the antibiotic.",
+            "Give oral Cetirizine 10 mg and sit the patient upright with legs dangling.",
+            "Stop the Ceftriaxone infusion immediately, call the Rapid Response / Code Blue team, deliver high-flow oxygen, and inject Adrenaline (Epinephrine) 0.5 mg (0.5 mL of 1:1,000) IM into the mid-anterolateral thigh."
+          ],
+          "answerIndex": 3,
+          "rationale": "In anaphylactic shock with airway stridor and hypotension, immediately stop the trigger infusion, summon emergency support, apply high-flow oxygen, and administer **IM Adrenaline (Epinephrine) 0.5 mg (1:1,000)** into the **mid-anterolateral thigh** (vastus lateralis). Unmonitored IV Adrenaline boluses risk fatal arrhythmias, and corticosteroids/antihistamines are second-line adjuncts only."
+        },
+        {
+          "id": "gulf-p2-q5",
+          "domain": "Gulf Climate Emergency: Exertional Heat Stroke",
+          "prompt": "During summer in Riyadh, a 41-year-old outdoor worker is brought to the emergency department with core rectal temperature **41.2 °C**, hot dry skin, confusion (GCS 11), HR **136 bpm**, BP **86/52 mmHg**, serum sodium **149 mmol/L**, and serum creatinine **196 µmol/L**. What is the priority emergency nursing intervention?",
+          "options": [
+            "Administer IV Paracetamol (Acetaminophen) 1 g and observe for 60 minutes before initiating physical cooling.",
+            "Initiate immediate rapid active cooling (cold-water immersion or ice packs to neck, axillae, and groin with evaporative misting and fans) toward 38.5–39.0 °C, support ABCDE, infuse cooled IV 0.9% Sodium Chloride, and monitor for rhabdomyolysis and hyperkalaemia.",
+            "Infuse hypotonic 0.45% Sodium Chloride at 1,000 mL/h to normalise serum sodium within 2 hours.",
+            "Cover the patient with warmed blankets to prevent shivering."
+          ],
+          "answerIndex": 1,
+          "rationale": "**Heat stroke** (core temperature > 40.0 °C with central nervous system dysfunction) is a life-threatening emergency requiring **immediate rapid active cooling** and cooled isotonic crystalloid resuscitation alongside monitoring for acute kidney injury (`creatinine µmol/L`), rhabdomyolysis, and hyperkalaemia (`K+ mmol/L`). **Paracetamol (Acetaminophen)** is ineffective because heat stroke is not a hypothalamic pyrogen fever and risks hepatotoxicity."
+        },
+        {
+          "id": "gulf-p2-q6",
+          "domain": "Paediatric Emergency & Hypoglycaemia Resuscitation",
+          "prompt": "A **14 kg** 3-year-old child presents lethargic with severe gastroenteritis dehydration, capillary refill **4 seconds**, HR **156 bpm**, and capillary blood glucose **2.1 mmol/L**. Under Gulf paediatric resuscitation guidelines, the physician orders an IV **0.9% Sodium Chloride** bolus of **20 mL/kg** and an IV **10% Dextrose** bolus of **2 mL/kg**. Which exact volumes must you prepare?",
+          "options": [
+            "140 mL of 0.9% Sodium Chloride and 14 mL of IV 50% Dextrose",
+            "280 mL of 0.9% Sodium Chloride and 28 mL of IV 10% Dextrose",
+            "280 mL of 5% Dextrose and 56 mL of IV 10% Dextrose",
+            "420 mL of 0.9% Sodium Chloride and 15 g oral glucose gel"
+          ],
+          "answerIndex": 1,
+          "rationale": "Fluid resuscitation bolus = 20 mL/kg × 14 kg = **280 mL of 0.9% Sodium Chloride**. Hypoglycaemia bolus = 2 mL/kg × 14 kg = **28 mL of IV 10% Dextrose**. Paediatric protocols avoid 50% Dextrose in young children due to severe hyperosmolar vascular injury, and oral glucose gel is unsafe in a lethargic child."
+        },
+        {
+          "id": "gulf-p2-q7",
+          "domain": "Acute Ischaemic Stroke: Alteplase Dosing & BP Ceiling",
+          "prompt": "An **80 kg** man presents 75 minutes after sudden onset of right hemiplegia and aphasia. Non-contrast head CT rules out haemorrhage; blood glucose is **6.8 mmol/L** and BP is **176/94 mmHg**. He is prescribed IV **Alteplase (rt-PA)** at **0.9 mg/kg** (maximum 90 mg): **10%** as an IV bolus over 1 minute and **90%** infused over 60 minutes. What are the exact Alteplase doses and pre-thrombolysis blood pressure ceiling?",
+          "options": [
+            "Total 72 mg (7.2 mg IV bolus over 1 min, followed by 64.8 mg IV over 60 min); confirm BP < 185/110 mmHg before Alteplase and maintain < 180/105 mmHg for 24 hours post-infusion.",
+            "Total 90 mg (9 mg IV bolus, then 81 mg IV over 60 min); reduce BP rapidly below 120/70 mmHg prior to Alteplase.",
+            "Total 72 mg (36 mg IV bolus, then 36 mg IV over 60 min); administer Aspirin 300 mg concurrently with Alteplase.",
+            "Total 64 mg (6.4 mg IV bolus, then 57.6 mg IV over 60 min); permit BP up to 220/120 mmHg during thrombolysis."
+          ],
+          "answerIndex": 0,
+          "rationale": "Total Alteplase dose = 0.9 mg/kg × 80 kg = **72 mg** (below the 90 mg cap). The 10% IV bolus = 0.10 × 72 = **7.2 mg**; the remaining 90% infusion = 72 − 7.2 = **64.8 mg** over 60 minutes. Under stroke thrombolysis protocols, BP must be **< 185/110 mmHg** prior to Alteplase and **< 180/105 mmHg** for 24 hours afterward, with antiplatelets held for 24 hours."
+        },
+        {
+          "id": "gulf-p2-q8",
+          "domain": "JCI IPSG 5: Airborne Isolation (MERS-CoV / TB)",
+          "prompt": "A 48-year-old man presents to a Saudi emergency department with 5 days of fever (**39.1 °C**), cough, dyspnoea, bilateral pulmonary infiltrates, and recent exposure to dromedary camels, raising suspicion of **Middle East Respiratory Syndrome Coronavirus (MERS-CoV)**. Which **JCI IPSG 5** infection-control protocol must be enacted immediately?",
+          "options": [
+            "Admit the patient to a general multi-bed ward behind privacy curtains using droplet precautions and a surgical mask.",
+            "Delay isolation precautions until reference laboratory RT-PCR results return in 24 hours.",
+            "Place the patient immediately into a negative-pressure Airborne Infection Isolation Room (AIIR, >= 12 air changes/hour) with door closed, require staff to don a fit-tested N95 respirator, eye protection, gown, and gloves prior to entry, and mask the patient during essential transport.",
+            "Place the patient in a positive-pressure protective room and wear sterile gloves only."
+          ],
+          "answerIndex": 2,
+          "rationale": "Suspected **MERS-CoV** (and active pulmonary tuberculosis) requires immediate **Airborne + Contact + Eye protection** precautions in a **negative-pressure AIIR** (>= 12 air changes/hour), fit-tested **N95 respirator**, gown, gloves, and eye/face shield for all staff, plus strict **JCI IPSG 5** hand hygiene before waiting for confirmatory PCR."
+        },
+        {
+          "id": "gulf-p2-q9",
+          "domain": "Gestational Diabetes & Culturally Sensitive Ramadan Care",
+          "prompt": "A 29-year-old woman at 26 weeks' gestation with insulin-treated gestational diabetes (fasting plasma glucose **6.2 mmol/L**, target < 5.3 mmol/L; 1-hour postprandial **9.1 mmol/L**, target < 7.8 mmol/L) asks whether she should fast during the upcoming month of **Ramadan**. What is the most culturally respectful, evidence-based SCFHS nursing response?",
+          "options": [
+            "Instruct her firmly that all pregnant patients must fast from dawn to sunset regardless of insulin requirements.",
+            "Advise her to stop all basal and bolus insulin during Ramadan to prevent daytime hypoglycaemia.",
+            "Encourage her to skip capillary blood glucose checks during fasting hours and drink sweetened juices at Suhoor.",
+            "Explain empathetically that insulin-treated pregnancy carries high maternal hypoglycaemia, ketosis, and fetal risks during prolonged fasting—noting Islamic medical exemptions apply—and coordinate with her obstetrician, endocrinologist, and diabetes educator for an individualised nutrition and Gulf SI monitoring plan."
+          ],
+          "answerIndex": 3,
+          "rationale": "Under SCFHS and Gulf diabetes-in-Ramadan clinical guidance, pregnant women on insulin are classified as **high risk** for severe hypoglycaemia, ketosis, and fetal compromise during prolonged fasting. Nurses provide non-judgmental education on medical exemptions and collaborate with the multidisciplinary team to optimise glycaemic targets (**fasting < 5.3 mmol/L**, **1-h postprandial < 7.8 mmol/L**)."
+        },
+        {
+          "id": "gulf-p2-q10",
+          "domain": "Trauma Resuscitation: Tension Pneumothorax",
+          "prompt": "A 27-year-old motorcyclist arrives in the trauma resuscitation bay after blunt right chest impact with severe respiratory distress, SpO2 **84%** on 15 L/min oxygen, HR **138 bpm**, BP **76/44 mmHg**, distended neck veins, **absent breath sounds and hyperresonance over the right hemithorax**, and tracheal deviation to the left. What is the immediate nursing priority?",
+          "options": [
+            "Transport the patient urgently to radiology for a supine chest X-ray before any invasive procedure.",
+            "Recognise right-sided tension pneumothorax; call the trauma team immediately and prepare for urgent needle decompression (or finger thoracostomy per ATLS) followed by chest tube insertion to an underwater-seal drainage system without waiting for radiography.",
+            "Infuse 2,000 mL of 0.9% Sodium Chloride rapidly as the sole emergency measure.",
+            "Administer nebulised Salbutamol (Albuterol) 5 mg and IV Hydrocortisone 200 mg."
+          ],
+          "answerIndex": 1,
+          "rationale": "Hypotension, distended neck veins, unilateral absent breath sounds with hyperresonance, and contralateral tracheal deviation define **tension pneumothorax**—an obstructive shock emergency diagnosed clinically. Never delay decompression for a chest X-ray; prepare immediately for **needle decompression / finger thoracostomy** and **tube thoracostomy** connected to underwater-seal drainage."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "gulf-p2-s1",
+          "marksLabel": "SCFHS Structured Case 1 · Severe Preeclampsia & High-Alert Magnesium Sulfate (15 Marks)",
+          "prompt": "You are the Labour & Delivery Registered Nurse caring for **Mrs Noura Al-Harbi (MRN 883104, DOB 22/08/1993)**, 34 weeks' gestation, admitted with **BP 176/112 mmHg**, severe persistent headache, blurred vision, brisk 4+ patellar reflexes with clonus, and **3+ urine protein**. The obstetrician orders: (1) **Magnesium Sulfate 4 g in 100 mL** IV loading dose over **20 minutes**, followed by **1 g/h** maintenance (**20 g in 500 mL** bag); and (2) **Labetalol 20 mg IV** over 2 minutes.\n\n1. Calculate the smart-pump rate (**mL/h**) for both the **loading dose** and the **maintenance infusion**, and detail the **JCI IPSG 1–3** high-alert double checks.\n2. List the **hourly maternal and fetal assessments** required during Magnesium Sulfate therapy and specify the exact clinical triggers that require stopping the infusion and giving **Calcium Gluconate**.\n3. Outline seizure precautions and an **ISBAR** update if urine output drops to **18 mL/h**.",
+          "rubricPoints": [
+            "Calculations & IPSG 3 Double Check: Loading rate = 100 mL ÷ (20/60 h) = 300 mL/h; Maintenance concentration = 20 g ÷ 500 mL = 0.04 g/mL (40 mg/mL), so 1 g/h = 25 mL/h; completes two-identifier check (IPSG 1) and independent two-RN verification on smart pumps with DERS limits (IPSG 3) for Magnesium Sulfate and Labetalol.",
+            "Toxicity Surveillance & Antidote: Assesses patellar deep tendon reflexes, respiratory rate, SpO2, level of consciousness, hourly urine output via indwelling catheter, and continuous CTG; stops Magnesium Sulfate immediately and administers IV Calcium Gluconate 10% (1 g) if reflexes are absent, RR < 12 breaths/min, or urine output < 30 mL/h.",
+            "Seizure & Fall Safety (IPSG 6): Pads bed side rails, keeps bed low and locked, maintains suction/oxygen/airway equipment at bedside, minimises bright light and noise stimuli, and positions with left lateral uterine tilt.",
+            "ISBAR Escalation for Oliguria: Contacts the obstetrician promptly via ISBAR reporting urine output 18 mL/h (< 30 mL/h threshold), elevated Magnesium toxicity risk due to impaired renal clearance, current reflexes/RR/BP, and requests Magnesium Sulfate hold/serum magnesium level (mmol/L) and renal panel (creatinine µmol/L)."
+          ]
+        },
+        {
+          "id": "gulf-p2-s2",
+          "marksLabel": "SCFHS Structured Case 2 · Septic Shock, MERS-CoV Isolation & Shock Triage (15 Marks)",
+          "prompt": "A **68-year-old man (weight 72 kg)** presents to a Riyadh emergency department from home with 4 days of high fever (**39.3 °C**), productive cough, confusion, **BP 82/48 mmHg**, **HR 128 bpm**, **RR 28 breaths/min**, **SpO2 88%** on room air, and recent contact with camels. Urgent Gulf SI labs return: **lactate 4.4 mmol/L**, **creatinine 184 µmol/L**, **K+ 4.9 mmol/L**, and **haemoglobin 12.6 g/dL**.\n\n1. State the immediate **JCI IPSG 5** isolation and PPE requirements upon triage.\n2. Calculate the initial **30 mL/kg IV 0.9% Sodium Chloride** crystalloid resuscitation volume (**mL**) and describe **ABCDE** and **1-hour sepsis bundle** priorities.\n3. Differentiate this presentation from **cardiogenic shock** and specify **JCI IPSG 3** precautions if **Noradrenaline (Norepinephrine)** is initiated.",
+          "rubricPoints": [
+            "JCI IPSG 5 Airborne & Contact Isolation: Transfers patient immediately to a negative-pressure AIIR (>= 12 air changes/h) with door closed; places surgical mask on patient during transfer; staff don fit-tested N95 respirator, eye protection/face shield, gown, and gloves with strict WHO 5 Moments hand hygiene.",
+            "Sepsis Resuscitation Calculation & Bundle: 30 mL/kg × 72 kg = 2,160 mL IV 0.9% Sodium Chloride infused via rapid reassessment boluses; applies high-flow oxygen targeting SpO2 >= 94%, inserts two large-bore IV lines, draws paired blood cultures and respiratory viral swabs before broad-spectrum IV antibiotics within 1 hour, and monitors hourly urine output (>= 0.5 mL/kg/h = 36 mL/h).",
+            "Shock Differentiation: Distinguishes distributive septic shock (high fever 39.3 °C, warm/flushed early phase progressing to vasoplegia, lactate 4.4 mmol/L) from cardiogenic shock (raised JVP, basal pulmonary crackles, peripheral oedema where large fluid boluses worsen pulmonary oedema).",
+            "IPSG 3 Vasopressor Safety: If hypotension persists after fluids (MAP < 65 mmHg), prepares Noradrenaline (Norepinephrine) via central line (or temporary large proximal peripheral line per protocol) using an independent two-RN calculation check, smart-pump DERS limits, continuous ECG/arterial BP monitoring, and serial lactate clearance checks."
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1–6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Specialist Prometric Examination Blueprint & Clinical Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "gulf-doh-mohap-sfda",
+      "citation": "Department of Health – Abu Dhabi (DOH), UAE Ministry of Health and Prevention (MOHAP) & Saudi Food and Drug Authority (SFDA). Healthcare Quality Standards & Approved Generic Medicines Formularies. Abu Dhabi/Riyadh; 2024.",
+      "type": "UAE & Saudi Regulatory Standard"
+    }
+  ]
+}

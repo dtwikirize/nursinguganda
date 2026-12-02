@@ -1,0 +1,145 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-hypertension",
+  "countryKey": "uk",
+  "category": "Pharmacology",
+  "title": "Hypertension Management: NICE NG136 Stepwise Pathway, BNF Drugs, and Red Flags",
+  "excerpt": "Diagnose, stage, and manage adult and gestational hypertension in accordance with NICE NG136, NICE NG133, and the British National Formulary (BNF). Covers ABPM/HBPM thresholds, stepwise ACEi/CCB/thiazide-like therapy, SI renal/electrolyte monitoring, and hypertensive emergency escalation.",
+  "wordCount": 637,
+  "readMinutes": 8,
+  "visualDomain": "cardiovascular",
+  "headings": [
+    "APIE Assessment: Accurate BP Technique, Staging, and Target-Organ Screening",
+    "Planning: NICE NG136 Diagnostic Thresholds and QRISK3 Targets",
+    "Implementation: Stepwise BNF Antihypertensive Therapy and Lifestyle Care",
+    "Evaluation: SI Lab Monitoring, Adherence, and SBAR Escalation",
+    "NMC Code Accountability and UK Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "APIE Assessment: Accurate BP Technique, Staging, and Target-Organ Screening",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hypertension is a major modifiable driver of stroke, myocardial infarction, heart failure, and chronic kidney disease in the UK. Using **APIE Assessment**, measure blood pressure after 5 minutes of seated rest with the arm supported at heart level and an appropriately sized cuff. Palpate the radial/brachial pulse first—if irregular (e.g., atrial fibrillation), measure BP **manually** because automated oscillometric devices can be inaccurate. Screen for red-flag target-organ symptoms: severe headache, visual blurring, chest pain, breathlessness, focal weakness, or **pregnancy**."
+        },
+        {
+          "type": "bullet",
+          "text": "**NICE NG136 confirmation rule:** If clinic BP is **140/90 mmHg or higher**, take a second reading (and a third if the first two differ substantially, recording the lower of the last two) and offer **Ambulatory Blood Pressure Monitoring (ABPM)** or **Home Blood Pressure Monitoring (HBPM)** to exclude white-coat hypertension."
+        },
+        {
+          "type": "bullet",
+          "text": "**Target-organ baseline checks:** Arrange 12-lead ECG, fundoscopy if severe, urine albumin:creatinine ratio (ACR), HbA1c (**mmol/mol**), lipids (**mmol/L**), and serum U&Es/eGFR (**mmol/L** and **µmol/L**)."
+        }
+      ]
+    },
+    {
+      "title": "Planning: NICE NG136 Diagnostic Thresholds and QRISK3 Targets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **NICE NG136**, treatment decisions integrate BP stage with 10-year cardiovascular risk (**QRISK3 ≥ 10%**), age, diabetes, renal disease, and ethnicity. For most adults under 80 years, clinic BP target is **below 140/90 mmHg** (ABPM/HBPM below 135/85 mmHg); for adults aged 80 years and over, target **below 150/90 mmHg**."
+        },
+        {
+          "type": "table",
+          "title": "NICE NG136 Hypertension Staging and BNF Stepwise Pharmacotherapy",
+          "headers": [
+            "Stage / NICE Step",
+            "UK Diagnostic Threshold / Drug Class",
+            "BNF Examples & Clinical Watchpoints"
+          ],
+          "rows": [
+            [
+              "Stage 1 Hypertension",
+              "Clinic ≥ 140/90 mmHg (ABPM/HBPM ≥ 135/85 mmHg)",
+              "Offer lifestyle change; start antihypertensive if < 80 yrs with target-organ damage, CVD, renal disease, diabetes, or QRISK3 ≥ 10%"
+            ],
+            [
+              "Stage 2 Hypertension",
+              "Clinic ≥ 160/100 mmHg (ABPM/HBPM ≥ 150/95 mmHg)",
+              "Offer antihypertensive drug treatment to all adults regardless of age alongside lifestyle optimisation"
+            ],
+            [
+              "Stage 3 / Severe (Accelerated)",
+              "Clinic ≥ 180/120 mmHg",
+              "Assess for retinal haemorrhage/papilloedema, chest pain, or AKI; same-day specialist referral if target-organ damage present"
+            ],
+            [
+              "NICE Step 1 (Age < 55 / T2DM)",
+              "ACE inhibitor or ARB (never combine together)",
+              "Ramipril or Losartan; monitor serum K+ (3.5–5.0 mmol/L) and creatinine (µmol/L) at baseline and 1–2 weeks; watch dry cough (ACEi) or angioedema"
+            ],
+            [
+              "NICE Step 1 (Age ≥ 55 or Black African/Caribbean origin)",
+              "Calcium Channel Blocker (CCB)",
+              "Amlodipine; watch ankle oedema, flushing, headache; avoid routine beta-blockers as first-line unless another indication (e.g., angina/HF)"
+            ],
+            [
+              "Steps 2–4 & Pregnancy (NICE NG133)",
+              "Add Thiazide-like diuretic (Indapamide) → Step 4 Spironolactone (if K+ ≤ 4.5 mmol/L)",
+              "In pregnancy, use Labetalol, Nifedipine MR, or Methyldopa; ACE inhibitors and ARBs are strictly teratogenic and contraindicated"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: Stepwise BNF Antihypertensive Therapy and Lifestyle Care",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During **Implementation**, administer prescribed antihypertensives safely after checking baseline BP, pulse (hold beta-blockers such as **Bisoprolol** if symptomatic bradycardia or HR < 50 bpm per chart parameters), and orthostatic dizziness in older adults. Deliver structured **NICE lifestyle education**: reduce dietary salt (< 6 g/day), maintain healthy BMI, increase aerobic physical activity, limit alcohol to ≤ 14 units/week, and offer NHS smoking cessation support."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation: SI Lab Monitoring, Adherence, and SBAR Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** tracks clinic and home BP averages, side-effect tolerability, and SI biochemistry—particularly watching for **hyperkalaemia (> 5.0 mmol/L)** or > 30% creatinine rise after starting **Ramipril** or **Spironolactone**, and **hyponatraemia/hypokalaemia** on **Indapamide**. Explore adherence barriers non-judgementally, as asymptomatic patients frequently stop treatment early. Escalate acute chest pain, neurological deficits, or severe hypertension with **NEWS2** changes using **SBAR**."
+        }
+      ]
+    },
+    {
+      "title": "NMC Code Accountability and UK Exam Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NMC CBT Hypertension & Pharmacology Vignette",
+          "text": "A 32-year-old woman taking **Ramipril 5 mg** once daily for hypertension attends the GP surgery reporting a positive pregnancy test (7 weeks gestation) and a seated BP of **152/96 mmHg** without headache or visual disturbance. **Priority UK Nursing Action:** Explain clearly that **ACE inhibitors (Ramipril) are contraindicated in pregnancy** due to fetal renal and teratogenic risk; advise urgent same-day GP/obstetric medication review via **SBAR** to switch safely to a **NICE NG133** pregnancy-approved agent such as **Labetalol** or **Nifedipine MR**, arrange urinalysis for proteinuria, and document advice thoroughly."
+        },
+        {
+          "type": "paragraph",
+          "text": "Proactively checking pregnancy status and teratogenic contraindications before repeat prescribing or administration exemplifies safe practice under **The NMC Code (2018)**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "src-book-cardiology-guidelines",
+      "title": "Cardiology Guidelines",
+      "citation": "University Hospitals of Leicester NHS. Cardiology Guidelines (228 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-cardiac-pharmacology",
+      "title": "Cardiac Pharmacology",
+      "citation": "Jassin Jouria, MD. Cardiac Pharmacology (139 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

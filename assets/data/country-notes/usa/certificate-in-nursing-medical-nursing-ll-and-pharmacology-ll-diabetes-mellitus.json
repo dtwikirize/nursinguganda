@@ -1,0 +1,148 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-ll-and-pharmacology-ll-diabetes-mellitus",
+  "countryKey": "usa",
+  "category": "Pharmacology",
+  "title": "Diabetes Mellitus Pharmacotherapy & Hyperglycemic Crises (NGN)",
+  "excerpt": "Master Next Generation NCLEX (NGN) endocrine judgment for Type 1 and Type 2 Diabetes Mellitus, Diabetic Ketoacidosis (DKA), Hyperosmolar Hyperglycemic State (HHS), and acute hypoglycemia using US Conventional lab thresholds (mg/dL, mEq/L). Covers US insulin onset/peak profiles, potassium-before-insulin safety in DKA, and Metformin contrast precautions.",
+  "wordCount": 661,
+  "readMinutes": 9,
+  "visualDomain": "endocrine",
+  "headings": [
+    "1. Recognize Cues: Dysglycemia Thresholds & Crisis Presentations",
+    "2. Analyze Cues: Differentiating DKA, HHS & Hypoglycemia",
+    "3. Generate Solutions: US Insulin Profiles, Oral Agents & Delegation",
+    "4. Take Action: DKA Protocol, Hypoglycemia Rescue & Sick-Day Rules",
+    "5. Evaluate Outcomes & NGN Diabetic Ketoacidosis Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Dysglycemia Thresholds & Crisis Presentations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Diabetes Mellitus** is a chronic disorder of glucose metabolism resulting from autoimmune beta-cell destruction (**Type 1**, absolute insulin deficiency) or peripheral insulin resistance with progressive beta-cell failure (**Type 2**). Per **American Diabetes Association (ADA)** and US licensure benchmarks, normal fasting plasma glucose is **70–99 mg/dL**; diabetes is diagnosed with fasting glucose **>= 126 mg/dL**, random glucose >= 200 mg/dL with classic polyuria/polydipsia/polyphagia, or **HbA1c >= 6.5%**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hypoglycemia cues (< 70 mg/dL):** Adrenergic diaphoresis, tremor, palpitations, and anxiety progressing rapidly to neuroglycopenic confusion, slurred speech, seizures, and coma."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hyperglycemic crisis cues:** Polyuria, extreme thirst, poor skin turgor, dry mucous membranes, tachycardia, blurred vision, and either **Kussmaul deep/rapid respirations with fruity acetone breath** (DKA) or profound dehydration and focal neurologic deficits (HHS)."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues: Differentiating DKA, HHS & Hypoglycemia",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Acute dysglycemia demands rapid cue clustering because hypoglycemia kills neurons within minutes, whereas **Diabetic Ketoacidosis (DKA)** causes fatal hypovolemia, metabolic acidosis, and **hypokalemia** once insulin shifts potassium intracellularly. **Hyperosmolar Hyperglycemic State (HHS)** in older Type 2 clients produces extreme hyperosmolality without significant ketosis."
+        },
+        {
+          "type": "table",
+          "title": "US Acute Dysglycemia Comparison: Hypoglycemia vs DKA vs HHS",
+          "headers": [
+            "Condition",
+            "US Lab Thresholds (mg/dL & mEq/L)",
+            "Classic Bedside Cues",
+            "First-Line US Intervention"
+          ],
+          "rows": [
+            [
+              "**Hypoglycemia**",
+              "Blood glucose **< 70 mg/dL** (severe < 54 mg/dL)",
+              "Sweating, shakiness, irritability, confusion, lethargy, seizures",
+              "**Awake:** Rule of 15 (15 g fast carbs, recheck in 15 min). **NPO/Unconscious:** **Dextrose 50% (D50W) 25–50 mL IV** or **Glucagon 1 mg IM/IN**"
+            ],
+            [
+              "**DKA** (mostly Type 1)",
+              "BG **> 250 mg/dL**, arterial **pH < 7.30**, **HCO3- < 18 mEq/L**, positive serum/urine ketones",
+              "**Kussmaul respirations**, fruity breath, nausea/vomiting, abdominal pain, dehydration",
+              "**0.9% Sodium Chloride** bolus first -> verify **K+ >= 3.3 mEq/L** -> start **Regular Insulin IV** infusion -> add D5-0.45% NaCl when BG <= 200–250 mg/dL"
+            ],
+            [
+              "**HHS** (mostly Type 2)",
+              "BG **> 600 mg/dL**, serum osmolality **> 320 mOsm/kg**, pH > 7.30, absent/minimal ketones",
+              "Extreme dehydration, hypotension, altered mental status, seizures, focal deficits",
+              "Aggressive isotonic **0.9% Sodium Chloride** volume resuscitation first, then low-dose **Regular Insulin IV** + electrolyte replacement"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: US Insulin Profiles, Oral Agents & Delegation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Insulin is an **ISMP High-Alert Medication** requiring independent double-checks in US hospitals. Match meal timing strictly to insulin pharmacokinetics to prevent iatrogenic hypoglycemic coma:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Rapid-acting (Insulin Lispro, Aspart):** Onset **15 min**, peak 1–2 hr, duration 3–4 hr. **Only administer when the client's food tray is physically at the bedside.**"
+        },
+        {
+          "type": "bullet",
+          "text": "**Short-acting (Regular Insulin):** Onset 30 min, peak 2–4 hr, duration 6–8 hr. **Only insulin approved for continuous IV infusion** in DKA/HHS."
+        },
+        {
+          "type": "bullet",
+          "text": "**Intermediate-acting (NPH, cloudy) & Long-acting (Insulin Glargine, Detemir):** NPH peaks at **4–12 hr** (watch mid-afternoon hypoglycemia); **Glargine/Detemir** have no pronounced peak and **must never be mixed in the same syringe** with other insulins."
+        },
+        {
+          "type": "bullet",
+          "text": "**Metformin (Biguanide) & Delegation:** Hold Metformin **48 hours before/after IV iodinated contrast** and verify serum creatinine (lactic acidosis risk). Point-of-care fingerstick glucose on stable clients may be delegated to a trained **UAP**, whereas insulin administration and DKA drip titration belong strictly to licensed **RN** (and stable SQ insulin to LPN/LVN per state scope)."
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: DKA Protocol, Hypoglycemia Rescue & Sick-Day Rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During DKA management, check **serum potassium BEFORE starting the IV Regular Insulin infusion**: if K+ is **< 3.3 mEq/L**, hold insulin and infuse **IV Potassium Chloride** first so insulin-driven cellular uptake does not trigger fatal hypokalemic cardiac arrest. Teach outpatient **sick-day rules**: never omit basal insulin during illness or fever (>= 100.4 °F), check blood glucose every 4 hours, test urine ketones if BG > 240 mg/dL, hydrate with sugar-free fluids, and rotate subcutaneous injection sites within the abdomen to ensure consistent absorption."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Diabetic Ketoacidosis Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Evaluate DKA resolution by confirming closed anion gap, **HCO3- >= 18 mEq/L**, venous **pH > 7.30**, clearing ketones, stable urine output >= 30 mL/hr, and safe transition to subcutaneous basal-bolus insulin (overlapping IV drip with first SQ dose by 1–2 hours)."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NGN Endocrine Vignette: Potassium Priority in DKA",
+          "text": "**Scenario:** A 22-year-old with Type 1 Diabetes presents with vomiting, Kussmaul breathing, blood glucose **492 mg/dL**, arterial **pH 7.19**, and **serum potassium 3.0 mEq/L**. Orders include 1 L **0.9% Sodium Chloride** bolus, **IV Regular Insulin** at 0.1 units/kg/hr, and **Potassium Chloride** replacement. **NGN Priority Action:** Begin the **0.9% Sodium Chloride** bolus and administer **IV Potassium Chloride first—HOLD the IV Regular Insulin infusion** until serum K+ rises to **>= 3.3 mEq/L**, because insulin drives potassium into cells and can provoke lethal ventricular arrhythmias."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "src-book-pharmacology",
+      "citation": "Flora Or. Pharmacology (211 pp.). Free Reference Library; 2009.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-for-nurses",
+      "citation": "Open Clinical / Medical Educational Authors. Pharmacology for Nurses (1217 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

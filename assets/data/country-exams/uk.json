@@ -1,0 +1,335 @@
+{
+  "countryKey": "uk",
+  "authority": "Nursing and Midwifery Council (NMC)",
+  "unitStandard": "UK SI Units (mmol/L, g/L, µmol/L, kPa, °C)",
+  "overview": "This United Kingdom licensure suite mirrors the Nursing and Midwifery Council (NMC) Test of Competence, pairing Part A High-Precision Numeracy with Part B Clinical Theory and APIE/SBAR OSCE stations. All clinical thresholds, SI laboratory units, and medicine names strictly follow the British National Formulary (BNF), Royal College of Physicians NEWS2, NICE guidelines, and The NMC Code (2018).",
+  "papers": [
+    {
+      "id": "uk-paper-1",
+      "paperCode": "UK-CBT-A",
+      "title": "NMC CBT Part A: High-Precision Medicines Numeracy & Fluid Calculations",
+      "examFormat": "NMC CBT Numeracy",
+      "durationMinutes": 30,
+      "passMarkPct": 87,
+      "instructions": "Calculate each UK SI medicines dose, fluid balance, or infusion rate precisely to the requested rounding accuracy using BNF conventions.",
+      "mcqs": [
+        {
+          "id": "uk-p1-q1",
+          "domain": "IV Volumetric Pump Rate",
+          "prompt": "A post-operative patient with hypovolaemia is prescribed **Hartmann's solution 500 mL** IV to be infused over **45 minutes** via a volumetric infusion pump. What rate (in **mL/hr**, rounded to the nearest whole number) must you programme on the pump?",
+          "options": [
+            "375 mL/hr",
+            "500 mL/hr",
+            "667 mL/hr",
+            "750 mL/hr"
+          ],
+          "answerIndex": 2,
+          "rationale": "Convert 45 minutes into hours: 45 ÷ 60 = 0.75 hours. Pump rate (mL/hr) = Total volume (500 mL) ÷ Time (0.75 hr) = 666.67 mL/hr, which rounds to **667 mL/hr**. Under NICE CG174, crystalloid resuscitation boluses require immediate ABCDE reassessment upon completion."
+        },
+        {
+          "id": "uk-p1-q2",
+          "domain": "Gravity IV Drip Rate",
+          "prompt": "An adult patient with hypernatraemia (serum sodium 152 mmol/L) is prescribed **5% Glucose 1,000 mL** IV over **8 hours** via a standard UK clear-fluid gravity giving set (drop factor **20 drops/mL**). Calculate the drip rate in **drops/min** to the nearest whole number.",
+          "options": [
+            "31 drops/min",
+            "42 drops/min",
+            "63 drops/min",
+            "125 drops/min"
+          ],
+          "answerIndex": 1,
+          "rationale": "Gravity drip rate = (Volume in mL × Drop factor) ÷ Time in minutes. Time = 8 × 60 = 480 minutes. (1,000 × 20) ÷ 480 = 20,000 ÷ 480 = 41.67, which rounds to **42 drops/min**. Note that 15 drops/mL applies only to blood transfusion giving sets."
+        },
+        {
+          "id": "uk-p1-q3",
+          "domain": "Paediatric Weight-Based Oral Dosing",
+          "prompt": "A child weighing **18 kg** with a temperature of **38.9°C** is prescribed **Paracetamol 15 mg/kg** orally. Ward stock is **Paracetamol oral suspension 250 mg in 5 mL**. What volume in **mL** should you draw up in an enteral oral syringe?",
+          "options": [
+            "2.7 mL",
+            "4.6 mL",
+            "5.4 mL",
+            "10.8 mL"
+          ],
+          "answerIndex": 2,
+          "rationale": "First calculate the single weight-based dose: 15 mg/kg × 18 kg = 270 mg. Next calculate the volume: (270 mg ÷ 250 mg) × 5 mL = 1.08 × 5 = **5.4 mL**. Per the BNF for Children (BNFc), verify total doses do not exceed 4 doses in 24 hours and measure oral liquids exclusively with an enteral syringe."
+        },
+        {
+          "id": "uk-p1-q4",
+          "domain": "SI Mass Conversion & Tablet Calculation",
+          "prompt": "A patient with atrial fibrillation is prescribed **Digoxin 0.125 mg** orally once daily. The ward medicines cupboard stocks **Digoxin 62.5 micrograms** tablets only. How many tablets should you administer for one dose?",
+          "options": [
+            "0.5 tablets",
+            "2 tablets",
+            "4 tablets",
+            "20 tablets"
+          ],
+          "answerIndex": 1,
+          "rationale": "Convert both quantities into identical SI units before dividing: 0.125 mg × 1,000 = 125 micrograms. Number of tablets = 125 micrograms ÷ 62.5 micrograms = **2 tablets**. Per BNF guidance, check the radial pulse manually for 60 seconds prior to administering digoxin."
+        },
+        {
+          "id": "uk-p1-q5",
+          "domain": "High-Acuity Weight-Based Infusion",
+          "prompt": "A patient weighing **80 kg** with fluid-refractory septic shock is prescribed a **Noradrenaline** infusion at **0.1 micrograms/kg/min** via a central venous catheter. The pharmacy syringe contains **Noradrenaline 4 mg** made up to **50 mL** with 5% Glucose. What rate in **mL/hr** should you set on the syringe driver?",
+          "options": [
+            "0.6 mL/hr",
+            "3.0 mL/hr",
+            "6.0 mL/hr",
+            "12.0 mL/hr"
+          ],
+          "answerIndex": 2,
+          "rationale": "Dose per minute = 0.1 micrograms/kg/min × 80 kg = 8 micrograms/min. Dose per hour = 8 × 60 = 480 micrograms/hr. Stock concentration = 4,000 micrograms ÷ 50 mL = 80 micrograms/mL. Syringe rate = 480 micrograms/hr ÷ 80 micrograms/mL = **6.0 mL/hr**. High-alert vasopressors require an independent two-person check under NHS trust policy."
+        },
+        {
+          "id": "uk-p1-q6",
+          "domain": "Parenteral Weight-Based Antibiotic Volume",
+          "prompt": "An adult patient weighing **68 kg** with severe Gram-negative sepsis is prescribed **Gentamicin 5 mg/kg** IV once daily. Gentamicin ampoules are supplied as **80 mg in 2 mL**. What total volume in **mL** of Gentamicin must be drawn up for this dose?",
+          "options": [
+            "4.25 mL",
+            "6.8 mL",
+            "8.5 mL",
+            "17.0 mL"
+          ],
+          "answerIndex": 2,
+          "rationale": "Total prescribed dose = 5 mg/kg × 68 kg = 340 mg. Stock concentration is 80 mg in 2 mL (40 mg/mL). Volume required = (340 mg ÷ 80 mg) × 2 mL = 4.25 × 2 = **8.5 mL**. Per BNF antimicrobial guidance, check renal function (creatinine in µmol/L) and schedule trough serum gentamicin monitoring."
+        },
+        {
+          "id": "uk-p1-q7",
+          "domain": "24-Hour Fluid Balance Calculation",
+          "prompt": "Over 24 hours, a surgical patient receives **Hartmann's solution 1,000 mL** IV, three separate doses of **Co-amoxiclav** each diluted in **100 mL** 0.9% Sodium Chloride IV, and **450 mL** of oral water. Measured outputs over the same 24 hours are **1,280 mL** urine, **320 mL** nasogastric aspirate, and **195 mL** from a surgical drain. What is the patient's net 24-hour fluid balance?",
+          "options": [
+            "+45 mL",
+            "-45 mL",
+            "-145 mL",
+            "-245 mL"
+          ],
+          "answerIndex": 1,
+          "rationale": "Total 24-hour intake = 1,000 + (3 × 100) + 450 = 1,750 mL. Total 24-hour output = 1,280 + 320 + 195 = 1,795 mL. Net fluid balance = Intake − Output = 1,750 − 1,795 = **-45 mL**. Accurate accounting of IV drug diluent volumes is essential on NHS fluid balance charts."
+        },
+        {
+          "id": "uk-p1-q8",
+          "domain": "Palliative Care Breakthrough Opioid Dosing",
+          "prompt": "A palliative care patient receives **Morphine sulfate 30 mg** over **24 hours** via a continuous subcutaneous infusion (CSCI). Under UK **BNF** and **NICE NG31** palliative care guidance, the PRN subcutaneous breakthrough dose is **one-sixth (1/6)** of the total 24-hour Morphine dose. Stock ampoules contain **Morphine sulfate 10 mg in 1 mL**. What volume in **mL** should you draw up for a single breakthrough dose?",
+          "options": [
+            "0.3 mL",
+            "0.5 mL",
+            "1.5 mL",
+            "3.0 mL"
+          ],
+          "answerIndex": 1,
+          "rationale": "Breakthrough dose = 30 mg ÷ 6 = 5 mg. Volume required = (5 mg ÷ 10 mg) × 1 mL = **0.5 mL**. Under the Misuse of Drugs Regulations and NMC Code (2018), Schedule 2 Controlled Drugs require an independent witness check, balance verification in the Controlled Drug register, and immediate documentation."
+        }
+      ],
+      "structuredPrompts": []
+    },
+    {
+      "id": "uk-paper-2",
+      "paperCode": "UK-CBT-B",
+      "title": "NMC CBT Part B & OSCE: Clinical Theory, NEWS2, BNF Pharmacology & NMC Code",
+      "examFormat": "NMC CBT Theory + OSCE",
+      "durationMinutes": 150,
+      "passMarkPct": 68,
+      "instructions": "Select the single best UK NHS evidence-based answer for each MCQ, and structure both OSCE responses using APIE, NEWS2, ANTT, BNF, and SBAR standards.",
+      "mcqs": [
+        {
+          "id": "uk-p2-q1",
+          "domain": "NEWS2 & Respiratory Care",
+          "prompt": "A 72-year-old inpatient with confirmed COPD and chronic hypercapnic respiratory failure has **NEWS2 SpO2 Scale 2** (target **88%–92%**) documented. Receiving **28% Venturi mask** oxygen, his observations are: RR **23 breaths/min**, SpO2 **96%**, BP **118/72 mmHg**, Pulse **88 bpm**, Temp **37.1°C**, and **Alert** on ACVPU. What is the correct NEWS2 score and priority UK nursing action?",
+          "options": [
+            "NEWS2 score of 2; continue 28% Venturi oxygen because SpO2 96% is optimal and repeat observations in 4 hours.",
+            "NEWS2 score of 4; increase oxygen to 15 L/min via non-rebreathe mask to maintain SpO2 ≥ 98%.",
+            "NEWS2 score of 6; recognise hyperoxia risk on Scale 2 (target 88%–92%), titrate oxygen down per prescription, and escalate urgently for clinician review and 1-hourly monitoring.",
+            "NEWS2 score of 8; remove all oxygen immediately without reassessment and transfer straight to critical care."
+          ],
+          "answerIndex": 2,
+          "rationale": "On RCP NEWS2 Scale 2: RR 23 (+2), SpO2 96% while receiving oxygen (+2), and supplemental oxygen (+2) give a **NEWS2 total of 6 (Medium Clinical Risk)**; BP 118, HR 88, Temp 37.1°C, and Alert each score 0. Over-oxygenation in hypercapnic COPD worsens V/Q mismatch and hypercapnic respiratory acidosis, requiring prompt oxygen step-down toward 88%–92% and urgent clinician/ABG review."
+        },
+        {
+          "id": "uk-p2-q2",
+          "domain": "Sepsis Recognition (NICE NG51)",
+          "prompt": "A 68-year-old woman with pyelonephritis has Temp **38.6°C**, HR **116 bpm**, BP **96/58 mmHg**, RR **24 breaths/min**, SpO2 **95%** on room air (Scale 1), and **new-onset confusion** (NEWS2 = 11). Venous lactate is **3.4 mmol/L**. Under **NICE NG51 (Suspected Sepsis)**, what is the priority nursing expectation?",
+          "options": [
+            "Administer oral Paracetamol 1 g, monitor urine output over 6 hours, and await culture results before starting antibiotics.",
+            "Deliver the Sepsis Six bundle within 1 hour: oxygen if indicated, blood cultures before broad-spectrum IV antibiotics, IV crystalloid bolus, serial lactate, and hourly urine output monitoring alongside immediate senior escalation.",
+            "Withhold IV fluids until serum creatinine in µmol/L is available and prescribe oral Co-amoxiclav.",
+            "Delegate repeat observations to a Healthcare Support Worker and document for the morning ward round."
+          ],
+          "answerIndex": 1,
+          "rationale": "A NEWS2 ≥ 5 triggers 'Think Sepsis', and NEWS2 ≥ 7 or lactate ≥ 2.0 mmol/L with red flags requires immediate senior review and full **Sepsis Six** delivery within **1 hour** per NICE NG51 (take blood cultures, give broad-spectrum IV antibiotics, measure lactate, give IV fluid resuscitation, titrate oxygen, and monitor hourly urine output ≥ 0.5 mL/kg/hr)."
+        },
+        {
+          "id": "uk-p2-q3",
+          "domain": "BNF Emergency Pharmacology",
+          "prompt": "Three minutes after starting an IV infusion of **Co-amoxiclav 1.2 g**, a 42-year-old inpatient develops audible stridor, lip angioedema, widespread urticaria, and BP **82/50 mmHg**. Following **Resuscitation Council UK** and **BNF** anaphylaxis guidelines, what is your immediate first-line intervention?",
+          "options": [
+            "Administer Chlorphenamine 10 mg IV and Hydrocortisone 200 mg IV before turning off the infusion.",
+            "Stop the Co-amoxiclav infusion immediately, call for emergency help (2222), and administer Adrenaline 500 micrograms (0.5 mL of 1 in 1,000) IM into the anterolateral thigh.",
+            "Administer Adrenaline 1 mg (10 mL of 1 in 10,000) IV bolus while sitting the patient upright.",
+            "Give Salbutamol 5 mg nebulised alone and observe for 15 minutes."
+          ],
+          "answerIndex": 1,
+          "rationale": "In adult anaphylaxis, the Resuscitation Council UK and BNF specify stopping the trigger immediately and administering **Adrenaline 500 micrograms (0.5 mL of 1 in 1,000) IM** into the anterolateral mid-thigh (repeated after 5 minutes if needed), alongside high-flow oxygen and supine positioning with legs elevated if hypotensive. Antihistamines and steroids are second-line adjuncts only."
+        },
+        {
+          "id": "uk-p2-q4",
+          "domain": "Infection Prevention & Control (NIPCM)",
+          "prompt": "An older adult receiving broad-spectrum antibiotics develops three episodes of watery, foul-smelling diarrhoea (Bristol Stool Type 7). While waiting for *Clostridioides difficile* toxin results, you notice a colleague reaching for alcohol hand rub after removing gloves and apron. Under the **NHS National Infection Prevention and Control Manual (NIPCM)**, what must you do?",
+          "options": [
+            "Confirm alcohol hand rub is sufficient for 30 seconds and keep the patient in the shared bay.",
+            "Isolate the patient in a single en-suite room under Contact Precautions and advise the colleague to wash hands with liquid soap and water because alcohol gel does not kill C. difficile spores.",
+            "Place the patient under Airborne Precautions in a negative-pressure room and wear an FFP3 respirator.",
+            "Administer Loperamide immediately to halt diarrhoea and reduce ward contamination."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under the NHS NIPCM, suspected *C. difficile* requires immediate **Contact Precautions** in a single en-suite room and **handwashing with liquid soap and water**, as alcohol-based hand rubs do not destroy bacterial spores. Antimotility agents like Loperamide are contraindicated in suspected *C. difficile* due to toxic megacolon risk."
+        },
+        {
+          "id": "uk-p2-q5",
+          "domain": "Electrolyte Emergencies & BNF Safety",
+          "prompt": "A post-operative patient has a serum **potassium of 6.4 mmol/L** (UK SI reference: 3.5–5.0 mmol/L) and a 12-lead ECG reveals **peaked T waves** and early QRS widening. Under UK **NICE / Renal Association / BNF** acute hyperkalaemia protocols, which immediate medication stabilises the cardiac cell membrane?",
+          "options": [
+            "IV Calcium gluconate 10% (10–30 mL per NHS trust protocol) administered slowly with continuous ECG monitoring.",
+            "IV Furosemide 40 mg alone with repeat serum potassium in 12 hours.",
+            "Oral calcium resonium as the sole acute intervention.",
+            "0.9% Sodium Chloride 500 mL containing 40 mmol Potassium chloride over 4 hours."
+          ],
+          "answerIndex": 0,
+          "rationale": "With ECG changes in severe hyperkalaemia (K+ ≥ 6.0 mmol/L), **IV Calcium gluconate 10%** is given immediately to antagonise myocardial excitability and prevent ventricular arrhythmias, followed by insulin-glucose infusion and nebulised **Salbutamol** to shift potassium intracellularly while addressing the underlying cause."
+        },
+        {
+          "id": "uk-p2-q6",
+          "domain": "BNF Prescribing Safety",
+          "prompt": "An 82-year-old woman weighing **44 kg** with mild hepatic impairment is prescribed regular **Paracetamol 1 g IV every 6 hours** (4 g/24 hours). Before administering the dose, what BNF safety concern must the nurse identify and escalate?",
+          "options": [
+            "Paracetamol IV is contraindicated in all patients aged over 75 years.",
+            "Adults weighing under 50 kg or with hepatic impairment require a reduced Paracetamol dose and maximum daily limit (15 mg/kg per dose, max 60 mg/kg/day up to 2–3 g/24 hr per BNF) to prevent hepatotoxicity.",
+            "The dose should be increased to 2 g every 6 hours to overcome hepatic enzyme induction.",
+            "No adjustment is needed because 4 g in 24 hours is safe for every adult regardless of body weight."
+          ],
+          "answerIndex": 1,
+          "rationale": "The BNF explicitly warns that adults weighing **under 50 kg** or with hepatocellular insufficiency are at heightened risk of Paracetamol-induced hepatotoxicity; IV dosing must be weight-adjusted (15 mg/kg every 4–6 hours, maximum 60 mg/kg/day, not exceeding 3 g/24 hr, or lower in hepatic impairment). Hold and clarify via SBAR."
+        },
+        {
+          "id": "uk-p2-q7",
+          "domain": "NMC Code Accountability & Delegation",
+          "prompt": "You delegate routine observations to a trained Healthcare Support Worker (HCSW). Two hours later, the patient deteriorates with septic shock; you discover the HCSW charted a NEWS2 score of 7 without telling you, and you did not check the chart. Under **The NMC Code (2018)**, how does professional accountability apply?",
+          "options": [
+            "Accountability transferred completely to the HCSW upon delegation, absolving the Registered Nurse.",
+            "While the HCSW must escalate abnormal findings accurately, the Registered Nurse retains overall accountability for appropriate delegation, supervision, timely clinical review, and escalation.",
+            "Only the ward sister is accountable because clinical shifts are busy.",
+            "You should retrospectively amend the observation times so the deterioration appears sudden."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under **The NMC Code (2018)** (Section 11: Be accountable for your decisions to delegate tasks and duties to other people), delegating a task never removes the Registered Nurse's professional accountability for ensuring appropriate supervision, confirming outcomes, and acting promptly on clinical deterioration. Falsifying records breaches Section 10 and honesty standards."
+        },
+        {
+          "id": "uk-p2-q8",
+          "domain": "Mental Capacity Act & Consent",
+          "prompt": "A 74-year-old patient with mild dementia refuses his afternoon **Enoxaparin** subcutaneous injection for VTE prophylaxis, stating: 'I know it prevents leg clots, but my tummy is sore and I do not want the needle today.' Under the **Mental Capacity Act 2005** and **NMC Code (2018)**, what is the correct nursing action?",
+          "options": [
+            "Assume incapacity due to the dementia diagnosis and disguise the medicine.",
+            "Presume capacity, assess decision-specific ability to understand, retain, weigh, and communicate, respect a capacitous refusal, explore alternative sites or timing, document clearly, and notify the prescriber.",
+            "Have two staff hold the patient's arm because VTE prophylaxis is mandatory.",
+            "Ask his adult daughter to sign a consent form overriding his refusal."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under the **Mental Capacity Act 2005**, capacity is presumed and decision-specific; a diagnosis of dementia never automatically removes capacity, and an adult with capacity has the legal right to refuse treatment. No family member can consent or override a capacitous adult's refusal."
+        },
+        {
+          "id": "uk-p2-q9",
+          "domain": "Endocrine & UK SI Glycaemic Control",
+          "prompt": "An inpatient with Type 1 diabetes becomes diaphoretic and tremulous but remains fully alert and able to swallow safely. Capillary blood glucose is **2.9 mmol/L**. Under **Joint British Diabetes Societies (JBDS)** inpatient guidelines, what is the correct immediate intervention?",
+          "options": [
+            "Give 15–20 g of fast-acting carbohydrate orally (such as 150–200 mL pure fruit juice or 4–5 glucose tablets), recheck capillary glucose after 10–15 minutes, and follow with long-acting carbohydrate once ≥ 4.0 mmol/L.",
+            "Administer 10 units of rapid-acting insulin subcutaneously and retest in 1 hour.",
+            "Give a chocolate bar immediately because dietary fat accelerates glucose absorption.",
+            "Wait 30 minutes and recheck because symptoms only require treatment below 2.5 mmol/L."
+          ],
+          "answerIndex": 0,
+          "rationale": "In UK practice, hypoglycaemia is defined as blood glucose **< 4.0 mmol/L** ('Four is the floor'). For a conscious patient able to swallow, JBDS guidelines recommend **15–20 g fast-acting carbohydrate** (not high-fat chocolate, which delays gastric emptying), rechecking in 10–15 minutes, and giving a long-acting carbohydrate snack once ≥ 4.0 mmol/L."
+        },
+        {
+          "id": "uk-p2-q10",
+          "domain": "Post-Operative Opioid Toxicity",
+          "prompt": "Two hours after abdominal surgery, a patient using a **Morphine** patient-controlled analgesia (PCA) pump has a respiratory rate of **7 breaths/min**, pinpoint pupils, and responds only to painful stimuli (**P** on ACVPU). What is the immediate UK nursing priority and BNF reversal agent?",
+          "options": [
+            "Stop the PCA immediately, administer high-flow oxygen, stimulate breathing, call for urgent medical review, and prepare **Naloxone** (BNF opioid antagonist) titrated IV per protocol while monitoring for re-sedation.",
+            "Disconnect the PCA, administer **Flumazenil** IV bolus, and recheck observations in 30 minutes.",
+            "Allow the patient to sleep undisturbed because a respiratory rate of 7 breaths/min indicates effective pain relief.",
+            "Administer **Adrenaline 500 micrograms IM** into the thigh and initiate the sepsis pathway."
+          ],
+          "answerIndex": 0,
+          "rationale": "Respiratory depression (< 8 breaths/min, scoring 3 on NEWS2) with pinpoint pupils and reduced consciousness indicates acute opioid toxicity. Immediately halt the PCA, support airway/breathing with high-flow oxygen, escalate urgently, and prepare **Naloxone** (not Flumazenil, which reverses benzodiazepines). Because Naloxone has a shorter half-life than Morphine, continuous monitoring is vital to detect recurrent respiratory depression."
+        },
+        {
+          "id": "uk-p2-q11",
+          "domain": "Acute Kidney Injury & BNF Review",
+          "prompt": "A 66-year-old inpatient treated for pneumonia is prescribed **Ramipril 5 mg** PO once daily and **Furosemide 40 mg** IV twice daily. Morning biochemistry shows serum **creatinine has risen from 85 µmol/L to 198 µmol/L** (AKI Stage 2) and BP is **94/56 mmHg**. What is your priority action before administering the morning Ramipril?",
+          "options": [
+            "Administer Ramipril as prescribed because ACE inhibitors protect against acute hypotension.",
+            "Withhold Ramipril temporarily, document the omission reason, assess fluid balance and urine output, and escalate via SBAR to the medical team for AKI medication review.",
+            "Split the tablet and give 2.5 mg independently without informing the prescriber.",
+            "Administer Ramipril alongside 500 mL of 0.9% Sodium Chloride containing 20 mmol Potassium chloride."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under **NICE NG148 (Acute Kidney Injury)** and **BNF** sick-day guidance, ACE inhibitors (such as **Ramipril**) reduce efferent glomerular arteriolar tone and worsen renal perfusion during hypotension and AKI, while also risking hyperkalaemia. Withhold the dose, check fluid status/urine output, and escalate via **SBAR** for urgent medical review."
+        },
+        {
+          "id": "uk-p2-q12",
+          "domain": "Adult Safeguarding & Confidentiality",
+          "prompt": "During a community clinic appointment, an older woman with unexplained bruising on her inner upper arms whispers that her son 'grabs me and shouts whenever I ask for my pension money,' then begs you not to tell anyone. Under **The NMC Code (2018)** and the **Care Act 2014**, what must the Registered Nurse do?",
+          "options": [
+            "Promise absolute secrecy because confidentiality under the NMC Code cannot be breached under any circumstances.",
+            "Explain sensitively that safeguarding concerns cannot be kept secret when a person is at risk of harm, ensure immediate safety, record exact quotes and objective findings, and escalate promptly to the NHS Trust Safeguarding Lead / Local Authority.",
+            "Confront the son in the waiting area before informing senior staff.",
+            "Document 'accidental fall' in the clinical record to protect the therapeutic relationship."
+          ],
+          "answerIndex": 1,
+          "rationale": "Under **The NMC Code (2018)** (Sections 5 and 17: Respect confidentiality while sharing information strictly when people are at risk of harm), nurses have a statutory safeguarding duty to escalate suspected physical and financial abuse without delay to the Safeguarding Lead/Local Authority, never promising secrecy or confronting alleged perpetrators unsafely."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "uk-p2-s1",
+          "marksLabel": "OSCE Station 1 · APIE Assessment, NEWS2 & SBAR Escalation (10 mins)",
+          "prompt": "You are the Registered Nurse assessing **Mr Arthur Davies, aged 71**, 24 hours after admission for community-acquired pneumonia (no history of chronic hypercapnic respiratory failure; **NEWS2 Scale 1** applies). At 14:00 he becomes acutely breathless and confused. Observations: **RR 26 breaths/min**, **SpO2 90%** on room air, **BP 98/60 mmHg**, **Pulse 118 bpm** (regular), **Temp 38.8°C**, **Consciousness: New-onset confusion**. Venous lactate is **3.1 mmol/L**.\n\n1. Calculate Mr Davies's exact **NEWS2** score parameter by parameter and identify his clinical risk level.\n2. Outline your immediate **APIE Implementation** steps under **NICE NG51 Sepsis 6**.\n3. Present a structured **SBAR** escalation handover to the on-call medical registrar.",
+          "rubricPoints": [
+            "Accurately calculates NEWS2 = 14 (High Clinical Risk): RR 26 (+3), SpO2 90% Scale 1 (+3), Room air (0), Systolic BP 98 (+2), Pulse 118 (+2), New-onset confusion (+3), Temp 38.8°C (+1).",
+            "Executes immediate APIE/ABCDE Implementation: initiates high-flow oxygen (15 L/min via non-rebreathe mask initially, titrating to target SpO2 94%–98%), activates urgent/2222 medical review, and delivers NICE NG51 Sepsis Six within 1 hour (IV access via ANTT, blood cultures prior to broad-spectrum IV antibiotics, 500 mL crystalloid bolus, serial lactate, and hourly urine output monitoring ≥ 0.5 mL/kg/hr).",
+            "Delivers a crisp SBAR handover: Situation (identify self, Mr Davies, acute deterioration with NEWS2 14), Background (71 yrs, day 1 pneumonia, Scale 1), Assessment (full vitals, new confusion, lactate 3.1 mmol/L indicating likely sepsis/hypoperfusion), Recommendation (urgent medical review within minutes, antibiotic/fluid confirmation, Critical Care Outreach consideration).",
+            "Demonstrates NMC Code (2018) professionalism: reassures the confused patient calmly, ensures continuous monitoring rather than delegating observations away, and documents exact times and responses accurately."
+          ]
+        },
+        {
+          "id": "uk-p2-s2",
+          "marksLabel": "OSCE Station 2 · APIE Planning, ANTT & BNF Medicines Safety (10 mins)",
+          "prompt": "You are preparing 08:30 medications for **Mrs Priya Patel, aged 64** (weight **62 kg**), day 1 post-laparoscopic cholecystectomy. Her drug chart prescribes: (A) **Co-amoxiclav 1.2 g IV** every 8 hours (allergies box is blank, though nursing admission notes record 'rash with Amoxicillin in 2019'); (B) **Paracetamol 1 g PO** every 6 hours (last dose given IV at 06:00); (C) **0.9% Sodium Chloride 500 mL + Potassium chloride 20 mmol** IV over 4 hours via volumetric pump (morning serum K+ **3.2 mmol/L**; urine output **45 mL/hr**).\n\n1. Identify the two prescribing/safety hazards requiring immediate hold and explain the BNF/NMC rationale.\n2. Calculate the volumetric pump rate (**mL/hr**) and potassium delivery rate (**mmol/hr**), confirming safety against UK BNF peripheral limits and renal output.\n3. Describe **ANTT** preparation, high-alert checking, and **Evaluation/SBAR** documentation.",
+          "rubricPoints": [
+            "Identifies Hazard 1 (Co-amoxiclav allergy risk): Co-amoxiclav contains Amoxicillin (a penicillin) and the allergies box is blank despite documented Amoxicillin rash; withholds Co-amoxiclav immediately and escalates via SBAR for allergy verification and a safe alternative antibiotic.",
+            "Identifies Hazard 2 (Paracetamol interval): Only 2.5 hours have elapsed since the 06:00 IV Paracetamol 1 g dose; withholds the 08:30 dose to maintain the BNF minimum 4-hour dosing interval and protect the 4 g/24 hr maximum limit.",
+            "Calculates IV Potassium infusion accurately: Pump rate = 500 mL ÷ 4 hr = 125 mL/hr; Potassium rate = 20 mmol ÷ 4 hr = 5 mmol/hr (concentration 40 mmol/L), safely within BNF peripheral limits (≤ 40 mmol/L and ≤ 10–20 mmol/hr) with adequate urine output (45 mL/hr exceeds 0.5 mL/kg/hr = 31 mL/hr).",
+            "Describes ANTT, two-person check, and Evaluation: Performs independent two-person check of the pre-mixed KCl bag, applies ANTT (hand hygiene, clean tray, 2% chlorhexidine in 70% alcohol scrub on IV hub Key-Part for 15–30 s and full air-dry), records omission codes on the drug chart, submits an NHS incident/near-miss report if required, and monitors serum K+ and cannula site."
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "uk-rcp-news2",
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.",
+      "type": "NHS Clinical Guideline",
+      "url": "https://www.rcplondon.ac.uk/projects/outputs/national-early-warning-score-news-2"
+    },
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    }
+  ]
+}

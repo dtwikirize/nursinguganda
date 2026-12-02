@@ -1,0 +1,141 @@
+{
+  "slug": "surgical-shock",
+  "countryKey": "kenya",
+  "category": "Midwifery & Maternal Health",
+  "title": "Surgical and Hypovolaemic Shock: NCK Assessment, KEML Resuscitation, and County Referral",
+  "excerpt": "Recognise early compensatory shock before hypotension develops and execute Kenya MoH ABCDE resuscitation using KEML fluids and emergency drugs. Designed for NCK KRCHN and BScN licensure papers covering surgical, obstetric, and trauma emergencies.",
+  "wordCount": 615,
+  "readMinutes": 7,
+  "visualDomain": "emergency",
+  "headings": [
+    "Clinical Assessment and NCK Diagnosis of Shock",
+    "Kenya MoH and KEMSA Investigation Thresholds",
+    "First-Line Management and Emergency Resuscitation",
+    "County Facility Referral, Ward Monitoring, and Prevention",
+    "NCK Licensure Clinical Vignette and Nursing Priorities"
+  ],
+  "sections": [
+    {
+      "title": "Clinical Assessment and NCK Diagnosis of Shock",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shock is a life-threatening state of acute circulatory failure resulting in inadequate tissue perfusion and cellular hypoxia—**not** merely a low blood pressure reading. In surgical and obstetric wards across Kenya, the commonest trigger is acute haemorrhage exceeding 1.2 L, alongside septic, cardiogenic, anaphylactic, and neurogenic causes. Because compensatory tachycardia and peripheral vasoconstriction preserve blood pressure until 25%–30% of blood volume is lost, NCK clinical assessment requires systematic **ABCDE** evaluation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Early (compensated) cues:** Anxiety, restlessness, tachypnoea (> 20 breaths/min), tachycardia (> 100 bpm), narrow pulse pressure, delayed capillary refill (> 2 seconds), and oliguria (< 0.5 mL/kg/hr)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Late (decompensated) red flags:** Systolic BP < 90 mmHg, weak thready radial pulse, cold clammy extremities, confusion or reduced AVPU level, and rising blood lactate."
+        }
+      ]
+    },
+    {
+      "title": "Kenya MoH and KEMSA Investigation Thresholds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Simultaneous bedside assessment and laboratory sampling guide targeted resuscitation under **Ministry of Health Kenya Clinical Guidelines**. Draw blood while inserting wide-bore cannulae, using Kenyan SI units (**g/dL** for haemoglobin, **mmol/L** for electrolytes, glucose, urea, and creatinine, and **°C** for temperature)."
+        },
+        {
+          "type": "table",
+          "title": "Kenyan Shock Classification, SI Diagnostic Thresholds, and KEML First-Line Drugs",
+          "headers": [
+            "Shock Type",
+            "Bedside & Kenyan SI Cues",
+            "First-Line MoH / KEML Resuscitation"
+          ],
+          "rows": [
+            [
+              "Hypovolaemic / Haemorrhagic",
+              "Tachycardia, pallor, cool clammy skin, falling Hb (normal: 11.5–16.5 g/dL women; 13.0–18.0 g/dL men)",
+              "Direct pressure on bleeding; two 14G–16G cannulae; 500–1,000 mL Ringer's Lactate or 0.9% Sodium Chloride bolus; Tranexamic Acid 1 g IV + crossmatched blood"
+            ],
+            [
+              "Septic Shock",
+              "Temp > 38.0°C or < 36.0°C, warm peripheries early, raised WBC, lactate ≥ 2.0 mmol/L",
+              "Blood cultures (where available), broad-spectrum IV antibiotics (e.g., Ceftriaxone + Metronidazole per MoH guidelines), 30 mL/kg isotonic crystalloid, oxygen, urinary catheter"
+            ],
+            [
+              "Cardiogenic Shock",
+              "Hypotension, raised JVP, basal lung crackles, chest pain, SpO2 < 92%",
+              "Nurse semi-Fowler's if tolerated, high-flow oxygen, avoid aggressive fluid overload, urgent ECG, refer/escalate to physician or ICU"
+            ],
+            [
+              "Anaphylactic Shock",
+              "Stridor, wheeze, urticaria, angioedema, sudden collapse",
+              "Adrenaline 0.5 mg (0.5 mL of 1:1,000) IM anterolateral thigh STAT; repeat every 5 min as needed; oxygen + IV 0.9% Sodium Chloride + Hydrocortisone 200 mg IV"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "First-Line Management and Emergency Resuscitation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Immediate nursing resuscitation begins without waiting for hypotension. Position the patient supine with legs slightly elevated (or **left lateral tilt** if pregnant beyond 20 weeks), clear the airway, and administer high-flow oxygen via non-rebreathe mask to maintain SpO2 ≥ 94%. Establish two wide-bore peripheral IV lines (14G–16G) and infuse warmed **Ringer's Lactate** or **0.9% Sodium Chloride** supplied through **KEMSA**, reassessing pulse, BP, respiratory rate, and lung bases after every 500 mL bolus."
+        },
+        {
+          "type": "bullet",
+          "text": "**Haemorrhage control:** Apply firm direct pressure to external bleeding, inspect surgical dressings and drains, reinforce soaked dressings rather than stripping initial clots, and prepare for theatre or obstetric repair."
+        },
+        {
+          "type": "bullet",
+          "text": "**Thermoregulation and monitoring:** Keep the patient warm with blankets to prevent hypothermia-induced coagulopathy, insert a Foley catheter to measure hourly urine output (target ≥ 0.5 mL/kg/hr), and check random blood glucose (**mmol/L**)."
+        }
+      ]
+    },
+    {
+      "title": "County Facility Referral, Ward Monitoring, and Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under Kenya's tiered Kenya Essential Package for Health (KEPH) referral structure, a patient presenting in shock at a **Level 2 Dispensary** or **Level 3 Health Centre** must receive immediate airway positioning, oxygen, wide-bore IV crystalloid resuscitation, haemorrhage control, and pre-referral antibiotics before urgent ambulance transfer to a **Level 4 Sub-County Hospital** or **Level 5 County Referral Hospital** with surgical theatre and blood transfusion bank."
+        },
+        {
+          "type": "bullet",
+          "text": "**Prevention and post-recovery teaching:** Prevent postoperative shock through meticulous aseptic surgical technique, early wound infection detection, active management of third stage of labour, and patient education on danger signs (dizziness, bleeding, fever, reduced urine) before discharge."
+        }
+      ]
+    },
+    {
+      "title": "NCK Licensure Clinical Vignette and Nursing Priorities",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCK KRCHN / BScN Surgical Shock Exam Vignette",
+          "text": "Three hours after an emergency laparotomy at a Level 4 Sub-County Hospital, a 32-year-old woman reports dizziness and thirst. Vital signs show HR **124 bpm**, BP **98/66 mmHg**, RR **26/min**, SpO2 **94%** on room air, temperature **35.9°C**, capillary refill **4 seconds**, and blood-soaked abdominal dressing. **Priority NCK Action:** Recognise **compensated hypovolaemic (haemorrhagic) shock** despite systolic BP > 90 mmHg; call the surgical medical officer urgently, give high-flow oxygen, secure a second 16G IV cannula, run a rapid **500 mL Ringer's Lactate** bolus, reinforce the dressing with direct pressure, draw blood for urgent haemoglobin (**g/dL**) and crossmatching, monitor hourly urine output, and prepare the patient for emergency theatre re-exploration."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines for Management and Referral of Common Conditions & Kenya Essential Medicines List. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "src-book-general-pathology-made-easy",
+      "title": "General Pathology Made Easy",
+      "citation": "Abuobieda Bala Abusharib, Mohammed Ahmed Abdulalha, Awad Elkarim Hassan AbdAllah. General Pathology Made Easy (202 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-cardiac-pharmacology",
+      "title": "Cardiac Pharmacology",
+      "citation": "Jassin Jouria, MD. Cardiac Pharmacology (139 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

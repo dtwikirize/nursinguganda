@@ -1,0 +1,164 @@
+{
+  "slug": "instilling-medication",
+  "countryKey": "usa",
+  "category": "Foundations of Nursing",
+  "title": "Safe Medication Instillation & Enteral Tube Administration (NGN)",
+  "excerpt": "Apply Next Generation NCLEX (NGN) safety standards to ophthalmic, otic, nasal, topical, rectal, vaginal, and nasogastric medication administration. Master nasolacrimal occlusion, age-specific ear canal positioning, ISMP Do Not Crush rules, and US Joint Commission verification.",
+  "wordCount": 794,
+  "readMinutes": 8,
+  "visualDomain": "adpie",
+  "headings": [
+    "1. Recognize Cues: Pre-Administration Assessment & Joint Commission Verification",
+    "2. Analyze Cues & Prioritize Route-Specific Safety Risks",
+    "3. Generate Solutions: Delegation & Preparation Across Routes",
+    "4. Take Action: Bedside Instillation, Topical & Enteral Techniques",
+    "5. Evaluate Outcomes & NGN Medication Safety Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Pre-Administration Assessment & Joint Commission Verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before instilling any ophthalmic, otic, nasal, topical, rectal, vaginal, or enteral tube medication, the RN recognizes baseline clinical cues: drug allergies, vital signs (such as apical heart rate before ophthalmic beta-blockers), local tissue integrity, and contraindications. Under **The Joint Commission National Patient Safety Goals (NPSGs)**, nurses verify **two patient identifiers** (name and date of birth) and complete **Barcode Medication Administration (BCMA)** alongside the Six Rights (Right Patient, Drug, Dose, Route, Time, Documentation)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Ophthalmic cues:** Inspect the eye for purulent exudate, redness, or corneal abrasion; verify the label specifically reads *ophthalmic* (never instill otic drops into the eye) and clarify which eye (OD right, OS left, OU both)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Otic cues:** Inspect the external auditory canal and tympanic membrane; **contraindicate ear irrigation or non-sterile drops if tympanic membrane perforation is suspected**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Enteral/NG tube cues:** Confirm tube placement per US hospital policy (radiographic confirmation after initial insertion, pH <= 5.5 gastric aspirate, and external tube marking) and check residual volume or bowel sounds."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues & Prioritize Route-Specific Safety Risks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Route-specific pharmacokinetics create distinct systemic hazards. Ophthalmic drops can enter the nasolacrimal duct and cause systemic toxicity (for example, bradycardia or bronchospasm from ophthalmic Timolol), while cold otic solutions stimulate vestibular receptors and trigger severe vertigo and nausea. In enteral administration, crushing timed-release capsules or enteric-coated tablets destroys controlled-release matrices, releasing a toxic bolus dose."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "ISMP High-Alert Safety Rule: Extended-Release & Enteric-Coated Medications",
+          "text": "Per **Institute for Safe Medication Practices (ISMP)** and **Nursing Pharmacology** standards, **never crush timed-release capsules, sustained-release tablets, or enteric-coated medications** for nasogastric (NG) tube administration. Contact the prescriber and pharmacist to switch to an immediate-release liquid or alternative route (for example, rectal **Acetaminophen** suppository when oral NPO status applies)."
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: Delegation & Preparation Across Routes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Medication administration—including sterile eye drops, otic instillations, rectal suppositories, medicated patches, and NG tube medications—remains within licensed **RN or LPN/LVN** scope and **is not delegated to UAP** in US acute care facilities (unless a state-regulated medication aide program applies to stable long-term care). Prepare otic and ophthalmic solutions at room temperature (68–77 °F) to prevent pain or dizziness, and always wear clean or sterile gloves as indicated."
+        },
+        {
+          "type": "table",
+          "title": "US Route-Specific Instillation Standards & Critical Nursing Actions",
+          "headers": [
+            "Route",
+            "Positioning & Cleansing",
+            "Instillation Technique",
+            "Key Safety Safeguard"
+          ],
+          "rows": [
+            [
+              "**Ophthalmic (Eye)**",
+              "Supine or head tilted back; cleanse lid **inner to outer canthus** with sterile 0.9% Sodium Chloride",
+              "Pull lower lid down into **conjunctival sac**; never touch dropper tip to eye",
+              "Apply **gentle pressure to nasolacrimal duct for 30–60 sec**; wait 5 min between drops; drops before ointment"
+            ],
+            [
+              "**Otic (Ear)**",
+              "Side-lying with affected ear up; warm bottle in hands",
+              "**Age > 3 yrs/Adult:** Pull pinna **UP & BACK**; **Child < 3 yrs:** Pull pinna **DOWN & BACK**",
+              "Keep side-lying 5 min; place loose cotton ball at meatus only (never pack tightly)"
+            ],
+            [
+              "**Nasal Drops**",
+              "Supine with head hyperextended over pillow (Proetz/Parkinson position for sinuses)",
+              "Hold dropper 1 cm above naris without touching mucosa",
+              "Remain supine 5 min; avoid decongestant nasal sprays > 3 days (rebound congestion)"
+            ],
+            [
+              "**NG / Enteral Tube**",
+              "Elevate head of bed **30–45 degrees**; verify placement",
+              "Dissolve immediate-release med in 15–30 mL water; **flush 15–30 mL water before, between each drug, and after**",
+              "Hold continuous enteral feeding 30 min before/after drugs requiring empty stomach; never mix drugs together"
+            ],
+            [
+              "**Topical Skin**",
+              "Cleanse gently with warm water and mild soap; **pat dry thoroughly—do not rub**",
+              "Remove old transdermal patch and cleanse site before applying new patch; rotate sites",
+              "Wear gloves so medication (e.g., Nitroglycerin, **Lidocaine** patch) is not absorbed through nurse's skin"
+            ],
+            [
+              "**Rectal / Vaginal**",
+              "Rectal: **Left lateral (Sims')**; Vaginal: Dorsal recumbent",
+              "Lubricate water-soluble suppository; insert past internal sphincter (rectal) or along posterior vaginal wall",
+              "Remain flat 5–15 min; monitor vagal response (bradycardia) during rectal insertion"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: Bedside Instillation, Topical & Enteral Techniques",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During administration, execute strict infection prevention and tissue protection. For dermatological preparations, remove residual ointment, cleanse with warm water, and pat dry with clean gauze squares without rubbing fragile epidermis. When giving multiple ophthalmic medications for acute ocular infection—where frequent drop administration drives antimicrobial efficacy—administer aqueous solutions first, wait 5 minutes to prevent washout, and apply viscous suspensions or ointments last."
+        },
+        {
+          "type": "bullet",
+          "text": "**Enteral tube flush math:** Include all sterile or tap water flushes (e.g., 30 mL pre-flush + 15 mL between drugs + 30 mL post-flush) in the client's 24-hour intake and output (I&O) record—vital for heart failure or renal fluid-restricted patients."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Medication Safety Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Following instillation, evaluate therapeutic response and adverse effects: visual clarity or reduced ocular redness, relief of otalgia without vertigo, intact skin without contact dermatitis, and maintenance of NG tube patency without aspiration. Document exact site (OD/OS/AD/AS), dose, time, and client tolerance in the EHR."
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NGN Exam Vignette: Ophthalmic Beta-Blocker Systemic Absorption",
+          "text": "**Scenario:** A 72-year-old client with open-angle glaucoma is prescribed Timolol 0.5% ophthalmic drops 1 drop OU twice daily. Morning vitals show HR 52 bpm and BP 104/62 mmHg. **NGN Clinical Judgment:** **Hold the dose and notify the provider** because ophthalmic Timolol undergoes systemic absorption across the nasal mucosa, worsening bradycardia. When administering ophthalmic drops to eligible patients, always instruct them to **occlude the nasolacrimal duct for at least 30–60 seconds** immediately after instillation."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-ana-standards",
+      "citation": "American Nurses Association (ANA). Nursing: Scope and Standards of Practice & Principles for Nursing Documentation. Silver Spring (MD): ANA; 2021.",
+      "type": "US Nursing Standard",
+      "url": "https://www.nursingworld.org/"
+    },
+    {
+      "id": "src-book-nursing-procedures-and-interventions",
+      "citation": "jirkovsky59517. Nursing Procedures and Interventions (498 pp.). Free Reference Library; 2014.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-guide-to-ophthalmic-drugs",
+      "citation": "jaraujo. Clinical Guide to Ophthalmic Drugs (52 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

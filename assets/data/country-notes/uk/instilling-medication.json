@@ -1,0 +1,140 @@
+{
+  "slug": "instilling-medication",
+  "countryKey": "uk",
+  "category": "Foundations of Nursing",
+  "title": "Instilling Non-Parenteral Medications: Ocular, Otic, Nasal, Enteral, and Topical Routes (UK OSCE)",
+  "excerpt": "Execute safe NHS instillation of eye, ear, nose, enteral tube, topical, and rectal/vaginal medications in alignment with BNF standards, NPSA Patient Safety Alerts, ANTT, and the NMC Code (2018). High-yield procedural checklist for UK OSCE medicines stations.",
+  "wordCount": 641,
+  "readMinutes": 7,
+  "visualDomain": "adpie",
+  "headings": [
+    "APIE Assessment: Route Verification, Allergies, and Local Anatomy",
+    "Planning: BNF Route Standards and NPSA Enteral Tube Safety",
+    "Implementation: ANTT Procedural Technique Across Non-Parenteral Routes",
+    "Evaluation, Documentation, and SBAR Escalation",
+    "NMC Code Accountability and UK OSCE Vignette"
+  ],
+  "sections": [
+    {
+      "title": "APIE Assessment: Route Verification, Allergies, and Local Anatomy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Non-parenteral medications instilled into eyes, ears, nasal passages, enteral tubes, skin, rectum, or vagina can still produce potent systemic toxicity if administered incorrectly. During **APIE Assessment**, verify the **seven rights** against the **BNF** prescription—paying strict attention to **side/site abbreviations** (e.g., NHS prescriptions must write 'right eye' or 'left ear' in full rather than ambiguous Latin abbreviations), allergy status, expiry dates (note shortened post-opening expiry on eye drops, typically 28 days in hospital), and local tissue integrity."
+        },
+        {
+          "type": "bullet",
+          "text": "**Contraindication screening:** Inspect the ear canal for discharge or perforated tympanic membrane before instilling otic drops; check eye discharge or corneal trauma before ocular instillation; check rectal bleeding or recent bowel surgery before suppositories."
+        }
+      ]
+    },
+    {
+      "title": "Planning: BNF Route Standards and NPSA Enteral Tube Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Planning ensures correct equipment (single-patient-use bottles, **purple ENFit enteral syringes** to prevent fatal intravenous misconnection per NHS **NPSA/NHSE** safety alerts, sterile normal saline gauze for eye cleansing, and appropriate **chaperone** provision for intimate rectal or vaginal administration)."
+        },
+        {
+          "type": "table",
+          "title": "UK OSCE Route-Specific Technique and Clinical Safety Standards",
+          "headers": [
+            "Route",
+            "Anatomical Positioning & Key Technique",
+            "UK BNF / NPSA Safety Rule"
+          ],
+          "rows": [
+            [
+              "Ophthalmic (Eye Drops / Ointment)",
+              "Clean inner-to-outer canthus with sterile 0.9% Sodium Chloride; tilt head back, pull lower lid down into conjunctival sac; instill 1 drop without touching cornea",
+              "Occlude nasolacrimal duct gently for 30–60 seconds to reduce systemic absorption; wait 5 minutes between different eye drops; apply drops before ointment"
+            ],
+            [
+              "Otic (Ear Drops)",
+              "Warm bottle in hands; lie on opposite side; pull adult pinna UP and BACK (child < 3 years: DOWN and BACK)",
+              "Remain lying on side for 3–5 minutes; avoid cotton buds inside canal; check tympanic membrane integrity"
+            ],
+            [
+              "Nasal Drops / Sprays",
+              "Clear nose gently; tilt head back (or lateral/hanging position per BNF) for drops; upright leaning slightly forward for sprays",
+              "Direct spray slightly away from nasal septum toward outer wall to prevent mucosal ulceration and epistaxis"
+            ],
+            [
+              "Nasogastric / PEG Tube",
+              "Confirm NG tube placement via NPSA gastric aspirate pH ≤ 5.5 before every administration; sit patient ≥ 30°–45° upright",
+              "Use ENFit oral/enteral syringes only; flush with 15–30 mL water before, between each crushed/liquid drug, and after; never crush modified-release or enteric-coated tablets"
+            ],
+            [
+              "Topical / Rectal / Vaginal",
+              "Clean and pat dry skin (do not rub); wear clean gloves; left-lateral Sims position for rectal suppositories",
+              "Apply topical corticosteroids sparingly using Finger-Tip Units (FTU); offer chaperone and maintain dignity"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Implementation: ANTT Procedural Technique Across Non-Parenteral Routes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Apply **ANTT** to prevent cross-contamination of sterile eye or mucosal surfaces: perform hand hygiene, wear non-sterile gloves (or sterile gloves if post-ocular surgery), keep dropper tips clear of eyelashes or skin, and dedicate separate bottles to each eye if bilateral infection is present. For enteral medicines, dissolve soluble tablets or use licensed liquid formulations per **BNF** and pharmacy advice to prevent tube occlusion."
+        },
+        {
+          "type": "bullet",
+          "text": "**Ocular systemic absorption:** Beta-blocker eye drops (e.g., **Timolol** for glaucoma) can trigger bradycardia or bronchospasm in asthma if nasolacrimal occlusion is omitted."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation, Documentation, and SBAR Escalation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Evaluation** confirms therapeutic effect and monitors adverse reactions—such as transient blurred vision after eye ointment (advise patient not to mobilise unaided until vision clears), dizziness from ear drops that are too cold, or blocked NG tubes. Record exact drug, dose, site/side, time, and gastric pH (for NG administration) on the chart, escalating any suspected tube displacement or systemic reaction via **SBAR**."
+        }
+      ]
+    },
+    {
+      "title": "NMC Code Accountability and UK OSCE Vignette",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "UK OSCE Medicines Instillation Vignette",
+          "text": "You are asked to administer **Chloramphenicol 0.5% eye drops** to a patient's right eye and **Latanoprost 50 micrograms/mL** to both eyes, plus **Paracetamol** via an established nasogastric tube. **Priority UK Nursing Action:** Cleanse the right eye from inner to outer canthus using sterile saline, instill Chloramphenicol into the lower conjunctival sac without touching the eye, wait **5 minutes** before instilling Latanoprost, instruct the patient to gently press the **nasolacrimal duct for at least 30–60 seconds**, and—before giving NG Paracetamol—confirm gastric placement with **aspirate pH ≤ 5.5** using an **ENFit enteral syringe**, flushing before and after administration."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maintaining patient dignity, explaining self-instillation technique clearly, and respecting chaperoning standards uphold **The NMC Code (2018)**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "uk-bnf-nice",
+      "citation": "Joint Formulary Committee. British National Formulary (BNF) & NICE Evidence-Based Clinical Guidelines. London: BMJ Group & Pharmaceutical Press; 2024.",
+      "type": "UK Formulary & Guideline",
+      "url": "https://bnf.nice.org.uk/"
+    },
+    {
+      "id": "uk-nmc-code-2018",
+      "citation": "Nursing and Midwifery Council (NMC). The Code: Professional standards of practice and behaviour for nurses, midwives and nursing associates. London: NMC; 2018.",
+      "type": "UK Regulatory Standard",
+      "url": "https://www.nmc.org.uk/standards/code/"
+    },
+    {
+      "id": "src-book-nursing-procedures-and-interventions",
+      "title": "Nursing Procedures and Interventions",
+      "citation": "jirkovsky59517. Nursing Procedures and Interventions (498 pp.). Free Reference Library; 2014.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-clinical-guide-to-ophthalmic-drugs",
+      "title": "Clinical Guide to Ophthalmic Drugs",
+      "citation": "jaraujo. Clinical Guide to Ophthalmic Drugs (52 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

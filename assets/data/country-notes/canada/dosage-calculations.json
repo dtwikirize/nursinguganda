@@ -1,0 +1,146 @@
+{
+  "slug": "dosage-calculations",
+  "countryKey": "canada",
+  "category": "Pharmacology",
+  "title": "Medication Dosage Calculations & ISMP Canada Safety (NCLEX-RN / REx-PN)",
+  "excerpt": "Perform accurate oral, weight-based, and intravenous infusion calculations in Canadian SI units for NCLEX-RN and REx-PN exams. Enforce Health Canada drug naming, ISMP Canada zero-error notation, and independent double-checks.",
+  "wordCount": 684,
+  "readMinutes": 9,
+  "visualDomain": "pharmacology",
+  "headings": [
+    "Holistic Pre-Administration Assessment & Order Verification",
+    "Clinical Reasoning & Canadian SI Calculation Methods",
+    "ISMP Canada High-Alert Safety & Notation Standards",
+    "Relational Care, Teach-Back & Cultural Safety",
+    "Canadian Calculation Table & Error-Prevention Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Holistic Pre-Administration Assessment & Order Verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Safe medication administration begins before any arithmetic is performed. Under Canadian Entry-to-Practice Competencies, the nurse verifies a complete order—**client identity (two identifiers), generic drug name, dose, route, frequency, indication, and prescriber signature**—and pauses whenever the dose appears inconsistent with the client's clinical status."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pre-administration assessment includes verifying allergies, current medications (to prevent duplicate ingredients such as hidden **Acetaminophen** in combination analgesics), **body weight in kilograms (kg)**, vital signs, and renal clearance using Canadian SI **serum creatinine (60–110 µmol/L)**."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Reasoning & Canadian SI Calculation Methods",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Canadian nursing examinations test mastery of metric SI conversions (**1 g = 1000 mg; 1 mg = 1000 mcg; 1 L = 1000 mL**) alongside two reliable calculation methods: **Desired / Have x Vehicle** and **ratio-proportion / fraction equivalence**. For example, if **600,000 units** of oral penicillin are ordered and **400,000 units per scored tablet** are available, solving **600,000 / 400,000 = 1.5 tablets** prevents under- or over-dosing."
+        },
+        {
+          "type": "bullet",
+          "text": "**IV Pump Rate (mL/hr):** Total Volume (mL) / Time (hours). Example: Infusing a **500 mL** crystalloid bolus over **30 minutes (0.5 hr)** requires a pump rate of **1000 mL/hr**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Gravity Drip Rate (gtt/min):** [Volume (mL) x Drop Factor (gtt/mL)] / Time (minutes), rounded to the nearest whole drop."
+        },
+        {
+          "type": "bullet",
+          "text": "**Weight-Based Dosing:** Convert pounds to **kg** first (`lb / 2.2`), multiply `mg/kg/day`, divide by daily frequency, and confirm the final volume fits safe pediatric or adult ceilings."
+        }
+      ]
+    },
+    {
+      "title": "ISMP Canada High-Alert Safety & Notation Standards",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**ISMP Canada** mandates strict **\"Do Not Use\"** abbreviations and decimal rules to eliminate 10-fold dosing errors. Always place a **leading zero** before a decimal (`0.5 mg`, never `.5 mg`) and never place a **trailing zero** after a whole number (`5 mg`, never `5.0 mg`). Write **\"units\"** in full rather than `U` or `IU`."
+        },
+        {
+          "type": "paragraph",
+          "text": "High-alert medications—including **insulin, heparin, concentrated electrolytes, opioids, and epinephrine**—require an **independent double-check** by two qualified clinicians calculating separately before comparing results. Never borrow stock from another client's drawer, and always verify **Health Canada** approved generic names (e.g., **Acetaminophen**, **Epinephrine**, **Furosemide**, **Lidocaine**)."
+        }
+      ]
+    },
+    {
+      "title": "Relational Care, Teach-Back & Cultural Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before discharge or outpatient dosing, use the **teach-back method** in plain language so clients and caregivers can state the medication purpose, exact oral syringe volume in **mL** (never household teaspoons), missed-dose plan, safe home storage, and warning signs requiring review."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice cultural safety by exploring traditional or herbal remedies without judgment, providing translated dosing schedules or visual pictograms where needed, and addressing cost or pharmacy access barriers respectfully."
+        }
+      ]
+    },
+    {
+      "title": "Canadian Calculation Table & Error-Prevention Vignette",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Core Canadian Dosage Formulas & ISMP Safety Checks",
+          "headers": [
+            "Calculation Task",
+            "Formula / Standard Rule",
+            "ISMP Canada Error Guardrail"
+          ],
+          "rows": [
+            [
+              "Solid / Liquid Oral Dose",
+              "(Desired Dose / Available Dose) x Vehicle",
+              "Confirm units match (convert g to mg or mcg to mg) before dividing."
+            ],
+            [
+              "IV Smart Pump Rate",
+              "Volume (mL) / Infusion Time (hr) = mL/hr",
+              "Select drug library guardrails and verify rate with a second RN/RPN for high-alert infusions."
+            ],
+            [
+              "Pediatric mg/kg Dose",
+              "Weight (kg) x Ordered mg/kg/dose",
+              "Check maximum daily Acetaminophen limit (75 mg/kg/day pediatric; 4 g/24 hr adult)."
+            ],
+            [
+              "Safe Decimal & Unit Notation",
+              "Leading zero (0.25 mg); no trailing zero (5 mg); spell out \"units\"",
+              "Clarify any order written as \".5 mg\", \"5.0 mg\", or \"10U\" with the prescriber before giving."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCLEX-RN / REx-PN High-Alert Calculation Vignette",
+          "text": "A prescriber orders **Furosemide 40 mg IV** for an adult with acute pulmonary edema. On hand is a vial labeled **10 mg/mL**, and the nurse also notices a separate unclear insulin order written as **\"Regular insulin 6U SC now.\"** What are the nurse's two priority actions? Calculate and draw **4 mL** of **Furosemide** (`40 mg / 10 mg/mL = 4 mL`) for slow IV administration while monitoring BP and potassium in **mmol/L**, and **hold the insulin order to clarify** with the prescriber because the unsafe abbreviation **\"U\"** violates ISMP Canada standards and risks a 10-fold error (60 units instead of 6 units)."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-ismp-health-canada",
+      "citation": "Institute for Safe Medication Practices Canada (ISMP Canada) & Health Canada. High-Alert Medication & SI Laboratory Safety Bulletins. Toronto: ISMP Canada; 2024.",
+      "type": "Canadian Safety Authority"
+    },
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "src-book-nursing-pharmacology",
+      "title": "Nursing Pharmacology",
+      "citation": "Allan Rey Ramirez. Nursing Pharmacology (49 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "title": "Pocket Book of Hospital Care for Obstetric Emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

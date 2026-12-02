@@ -1,0 +1,146 @@
+{
+  "slug": "surgical-shock",
+  "countryKey": "canada",
+  "category": "Midwifery & Maternal Health",
+  "title": "Surgical & Hypovolemic Shock: Early Recognition & Resuscitation (Canada)",
+  "excerpt": "Recognize early compensated surgical, hemorrhagic, septic, and cardiogenic shock before hypotension develops. Apply Canadian SI perfusion markers (mmol/L lactate, g/L hemoglobin), Health Canada vasopressors, and SBAR escalation.",
+  "wordCount": 676,
+  "readMinutes": 9,
+  "visualDomain": "emergency",
+  "headings": [
+    "Holistic Primary Survey & Pathophysiology of Shock",
+    "Clinical Reasoning, Canadian SI Biomarkers & Deterioration Cues",
+    "Emergency Resuscitation & Health Canada Pharmacotherapy",
+    "Interprofessional SBAR, RN/RPN Scope & Cultural Safety",
+    "Shock Classification Table & Post-Operative Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Holistic Primary Survey & Pathophysiology of Shock",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Shock** is a life-threatening failure of circulatory perfusion resulting in **inadequate cellular oxygen delivery**, anaerobic metabolism, lactic acidosis, and progressive organ injury. Crucially, shock is **not defined solely by low blood pressure**: in early compensated surgical or hemorrhagic shock, sympathetic vasoconstriction preserves systolic blood pressure even as **tachycardia, tachypnea, restlessness, cool clammy skin, and falling urine output** signal impending collapse."
+        },
+        {
+          "type": "paragraph",
+          "text": "In surgical and maternal-obstetric settings, acute **hypovolemic shock** commonly follows hemorrhage exceeding **1.2 L** or profound fluid loss, whereas **septic shock** (infection-driven vasodilation), **cardiogenic shock** (myocardial ischemia or structural pump failure), and **anaphylactic shock** share the same urgent nursing priority: restoring tissue perfusion immediately."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Reasoning, Canadian SI Biomarkers & Deterioration Cues",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Canadian acute care relies on **SI laboratory thresholds** alongside **ABCDE** physical trends to detect concealed bleeding or sepsis before irreversible decompensation:"
+        },
+        {
+          "type": "bullet",
+          "text": "**Serum Lactate (SI):** Normal venous/arterial lactate is **0.5–2.2 mmol/L**; rising lactate (**> 2.0–4.0 mmol/L**) confirms tissue hypoperfusion even before blood pressure crashes."
+        },
+        {
+          "type": "bullet",
+          "text": "**Hemoglobin (SI):** Reported in **g/L** (normal adult male **130–175 g/L**, female **120–160 g/L**); note that acute hemorrhage initially shows unchanged hemoglobin until fluid shifts or crystalloid dilution occur."
+        },
+        {
+          "type": "bullet",
+          "text": "**Renal Perfusion:** Track hourly urine output via indwelling catheter (**target >= 30 mL/hr** or **>= 0.5 mL/kg/hr**) and **serum creatinine (60–110 µmol/L)**."
+        }
+      ]
+    },
+    {
+      "title": "Emergency Resuscitation & Health Canada Pharmacotherapy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Immediate management targets airway patency, supplemental oxygen, direct control of external bleeding, and rapid vascular access (**two large-bore 16–18G IV catheters** or intraosseous access). Administer warm isotonic crystalloid boluses (**500–1000 mL of Ringer's lactate or 0.9% sodium chloride**), reassessing lung bases, radial pulse quality, and blood pressure after every bolus to avoid pulmonary edema."
+        },
+        {
+          "type": "paragraph",
+          "text": "When brisk hemorrhage persists, expedite **type-and-crossmatched packed red blood cells** and surgical hemostasis. Under **Health Canada** approved naming, **Norepinephrine** is the first-line vasopressor for vasodilatory/septic shock refractory to fluids, while **Epinephrine** (IM **0.5 mg** of 1:1000 in anaphylaxis, or IV infusion in peri-arrest) reverses distributive collapse. Loop diuretics such as **Furosemide** are contraindicated in hypovolemia and reserved strictly for verified fluid overload."
+        }
+      ]
+    },
+    {
+      "title": "Interprofessional SBAR, RN/RPN Scope & Cultural Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When early shock signs appear, an **RPN/LPN** immediately escalates to the **RN** and surgical team using structured **SBAR** communication, because unstable hemodynamic titrations, blood transfusions, and vasoactive drips require **RN** and ICU-level care."
+        },
+        {
+          "type": "paragraph",
+          "text": "Incorporate **trauma-informed and culturally safe care** by explaining urgent interventions calmly to frightened clients and families, and verifying advance directives or religious beliefs (such as Jehovah's Witness blood-product refusals) respectfully before transfusion."
+        }
+      ]
+    },
+    {
+      "title": "Shock Classification Table & Post-Operative Vignette",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Shock Classification, Canadian SI Cues & First-Line Management",
+          "headers": [
+            "Shock Category",
+            "Early Clinical & SI Cues",
+            "Priority Resuscitation & Canadian Drugs"
+          ],
+          "rows": [
+            [
+              "Hypovolemic / Hemorrhagic",
+              "HR > 100 bpm, weak pulse, pale cool skin, falling Hb (g/L), urine < 30 mL/hr",
+              "Direct hemostasis, 2 large-bore IVs, 500–1000 mL Ringer's lactate bolus, cross-matched RBCs"
+            ],
+            [
+              "Septic (Distributive)",
+              "Fever (> 38.0 °C) or hypothermia (< 36.0 °C), lactate > 2.0 mmol/L, warm then cool skin",
+              "Blood cultures, broad-spectrum IV antibiotics, 30 mL/kg crystalloid, Norepinephrine infusion"
+            ],
+            [
+              "Cardiogenic",
+              "Crackles, elevated JVP, chest pain, peripheral edema, low cardiac output",
+              "Cautious small fluid assessment, oxygen, inotropes/vasopressors, treat acute ischemia"
+            ],
+            [
+              "Anaphylactic",
+              "Stridor, bronchospasm, urticaria, sudden hypotension",
+              "Immediate IM Epinephrine 0.5 mg (1:1000), airway protection, isotonic IV fluids"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCLEX-RN / REx-PN Surgical Emergency Vignette",
+          "text": "Three hours after an abdominal hysterectomy, a client becomes restless and anxious. Vital signs show **T 36.2 °C, HR 124 bpm, RR 26/min, BP 96/64 mmHg (baseline 128/78 mmHg), SpO2 94%**, cool clammy extremities, saturated surgical dressing, urine output **12 mL** in the past hour, and stat **Hb 78 g/L**. What is the nurse's first priority? **Apply firm sterile pressure over the bleeding site while placing the client supine with legs slightly elevated (or flat), administer high-flow oxygen, ensure two large-bore IV lines for a 500 mL isotonic crystalloid bolus, and trigger an immediate SBAR call to the surgeon**—never wait for profound hypotension before acting."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-ismp-health-canada",
+      "citation": "Institute for Safe Medication Practices Canada (ISMP Canada) & Health Canada. High-Alert Medication & SI Laboratory Safety Bulletins. Toronto: ISMP Canada; 2024.",
+      "type": "Canadian Safety Authority"
+    },
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "title": "Pocket Book of Hospital Care for Obstetric Emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-general-pathology-made-easy",
+      "title": "General Pathology Made Easy",
+      "citation": "Abuobieda Bala Abusharib, Mohammed Ahmed Abdulalha, Awad Elkarim Hassan AbdAllah. General Pathology Made Easy (202 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

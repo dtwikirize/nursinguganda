@@ -1,0 +1,355 @@
+{
+  "countryKey": "tanzania",
+  "authority": "Tanzania Nursing and Midwifery Council (TNMC)",
+  "unitStandard": "Tanzanian SI Units (mmol/L, g/dL, µmol/L, °C)",
+  "overview": "This Tanzania licensure suite mirrors the Tanzania Nursing and Midwifery Council (TNMC) National Licensure Examination across Paper I adult acute care and Paper II midwifery, newborn resuscitation, and NTLP tuberculosis control. Every item enforces Ministry of Health Tanzania Standard Treatment Guidelines and National Essential Medicines List (STG/NEMLIT) WHO generic medicines, Tanzanian SI units, and Dispensary-to-Regional Referral Hospital escalation.",
+  "papers": [
+    {
+      "id": "tanzania-paper-1",
+      "paperCode": "TNMC-P1",
+      "title": "TNMC Licensure Paper I: Adult Acute Care & STG/NEMLIT Regimens",
+      "examFormat": "TNMC Paper I & Scenarios",
+      "durationMinutes": 120,
+      "passMarkPct": 60,
+      "instructions": "Answer all multiple-choice items and structured clinical scenarios using Tanzania STG/NEMLIT WHO generic medicines, Tanzanian SI units (mmol/L, g/dL, µmol/L, °C), and TNMC patient safety standards.",
+      "mcqs": [
+        {
+          "id": "tanzania-p1-q1",
+          "domain": "Surgical & Hypovolaemic Shock",
+          "prompt": "Three hours after an emergency laparotomy at a **District Hospital**, a 34-year-old woman becomes restless with **HR 124 bpm**, **RR 26 breaths/min**, **BP 88/54 mmHg**, **temperature 35.8 °C**, cool clammy extremities, **Hb 6.4 g/dL**, and **14 mL** of urine in the past hour. Her wound dressing is dry, but her abdomen is increasingly distended and tender. What is the TNMC nurse's priority action sequence?",
+          "options": [
+            "Apply high-flow oxygen, establish two large-bore (14G–16G) IV lines, infuse warmed **Ringer's Lactate** (500–1,000 mL bolus), order urgent blood grouping and crossmatch, and notify the surgical team immediately for suspected concealed haemorrhage.",
+            "Place the patient in extreme head-down tilt, encourage oral rehydration salts, and recheck vital signs in 1 hour.",
+            "Administer **Furosemide 40 mg IV** immediately to raise hourly urine output above 30 mL/hr before calling the surgical officer.",
+            "Infuse **5% Dextrose** at 60 mL/hr and reassure the patient that tachycardia is normal after general anaesthesia."
+          ],
+          "answerIndex": 0,
+          "rationale": "Restlessness, tachycardia, hypotension, hypothermia (35.8 °C), oliguria (< 0.5 mL/kg/hr), Hb 6.4 g/dL, and abdominal distension indicate decompensated hypovolaemic shock from concealed post-operative intra-abdominal bleeding. Under **Tanzania STG/NEMLIT** and **TNMC** emergency standards, immediate ABCDE resuscitation requires high-flow oxygen, two large-bore IV cannulae with **Compound Sodium Lactate (Ringer's Lactate)**, urgent crossmatched blood, and immediate surgical team escalation."
+        },
+        {
+          "id": "tanzania-p1-q2",
+          "domain": "IV Gravity Drip Rate Calculation",
+          "prompt": "An adult patient with acute diarrhoeal dehydration is prescribed **Compound Sodium Lactate (Ringer's Lactate) 1,000 mL** IV over **4 hours** via a standard Tanzanian adult macrodrip giving set (**20 drops/mL**). Calculate the required drip rate in **drops/min** rounded to the nearest whole number.",
+          "options": [
+            "42 drops/min",
+            "63 drops/min",
+            "83 drops/min",
+            "250 drops/min"
+          ],
+          "answerIndex": 2,
+          "rationale": "Use the TNMC gravity drip rate formula: **[Volume (mL) x Drop factor (drops/mL)] / Time (minutes)**. Convert 4 hours to minutes: 4 x 60 = 240 minutes. Drip rate = (1,000 x 20) / 240 = 20,000 / 240 = 83.33, which rounds to **83 drops/min**. Reassess pulse, BP, urine output, and lung bases regularly during infusion."
+        },
+        {
+          "id": "tanzania-p1-q3",
+          "domain": "Diabetic Ketoacidosis & SI Electrolytes",
+          "prompt": "A 21-year-old patient with **Type 1 diabetes mellitus** presents to a **District Hospital** casualty area with Kussmaul breathing (**RR 32 breaths/min**), acetone breath, vomiting, **BP 90/56 mmHg**, capillary blood glucose **25.4 mmol/L**, urine ketones **+++**, and serum **potassium (K+) 3.1 mmol/L**. After initiating **0.9% Sodium Chloride** rehydration, what critical **STG/NEMLIT** safety action is required before starting an **IV Soluble (Regular) Insulin** infusion?",
+          "options": [
+            "Administer a **50% Dextrose** IV bolus first to prevent immediate insulin-induced hypoglycaemia.",
+            "Initiate **Potassium Chloride** replacement and confirm adequate urine output before or with insulin, because insulin shifts potassium intracellularly and can trigger fatal hypokalaemia when serum K+ is < 3.5 mmol/L.",
+            "Switch to oral **Metformin 1,000 mg** once daily to avoid parenteral insulin fluctuations.",
+            "Administer **Isophane (NPH) Insulin** by rapid IV push as a single daily dose."
+          ],
+          "answerIndex": 1,
+          "rationale": "In DKA, total body potassium is depleted even when initial serum levels appear normal or low. With serum **K+ 3.1 mmol/L** (< 3.5 mmol/L), starting **Soluble (Regular) Insulin** without potassium replacement drives K+ further into cells and risks lethal cardiac arrhythmias. Replace **Potassium Chloride** guided by serum K+ (normal 3.5–5.0 mmol/L) and hourly urine output per **Tanzania STG/NEMLIT**; **Isophane (NPH) Insulin** is cloudy and never given IV."
+        },
+        {
+          "id": "tanzania-p1-q4",
+          "domain": "Anaphylaxis Emergency Pharmacology",
+          "prompt": "Five minutes after starting an IV **Ceftriaxone** infusion on a medical ward, a 36-year-old patient develops inspiratory stridor, wheezing, generalised urticaria, and **BP 76/48 mmHg**. Under **Tanzania STG/NEMLIT**, what is the immediate first-line drug, dose, and route?",
+          "options": [
+            "**Adrenaline 0.5 mg (0.5 mL of 1:1000)** intramuscularly into the mid-outer thigh immediately, while stopping the infusion, giving high-flow oxygen, and starting IV **0.9% Sodium Chloride**.",
+            "**Hydrocortisone 200 mg** orally as sole therapy and reassess in 30 minutes.",
+            "**Adrenaline 1 mg (1:1000)** administered as a rapid undiluted IV bolus into a peripheral cannula.",
+            "**Chlorpheniramine 4 mg** orally followed by nebulised **Salbutamol** only."
+          ],
+          "answerIndex": 0,
+          "rationale": "Anaphylactic shock requires immediate **IM Adrenaline 0.5 mg (0.5 mL of 1:1000)** into the anterolateral mid-outer thigh, alongside stopping the trigger medicine, airway/oxygen support, and rapid crystalloid resuscitation (**0.9% Sodium Chloride**). Undiluted 1:1000 Adrenaline IV carries severe arrhythmia risk, and antihistamines or corticosteroids are secondary adjuncts only."
+        },
+        {
+          "id": "tanzania-p1-q5",
+          "domain": "Paediatric Weight-Based Oral Dosing",
+          "prompt": "A 4-year-old child weighing **16 kg** has a fever of **39.1 °C** and is prescribed **Paracetamol 15 mg/kg** orally every 6 hours as needed. Ward stock is **Paracetamol oral suspension 120 mg in 5 mL**. What volume in **mL** must the nurse measure in an oral syringe for one dose?",
+          "options": [
+            "5.0 mL",
+            "7.5 mL",
+            "10.0 mL",
+            "12.5 mL"
+          ],
+          "answerIndex": 2,
+          "rationale": "First calculate the child's single weight-based dose: 16 kg x 15 mg/kg = **240 mg**. Next divide by the stock concentration: (240 mg / 120 mg) x 5 mL = 2 x 5 mL = **10.0 mL**. Verify the 24-hour cumulative dose remains within the **STG/NEMLIT** maximum ceiling (60 mg/kg/day) and shake the suspension well before drawing up."
+        },
+        {
+          "id": "tanzania-p1-q6",
+          "domain": "Acute Hypoglycaemic Coma Management",
+          "prompt": "A 58-year-old man with Type 2 diabetes taking **Glibenclamide** is brought to a **Regional Referral Hospital** casualty unit confused, diaphoretic, and unable to swallow safely, with a capillary blood glucose of **2.1 mmol/L**. Which **STG/NEMLIT** intervention is indicated immediately?",
+          "options": [
+            "Offer 150 mL of sweetened tea orally and recheck blood glucose after 2 hours.",
+            "Administer **IV Dextrose 50% (25–50 mL)** or **10% Dextrose** safely while protecting the airway, and recheck blood glucose in **mmol/L** after 15 minutes.",
+            "Administer **Soluble Insulin 10 units** subcutaneously to stabilise neuronal glucose uptake.",
+            "Sit the patient upright and wait for relatives to bring porridge before treating."
+          ],
+          "answerIndex": 1,
+          "rationale": "Blood glucose **2.1 mmol/L** (< 3.9 mmol/L) with confusion and unsafe swallowing represents severe neuroglycopenia/hypoglycaemic coma. Never give oral fluids to a patient who cannot swallow safely because of aspiration risk. Administer **IV 50% Dextrose (25–50 mL)** or **10% Dextrose** immediately, protect the airway, recheck glucose in **mmol/L** at 15 minutes, and monitor closely because **Glibenclamide** has a prolonged half-life."
+        },
+        {
+          "id": "tanzania-p1-q7",
+          "domain": "Rational Drug Safety & Renal Monitoring",
+          "prompt": "A 64-year-old patient with Type 2 diabetes and severe pneumonia is admitted with dehydration, **temperature 38.8 °C**, **BP 86/52 mmHg**, and serum **creatinine 245 µmol/L** (baseline 88 µmol/L). Which routine oral medicine from his home prescription must be **withheld** and escalated to the medical officer?",
+          "options": [
+            "**Paracetamol 1 g** orally for fever relief",
+            "**Metformin 850 mg** orally twice daily, due to the risk of metformin-associated lactic acidosis in acute renal impairment and sepsis",
+            "**Amoxicillin** when prescribed for susceptible respiratory infection",
+            "Oral **Pyridoxine** supplementation"
+          ],
+          "answerIndex": 1,
+          "rationale": "Under **Tanzania STG/NEMLIT** rational prescribing rules, **Metformin** is contraindicated during acute renal impairment (creatinine 245 µmol/L), sepsis, hypoxia, or hypoperfusion because reduced renal clearance predisposes to fatal lactic acidosis. Withhold Metformin, document the clinical reason, and escalate for temporary insulin-based glycaemic control."
+        },
+        {
+          "id": "tanzania-p1-q8",
+          "domain": "Cardiogenic vs Hypovolaemic Shock Differentiation",
+          "prompt": "A 68-year-old man presents with acute breathlessness, **BP 84/56 mmHg**, **HR 118 bpm**, **SpO2 88%** on room air, bilateral basal lung crackles, raised jugular venous pressure (JVP), and bilateral pitting ankle oedema. Why must the nurse avoid rapid 1,000 mL IV **Ringer's Lactate** boluses and escalate urgently?",
+          "options": [
+            "The findings indicate **cardiogenic shock / acute pulmonary oedema**, where rapid fluid boluses worsen alveolar flooding; he requires oxygen, upright positioning, strict fluid balance, and physician-guided **Furosemide** or inotropic support while tracking **serum K+ (mmol/L)**.",
+            "Ringer's Lactate is contraindicated in all adults over 60 years because it causes metabolic alkalosis.",
+            "Raised JVP and bilateral lung crackles confirm early hypovolaemic shock requiring 2 L of 0.9% Sodium Chloride over 30 minutes.",
+            "Peripheral pitting oedema confirms anaphylactic shock requiring immediate IM **Adrenaline**."
+          ],
+          "answerIndex": 0,
+          "rationale": "Raised JVP, basal crackles, and pitting oedema signify elevated hydrostatic pressure and **cardiogenic shock** rather than volume depletion. Under **TNMC** clinical standards, nurses differentiate shock types before giving large crystalloid boluses, prioritising oxygen, semi-Fowler/upright posture, ECG/electrolyte (**K+ mmol/L**) checks, and medical review for **Furosemide** and pump support."
+        },
+        {
+          "id": "tanzania-p1-q9",
+          "domain": "High-Alert Medication & Zero-Error Notation",
+          "prompt": "While verifying a medication chart on a medical ward, a TNMC nurse sees an evening order written as **`Soluble Insulin 8U SC before supper`**. What is the safest nursing action under **STG/NEMLIT** and **TNMC** medication safety rules?",
+          "options": [
+            "Administer 8 units immediately so supper is not delayed.",
+            "Interpret `8U` as 80 units and confirm with the prescriber after injection.",
+            "Hold administration, contact the prescriber to rewrite **`units`** in full (never the unsafe abbreviation `U`), verify the current capillary glucose (**mmol/L**), and perform an independent two-nurse double-check before dosing.",
+            "Erase the `U` personally and write `8.0 units` in pencil on the chart."
+          ],
+          "answerIndex": 2,
+          "rationale": "The abbreviation `U` can be misread as `0`, causing a 10-fold insulin overdose (80 units instead of 8 units), and trailing zeros (`8.0`) are equally hazardous. Under **TNMC** high-alert safety rules, **Soluble Insulin** requires spelling **`units`** in full, verifying pre-meal capillary glucose (**mmol/L**), and independent calculation/checking by two qualified staff."
+        },
+        {
+          "id": "tanzania-p1-q10",
+          "domain": "Dispensary Stabilisation & Regional Referral",
+          "prompt": "At a rural **Dispensary**, a 29-year-old man arrives after a motorcycle crash with an open femur fracture, pale conjunctivae, **HR 128 bpm**, **RR 28 breaths/min**, **BP 82/50 mmHg**, and capillary refill **4 seconds**. What is the TNMC nurse's priority before and during transfer to the **District Hospital**?",
+          "options": [
+            "Wait 4 hours at the Dispensary for plain radiography before splinting the fracture.",
+            "Control external haemorrhage with firm direct pressure, maintain airway and oxygen, insert two large-bore IV lines with **Ringer's Lactate**, immobilise the fracture, document vital signs and fluids given, and escort urgently by ambulance to the **District Hospital** or **Regional Referral Hospital**.",
+            "Give **Morphine 30 mg** orally with 500 mL of water and send him by public bus.",
+            "Transfuse uncrossmatched blood from a relative at the Dispensary."
+          ],
+          "answerIndex": 1,
+          "rationale": "Patients in Class III–IV haemorrhagic shock at a **Dispensary** require immediate life-saving stabilisation—direct pressure haemorrhage control, airway/oxygen, two large-bore IV lines with **Ringer's Lactate**, fracture splinting, and urgent accompanied referral with complete baseline observations to a **District Hospital** or **Regional Referral Hospital** with surgical and blood-bank capacity."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "tanzania-p1-s1",
+          "marksLabel": "15 Marks · Acute Medical Scenario: DKA & Insulin Numeracy",
+          "prompt": "A 24-year-old man (weight **60 kg**) with **Type 1 diabetes mellitus** is admitted to a **District Hospital** medical ward after missing insulin for 2 days. He has vomiting, abdominal pain, **RR 30 breaths/min** (deep Kussmaul respirations), **HR 120 bpm**, **BP 92/58 mmHg**, **temperature 38.2 °C**, capillary blood glucose **23.8 mmol/L**, urine ketones **+++**, serum **potassium 3.6 mmol/L**, serum **creatinine 148 µmol/L**, and **Hb 11.8 g/dL**.\n\n1. Calculate the prescribed **IV Soluble (Regular) Insulin** infusion rate in **units/hr** at **0.1 units/kg/hr**, and state the infusion pump rate in **mL/hr** if **50 units of Soluble Insulin** are made up to **50 mL** with **0.9% Sodium Chloride**. Also calculate the gravity drip rate (**drops/min**, nearest whole number) to infuse the initial **1,000 mL of 0.9% Sodium Chloride** over **1 hour** using a **20 drops/mL** giving set.\n2. Outline your immediate **STG/NEMLIT** nursing interventions covering fluid resuscitation, **K+ (mmol/L)** and glucose tracking, and precipitating infection management.\n3. Outline key discharge teaching and **sick-day rules** in the Tanzanian context.",
+          "rubricPoints": [
+            "Performs exact DKA numeracy: Soluble Insulin dose = 0.1 units/kg/hr x 60 kg = **6 units/hr**; at 50 units / 50 mL (1 unit/mL), syringe/pump rate = **6 mL/hr**. Gravity rate for 1,000 mL over 1 hr (60 min) at 20 drops/mL = (1,000 x 20) / 60 = 333.33 = **333 drops/min**.",
+            "Executes STG/NEMLIT DKA resuscitation safely: secures airway/oxygen if hypoxic, starts **0.9% Sodium Chloride** rehydration before/with insulin, verifies **serum K+ (3.6 mmol/L)** and hourly urine output (>= 0.5 mL/kg/hr = **30 mL/hr**) before adding **Potassium Chloride**, and performs independent two-nurse checking of Soluble Insulin.",
+            "Monitors biochemical recovery and infection trigger: tracks capillary blood glucose hourly in **mmol/L** (preparing to switch to 5%/10% Dextrose-containing fluid once glucose falls below ~14 mmol/L while continuing insulin until ketosis clears), checks serum **K+ (mmol/L)** and **creatinine (µmol/L)** serially, and investigates/treats the febrile infection (Temp 38.2 °C; blood/urine/malaria screen).",
+            "Delivers culturally relevant Tanzanian discharge education: insulin storage (**2–8 °C**), site rotation to avoid lipohypertrophy, **sick-day rules** (never omit insulin completely when ill, maintain hydration, test glucose frequently), balanced local meal planning, daily foot inspection, and immediate return for vomiting or Kussmaul breathing."
+          ]
+        },
+        {
+          "id": "tanzania-p1-s2",
+          "marksLabel": "15 Marks · Surgical Emergency: Post-Operative Shock & Escalation",
+          "prompt": "A 38-year-old woman (weight **65 kg**) is 4 hours post-emergency laparotomy for a ruptured ectopic pregnancy at a **District Hospital** where the blood bank is temporarily out of compatible units and the operating theatre is undergoing emergency repair. She becomes confused and restless, with **HR 132 bpm**, **RR 28 breaths/min**, **BP 80/48 mmHg**, **temperature 35.7 °C**, **SpO2 91%** on room air, **Hb 5.8 g/dL**, and **urine output 10 mL** over the last hour via Foley catheter.\n\n1. Identify the type and clinical stage of shock, and calculate her minimum target hourly urine output (**0.5 mL/kg/hr**).\n2. Describe your immediate **ABCDE** and **STG/NEMLIT** nursing stabilisation actions while awaiting surgical review.\n3. Detail safe **Regional Referral Hospital** escalation, handover documentation, and family communication.",
+          "rubricPoints": [
+            "Identifies **decompensated hypovolaemic (haemorrhagic) shock** from suspected ongoing/concealed post-operative bleeding (confusion, HR 132 bpm, BP 80/48 mmHg, hypothermia 35.7 °C, Hb 5.8 g/dL); calculates minimum target urine output = 0.5 mL/kg/hr x 65 kg = **32.5 mL/hr** (current 10 mL/hr confirms severe renal hypoperfusion).",
+            "Initiates immediate **ABCDE** stabilisation: calls surgical/medical officer immediately, administers high-flow oxygen targeting **SpO2 >= 94%**, nurses supine with legs flat/slightly elevated, prevents hypothermia with warm blankets, checks abdominal distension/drains/vaginal bleeding, and confirms patency of **two large-bore (14G–16G) IV lines**.",
+            "Applies **STG/NEMLIT** fluid and transfusion readiness: infuses warmed **Compound Sodium Lactate (Ringer's Lactate)** 500–1,000 mL boluses while auscultating lung bases and rechecking pulse/BP/urine output, draws repeat **Hb (g/dL)** and crossmatch sample to accompany the patient, and prepares pre-operative checklist.",
+            "Coordinates urgent **Regional Referral Hospital** transfer: communicates clinical status to the receiving hospital ahead of departure, ensures ambulance transfer with a qualified nurse escort, oxygen, running IV fluids, complete intake-output/observation chart, and provides empathetic, honest updates to the patient's family."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanzania-paper-2",
+      "paperCode": "TNMC-P2",
+      "title": "TNMC Licensure Paper II: Midwifery Partograph, Newborn & NTLP Tuberculosis Control",
+      "examFormat": "TNMC Paper II & Midwifery",
+      "durationMinutes": 120,
+      "passMarkPct": 60,
+      "instructions": "Answer all midwifery, newborn resuscitation, and NTLP tuberculosis items using Tanzania STG/NEMLIT WHO generic medicines, Tanzanian SI units, and TNMC respectful maternity and airborne IPC standards.",
+      "mcqs": [
+        {
+          "id": "tanzania-p2-q1",
+          "domain": "Partograph Action Line & Fetal Distress",
+          "prompt": "A 24-year-old primigravida at 39 weeks gestation is in active labour at a **Dispensary**. Over 4 hours, cervical dilatation has remained at **6 cm** (crossing the **Action line**), moulding is **++**, liquor is **thick meconium-stained**, and **fetal heart rate (FHR)** drops to **94 beats/min** after contractions. Maternal BP is **116/72 mmHg** and **temperature is 37.6 °C**. What is the TNMC midwife's immediate priority action?",
+          "options": [
+            "Stop any uterotonic if running, position the mother in **left lateral tilt**, give oxygen, establish IV **Ringer's Lactate**, prepare neonatal resuscitation equipment, and arrange **urgent ambulance referral** with the plotted partograph to a **District Hospital** or **Regional Referral Hospital** CEmONC unit.",
+            "Start an IV **Oxytocin** infusion at the Dispensary to accelerate cervical dilatation past 6 cm.",
+            "Apply firm fundal pressure and instruct active pushing at 6 cm dilatation.",
+            "Reassess by vaginal examination in 4 hours because primigravidae often have slow labour."
+          ],
+          "answerIndex": 0,
+          "rationale": "Arrested dilatation at 6 cm crossing the partograph **Action line** with **++** moulding, thick meconium, and **FHR 94 bpm** (< 110 bpm) indicates obstructed labour and acute fetal distress. Under **TNMC** midwifery standards and **MoH Tanzania** CEmONC referral protocols, immediately place the mother in left lateral tilt, stop any uterotonic, give oxygen and IV **Ringer's Lactate**, inform the mother respectfully, and transfer urgently with the partograph for emergency caesarean birth."
+        },
+        {
+          "id": "tanzania-p2-q2",
+          "domain": "Active Management of Third Stage of Labour",
+          "prompt": "Immediately after vaginal delivery of a healthy term singleton newborn (having palpated the abdomen to rule out a second twin), what is the first-line **Tanzania STG/NEMLIT** uterotonic regimen for **Active Management of the Third Stage of Labour (AMTSL)**?",
+          "options": [
+            "**Oxytocin 10 IU IM** within **1 minute** of birth, followed by controlled cord traction with counter-traction once the uterus contracts, and fundal uterine massage after placental delivery.",
+            "**Ergometrine 0.5 mg IV** before delivery of the anterior shoulder in every mother.",
+            "**Oxytocin 50 IU IV push** given 30 minutes after expulsion of the placenta.",
+            "**Magnesium sulphate 4 g IV** immediately after cord clamping."
+          ],
+          "answerIndex": 0,
+          "rationale": "Under **Tanzania STG/NEMLIT** and WHO AMTSL guidelines, administering **Oxytocin 10 IU IM** within 1 minute of birth (after excluding an undiagnosed second twin), performing controlled cord traction with uterine counter-traction, and massaging the fundus post-delivery prevents atonic postpartum haemorrhage. Ergometrine is contraindicated in hypertension/pre-eclampsia."
+        },
+        {
+          "id": "tanzania-p2-q3",
+          "domain": "Severe Pre-Eclampsia & Eclampsia Regimen",
+          "prompt": "A 30-year-old woman at 36 weeks gestation presents to a **District Hospital** maternity ward with **BP 168/114 mmHg**, severe frontal headache, blurred vision, and **urine protein +++**. She suddenly develops a generalised tonic-clonic convulsion. After positioning her on her left side, clearing the airway, and giving oxygen, which **STG/NEMLIT** anticonvulsant regimen is first-line?",
+          "options": [
+            "**Diazepam 10 mg IV** every 2 hours until delivery.",
+            "**Magnesium sulphate** loading dose (**4 g IV** slowly over 15–20 minutes plus **10 g IM**, 5 g into each buttock per Pritchard regimen) alongside **Hydralazine** or **Nifedipine** for severe hypertension.",
+            "**Phenytoin 500 mg** orally once daily.",
+            "**Oxytocin 20 IU IV** before treating the seizure."
+          ],
+          "answerIndex": 1,
+          "rationale": "**Magnesium sulphate** (Pritchard loading dose: 4 g IV + 10 g IM) is the gold-standard **Tanzania STG/NEMLIT** medicine to terminate and prevent eclamptic seizures, superior to Diazepam or Phenytoin. Control severe hypertension (**BP >= 160/110 mmHg**) concurrently with **Hydralazine** or **Nifedipine** and plan timely delivery once stabilised."
+        },
+        {
+          "id": "tanzania-p2-q4",
+          "domain": "Magnesium Sulphate Toxicity & Antidote",
+          "prompt": "Two hours after receiving the loading dose of **Magnesium sulphate** for eclampsia, a postpartum woman develops a **respiratory rate of 10 breaths/min**, **absent patellar deep tendon reflexes**, and **urine output of 18 mL/hr**. What is the TNMC midwife's immediate action?",
+          "options": [
+            "Administer the scheduled 5 g IM maintenance dose of Magnesium sulphate on time.",
+            "**Withhold the next dose of Magnesium sulphate**, escalate urgently to the medical officer, support oxygenation/airway, and prepare the specific antidote **Calcium gluconate 1 g (10 mL of 10% solution) IV** slowly over 10 minutes.",
+            "Administer **Naloxone 0.4 mg IV** to reverse magnesium respiratory depression.",
+            "Infuse **Ringer's Lactate 500 mL/hr** while continuing maintenance Magnesium sulphate."
+          ],
+          "answerIndex": 1,
+          "rationale": "Absent patellar reflexes, respiratory rate < 12–16 breaths/min, and oliguria (< 30 mL/hr) are classic signs of acute **Magnesium sulphate toxicity** because magnesium is renally excreted. Immediately withhold further Magnesium sulphate, support ventilation/oxygenation, notify the clinician, and administer **Calcium gluconate 1 g (10 mL of 10% solution) IV** slowly over 10 minutes."
+        },
+        {
+          "id": "tanzania-p2-q5",
+          "domain": "Newborn Hypoglycaemia Numeracy & Thermoregulation",
+          "prompt": "A term newborn (birth weight **3.2 kg**) delivered to a mother with gestational diabetes is lethargic and jittery 1 hour after birth, with **axillary temperature 36.1 °C** and heel-prick blood glucose **1.9 mmol/L**. Because the infant cannot feed safely orally, what volume of **10% Dextrose** IV bolus at **2 mL/kg** must the nurse prepare alongside active rewarming?",
+          "options": [
+            "3.2 mL of 50% Dextrose",
+            "6.4 mL of 10% Dextrose",
+            "16.0 mL of 10% Dextrose",
+            "32.0 mL of 5% Dextrose"
+          ],
+          "answerIndex": 1,
+          "rationale": "Calculate the neonatal bolus: **2 mL/kg x 3.2 kg = 6.4 mL of 10% Dextrose** given slowly IV (followed by maintenance 10% Dextrose infusion and blood glucose recheck in 30 minutes). Never give hypertonic **50% Dextrose** undiluted to neonates. Correct **neonatal hypothermia (36.1 °C < 36.5 °C)** simultaneously via skin-to-skin care or a radiant warmer because cold stress worsens hypoglycaemia."
+        },
+        {
+          "id": "tanzania-p2-q6",
+          "domain": "NTLP TB Screening & Priority Diagnostics",
+          "prompt": "A 35-year-old man living with HIV presents to a **District Hospital** outpatient department with a 10-day productive cough, evening **temperature 38.4 °C**, drenching night sweats, and **4 kg** unintended weight loss. Under **NTLP Tanzania** guidelines, what is the priority initial bacteriological test on his sputum specimen?",
+          "options": [
+            "**Xpert MTB/RIF (GeneXpert)** rapid molecular test to detect *Mycobacterium tuberculosis* DNA and **Rifampicin resistance** simultaneously, alongside baseline **Hb (g/dL)**, liver/renal checks, and **Co-trimoxazole / ART** coordination.",
+            "Tuberculin skin test (Mantoux) alone, deferring sputum testing for 72 hours.",
+            "Wait until the cough persists for at least 6 weeks before collecting sputum in a person living with HIV.",
+            "Routine sputum fungal microscopy only."
+          ],
+          "answerIndex": 0,
+          "rationale": "In people living with HIV, TB screening applies to cough of **any duration** (plus fever, night sweats, or weight loss). Under **NTLP Tanzania**, **Xpert MTB/RIF (GeneXpert)** is the priority rapid molecular diagnostic test because it has higher sensitivity in HIV co-infection and detects **Rifampicin resistance** simultaneously."
+        },
+        {
+          "id": "tanzania-p2-q7",
+          "domain": "NTLP First-Line Regimen & Pregnancy Safety",
+          "prompt": "A pregnant woman newly diagnosed with drug-susceptible pulmonary tuberculosis is starting the **NTLP Tanzania** first-line regimen (**2RHZE / 4RH**). Which anti-TB drug is avoided in pregnancy because of fetal ototoxicity, and which vitamin must be co-administered to prevent **Isoniazid-induced** peripheral neuropathy?",
+          "options": [
+            "Avoid **Ethambutol**; co-administer **Vitamin K**.",
+            "Avoid **Streptomycin**; co-administer **Pyridoxine (Vitamin B6)** alongside **2RHZE / 4RH**.",
+            "Avoid **Rifampicin**; co-administer **Vitamin C**.",
+            "Avoid **Pyrazinamide**; co-administer **Vitamin B12**."
+          ],
+          "answerIndex": 1,
+          "rationale": "Standard all-oral **2RHZE / 4RH** (Rifampicin, Isoniazid, Pyrazinamide, Ethambutol for 2 months, then Rifampicin and Isoniazid for 4 months) is safe and essential in pregnancy. **Streptomycin** is avoided in pregnancy because it crosses the placenta and causes fetal eighth cranial nerve ototoxicity. Co-administer **Pyridoxine (Vitamin B6)** to prevent Isoniazid-associated peripheral neuropathy."
+        },
+        {
+          "id": "tanzania-p2-q8",
+          "domain": "Anti-TB Hepatotoxicity & Optic Neuritis",
+          "prompt": "Four weeks after starting **2RHZE** and **Pyridoxine** at a **District Hospital** DOT clinic, a 44-year-old man (weight **58 kg**) returns with **yellow sclerae**, persistent vomiting, right upper quadrant pain, and new difficulty reading clinic posters and distinguishing **red and green** colours. What is the TNMC nurse's priority action?",
+          "options": [
+            "Reassure the patient that yellow sclerae and colour-vision changes are harmless Rifampicin staining effects and give today's RHZE dose.",
+            "**Hold all anti-TB medicines immediately**, draw blood for **serum bilirubin (µmol/L)**, liver transaminases, and **Hb (g/dL)**, maintain airborne mask precautions if still infectious, and **escalate immediately to the medical officer and DTLC** for suspected **drug-induced hepatotoxicity** and **Ethambutol-induced optic neuritis**.",
+            "Stop **Pyridoxine** only while continuing **Pyrazinamide** and **Ethambutol** at half dose.",
+            "Double the **Rifampicin** dose to promote biliary excretion."
+          ],
+          "answerIndex": 1,
+          "rationale": "While orange-red urine/tears from **Rifampicin** are benign, **yellow sclerae** with vomiting signals **hepatotoxicity** (from Rifampicin, Isoniazid, or Pyrazinamide), and blurred vision with red-green colour loss signals **Ethambutol-induced optic neuritis**. **Hold all RHZE doses immediately**, check **bilirubin (µmol/L)** and transaminases, and escalate urgently to the medical officer and **DTLC**."
+        },
+        {
+          "id": "tanzania-p2-q9",
+          "domain": "NTLP Rifampicin Resistance & Airborne IPC",
+          "prompt": "A sputum **Xpert MTB/RIF** result returns showing **`MTB detected, Rifampicin resistance detected`** for a coughing patient waiting near the general outpatient queue. Which immediate airborne IPC and **NTLP Tanzania** referral action is required?",
+          "options": [
+            "Move the patient into an enclosed air-conditioned office and start standard **2RHZE**.",
+            "Place a surgical mask on the patient, move them to a **well-ventilated open-air isolation area** (staff wearing **N95/FFP2 respirators**), notify the **District TB and Leprosy Coordinator (DTLC)**, initiate contact tracing, and refer urgently to the **Regional Referral Hospital MDR-TB unit**.",
+            "Send the patient home without registration and advise repeat sputum in 2 months.",
+            "Prescribe oral **Amoxicillin** for 7 days and continue routine outpatient waiting."
+          ],
+          "answerIndex": 1,
+          "rationale": "Rifampicin-resistant TB requires immediate **airborne IPC** (surgical mask on patient, cross-ventilated/open-air separation, **N95/FFP2 respirator** for staff during care), mandatory registration and notification to the **DTLC**, household contact tracing, and prompt referral to a **Regional Referral Hospital MDR-TB unit** for specialised drug-resistant therapy."
+        },
+        {
+          "id": "tanzania-p2-q10",
+          "domain": "Postpartum Haemorrhage Emergency Care",
+          "prompt": "Forty minutes after vaginal birth at a **District Hospital**, a 32-year-old multipara has ongoing bright-red vaginal bleeding totalling **750 mL**, a soft boggy uterus above the umbilicus, **HR 118 bpm**, and **BP 90/58 mmHg**. After shouting for help and initiating uterine massage, what is the immediate **STG/NEMLIT** pharmacologic and resuscitation priority?",
+          "options": [
+            "Administer **Oxytocin** (repeat **10 IU IM** or **IV infusion** in **Ringer's Lactate** per STG) and **Tranexamic acid 1 g IV** within 3 hours if available, insert **two large-bore IV cannulae** with **Ringer's Lactate**, catheterise the bladder, check **Hb (g/dL)** and crossmatch, and inspect for retained placental tissue or genital lacerations.",
+            "Pack the vagina tightly with dry cotton gauze and give oral **Paracetamol 1 g** before checking the uterus.",
+            "Observe for 2 hours to confirm whether bleeding resolves spontaneously before placing an IV line.",
+            "Administer **Magnesium sulphate 4 g IV** to restore uterine tone."
+          ],
+          "answerIndex": 0,
+          "rationale": "Blood loss >= **500 mL** (750 mL) with a boggy uterus, tachycardia, and hypotension defines acute **postpartum haemorrhage (PPH)** from uterine atony. Under **Tanzania STG/NEMLIT**, execute simultaneous team resuscitation: uterine massage, **Oxytocin** infusion/repeat dose plus **Tranexamic acid 1 g IV** (given within 3 hours), two large-bore IV **Ringer's Lactate** infusions, bladder emptying, **Hb (g/dL)** and blood crossmatch, and inspection for tears or retained tissue."
+        }
+      ],
+      "structuredPrompts": [
+        {
+          "id": "tanzania-p2-s1",
+          "marksLabel": "15 Marks · Midwifery Partograph, Eclampsia & Newborn Resuscitation",
+          "prompt": "A 26-year-old gravida 2 para 1 at 38 weeks gestation is in active labour at a **District Hospital** maternity unit. At 10:00 her cervix is **5 cm**, contractions are **3 in 10 minutes lasting 35 seconds**, **FHR is 138 bpm**, and **BP is 142/92 mmHg**. At 14:00 (4 hours later), cervical dilatation remains **5 cm** (crossing the **Action line**), **BP is 166/112 mmHg**, she reports severe frontal headache and blurred vision, **urine protein is +++**, and **FHR drops to 102 bpm** with thick meconium-stained liquor. Following emergency caesarean delivery 30 minutes later, a **2.8 kg** newborn is limp, apnoeic, with **HR 76 bpm** and **axillary temperature 36.2 °C**.\n\n1. Interpret the partograph and maternal clinical findings, identifying the two obstetric emergencies.\n2. Detail your immediate **STG/NEMLIT** maternal management and **Magnesium sulphate** toxicity surveillance.\n3. Outline the **Golden Minute** neonatal resuscitation steps and thermal/glycaemic (**°C**, **mmol/L**) stabilisation for the **2.8 kg** newborn.",
+          "rubricPoints": [
+            "Interprets partograph and maternal cues accurately: identifies **(1) obstructed/arrested active labour with acute fetal distress** (no cervical progress for 4 hours crossing the Action line, thick meconium, FHR 102 bpm < 110 bpm) and **(2) severe pre-eclampsia / imminent eclampsia** (BP 166/112 mmHg >= 160/110 mmHg, headache, visual disturbance, proteinuria +++).",
+            "Executes **STG/NEMLIT** maternal stabilisation: nurses in **left lateral tilt**, gives oxygen, establishes IV **Ringer's Lactate**, administers **Magnesium sulphate** Pritchard loading dose (4 g IV slowly over 15–20 min + 10 g IM, 5 g per buttock) and antihypertensive (**Hydralazine** or **Nifedipine**) to lower BP safely, expedites emergency caesarean delivery, and prepares **Calcium gluconate 1 g IV** while monitoring **RR, patellar reflexes, and hourly urine output >= 30 mL/hr**.",
+            "Performs **Golden Minute** newborn resuscitation: dries thoroughly with warm towels, clears visible airway secretions only if obstructing (avoiding vigorous deep suctioning in non-vigorous meconium only if trained/indicated without delaying ventilation), positions head in neutral sniffing position, and initiates **bag-and-mask positive-pressure ventilation (PPV)** within 60 seconds using room air for a term baby while assessing chest rise and heart rate (< 100 bpm; HR 76 bpm requires immediate effective PPV).",
+            "Ensures post-resuscitation thermal and SI metabolic care: addresses **hypothermia (36.2 °C < 36.5 °C)** with radiant warmer/skin-to-skin care once breathing is established, checks heel-prick blood glucose (**mmol/L**, treating < 2.6 mmol/L with **10% Dextrose 2 mL/kg = 5.6 mL** IV if unable to feed), monitors SpO2/respirations, and updates the mother respectfully."
+          ]
+        },
+        {
+          "id": "tanzania-p2-s2",
+          "marksLabel": "15 Marks · NTLP Tuberculosis Control, FDC Dosing & TB/HIV Care",
+          "prompt": "A 29-year-old woman (weight **54 kg**) newly diagnosed with HIV (not yet on ART) attends a **District Hospital** chest clinic with a 3-week cough, **temperature 38.5 °C**, night sweats, and **Hb 9.2 g/dL**. Sputum **Xpert MTB/RIF** returns **`MTB detected, Rifampicin resistance NOT detected`**. Baseline **serum bilirubin is 12 µmol/L** and **serum creatinine is 78 µmol/L**. She shares a two-room home with her asymptomatic **3-year-old child** (weight **14 kg**).\n\n1. State the **NTLP Tanzania** first-line chemotherapy regimen, the exact adult **weight-banded FDC** tablet count for **54 kg** (RHZE 150/75/400/275 mg), and the required **TB/HIV** adjuvant medicines and **ART** timing.\n2. Summarise the four key drug toxicities and **Tanzanian SI** monitoring checks during therapy, including drug interaction counselling for **Rifampicin**.\n3. Describe **airborne IPC** measures and **NTLP** household contact management for her asymptomatic **3-year-old child**.",
+          "rubricPoints": [
+            "Specifies **NTLP Tanzania** regimen and weight-banded dosing: prescribes **2RHZE / 4RH** (2 months intensive **Rifampicin, Isoniazid, Pyrazinamide, Ethambutol** daily under **DOT**, followed by 4 months **Rifampicin, Isoniazid**). For **54 kg** (38–54 kg NTLP adult weight band), administers **3 FDC tablets daily** (450 mg R, 225 mg H, 1,200 mg Z, 825 mg E).",
+            "Integrates **TB/HIV** co-management per STG/NTLP: starts **Pyridoxine (Vitamin B6)** with Isoniazid to prevent peripheral neuropathy, initiates **Co-trimoxazole preventive therapy**, and coordinates **ART initiation within 2 weeks** of starting TB treatment (monitoring for IRIS and checking **Rifampicin** CYP450 interactions with protease inhibitors and hormonal oral contraceptives—recommending barrier/alternative contraception).",
+            "Details **SI** and clinical toxicity monitoring: reassures about harmless orange-red urine/tears from **Rifampicin**; monitors for jaundice, vomiting, and **bilirubin (µmol/L)** elevation (RHZ hepatotoxicity); monitors hands/feet numbness (**Isoniazid**); checks arthralgia (**Pyrazinamide**); performs baseline/monthly visual acuity and red-green colour checks (**Ethambutol** optic neuritis); schedules follow-up **AFB smears at months 2, 5, and 6**.",
+            "Implements **airborne IPC** and child contact protection: registers case in the **NTLP TB register**, provides surgical mask and open-air/cross-ventilated triage, educates on cough etiquette and adherence, screens the **3-year-old child** to exclude active TB, and initiates **TB Preventive Therapy (TPT)** per NTLP guidelines."
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "tz-tnmc-standards",
+      "citation": "Tanzania Nursing and Midwifery Council (TNMC). Professional Standards, Ethics & National Nursing Licensure Examination Framework. Dodoma: TNMC; 2023.",
+      "type": "Tanzanian Regulatory Standard"
+    },
+    {
+      "id": "tz-moh-stg",
+      "citation": "Ministry of Health United Republic of Tanzania. Standard Treatment Guidelines and National Essential Medicines List for Tanzania (STG/NEMLIT). Dodoma: MoH Tanzania; 2021.",
+      "type": "Tanzania National Guideline"
+    },
+    {
+      "id": "tz-ntlp-who",
+      "citation": "Ministry of Health United Republic of Tanzania — National Tuberculosis and Leprosy Programme (NTLP) & WHO Regional Office for Africa. Manual for the Management of Tuberculosis and Leprosy in Tanzania & Essential Newborn/Obstetric Care Guidelines. Dodoma: MoH Tanzania / WHO Africa; 2020.",
+      "type": "Tanzania NTLP & WHO Africa Guideline"
+    }
+  ]
+}

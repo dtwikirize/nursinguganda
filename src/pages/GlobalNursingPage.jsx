@@ -158,7 +158,7 @@ export default function GlobalNursingPage() {
 
               <div style={{ background: "#fff", border: "1px solid var(--nu-border)", borderRadius: 12, padding: 24, marginBottom: 20 }}>
                 <h2 style={{ marginTop: 0, color: "#0F2942", display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={18} color="#8710d8" /> Step-by-Step Registration Roadmap
+                  <MapPin size={18} color="#0b57d0" /> Step-by-Step Registration Roadmap
                 </h2>
                 <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10, lineHeight: 1.65 }}>
                   {(activeCountry.steps || []).map((st, idx) => (
@@ -248,7 +248,7 @@ export default function GlobalNursingPage() {
                           <CountryFlag code={c.flag} width={24} />
                           <span>{c.country}</span>
                         </h2>
-                        <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#8710d8" }}>{c.council}</div>
+                        <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0b57d0" }}>{c.council}</div>
                         <p style={{ margin: 0, fontSize: "0.85rem", color: "#6a6f73", flex: 1, lineHeight: 1.5 }}>{c.summary}</p>
                         <div style={{ fontSize: "0.8rem", color: "#2d2f31", background: "#f7f9fa", border: "1px solid #e8ecef", padding: "9px 11px", borderRadius: 4 }}>
                           <div><strong>Exam:</strong> {c.examRequired}</div>

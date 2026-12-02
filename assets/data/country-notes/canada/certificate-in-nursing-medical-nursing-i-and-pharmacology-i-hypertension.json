@@ -1,0 +1,146 @@
+{
+  "slug": "certificate-in-nursing-medical-nursing-i-and-pharmacology-i-hypertension",
+  "countryKey": "canada",
+  "category": "Pharmacology",
+  "title": "Hypertension, End-Organ Protection & Antihypertensive Safety (Canada)",
+  "excerpt": "Assess primary, secondary, and pregnancy-related hypertension, distinguish chronic management from hypertensive emergency, and monitor Health Canada antihypertensives using Canadian SI lab parameters (mmol/L, µmol/L).",
+  "wordCount": 660,
+  "readMinutes": 9,
+  "visualDomain": "cardiovascular",
+  "headings": [
+    "Holistic Assessment & Standardized Blood Pressure Technique",
+    "Clinical Reasoning: Target-Organ Risk & Hypertensive Crisis",
+    "Health Canada Antihypertensive Pharmacotherapy & Safety",
+    "Relational Care, Lifestyle Counseling & Cultural Safety",
+    "Antihypertensive Monitoring Table & Crisis Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Holistic Assessment & Standardized Blood Pressure Technique",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Persistently elevated arterial pressure increases left ventricular afterload, accelerates arterial wall thickening, and narrows vessel lumens. **Primary (essential) hypertension** has no single identifiable cause, **secondary hypertension** stems from renal, endocrine, or vascular disorders, and **gestational hypertension / preeclampsia** requires concurrent maternal and fetal evaluation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Unless acute danger signs are present, a single elevated blood pressure must be verified using standardized technique: allow 5 minutes of quiet seated rest with feet flat, back supported, **properly sized cuff** on a bare upper arm at heart level, and repeat measurements documented with time, arm, and posture. Immediately screen for red-flag symptoms: **severe headache, blurred vision, chest pain, dyspnea, or focal neurological weakness**."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Reasoning: Target-Organ Risk & Hypertensive Crisis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Because chronic hypertension is frequently asymptomatic, clients often present only after silent vascular injury causes **stroke, ischemic heart disease, retinopathy, left ventricular hypertrophy, heart failure, or chronic kidney disease**. Nurses track target-organ health using Canadian SI panels—**serum creatinine (60–110 µmol/L)**, **potassium (3.5–5.0 mmol/L)**, fasting glucose (**3.9–5.5 mmol/L**), and total cholesterol (**< 5.2 mmol/L**)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clinically, nurses distinguish **hypertensive urgency** (severely elevated BP without acute organ injury, managed with oral titration and close follow-up) from **hypertensive emergency** (severe BP typically **>= 180/120 mmHg** accompanied by acute target-organ damage such as encephalopathy, pulmonary edema, aortic dissection, or eclampsia), which requires ICU telemetry and controlled IV titration."
+        }
+      ]
+    },
+    {
+      "title": "Health Canada Antihypertensive Pharmacotherapy & Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before administering antihypertensives, verify baseline apical pulse, orthostatic blood pressure, allergies, pregnancy status, and SI electrolyte and renal panels:"
+        },
+        {
+          "type": "bullet",
+          "text": "**ACE Inhibitors & ARBs (e.g., Ramipril, Losartan):** Monitor **K+ (mmol/L)** for hyperkalemia and **creatinine (µmol/L)** for renal decline; teach clients to report persistent dry cough or facial/airway **angioedema** immediately; strictly contraindicated in pregnancy."
+        },
+        {
+          "type": "bullet",
+          "text": "**Cardioselective Beta-Blockers (e.g., Metoprolol, Nebivolol):** Lower heart rate and myocardial oxygen demand; hold and notify prescriber for symptomatic bradycardia (HR < 50–60 bpm) or hypotension; use extreme caution alongside non-dihydropyridine calcium channel blockers due to severe bradycardia and AV block risk."
+        },
+        {
+          "type": "bullet",
+          "text": "**Diuretics (Thiazides & Loop Diuretics such as Furosemide):** Reduce intravascular volume; monitor **K+** and **Mg2+ (mmol/L)** for depletion and assess postural dizziness in older adults."
+        }
+      ]
+    },
+    {
+      "title": "Relational Care, Lifestyle Counseling & Cultural Safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Weight reduction, regular aerobic physical activity, smoking cessation, moderated alcohol intake, and dietary sodium reduction produce measurable cardiovascular mortality reductions. Under **CNA Code of Ethics** principles, Canadian nurses frame adherence coaching around the client's lived context—addressing medication affordability, shift work, traditional diets, and stress without stigma."
+        },
+        {
+          "type": "paragraph",
+          "text": "Emphasize taking prescribed antihypertensives daily even when feeling completely well, avoiding abrupt beta-blocker cessation (rebound hypertension/angina), and checking before adding OTC decongestants or NSAIDs (advise **Acetaminophen** when clinically appropriate for mild pain)."
+        }
+      ]
+    },
+    {
+      "title": "Antihypertensive Monitoring Table & Crisis Vignette",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Antihypertensive Classes & Canadian SI Nursing Surveillance",
+          "headers": [
+            "Drug Class (Health Canada)",
+            "Primary Mechanism",
+            "Key Nursing & SI Lab Checks"
+          ],
+          "rows": [
+            [
+              "ACE Inhibitors / ARBs",
+              "Block angiotensin II vasoconstriction & aldosterone",
+              "Monitor K+ (3.5–5.0 mmol/L), creatinine (µmol/L), angioedema, pregnancy test."
+            ],
+            [
+              "Cardioselective Beta-Blockers",
+              "Decrease heart rate and cardiac workload",
+              "Check apical HR and BP pre-dose; avoid sudden withdrawal; caution with CCBs."
+            ],
+            [
+              "Thiazide / Furosemide Diuretics",
+              "Promote renal sodium and water excretion",
+              "Monitor K+ and Na+ (mmol/L), daily weights, and orthostatic fall risk."
+            ],
+            [
+              "Calcium Channel Blockers (e.g., Amlodipine)",
+              "Peripheral arterial vasodilation",
+              "Assess ankle edema, headache, flushing, and postural hypotension."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCLEX-RN / REx-PN Hypertensive Emergency Vignette",
+          "text": "A 58-year-old client arrives at an Ontario emergency department reporting a sudden pounding occipital headache, blurred vision, and chest tightness. Repeat cuff measurement at heart level confirms **BP 214/122 mmHg**, **HR 102 bpm**, **SpO2 93%**, and bibasilar crackles. What is the nurse's priority action? **Initiate continuous cardiac monitoring and oxygen, establish IV access, obtain a 12-lead ECG and SI renal/electrolyte panel (creatinine µmol/L, K+ mmol/L), and escalate immediately for controlled IV antihypertensive titration**—never rapidly drop blood pressure with sublingual short-acting nifedipine, which risks cerebral or myocardial ischemia."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-ismp-health-canada",
+      "citation": "Institute for Safe Medication Practices Canada (ISMP Canada) & Health Canada. High-Alert Medication & SI Laboratory Safety Bulletins. Toronto: ISMP Canada; 2024.",
+      "type": "Canadian Safety Authority"
+    },
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "src-book-cardiac-pharmacology",
+      "title": "Cardiac Pharmacology",
+      "citation": "Jassin Jouria, MD. Cardiac Pharmacology (139 pp.). Free Reference Library; 2016.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-prevention-of-cardiovascular-disease",
+      "title": "Prevention of Cardiovascular Disease",
+      "citation": "Open Clinical / Medical Educational Authors. Prevention of Cardiovascular Disease (92 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

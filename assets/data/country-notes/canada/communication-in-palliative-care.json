@@ -1,0 +1,142 @@
+{
+  "slug": "communication-in-palliative-care",
+  "countryKey": "canada",
+  "category": "Paediatrics & Child Health",
+  "title": "Therapeutic Communication in Palliative & Pediatric End-of-Life Care (Canada)",
+  "excerpt": "Apply therapeutic verbal and non-verbal communication, goals-of-care discussions, and grief support for Canadian NCLEX-RN and REx-PN exams. Integrate trauma-informed practice, pediatric developmental sensitivity, and CNA ethical standards.",
+  "wordCount": 602,
+  "readMinutes": 8,
+  "visualDomain": "paediatrics",
+  "headings": [
+    "Holistic Entry-to-Practice Assessment of Communication Needs",
+    "Clinical Reasoning & Goals-of-Care Conversations",
+    "Therapeutic Presence, Grief Support & Symptom Relief",
+    "Cultural Safety, Trauma-Informed Practice & Pediatric Context",
+    "Communication Strategy Table & Exam Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Holistic Entry-to-Practice Assessment of Communication Needs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Communication in palliative care is a dynamic **two-way process** between the nurse, the person receiving care, and their family, completed only when mutual feedback confirms shared understanding. Most interpersonal meaning—including facial expression, posture, eye contact, tone, and therapeutic silence—is conveyed **non-verbally**, making mindful body language as decisive as spoken words."
+        },
+        {
+          "type": "paragraph",
+          "text": "Holistic Canadian nursing assessment explores the individual's **physical, psychological, social, spiritual, and cultural needs**, alongside preferred decision-makers, linguistic needs, and—in pediatrics—the child's developmental understanding of serious illness and death."
+        }
+      ]
+    },
+    {
+      "title": "Clinical Reasoning & Goals-of-Care Conversations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Effective palliative communication relies on three core skills: **active listening**, **open-ended questioning**, and **checking understanding**. Nurses avoid assuming they already know how a patient or parent feels; instead, they invite the client's agenda first and tailor prognostic information to what the family wishes to hear."
+        },
+        {
+          "type": "paragraph",
+          "text": "Withholding honest information or offering false reassurance damages trust, blocks advance care planning, and heightens fear and confusion. During **goals-of-care** discussions, the interprofessional team collaborates with the client or substitute decision-maker to weigh the **benefits and burdens of treatment** against quality of life and comfort priorities."
+        }
+      ]
+    },
+    {
+      "title": "Therapeutic Presence, Grief Support & Symptom Relief",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nurses demonstrating **patience, honesty, and genuine compassion** help families navigate **normal grief reactions**, which often present physically (hollow stomach, chest tightness, breathlessness, dry mouth, fatigue) and emotionally (numbness, sadness, anger, guilt, anxiety, or relief)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Validate Without Fixing:** Acknowledge distressing emotions directly (\"I can see how overwhelming this news is for your family\") rather than changing the subject."
+        },
+        {
+          "type": "bullet",
+          "text": "**Align Comfort Pharmacology:** Ensure fever, mild pain, and dyspnea relief—using **Acetaminophen** or ordered palliative opioids—are explained clearly so families do not fear symptom management hastens death."
+        },
+        {
+          "type": "bullet",
+          "text": "**Pediatric Inclusion:** Speak honestly with children using age-appropriate, concrete terms and involve child-life or social work specialists."
+        }
+      ]
+    },
+    {
+      "title": "Cultural Safety, Trauma-Informed Practice & Pediatric Context",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under the **CNA Code of Ethics** and provincial standards (CNO, BCCNM, CRNA), Canadian nurses practice **cultural humility and trauma-informed care**. Families from diverse backgrounds hold differing beliefs regarding truth disclosure, pain expression, spiritual rituals, and end-of-life companionship."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nurses arrange **qualified medical interpreters** rather than relying on young relatives to translate serious prognosis conversations, honor Indigenous and cultural end-of-life ceremonies whenever safely possible, and document advance directives accurately in the shared health record."
+        }
+      ]
+    },
+    {
+      "title": "Communication Strategy Table & Exam Vignette",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Therapeutic vs. Non-Therapeutic Palliative Communication",
+          "headers": [
+            "Clinical Moment",
+            "Therapeutic Canadian Nursing Response",
+            "Non-Therapeutic Response (Avoid)"
+          ],
+          "rows": [
+            [
+              "Parent asks if their child is dying",
+              "\"It sounds like you are worried about what comes next. Tell me what you have noticed today, and let us review this together.\"",
+              "\"Do not think about that right now; everything will be fine.\""
+            ],
+            [
+              "Client cries silently after prognosis update",
+              "Sit at eye level, offer tissues, allow unhurried silence, and gently ask what feels hardest right now.",
+              "Stand at the doorway checking your watch or rush into procedural checklists."
+            ],
+            [
+              "Language barrier during goals-of-care review",
+              "Engage a certified medical interpreter and confirm understanding via teach-back.",
+              "Ask the client's 12-year-old sibling to translate complex care decisions."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "pearl",
+          "title": "NCLEX-RN / REx-PN Therapeutic Communication Pearl",
+          "text": "A mother caring for a child with end-stage neuroblastoma tells the nurse, \"I feel like a failure because I cannot fix my child's pain.\" What is the best initial nursing response? **Acknowledge her feelings and explore her concern** (\"You love your child deeply, and watching them in pain feels heartbreaking. Tell me what symptoms worry you most right now\") before reviewing the multimodal comfort plan with **Acetaminophen**, ordered opioids, and non-pharmacologic positioning."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ca-cna-ethics",
+      "citation": "Canadian Nurses Association (CNA). Code of Ethics for Registered Nurses & Entry-Level Competencies. Ottawa: CNA; 2017.",
+      "type": "Canadian Nursing Standard",
+      "url": "https://www.cna-aiic.ca/"
+    },
+    {
+      "id": "src-book-nursing-care-at-the-end-of-life",
+      "title": "Nursing Care at the End of Life",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Care at the End of Life (122 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-fundamentals-2e",
+      "title": "Nursing Fundamentals 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Fundamentals 2e (1493 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-care-of-children-principles-practice",
+      "title": "Nursing Care of Children- Principles & Practice",
+      "citation": "Susan Rowen James, Kristine Ann Nelson, Jean Weiler Ashwill. Nursing Care of Children- Principles & Practice (260 pp.). Free Reference Library; 2011.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

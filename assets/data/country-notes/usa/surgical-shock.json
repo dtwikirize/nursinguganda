@@ -1,0 +1,147 @@
+{
+  "slug": "surgical-shock",
+  "countryKey": "usa",
+  "category": "Midwifery & Maternal Health",
+  "title": "Perioperative & Obstetric Shock: Early Recognition & Resuscitation (NGN)",
+  "excerpt": "Apply the Next Generation NCLEX (NGN) Clinical Judgment Measurement Model to recognize compensated surgical and obstetric shock before hypotension develops. Master US hemodynamic thresholds, large-bore crystalloid resuscitation, Norepinephrine and Epinephrine administration, and RN delegation.",
+  "wordCount": 695,
+  "readMinutes": 8,
+  "visualDomain": "emergency",
+  "headings": [
+    "1. Recognize Cues: Early Compensated vs Decompensated Shock",
+    "2. Analyze Cues & Prioritize Perfusion by Shock Classification",
+    "3. Generate Solutions: Vascular Access, Crystalloids & Delegation",
+    "4. Take Action: USAN Vasopressors, Sepsis Bundles & Hemorrhage Control",
+    "5. Evaluate Outcomes & NGN Postoperative Shock Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Early Compensated vs Decompensated Shock",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Shock** is a life-threatening syndrome of **inadequate tissue perfusion and cellular oxygenation** causing anaerobic metabolism, lactic acidosis, and progressive organ failure. Critically for the **Next Generation NCLEX (NGN)**, shock is **not defined by low blood pressure alone**—hypotension (SBP < 90 mmHg or MAP < 65 mmHg) is a **late, decompensated sign** that appears after sympathetic compensation fails or blood loss exceeds roughly **1,200–1,500 mL**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Early compensated cues:** Resting tachycardia (HR > 100 bpm), tachypnea (RR > 20/min), **narrowing pulse pressure**, anxiety or subtle restlessness, delayed capillary refill (> 2–3 seconds), and **oliguria (< 30 mL/hr)**."
+        },
+        {
+          "type": "bullet",
+          "text": "**Late decompensated cues & US labs:** Hypotension (MAP < 65 mmHg), mottled cool extremities (or warm flushed skin early in distributive shock), obtundation, **elevated serum lactate (> 18 mg/dL)**, and acute drop in **hemoglobin (< 7.0 g/dL)**."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues & Prioritize Perfusion by Shock Classification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Although the universal nursing priority is restoring **Airway, Breathing, and Circulation (ABCs)** and end-organ perfusion, effective clinical judgment requires distinguishing shock etiologies—because fluid boluses save a hypovolemic postoperative client yet can precipitate pulmonary edema in cardiogenic shock."
+        },
+        {
+          "type": "table",
+          "title": "Shock Classification, US Clinical Cues & First-Line Management",
+          "headers": [
+            "Shock Type",
+            "Surgical / Obstetric Triggers",
+            "Key Bedside Cues",
+            "Priority USAN / Fluid Treatment"
+          ],
+          "rows": [
+            [
+              "**Hypovolemic**",
+              "Postpartum hemorrhage (> 1,000 mL), GI bleed, trauma, third-spacing",
+              "HR > 110 bpm, narrow pulse pressure, flat neck veins, cold clammy skin, **oliguria < 30 mL/hr**",
+              "2 wide-bore IVs (14–16G); **warmed Lactated Ringer's** bolus; control bleeding; packed RBCs if **Hgb < 7.0 g/dL**"
+            ],
+            [
+              "**Septic (Distributive)**",
+              "Chorioamnionitis, surgical site infection, peritonitis, urosepsis",
+              "Temp **> 100.4 °F or < 96.8 °F**, WBC > 12,000 or < 4,000/mm³, warm flushed early -> cold late, lactate > 18 mg/dL",
+              "Blood cultures x2, **broad-spectrum IV antibiotics < 1 hr**, 30 mL/kg crystalloid, **Norepinephrine** IV to maintain MAP >= 65 mmHg"
+            ],
+            [
+              "**Cardiogenic**",
+              "Acute MI, post-op arrhythmia, peripartum cardiomyopathy",
+              "Chest pain, **jugular venous distention (JVD)**, pulmonary crackles, S3 gallop, SpO2 < 90%",
+              "Supplemental O2, cautious small fluid challenge only if preload low, **Dobutamine / Norepinephrine**, IV **Furosemide** once BP supported"
+            ],
+            [
+              "**Anaphylactic**",
+              "IV antibiotics, latex, contrast dye, blood product reaction",
+              "Sudden stridor, wheezing, angioedema, urticaria, precipitous hypotension",
+              "**Epinephrine 0.3–0.5 mg IM (1:1,000)** outer thigh STAT; stop offending infusion; high-flow O2; isotonic fluids"
+            ],
+            [
+              "**Neurogenic**",
+              "Spinal cord injury above T6, high spinal anesthesia",
+              "**Hypotension WITH bradycardia** (loss of sympathetic tone), warm dry skin below lesion",
+              "Spinal stabilization, cautious Lactated Ringer's, **Phenylephrine or Norepinephrine**, **Atropine** for symptomatic bradycardia"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: Vascular Access, Crystalloids & Delegation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Establish **at least two large-bore peripheral IV catheters (14–16G or 16–18G)** immediately; if peripheral access fails, assist with intraosseous (IO) or central venous catheter placement. Infuse **warmed isotonic crystalloids**, preferentially **Lactated Ringer's**, while awaiting type-and-crossmatched blood; massive **0.9% Sodium Chloride (Normal Saline)** infusions risk hyperchloremic metabolic acidosis. Never administer hypotonic fluids (such as D5W) for volume resuscitation, and keep the client normothermic (> 96.8 °F) because hypothermia impairs clotting factors."
+        },
+        {
+          "type": "bullet",
+          "text": "**Delegation (RN / LPN / UAP):** The **RN** performs focused shock assessments, inserts large-bore IVs, administers blood products, titrates **Norepinephrine**, and executes **SBAR** provider escalation. The **UAP** may obtain repeat non-invasive vitals, fetch emergency supplies, and record hourly Foley output—only after the RN stabilizes immediate ABCs."
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: USAN Vasopressors, Sepsis Bundles & Hemorrhage Control",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Position the hypotensive client **supine with legs elevated** (modified Trendelenburg) unless dyspnea or cardiogenic pulmonary edema is present, apply oxygen to maintain **SpO2 >= 94%**, and apply direct pressure or uterine fundal massage for obstetric hemorrhage. In **septic shock**, administer **Acetaminophen** as ordered for fever comfort only *after* drawing two sets of blood cultures and initiating broad-spectrum IV antibiotics within 1 hour. Titrate **Norepinephrine** (first-line vasopressor) via smart infusion pump through central access whenever possible while closely monitoring distal extremity perfusion."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Postoperative Shock Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Reassess perfusion targets every 15 minutes during active resuscitation: **MAP >= 65 mmHg**, **urine output >= 30 mL/hr** (or >= 0.5 mL/kg/hr), clearing sensorium, normalizing heart rate, and falling serum lactate."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NGN Clinical Judgment Vignette: Recognizing Compensated Post-Op Shock",
+          "text": "**Scenario:** Two hours after abdominal hysterectomy, a 44-year-old client has HR 124 bpm (baseline 76 bpm), BP 104/74 mmHg (baseline 122/76 mmHg), RR 24/min, cool clammy palms, restlessness, and 18 mL urine output in the past hour. **NGN Clinical Judgment:** Even though systolic BP remains > 90 mmHg, the **narrowing pulse pressure (30 mmHg), tachycardia, oliguria (< 30 mL/hr), and restlessness signal compensated hypovolemic shock** from occult internal or vaginal bleeding. **Priority action:** Inspect the surgical dressing and perineal pad, insert a second 16G IV, begin **warmed Lactated Ringer's** per protocol, apply O2, and contact the surgeon immediately via **SBAR**."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC) & American Heart Association (AHA). Clinical Infection Prevention and Emergency Care Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-textbook-of-patient-safety-and-clinical-risk-management",
+      "citation": "Liam Donaldson, Walter Ricciardi, Susan Sheridan, Riccardo Tartaglia. Textbook of Patient Safety and Clinical Risk Management (493 pp.). Free Reference Library; 2026.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

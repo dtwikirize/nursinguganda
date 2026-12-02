@@ -250,7 +250,7 @@ export default function NclexRnAcademyPage() {
                     padding: "16px 18px"
                   }}
                 >
-                  <div style={{ fontSize: "0.71rem", fontWeight: 700, color: "#8710d8", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 4 }}>
+                  <div style={{ fontSize: "0.71rem", fontWeight: 700, color: "var(--nu-purple-text)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 4 }}>
                     {card.eyebrow}
                   </div>
                   <h3 style={{ margin: "0 0 6px", fontSize: "0.98rem", color: "#1c1d1f", lineHeight: 1.35 }}>
@@ -306,7 +306,7 @@ export default function NclexRnAcademyPage() {
               </div>
 
               <div>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.74rem", fontWeight: 700, color: "#8710d8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.74rem", fontWeight: 700, color: "var(--nu-purple-text)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>
                   <PlayCircle size={14} /> Video Orientation
                 </div>
                 <h2 style={{ margin: "0 0 8px", fontSize: "1.28rem", color: "#1c1d1f", lineHeight: 1.3 }}>
@@ -350,7 +350,7 @@ export default function NclexRnAcademyPage() {
                   Step-by-step visual guides covering Foreign RN licensure &amp; visas, NGN Clinical Judgment item styles, and the 24-week ROI plan.
                 </p>
               </div>
-              <Link to="/nursing-usa" style={{ fontSize: "0.85rem", fontWeight: 700, color: "#8710d8", textDecoration: "none" }}>
+              <Link to="/nursing-usa" style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--nu-purple-text)", textDecoration: "none" }}>
                 Open Full USA NCLEX &amp; Lab Converter Hub →
               </Link>
             </div>
@@ -425,7 +425,7 @@ export default function NclexRnAcademyPage() {
                       ["Wks 23–24", "Daily Timed CAT Mock Simulations & Weak-Area Remediation", "4 Full CAT Mock Exams · Detailed Rationales"]
                     ].map(([wk, dom, ref], idx) => (
                       <tr key={wk} style={{ background: idx % 2 === 0 ? "#ffffff" : "#f7f9fa" }}>
-                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 700, color: "#8710d8", whiteSpace: "nowrap" }}>{wk}</td>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 700, color: "var(--nu-purple-text)", whiteSpace: "nowrap" }}>{wk}</td>
                         <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 600, color: "#1c1d1f" }}>{dom}</td>
                         <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", color: "#6a6f73" }}>{ref}</td>
                       </tr>
@@ -460,7 +460,7 @@ export default function NclexRnAcademyPage() {
                     ].map(([st, fee, act], idx) => (
                       <tr key={st} style={{ background: idx % 2 === 0 ? "#ffffff" : "#f7f9fa" }}>
                         <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 600, color: "#1c1d1f" }}>{st}</td>
-                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 700, color: "#8710d8", whiteSpace: "nowrap" }}>{fee}</td>
+                        <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", fontWeight: 700, color: "var(--nu-purple-text)", whiteSpace: "nowrap" }}>{fee}</td>
                         <td style={{ padding: "9px 10px", borderBottom: "1px solid #e8ecef", color: "#6a6f73" }}>{act}</td>
                       </tr>
                     ))}
@@ -534,7 +534,7 @@ export default function NclexRnAcademyPage() {
                             }}
                           >
                             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                              {isFreePreview ? <BookOpen size={15} color="#8710d8" /> : <Lock size={15} color="#6a6f73" />}
+                              {isFreePreview ? <BookOpen size={15} color="var(--nu-purple-text)" /> : <Lock size={15} color="#6a6f73" />}
                               <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "#1c1d1f" }}>
                                 {u.unitNumber}.{tIdx + 1} {t.title}
                               </span>
@@ -545,7 +545,7 @@ export default function NclexRnAcademyPage() {
                               </span>
                               <Link
                                 to={`/nclex-rn/unit/${u.slug}?topic=${t.slug}`}
-                                style={{ fontSize: "0.8rem", fontWeight: 700, color: "#8710d8", textDecoration: "none" }}
+                                style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--nu-purple-text)", textDecoration: "none" }}
                               >
                                 {isFreePreview ? "Open Lesson →" : "Preview →"}
                               </Link>
@@ -606,7 +606,7 @@ export default function NclexRnAcademyPage() {
                     color: "#1c1d1f"
                   }}
                 >
-                  <div style={{ fontSize: "0.74rem", color: "#8710d8", fontWeight: 700, marginBottom: 4 }}>
+                  <div style={{ fontSize: "0.74rem", color: "var(--nu-purple-text)", fontWeight: 700, marginBottom: 4 }}>
                     {ex.questions.length} Questions · {ex.durationMinutes} mins
                   </div>
                   <div style={{ fontWeight: 700, fontSize: "0.94rem", lineHeight: 1.35, marginBottom: 6, color: "#1c1d1f" }}>

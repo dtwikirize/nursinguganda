@@ -1,0 +1,158 @@
+{
+  "slug": "fluid-and-electrolyte-imbalance",
+  "countryKey": "gulf",
+  "category": "Midwifery & Maternal Health",
+  "title": "Fluid & Electrolyte Imbalances: Gulf SI Thresholds & JCI IPSG 3 Safety",
+  "excerpt": "Manage sodium, potassium, calcium, and phosphate disorders using Gulf SI reference ranges (mmol/L, µmol/L) for DHA, DOH, and SCFHS Prometric exams. Emphasises JCI IPSG 3 high-alert concentrated electrolyte safeguards, heat-related fluid losses, and cardiac telemetry.",
+  "wordCount": 782,
+  "readMinutes": 8,
+  "visualDomain": "renal",
+  "headings": [
+    "Acute Presentation & Rapid JCI IPSG Verification",
+    "Prometric Differential Priority & Gulf SI Electrolyte Triggers",
+    "Gulf SI Electrolyte Reference & High-Alert Management",
+    "JCI Bedside Intervention & High-Alert Electrolyte Double Check",
+    "Escalation, Climate-Adapted Hydration Teaching & Prometric Vignette"
+  ],
+  "sections": [
+    {
+      "title": "Acute Presentation & Rapid JCI IPSG Verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Approximately **60% of adult body weight** consists of water and active electrolytes—major cations (**Na+, K+, Ca2+, H+**) and anions (**Cl-, HCO3-, PO4^3-**)—regulated continuously across intracellular and extracellular compartments. In Gulf hospitals, hot ambient temperatures amplify **sensible loss (sweating)** alongside **insensible respiratory and cutaneous losses**, rapidly precipitating dehydration and electrolyte shifts in surgical, elderly, and obstetric patients."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 1 (Two-Identifier Check):** Always confirm full name and Medical Record Number / Emirates ID before drawing electrolyte panels, especially to avoid pseudohyperkalaemia from mislabelled or haemolysed samples."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 2 (Critical Lab Read-Back):** Critical serum **potassium** (< 2.5 or > 6.0 mmol/L) or **sodium** (< 120 or > 155 mmol/L) values received by telephone require immediate **write-down and read-back** before initiating corrective infusions."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 6 (Fall Risk Screening):** Electrolyte disturbances cause neuromuscular weakness, orthostatic hypotension, and acute confusion; implement fall precautions immediately."
+        }
+      ]
+    },
+    {
+      "title": "Prometric Differential Priority & Gulf SI Electrolyte Triggers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On Prometric CBT exams, clinical priority follows **ABCDE and cardiac stability**—hyperkalaemia and severe hypocalcaemia pose immediate arrhythmia or laryngospasm threats, while acute sodium shifts threaten cerebral oedema."
+        },
+        {
+          "type": "bullet",
+          "text": "**Sodium (135–145 mmol/L):** Controls extracellular water distribution and plasma osmolality. **Hyponatraemia (< 135 mmol/L)** causes lethargy, nausea, seizures, and cerebral oedema; **hypernatraemia (> 145 mmol/L)** reflects water deficit with intense thirst and dry mucous membranes."
+        },
+        {
+          "type": "bullet",
+          "text": "**Potassium (3.5–5.0 mmol/L):** Principal intracellular cation governing cardiac excitability. **Hypokalaemia (< 3.5 mmol/L)** arises from loop diuretics (**Furosemide**), corticosteroids, vomiting, diarrhoea, prolonged nasogastric suction, heat diaphoresis, or insulin/alkalosis shifts—producing U-waves, flattened T-waves, and muscle cramps. **Hyperkalaemia (> 5.0 mmol/L)** causes peaked T-waves, widened QRS, and ventricular fibrillation."
+        },
+        {
+          "type": "bullet",
+          "text": "**Calcium (total 2.25–2.60 mmol/L) & Phosphate (0.97–1.45 mmol/L):** Calcium exists protein-bound (albumin) and ionised. **Hypocalcaemia (< 2.25 mmol/L)** occurs in pancreatitis, hypoparathyroidism, massive citrated blood transfusion, or alkalosis—triggering perioral paraesthesia, Chvostek's/Trousseau's signs, tetany, and prolonged QT. **Hypophosphataemia (< 0.97 mmol/L)** impairs ATP synthesis and red cell oxygen delivery and is worsened by malnutrition or aluminium/magnesium antacids."
+        }
+      ]
+    },
+    {
+      "title": "Gulf SI Electrolyte Reference & High-Alert Management",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Gulf SI Electrolyte Thresholds, ECG Cues & JCI IPSG 3 Nursing Priorities",
+          "headers": [
+            "Electrolyte (Gulf SI Range)",
+            "Critical Trigger & Key Causes",
+            "Priority Bedside & ECG Cues",
+            "JCI IPSG 3 & Prometric Intervention"
+          ],
+          "rows": [
+            [
+              "Sodium (Na+)\n135–145 mmol/L",
+              "< 135 mmol/L (SIADH, hypotonic IV excess) or > 145 mmol/L (water loss)",
+              "Confusion, lethargy, poor skin turgor, seizures",
+              "Treat underlying cause; correct chronic hyponatraemia slowly (<= 8–10 mmol/L per 24 h) to prevent osmotic demyelination"
+            ],
+            [
+              "Potassium (K+)\n3.5–5.0 mmol/L",
+              "< 3.5 mmol/L (Furosemide, NG suction, vomiting) or > 5.0 mmol/L (AKI, acidosis)",
+              "Hypo: U-waves, PVCs, weakness; Hyper: peaked T-waves, wide QRS",
+              "Hypo: Pre-mixed IV KCl via smart pump (<= 10 mmol/h peripheral), NEVER IV push. Hyper: IV Calcium Gluconate + Insulin/Dextrose + Salbutamol"
+            ],
+            [
+              "Calcium (Total Ca2+)\n2.25–2.60 mmol/L",
+              "< 2.25 mmol/L (post-thyroidectomy, citrated blood, pancreatitis)",
+              "Tetany, Chvostek/Trousseau signs, stridor, prolonged QT",
+              "Slow IV Calcium Gluconate 10% on telemetry; keep emergency airway equipment at bedside post-neck surgery"
+            ],
+            [
+              "Phosphate (PO4^3-)\n0.97–1.45 mmol/L",
+              "< 0.97 mmol/L (refeeding, malnutrition, antacids)",
+              "Respiratory muscle weakness, confusion, ↓ ATP",
+              "Oral or slow IV phosphate replacement per renal function (check creatinine in µmol/L); monitor serum Ca2+ inversely"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "JCI Bedside Intervention & High-Alert Electrolyte Double Check",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Under **JCI IPSG 3 (High-Alert Medications)**, concentrated electrolyte vials—specifically **concentrated Potassium Chloride (KCl)** and hypertonic saline (> 0.9%)—must be **removed from general ward stock** and stored strictly in pharmacy or locked critical-care areas."
+        },
+        {
+          "type": "bullet",
+          "text": "**Mandatory KCl protocol:** Use commercially pre-mixed bags only, complete an **independent two-RN double check**, programme a smart infusion pump with Dose Error Reduction Limits, verify **urine output >= 0.5 mL/kg/h** (and acceptable **creatinine in µmol/L**) before infusing potassium, and monitor continuous ECG for rates > 10 mmol/h."
+        },
+        {
+          "type": "bullet",
+          "text": "**JCI IPSG 5 (Vascular Access Hygiene):** Maintain strict hand hygiene and **chlorhexidine** hub disinfection when administering parenteral electrolyte solutions or Total Parenteral Nutrition (TPN) via central lines."
+        }
+      ]
+    },
+    {
+      "title": "Escalation, Climate-Adapted Hydration Teaching & Prometric Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Record accurate 24-hour fluid intake and output, daily morning weights on the same scale, and serial serum electrolytes (**mmol/L**). Before discharge, counsel patients and families—especially those taking **Furosemide** or working outdoors in high Gulf heat—on oral hydration, potassium-rich foods (dates, bananas, meat, fish), avoiding unprescribed antacids, and seeking immediate review for palpitations, muscle spasms, or oliguria."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "DHA / DOH / SCFHS Prometric Vignette: High-Alert KCl & Diuretic Toxicity",
+          "text": "A 64-year-old patient receiving IV **Furosemide** for heart failure develops leg cramps, weakness, and frequent premature ventricular contractions on telemetry. Urgent labs show **K+ 2.7 mmol/L**, **Mg2+ 0.58 mmol/L**, **Na+ 137 mmol/L**, and **creatinine 92 µmol/L**, with urine output **45 mL/h**. The physician prescribes **KCl 40 mmol in 1,000 mL 0.9% Sodium Chloride** IV over 4 hours. **Prometric Priority:** After IPSG 1–2 verification and confirming adequate urine output, obtain a **pre-mixed KCl bag** (never draw from a concentrated vial on a medical ward), perform an **IPSG 3 independent two-RN check**, infuse via smart pump on continuous ECG telemetry (10 mmol/h peripheral ceiling), and alert the physician to also replace **magnesium** because hypomagnesaemia prevents effective potassium repletion."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "gulf-jci-ipsg",
+      "citation": "Joint Commission International (JCI). Accreditation Standards for Hospitals: International Patient Safety Goals (IPSG 1–6). Oakbrook Terrace: JCI; 2024.",
+      "type": "JCI Hospital Standard"
+    },
+    {
+      "id": "gulf-dha-scfhs",
+      "citation": "Dubai Health Authority (DHA) & Saudi Commission for Health Specialties (SCFHS). Nursing Specialist Prometric Examination Blueprint & Clinical Protocols. Dubai/Riyadh; 2024.",
+      "type": "Gulf Licensure Standard"
+    },
+    {
+      "id": "src-book-anatomy-and-physiology-2e",
+      "title": "Anatomy and Physiology 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Anatomy and Physiology 2e (1317 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pharmacology-for-nurses",
+      "title": "Pharmacology for Nurses",
+      "citation": "Open Clinical / Medical Educational Authors. Pharmacology for Nurses (1217 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

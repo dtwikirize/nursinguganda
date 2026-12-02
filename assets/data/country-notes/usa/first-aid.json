@@ -1,0 +1,155 @@
+{
+  "slug": "first-aid",
+  "countryKey": "usa",
+  "category": "Anatomy & Physiology",
+  "title": "Emergency First Aid, Trauma Triage & AHA Resuscitation Priorities",
+  "excerpt": "Integrate prehospital first aid principles with American Heart Association (AHA) BLS/ACLS guidelines and Next Generation NCLEX (NGN) emergency clinical judgment. Covers CAB cardiac arrest response, IM Epinephrine for anaphylaxis, hemorrhage control, and psychological first aid.",
+  "wordCount": 699,
+  "readMinutes": 8,
+  "visualDomain": "emergency",
+  "headings": [
+    "1. Recognize Cues: Scene Safety & Primary Survey (ABC / CAB)",
+    "2. Analyze Cues & Prioritize Life-Threatening Trauma and Medical Emergencies",
+    "3. Generate Solutions: AHA Resuscitation, Vascular Access & Psychological First Aid",
+    "4. Take Action: USAN Emergency Pharmacotherapy & Stabilization",
+    "5. Evaluate Outcomes & NGN Emergency Triage Vignette"
+  ],
+  "sections": [
+    {
+      "title": "1. Recognize Cues: Scene Safety & Primary Survey (ABC / CAB)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**First aid** is immediate, temporary assistance delivered to an injured or suddenly ill person before Emergency Medical Services (EMS / 911) or hospital trauma care arrives. Its core objectives are to **preserve life, prevent further injury or deterioration, promote recovery, and relieve pain and anxiety**. Before approaching any victim, the nurse performs a rapid **scene safety** scan (electrical hazards, traffic, violent threats, chemical spills) and activates 911 immediately."
+        },
+        {
+          "type": "bullet",
+          "text": "**Unresponsive / No Breathing / No Pulse:** Switch immediately to **AHA Circulation-Airway-Breathing (CAB)**—check carotid pulse for <= 10 seconds and begin high-quality CPR if absent."
+        },
+        {
+          "type": "bullet",
+          "text": "**Breathing trauma victim:** Assess **Airway** with cervical spine stabilization (jaw-thrust rather than head-tilt chin-lift if spinal injury is suspected), **Breathing** (inspect respiratory rate, chest symmetry, and percuss for dullness of hemothorax or hyperresonance of pneumothorax), and **Circulation** (control external arterial hemorrhage)."
+        }
+      ]
+    },
+    {
+      "title": "2. Analyze Cues & Prioritize Life-Threatening Trauma and Medical Emergencies",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During triage, the RN distinguishes immediate life threats from delayed injuries. **Silent chest, stridor, tracheal deviation, absent breath sounds, arterial spurting, and altered level of consciousness** require intervention within seconds. Remember that **hypothermia** (core temperature < **95.0 °F**) impairs platelet function and coagulation enzymes, worsening traumatic hemorrhage; conversely, **exertional heat stroke** (core temperature >= **104.0 °F** with CNS dysfunction) demands rapid cooling."
+        },
+        {
+          "type": "table",
+          "title": "US Emergency First Aid & Prehospital Stabilization Matrix (AHA Standards)",
+          "headers": [
+            "Emergency",
+            "Key Clinical Cues",
+            "Immediate Priority Intervention",
+            "Critical Contraindication / Caution"
+          ],
+          "rows": [
+            [
+              "**Cardiac Arrest (Adult BLS)**",
+              "Unresponsive, agonal gasps or apnea, no carotid pulse <= 10 sec",
+              "Start CPR **30:2** at **100–120 compressions/min**, depth **2–2.4 inches (5–6 cm)**; apply **AED** as soon as available",
+              "Never pause compressions > 10 sec; ensure full chest recoil"
+            ],
+            [
+              "**Anaphylaxis**",
+              "Stridor, hoarseness, bronchospasm, generalized urticaria, BP < 90 mmHg",
+              "**Epinephrine 0.3–0.5 mg IM (1:1,000)** into **vastus lateralis (outer mid-thigh)** STAT; high-flow O2",
+              "Never delay Epinephrine to give Diphenhydramine or Corticosteroids first"
+            ],
+            [
+              "**Severe Hemorrhage**",
+              "Pulsatile bright red bleeding, soaked dressings, tachycardia, pale cool skin",
+              "Apply firm direct pressure; apply **tourniquet 2–3 inches proximal** to limb wound if bleeding persists",
+              "Note exact time of tourniquet application; never loosen tourniquet in the field"
+            ],
+            [
+              "**Tension Pneumothorax**",
+              "Severe dyspnea, absent unilateral breath sounds, hyperresonance, JVD, tracheal shift",
+              "Activate 911/trauma STAT; prepare for emergency needle decompression (2nd ICS midclavicular or 4th/5th ICS anterior axillary)",
+              "Apply 3-sided occlusive dressing for open sucking chest wound; do not seal all 4 sides if tension develops"
+            ],
+            [
+              "**Suspected Spinal Trauma**",
+              "Motor vehicle crash, fall > 6 ft, neck pain, paresthesias",
+              "Manual in-line cervical immobilization; log-roll as a single unit with >= 3 rescuers",
+              "Never flex or twist neck; do not remove helmet unless airway access fails"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Generate Solutions: AHA Resuscitation, Vascular Access & Psychological First Aid",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When EMS or emergency department care transitions to vascular resuscitation, establish **two large-bore IV catheters (14–16G or 16–18G)** or intraosseous (IO) access if peripheral veins collapse. Infuse **warmed isotonic crystalloids**—preferably **Lactated Ringer's**—while awaiting crossmatched blood products. As highlighted in obstetric and trauma resuscitation texts, massive volumes of 0.9% Sodium Chloride can trigger hyperchloremic metabolic acidosis, and **hypotonic solutions such as 5% Dextrose in water (D5W) must be avoided** during acute shock resuscitation unless hypoglycemia (< 70 mg/dL) is documented."
+        },
+        {
+          "type": "subheading",
+          "text": "Psychological First Aid (PFA) Principles"
+        },
+        {
+          "type": "bullet",
+          "text": "Establish a calm, compassionate, non-intrusive human connection immediately after physical threats are controlled."
+        },
+        {
+          "type": "bullet",
+          "text": "Enhance immediate physical and emotional safety, orient overwhelmed survivors, and help them articulate urgent needs (contacting family, shelter, medications)."
+        }
+      ]
+    },
+    {
+      "title": "4. Take Action: USAN Emergency Pharmacotherapy & Stabilization",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use USAN drug nomenclature exclusively in emergency documentation and handoffs: **Epinephrine** (anaphylaxis/cardiac arrest), **Albuterol** (acute bronchospasm), **Naloxone** (opioid overdose with respiratory depression—give 0.4–2 mg IV/IN/IM and monitor for recurrent sedation), and **Acetaminophen** (for post-stabilization pain/fever once life-threatening causes are ruled out). Under US **Good Samaritan laws**, licensed nurses acting in good faith without gross negligence outside a compensated duty receive legal protection when rendering emergency aid."
+        }
+      ]
+    },
+    {
+      "title": "5. Evaluate Outcomes & NGN Emergency Triage Vignette",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Continuously re-evaluate airway patency, respiratory effort, SpO2 (>= 94% in most acute emergencies), capillary refill (< 2 seconds), mental status, and core temperature (°F). Perform a concise handoff to incoming paramedics or trauma teams stating mechanism of injury, baseline vitals, interventions, and exact times (e.g., Epinephrine dose time or tourniquet application time)."
+        },
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NGN First Aid Vignette: Anaphylaxis vs Delayed Adjuncts",
+          "text": "**Scenario:** At a community clinic, a 28-year-old develops lip swelling, audible inspiratory stridor, wheezing, and BP 82/54 mmHg 4 minutes after a bee sting. **NGN Priority Action:** **Administer Epinephrine 0.3 mg IM (1:1,000) into the lateral thigh immediately**, call 911, place the client supine with legs elevated (unless airway distress requires upright positioning), and administer high-flow oxygen. Antihistamines, Albuterol nebulizer, and IV Lactated Ringer's are secondary adjuncts—never first-line over IM Epinephrine."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "usa-cdc-aha",
+      "citation": "Centers for Disease Control and Prevention (CDC) & American Heart Association (AHA). Clinical Infection Prevention and Emergency Care Guidelines. Atlanta/Dallas; 2024.",
+      "type": "US Clinical Guideline"
+    },
+    {
+      "id": "usa-ncsbn-ngn",
+      "citation": "National Council of State Boards of Nursing (NCSBN). Next Generation NCLEX (NGN) RN Test Plan & Clinical Judgment Measurement Model. Chicago: NCSBN; 2023.",
+      "type": "US Licensure Blueprint",
+      "url": "https://www.ncsbn.org/nclex.page"
+    },
+    {
+      "id": "src-book-surgical-care-at-the-district-hospital",
+      "citation": "World Health Organization. Surgical Care at the District Hospital (514 pp.). Free Reference Library; 2003.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-pocket-book-of-hospital-care-for-obstetric-emergencies",
+      "citation": "Maternal and Childhealth Advocacy International. Pocket Book of Hospital Care for Obstetric Emergencies (316 pp.). Free Reference Library; 2015.",
+      "type": "Primary Source Text"
+    }
+  ]
+}

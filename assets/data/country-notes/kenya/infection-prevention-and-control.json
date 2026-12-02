@@ -1,0 +1,133 @@
+{
+  "slug": "infection-prevention-and-control",
+  "countryKey": "kenya",
+  "category": "Leadership, Research & Ethics",
+  "title": "Infection Prevention and Control (IPC): Kenya MoH Standards, Waste Segregation, and NCK Practice",
+  "excerpt": "Break the chain of infection using WHO 5 Moments of Hand Hygiene, Kenya MoH colour-coded healthcare waste segregation, chlorine decontamination, and transmission-based precautions. Essential for NCK licensure and Kenyan hospital IPC committees.",
+  "wordCount": 605,
+  "readMinutes": 7,
+  "visualDomain": "adpie",
+  "headings": [
+    "Clinical Assessment and Breaking the Chain of Infection",
+    "Kenya MoH IPC Standards and Investigation Thresholds",
+    "First-Line IPC Procedures: Hand Hygiene, PPE, and Sterilisation",
+    "County Facility Waste Management, PEP, and Outbreak Prevention",
+    "NCK Licensure IPC Vignette and Accountability"
+  ],
+  "sections": [
+    {
+      "title": "Clinical Assessment and Breaking the Chain of Infection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Healthcare-associated infections (HAIs) prolong hospital stay, drive antimicrobial resistance, and endanger both patients and Kenyan healthcare workers. **Infection** occurs when pathogenic micro-organisms invade and multiply in a susceptible host. Under the **Ministry of Health Kenya National IPC Guidelines**, every nurse breaks the **chain of infection**—infectious agent, reservoir, portal of exit, mode of transmission, portal of entry, and susceptible host—by applying Standard Precautions to every patient regardless of diagnosis."
+        },
+        {
+          "type": "bullet",
+          "text": "**Risk assessment at point of care:** Before every procedure, assess exposure risk to blood, body fluids, non-intact skin, respiratory droplets, or airborne pathogens such as *Mycobacterium tuberculosis*."
+        }
+      ]
+    },
+    {
+      "title": "Kenya MoH IPC Standards and Investigation Thresholds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kenyan facilities enforce standardised **disinfection, sterilisation, and colour-coded waste segregation** at the point of generation. Blood-soiled linen must be transported in leak-proof bags, washed first in cool water, disinfected in dilute **0.5% sodium hypochlorite (chlorine)** solution, and laundered with detergent at **≥ 71°C** for at least 25 minutes. Importantly, cleaning removes organic debris and must always precede high-level disinfection or autoclaving; never mix bleach with acids because toxic chlorine gas is released."
+        },
+        {
+          "type": "table",
+          "title": "Kenya MoH Colour-Coded Waste Segregation and Decontamination Standards",
+          "headers": [
+            "Bin / Container Colour",
+            "Permitted Waste Category",
+            "Kenya MoH Safe Handling & Disposal Standard"
+          ],
+          "rows": [
+            [
+              "Black Bin",
+              "General non-infectious domestic waste (paper, food wrappers, packaging)",
+              "Line with black polythene bag; dispose via municipal landfill"
+            ],
+            [
+              "Yellow Bin",
+              "Infectious clinical waste (blood-soaked gauze, swabs, gloves, dressings)",
+              "Seal at three-quarters full; incinerate or autoclave"
+            ],
+            [
+              "Red Bin",
+              "Highly infectious / anatomical waste (placenta, amputated tissue, lab cultures)",
+              "Dedicated biohazard bag; placenta pit or high-temperature incineration"
+            ],
+            [
+              "Yellow Safety Box (Puncture-Proof)",
+              "Sharps (needles, lancets, scalpel blades, broken ampoules)",
+              "Never recap needles; drop immediately at point of use; seal at 3/4 mark for incineration"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "First-Line IPC Procedures: Hand Hygiene, PPE, and Sterilisation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hand hygiene is the single most effective measure to prevent HAI transmission. Perform **WHO 5 Moments for Hand Hygiene** (before patient contact, before aseptic task, after body fluid exposure risk, after patient contact, and after touching patient surroundings) using **alcohol-based hand rub** (20–30 seconds) when hands are visibly clean, or **soap and running water** (40–60 seconds) when visibly soiled or caring for *Clostridioides difficile*."
+        },
+        {
+          "type": "bullet",
+          "text": "**Appropriate PPE:** Wear disposable examination gloves for routine body-fluid contact, sterile surgical gloves for invasive aseptic procedures, heavy-duty utility gloves for cleaning, plastic aprons for splash risk, and N95 respirators for airborne isolation (e.g., pulmonary TB)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Spaulding instrument processing:** Clean instruments with enzymatic detergent and brush while submerged, rinse, then perform high-level disinfection (boiling/steaming or chemical) or steam autoclaving (**121°C at 15 psi** for 15–30 minutes for unwrapped/wrapped packs)."
+        }
+      ]
+    },
+    {
+      "title": "County Facility Waste Management, PEP, and Outbreak Prevention",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every Level 2 to Level 6 Kenyan health facility maintains an **IPC Committee** and **Post-Exposure Prophylaxis (PEP)** register aligned with **NASCOP** guidelines. After a needlestick injury, wash immediately with soap and running water without squeezing, report to the IPC focal person, assess source HIV/hepatitis B status, and initiate **KEML oral HIV PEP (TDF/3TC/DTG)** ideally within **2 hours** and no later than **72 hours**, continuing for **28 days**."
+        }
+      ]
+    },
+    {
+      "title": "NCK Licensure IPC Vignette and Accountability",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "alert",
+          "title": "NCK IPC Exam Vignette: Needlestick Injury and Spill Management",
+          "text": "While clearing a dressing trolley in a busy Level 4 Sub-County surgical ward, a nurse sustains a deep needlestick injury from a used cannula stylet left on a tray alongside blood spills. **Priority NCK Action:** Immediately wash the puncture site under running water with soap (do **not** bleach or squeeze the wound), notify the ward in-charge and IPC focal person, document the incident, test baseline HIV/HBV status with consent, and start **NASCOP 28-day HIV PEP** within 2 hours. For the blood spill, don heavy-duty gloves and apron, cover with **0.5% chlorine** for 10 minutes, wipe safely, and reinforce the non-recapping and immediate sharps-box disposal rule."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ke-nck-syllabus",
+      "citation": "Nursing Council of Kenya (NCK). Scope of Practice & Licensure Examination Competencies for Registered Nurses. Nairobi: NCK; 2023.",
+      "type": "Kenyan Regulatory Standard"
+    },
+    {
+      "id": "ke-moh-guidelines",
+      "citation": "Ministry of Health Republic of Kenya. Clinical Guidelines for Management and Referral of Common Conditions & Kenya Essential Medicines List. Nairobi: MoH Kenya; 2023.",
+      "type": "Kenya National Guideline"
+    },
+    {
+      "id": "src-book-surgical-care-at-the-district-hospital",
+      "title": "Surgical Care at the District Hospital",
+      "citation": "World Health Organization. Surgical Care at the District Hospital (514 pp.). Free Reference Library; 2003.",
+      "type": "Primary Source Text"
+    },
+    {
+      "id": "src-book-nursing-fundamentals-2e",
+      "title": "Nursing Fundamentals 2e",
+      "citation": "Open Clinical / Medical Educational Authors. Nursing Fundamentals 2e (1493 pp.). Free Reference Library; 2024.",
+      "type": "Primary Source Text"
+    }
+  ]
+}
