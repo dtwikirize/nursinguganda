@@ -4469,26 +4469,6 @@
             {
               "type": "bullet",
               "text": "**GRAND TOTAL** **100%**"
-            },
-            {
-              "type": "bullet",
-              "text": "American Psychological Association, (2010). Publication Manual (6th Ed.) Washington DC."
-            },
-            {
-              "type": "bullet",
-              "text": "Uganda Nurses and Midwives Examinations Board (2023). Academic Research Guidelines for Diploma Nursing Programs"
-            },
-            {
-              "type": "bullet",
-              "text": "Uganda Nurses and Midwives Examinations Board (2023). Regulation for the Conduct and Supervision of Nursing and Midwifery Examinations in Uganda."
-            },
-            {
-              "type": "bullet",
-              "text": "American Psychological Association. (2020). APA style. https://apastyle.apa.org/"
-            },
-            {
-              "type": "bullet",
-              "text": "Quinn, S., Brown, L., Coleman, C., Edahl, C., & Grulick, C. (Eds.). (2020). Reading & Writing handbook for the college student (2nd ed.). Hawkes Learning/Quant Systems"
             }
           ]
         },
@@ -4621,6 +4601,31 @@
           "type": "International Clinical Guideline",
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK615644/",
           "citation": "World Health Organization. WHO Recommendations on Maternal Health: Guidelines Approved by the WHO Guidelines Review Committee. 2nd ed. Geneva: WHO; 2025."
+        },
+        {
+          "id": "apa-publication-manual-2010",
+          "citation": "American Psychological Association, (2010). Publication Manual (6th Ed.) Washington DC.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "unmeb-academic-research-guidelines-2023",
+          "citation": "Uganda Nurses and Midwives Examinations Board (2023). Academic Research Guidelines for Diploma Nursing Programs",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "unmeb-examination-regulations-2023",
+          "citation": "Uganda Nurses and Midwives Examinations Board (2023). Regulation for the Conduct and Supervision of Nursing and Midwifery Examinations in Uganda.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "apa-style-2020",
+          "citation": "American Psychological Association. (2020). APA style. https://apastyle.apa.org/",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "quinn-reading-writing-2020",
+          "citation": "Quinn, S., Brown, L., Coleman, C., Edahl, C., & Grulick, C. (Eds.). (2020). Reading & Writing handbook for the college student (2nd ed.). Hawkes Learning/Quant Systems",
+          "type": "Syllabus Textbook"
         }
       ],
       "visualDomain": "leadership"
@@ -5576,7 +5581,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Example:** “The dependent variable of this study is the virological outcome (level of viral load). In this study, the level of viral load means the amount (measure) of Plasma HIV-1 RNA. Viral load is measured in ml/copies. A viral load of &gt;5000 copies/ml at 12 months of antiretroviral treatment will be taken as an indication for virological failure (similar to WHO recommendation in resource-limited countries).”"
+              "text": "**Example:** “The dependent variable of this study is the virological outcome (level of viral load). In this study, the level of viral load means the amount (measure) of Plasma HIV-1 RNA. Viral load is measured in ml/copies. A viral load of >5000 copies/ml at 12 months of antiretroviral treatment will be taken as an indication for virological failure (similar to WHO recommendation in resource-limited countries).”"
             }
           ]
         },
@@ -9723,7 +9728,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Alvi, M. H., Ghaznavi, K., Hashmi, M., Siddiqui, D. & Zaidi, R. (2009). &lt;title&gt;."
+              "text": "Alvi, M. H., Ghaznavi, K., Hashmi, M., Siddiqui, D. & Zaidi, R. (2009). <title>."
             },
             {
               "type": "bullet",

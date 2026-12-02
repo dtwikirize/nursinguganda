@@ -265,30 +265,6 @@
             {
               "type": "bullet",
               "text": "Genomics & Personalized Medicine"
-            },
-            {
-              "type": "paragraph",
-              "text": "A selection of key texts and resources cited in this course unit."
-            },
-            {
-              "type": "bullet",
-              "text": "Englebardt, S. P., & Nelson R. (2002). **Healthcare informatics**. Missouri: Mosby."
-            },
-            {
-              "type": "bullet",
-              "text": "Herda, T., Car, P., & Mascala, C. (2005). **Handbook of informatics for nurses and health care professionals**. Prentice-Hall."
-            },
-            {
-              "type": "bullet",
-              "text": "Saba, V. K., & McCormick, K. A. (Eds.). (2015). **Essentials of nursing informatics** (6th ed.). McGraw-Hill Education."
-            },
-            {
-              "type": "bullet",
-              "text": "McGonigle, D., & Mastrian, K. G. (2017). **Nursing informatics and the foundation of knowledge** (4th ed.). Jones & Bartlett Learning."
-            },
-            {
-              "type": "bullet",
-              "text": "Hebda, T., & Czar, P. (2019). **Handbook of informatics for nurses & healthcare professionals** (6th ed.). Pearson."
             }
           ]
         },
@@ -407,6 +383,31 @@
           "type": "National Curriculum Standard",
           "url": "https://unmeb.go.ug/",
           "citation": "Uganda Nurses and Midwives Examinations Board (UNMEB). National Nursing and Midwifery Training Curricula & Examination Syllabi. Kampala: MoES; 2022."
+        },
+        {
+          "id": "syllabus-englebardt-s-p-nelson-r-2002-healthcare-informat",
+          "citation": "Englebardt, S. P., & Nelson R. (2002). Healthcare informatics. Missouri: Mosby.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-herda-t-car-p-mascala-c-2005-handbook-of-informa",
+          "citation": "Herda, T., Car, P., & Mascala, C. (2005). Handbook of informatics for nurses and health care professionals. Prentice-Hall.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-saba-v-k-mccormick-k-a-eds-2015-essentials-of-nu",
+          "citation": "Saba, V. K., & McCormick, K. A. (Eds.). (2015). Essentials of nursing informatics (6th ed.). McGraw-Hill Education.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-mcgonigle-d-mastrian-k-g-2017-nursing-informatic",
+          "citation": "McGonigle, D., & Mastrian, K. G. (2017). Nursing informatics and the foundation of knowledge (4th ed.). Jones & Bartlett Learning.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-hebda-t-czar-p-2019-handbook-of-informatics-for",
+          "citation": "Hebda, T., & Czar, P. (2019). Handbook of informatics for nurses & healthcare professionals (6th ed.). Pearson.",
+          "type": "Syllabus Textbook"
         }
       ],
       "visualDomain": "leadership"

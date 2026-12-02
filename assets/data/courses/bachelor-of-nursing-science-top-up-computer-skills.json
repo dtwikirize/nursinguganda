@@ -269,26 +269,6 @@
             {
               "type": "bullet",
               "text": "Intro to Telehealth & mHealth"
-            },
-            {
-              "type": "paragraph",
-              "text": "Standard examples of texts and resources for this course."
-            },
-            {
-              "type": "bullet",
-              "text": "Poatsy, M. A., et al. (2020). **Technology in Action**. Pearson."
-            },
-            {
-              "type": "bullet",
-              "text": "Saba, V. K., & McCormick, K. A. (Eds.). (2015). **Essentials of nursing informatics** (6th ed.). McGraw-Hill Education."
-            },
-            {
-              "type": "bullet",
-              "text": "Online tutorials from Microsoft Office (Word, Excel, PowerPoint) and Google Workspace."
-            },
-            {
-              "type": "bullet",
-              "text": "Institutional guidelines on IT security and professional communication."
             }
           ]
         },
@@ -417,6 +397,26 @@
           "type": "Clinical Skills Textbook",
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK596735/",
           "citation": "Ernstmeyer K, Christman E, editors. Nursing Skills. 2nd ed. Eau Claire (WI): Chippewa Valley Technical College / Open RN; 2023."
+        },
+        {
+          "id": "syllabus-poatsy-m-a-et-al-2020-technology-in-action-pears",
+          "citation": "Poatsy, M. A., et al. (2020). Technology in Action. Pearson.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-saba-v-k-mccormick-k-a-eds-2015-essentials-of-nu",
+          "citation": "Saba, V. K., & McCormick, K. A. (Eds.). (2015). Essentials of nursing informatics (6th ed.). McGraw-Hill Education.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-online-tutorials-from-microsoft-office-word-exce",
+          "citation": "Online tutorials from Microsoft Office (Word, Excel, PowerPoint) and Google Workspace.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-institutional-guidelines-on-it-security-and-prof",
+          "citation": "Institutional guidelines on IT security and professional communication.",
+          "type": "Syllabus Textbook"
         }
       ],
       "visualDomain": "leadership"

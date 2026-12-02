@@ -275,34 +275,6 @@
             {
               "type": "bullet",
               "text": "Malignant Tumours"
-            },
-            {
-              "type": "paragraph",
-              "text": "A selection of key texts and resources cited in this course unit."
-            },
-            {
-              "type": "bullet",
-              "text": "MacSween, M, et al (2002). **Muir's Text book of Pathology**. Hodder Arnold"
-            },
-            {
-              "type": "bullet",
-              "text": "Kumar, V., Cotran, R., et al (2007). **Robbins Basic Pathology**. Saunders"
-            },
-            {
-              "type": "bullet",
-              "text": "Damjanov, I. (2005). **Pathology for the Health Professions**. Saunders Publishers."
-            },
-            {
-              "type": "bullet",
-              "text": "McConnell, T. (2006). **The Nature of Disease: Pathology for Health Professions**. Lippincott"
-            },
-            {
-              "type": "bullet",
-              "text": "McPhee, S.J. & Ganong, W.F. (2006) **Pathophysiology of Disease**. Appleton & Lange"
-            },
-            {
-              "type": "bullet",
-              "text": "Chang, E, Daly, J, & Elliott, D. (2006). **Pathophysiology applied to nursing**. Elsevier Australia"
             }
           ]
         },
@@ -431,6 +403,36 @@
           "type": "Clinical Skills Textbook",
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK596735/",
           "citation": "Ernstmeyer K, Christman E, editors. Nursing Skills. 2nd ed. Eau Claire (WI): Chippewa Valley Technical College / Open RN; 2023."
+        },
+        {
+          "id": "syllabus-macsween-m-et-al-2002-muir-s-text-book-of-pathol",
+          "citation": "MacSween, M, et al (2002). Muir's Text book of Pathology. Hodder Arnold",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-kumar-v-cotran-r-et-al-2007-robbins-basic-pathol",
+          "citation": "Kumar, V., Cotran, R., et al (2007). Robbins Basic Pathology. Saunders",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-damjanov-i-2005-pathology-for-the-health-profess",
+          "citation": "Damjanov, I. (2005). Pathology for the Health Professions. Saunders Publishers.",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-mcconnell-t-2006-the-nature-of-disease-pathology",
+          "citation": "McConnell, T. (2006). The Nature of Disease: Pathology for Health Professions. Lippincott",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-mcphee-s-j-ganong-w-f-2006-pathophysiology-of-di",
+          "citation": "McPhee, S.J. & Ganong, W.F. (2006) Pathophysiology of Disease. Appleton & Lange",
+          "type": "Syllabus Textbook"
+        },
+        {
+          "id": "syllabus-chang-e-daly-j-elliott-d-2006-pathophysiology-ap",
+          "citation": "Chang, E, Daly, J, & Elliott, D. (2006). Pathophysiology applied to nursing. Elsevier Australia",
+          "type": "Syllabus Textbook"
         }
       ],
       "visualDomain": "cell"
