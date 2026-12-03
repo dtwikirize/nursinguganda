@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Mail } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import nuLogoDark from "../../assets/images/brand/nursing-uganda-logo-dark.svg";
 import { COUNTRY_META } from "../data/countryCurricula";
 import {
@@ -264,23 +264,67 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Global Country Hubs Strip */}
-        <div className="nu-footer-hubs" aria-label="Global nursing study hubs">
-          <span className="nu-footer-hubs-label">Study Hubs:</span>
-          <div className="nu-footer-hubs-list">
-            {GLOBAL_HUBS.map((hub) => {
-              const isActive = countryCtx?.meta.key === hub.key;
-              return (
-                <Link
-                  key={hub.key}
-                  to={hub.route}
-                  className={`nu-footer-hub-chip${isActive ? " is-active" : ""}`}
+        {/* Global Country Hubs Strip + Payment Security */}
+        <div className="nu-footer-hubs" aria-label="Global nursing study hubs and payment security">
+          <div className="nu-footer-hubs-group">
+            <span className="nu-footer-hubs-label">Study Hubs:</span>
+            <div className="nu-footer-hubs-list">
+              {GLOBAL_HUBS.map((hub) => {
+                const isActive = countryCtx?.meta.key === hub.key;
+                return (
+                  <Link
+                    key={hub.key}
+                    to={hub.route}
+                    className={`nu-footer-hub-chip${isActive ? " is-active" : ""}`}
+                  >
+                    <CountryFlag code={hub.flag} width={15} />
+                    <span>{hub.shortName}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="nu-footer-payments" aria-label="Payments secured by Visa and PayPal">
+            <span className="nu-footer-payments-label">
+              <Lock size={13} aria-hidden="true" />
+              <span>Payments secured by</span>
+            </span>
+            <span className="nu-footer-pay-badge" title="Visa">
+              <svg width="44" height="14" viewBox="0 0 64 20" fill="none" role="img" aria-label="VISA">
+                <path
+                  d="M25.6 19.2H21.2L23.9 1.6H28.3L25.6 19.2ZM43.5 2C42.6 1.6 41.2 1.2 39.5 1.2C35.1 1.2 32 3.5 32 6.8C32 9.2 34.2 10.6 35.9 11.4C37.6 12.2 38.2 12.8 38.2 13.5C38.2 14.6 36.8 15.2 35.5 15.2C33.7 15.2 32.8 14.9 31.3 14.3L30.7 14L30.1 17.8C31.1 18.3 33 18.7 35 18.7C39.7 18.7 42.7 16.4 42.8 12.9C42.8 11 41.6 9.5 39.1 8.3C37.6 7.5 36.6 7 36.6 6.2C36.6 5.5 37.4 4.8 39.1 4.8C40.5 4.8 41.5 5.1 42.3 5.4L42.7 5.6L43.5 2ZM54.6 19.2H58.7L55.1 1.6H51.4C50.5 1.6 49.8 2.1 49.5 2.9L42.8 19.2H47.5L48.4 16.6H54.1L54.6 19.2ZM49.7 13L52 6.6L53.3 13H49.7ZM19.2 1.6L14.9 13.6L14.4 11.2C13.6 8.5 11.1 5.6 8.3 4.1L12.3 19.2H17L24 1.6H19.2Z"
+                  fill="#1A1F71"
+                />
+                <path
+                  d="M11 1.6H3.8L3.7 2C9.3 3.4 13 6.8 14.4 11.2L12.9 3.1C12.6 2.1 11.9 1.7 11 1.6Z"
+                  fill="#F9A533"
+                />
+              </svg>
+            </span>
+            <span className="nu-footer-pay-badge" title="PayPal">
+              <svg width="68" height="16" viewBox="0 0 90 22" fill="none" role="img" aria-label="PayPal">
+                <path
+                  d="M7.6 19.4H4.4C4 19.4 3.7 19 3.8 18.6L6.2 3.2C6.3 2.7 6.7 2.4 7.2 2.4H13.3C15.9 2.4 17.5 3.6 17.1 6.4C16.6 9.8 14.2 11.5 11.1 11.5H9.1L8.1 18.6C8.1 19.1 7.8 19.4 7.6 19.4Z"
+                  fill="#003087"
+                />
+                <path
+                  d="M19.2 6.8C18.6 10.6 15.9 12.6 12.2 12.6H10.4L9.3 19.8C9.2 20.1 9.5 20.4 9.8 20.4H12.3C12.7 20.4 13.1 20.1 13.1 19.7L13.8 15.2C13.9 14.8 14.2 14.5 14.6 14.5H15.8C18.8 14.5 21 13.1 21.5 9.9C21.8 8.2 21.1 7 19.2 6.8Z"
+                  fill="#0079C1"
+                />
+                <text
+                  x="25.5"
+                  y="15.5"
+                  fontFamily="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+                  fontSize="12.5"
+                  fontWeight="800"
+                  letterSpacing="-0.3"
                 >
-                  <CountryFlag code={hub.flag} width={15} />
-                  <span>{hub.shortName}</span>
-                </Link>
-              );
-            })}
+                  <tspan fill="#003087">Pay</tspan>
+                  <tspan fill="#0079C1">Pal</tspan>
+                </text>
+              </svg>
+            </span>
           </div>
         </div>
 
