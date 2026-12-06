@@ -150,6 +150,7 @@ function ScrollToTop() {
       document.body.scrollTop = 0;
     };
     scrollTopNow();
+    if (new URLSearchParams(search).get("tab")) return;
     const t = setTimeout(scrollTopNow, 75);
     return () => clearTimeout(t);
   }, [pathname, hash]);

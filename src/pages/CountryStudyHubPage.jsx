@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -180,6 +180,7 @@ const COUNTRY_FEATURED_PLATES = {
 
 export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const { countrySlug: paramSlug } = useParams();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const targetSlug = canonicalCountrySlug(forcedSlug || paramSlug || "united-kingdom-nmc");
   const countryKey = SLUG_TO_COUNTRY_KEY[targetSlug] || null;
@@ -209,14 +210,30 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const [drugSearch, setDrugSearch] = useState("");
 
   const tabsRef = useRef(null);
+  const skipNextLocationScrollRef = useRef(false);
 
   useEffect(() => {
     const qTab = searchParams.get("tab");
-    if (qTab && qTab !== tab) setTab(qTab);
-  }, [searchParams]);
+    const nextTab = qTab || "notes";
+    if (nextTab !== tab) setTab(nextTab);
+
+    if (skipNextLocationScrollRef.current) {
+      skipNextLocationScrollRef.current = false;
+      return;
+    }
+
+    if (qTab && !loading) {
+      requestAnimationFrame(() => {
+        tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } else if (!qTab && !loading && window.scrollY > 100) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [searchParams, location.key, loading]);
 
   const switchTab = (nextTab, scrollToTabs = false) => {
     setTab(nextTab);
+    skipNextLocationScrollRef.current = !scrollToTabs;
     setSearchParams(nextTab === "notes" ? {} : { tab: nextTab }, { replace: true });
     if (scrollToTabs) {
       requestAnimationFrame(() => {
