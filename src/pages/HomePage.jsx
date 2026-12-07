@@ -11,9 +11,11 @@ import {
   FileText,
   GraduationCap,
   Layers,
+  PlayCircle,
   ShieldCheck,
   Sparkles,
-  Stethoscope
+  Stethoscope,
+  X
 } from "lucide-react";
 import CourseCard from "../components/CourseCard";
 import CountryFlag from "../components/CountryFlag";
@@ -21,6 +23,7 @@ import EbookCover from "../components/EbookCover";
 import NursingLoader from "../components/NursingLoader";
 import { formatUsd, useApp } from "../context/AppContext";
 import { getAllAccessCartItem } from "../utils/offers";
+import promoVideoUrl from "../../assets/videos/nursing-uganda-promo.mp4";
 
 const CLINICAL_SERIES_CARDS = [
   {
@@ -107,6 +110,7 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState("certificate-in-nursing");
   const [ebooks, setEbooks] = useState([]);
   const [seriesScrolled, setSeriesScrolled] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const seriesTrackRef = useRef(null);
 
   const scrollSeries = (dir) => {
@@ -174,9 +178,69 @@ export default function HomePage() {
             <Link to="/nclex-rn" className="nu-btn nu-btn-outline nu-btn-lg">
               NCLEX-RN Academy ($99)
             </Link>
+            <button
+              type="button"
+              onClick={() => setTourOpen(true)}
+              className="nu-btn nu-btn-outline nu-btn-lg"
+            >
+              <PlayCircle size={17} /> Watch Tour
+            </button>
           </div>
         </div>
       </section>
+
+      {tourOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Nursing Uganda Platform Tour"
+          onClick={() => setTourOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            background: "rgba(15, 23, 42, 0.78)",
+            backdropFilter: "blur(4px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 16
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              width: "100%",
+              maxWidth: 820,
+              background: "#0f172a",
+              borderRadius: 14,
+              overflow: "hidden",
+              border: "1px solid rgba(255,255,255,0.14)",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.45)"
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", color: "#fff", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
+              <strong style={{ fontSize: "0.95rem" }}>Nursing Uganda — Platform Tour</strong>
+              <button
+                type="button"
+                onClick={() => setTourOpen(false)}
+                aria-label="Close video tour"
+                style={{ border: 0, background: "rgba(255,255,255,0.12)", color: "#fff", width: 30, height: 30, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <video
+              src={promoVideoUrl}
+              controls
+              autoPlay
+              playsInline
+              style={{ width: "100%", maxHeight: "75vh", display: "block", background: "#000" }}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Trust & Curriculum Strip */}
       <section className="nu-trust-strip">
