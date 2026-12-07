@@ -4,21 +4,37 @@ import { ArrowLeft, Eye, EyeOff, Lock, MailCheck } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { COURSE_COUNT } from "../data/siteCounts";
 import nuLogo from "../../assets/images/brand/nursing-uganda-logo-light.svg";
-import loginPhoto from "../../assets/images/udemy/hero-banner.webp";
+import slideAfrica from "../../assets/images/auth/login-slide-africa-ward.webp";
+import slideUsa from "../../assets/images/auth/login-slide-usa-nclex.webp";
+import slideCreative from "../../assets/images/auth/login-slide-creative-study.webp";
+import slideGlobal from "../../assets/images/auth/login-slide-global-team.webp";
 
 const LOGIN_SLIDES = [
   {
+    image: slideAfrica,
+    alt: "Ugandan nurse in dark navy scrubs reviewing clinical notes on a tablet in a sunlit hospital ward",
     tag: "UNMEB & MoH Aligned",
     title: "85 Study Units · 779 Clinical Topics",
     desc: "Structured Certificate, Diploma & BScN notes with verified clinical references."
   },
   {
-    tag: "Exam Practice Bank",
-    title: "109+ Past Papers & Marking Schemes",
-    desc: "Timed Section A MCQs, Section B & C essay scenarios with direct PDF export."
+    image: slideUsa,
+    alt: "Registered nurse in a modern US hospital ICU holding a digital chart beside cardiac monitors",
+    tag: "USA & Global NCLEX-RN",
+    title: "Next-Gen NCLEX-RN & 8 Country Hubs",
+    desc: "Switch seamlessly between Uganda, UK NMC, USA NCLEX, Canada, Australia, Kenya, Tanzania & Gulf."
   },
   {
-    tag: "87 Free Reference eBooks",
+    image: slideCreative,
+    alt: "Stethoscope resting beside an open anatomy textbook and ECG monitor tablet on a dark slate study desk",
+    tag: "87 Free Illustrated eBooks",
+    title: "109+ Past Papers & Marking Schemes",
+    desc: "Timed Section A MCQs, Section B & C essay scenarios with formal PDF exports."
+  },
+  {
+    image: slideGlobal,
+    alt: "Diverse international team of nurses and midwives collaborating in a bright hospital corridor",
+    tag: "Built for Global Clinicians",
     title: "Units From $2.49 or Full All-Access",
     desc: "Sync progress across devices and download QR-verified study certificates."
   }
@@ -470,14 +486,27 @@ export default function LoginPage() {
           </Link>
         </section>
 
-        {/* Right Column: Site-Matched Navy/Purple Photo + Animated Clinical Overlay */}
+        {/* Right Column: 4-Slide HD Clinical Photo Carousel + Animated Clinical Overlay */}
         <aside className="nu-auth-visual-col" aria-hidden="true">
           <div className="nu-auth-photo-frame">
-            <img
-              src={loginPhoto}
-              alt="Ugandan nurse in dark navy and purple scrubs studying with stethoscope and laptop"
-              className="nu-auth-photo-img"
-            />
+            {LOGIN_SLIDES.map((slide, idx) => (
+              <img
+                key={slide.tag}
+                src={slide.image}
+                alt={slide.alt}
+                className="nu-auth-photo-img"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "center top",
+                  opacity: idx === slideIdx ? 1 : 0,
+                  transition: "opacity 0.65s ease"
+                }}
+              />
+            ))}
             <div className="nu-auth-photo-scrim" />
             <div className="nu-auth-overlay-stack">
               <div key={slideIdx} className="nu-auth-overlay-card">
@@ -489,7 +518,12 @@ export default function LoginPage() {
                 <p>{LOGIN_SLIDES[slideIdx].desc}</p>
                 <div className="nu-auth-slide-dots">
                   {LOGIN_SLIDES.map((s, idx) => (
-                    <span key={s.title} className={idx === slideIdx ? "active" : ""} />
+                    <span
+                      key={s.title}
+                      className={idx === slideIdx ? "active" : ""}
+                      onClick={() => setSlideIdx(idx)}
+                      style={{ cursor: "pointer" }}
+                    />
                   ))}
                 </div>
               </div>
