@@ -41,7 +41,7 @@ export default function NclexRnPlayerPage() {
   const { unitSlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { isEnrolled, addToCart, cart, user } = useApp();
+  const { isEnrolled, addToCart, cart, user, requireAuthForDownload } = useApp();
 
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -351,7 +351,7 @@ export default function NclexRnPlayerPage() {
                 {isUnlocked && (
                   <button
                     type="button"
-                    onClick={() => exportNclexUnitPdf(activeUnit)}
+                    onClick={() => requireAuthForDownload(activeUnit?.title || "this NCLEX-RN unit PDF", () => exportNclexUnitPdf(activeUnit))}
                     className="nu-btn nu-btn-outline"
                     style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
                   >

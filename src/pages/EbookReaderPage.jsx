@@ -8,6 +8,7 @@ import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
 import { setPageSeo } from "../components/RouteSeo";
 import TopicVisuals, { LessonSections } from "../components/TopicVisuals";
+import { useApp } from "../context/AppContext";
 import { recordEbookDownload } from "../lib/api";
 import { EBOOK_PRESET_PALETTES } from "../utils/ebookThemes";
 import { downloadEbookPdf } from "../utils/pdfExport";
@@ -26,6 +27,7 @@ function formatMb(bytes) {
 
 export default function EbookReaderPage() {
   const { slug } = useParams();
+  const { requireAuthForDownload } = useApp();
   const [ebook, setEbook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeChapterNum, setActiveChapterNum] = useState(1);
@@ -172,6 +174,7 @@ export default function EbookReaderPage() {
   const handleDownloadPdf = async (e) => {
     if (e) e.preventDefault();
     if (!ebook) return;
+    if (!requireAuthForDownload(ebook.title || "this study eBook")) return;
     setDownloadedMsg("Generating your designed full-color textbook .pdf...");
     downloadEbookPdf(ebook, themePreset);
     await logDownload();
@@ -179,7 +182,11 @@ export default function EbookReaderPage() {
   };
 
   // Imported textbooks hand over the publisher's original file, untouched.
-  const handleDownloadOriginal = async () => {
+  const handleDownloadOriginal = async (e) => {
+    if (!requireAuthForDownload(ebook?.title || "this textbook")) {
+      if (e) e.preventDefault();
+      return;
+    }
     setDownloadedMsg(`Opening ${ebook.title} (.pdf)...`);
     await logDownload();
     setDownloadedMsg(`Downloaded ${ebook.title} (.pdf)`);

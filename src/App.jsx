@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import RouteSeo from "./components/RouteSeo";
 import NursingLoader from "./components/NursingLoader";
 import ContextOfferPopup from "./components/ContextOfferPopup";
+import AuthDownloadModal from "./components/AuthDownloadModal";
 import HomePage from "./pages/HomePage";
 import { recoverFromChunkError } from "./utils/appRecovery";
 import { COUNTRY_META, SLUG_TO_COUNTRY_KEY } from "./data/countryCurricula";
@@ -204,6 +205,7 @@ export default function App() {
       </a>
       {!hideNav && <Navbar />}
       <ContextOfferPopup />
+      <AuthDownloadModal />
       <AppErrorBoundary>
         <div id="nu-main" tabIndex={-1}>
         <Suspense fallback={<PageLoader />}>

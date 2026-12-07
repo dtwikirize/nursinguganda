@@ -75,7 +75,7 @@ function formatTimer(totalSec) {
 }
 
 export default function MockExamsPage() {
-  const { catalog, enrollments, addToCart, user, quizAttempts, submitQuizResult } = useApp();
+  const { catalog, enrollments, addToCart, user, quizAttempts, submitQuizResult, requireAuthForDownload } = useApp();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const countryParam = searchParams.get("country") || "uganda";
@@ -93,6 +93,9 @@ export default function MockExamsPage() {
   const [paperQ, setPaperQ] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("All");
   const [yearFilter, setYearFilter] = useState("All");
+  const [customYearFrom, setCustomYearFrom] = useState("");
+  const [customYearTo, setCustomYearTo] = useState("");
+  const [scoreFilter, setScoreFilter] = useState("all"); // "all" | "unattempted" | "passed" | "review" | "high"
   const [freeOnly, setFreeOnly] = useState(false);
   const [visiblePapers, setVisiblePapers] = useState(24);
 
@@ -127,7 +130,7 @@ export default function MockExamsPage() {
 
   useEffect(() => {
     setVisiblePapers(24);
-  }, [paperQ, subjectFilter, yearFilter, freeOnly]);
+  }, [paperQ, subjectFilter, yearFilter, customYearFrom, customYearTo, scoreFilter, freeOnly]);
 
   const hasExamPass =
     Boolean(user?.isAdmin) || enrollments.includes("unmeb-mock-pass") || enrollments.length >= 1;
@@ -212,19 +215,34 @@ export default function MockExamsPage() {
 
   const filteredPapers = useMemo(() => {
     const query = paperQ.trim().toLowerCase();
+    const minY = customYearFrom ? Number(customYearFrom) : null;
+    const maxY = customYearTo ? Number(customYearTo) : null;
     const list = rawPapers.filter((p) => {
       if (freeOnly && !p.isFreeSample) return false;
       if (subjectFilter !== "All" && p.subject !== subjectFilter) return false;
-      if (yearFilter !== "All" && String(p.year || "") !== yearFilter) return false;
+      const pYear = Number(p.year || 0);
+      if (yearFilter === "custom") {
+        if (minY && (!pYear || pYear < minY)) return false;
+        if (maxY && (!pYear || pYear > maxY)) return false;
+      } else if (yearFilter !== "All" && String(p.year || "") !== yearFilter) {
+        return false;
+      }
+      if (scoreFilter !== "all") {
+        const best = bestScoreFor(p.id);
+        if (scoreFilter === "unattempted" && best !== null) return false;
+        if (scoreFilter === "passed" && (best === null || best < 60)) return false;
+        if (scoreFilter === "review" && (best === null || best >= 60)) return false;
+        if (scoreFilter === "high" && (best === null || best < 80)) return false;
+      }
       if (!query) return true;
       const hay = `${p.title} ${p.paperCode || ""} ${p.subject || ""} ${p.programmeLabel || ""} ${p.seriesTag || ""} ${p.desc || ""}`.toLowerCase();
       return hay.includes(query);
     });
-    if (!query && subjectFilter === "All" && yearFilter === "All" && !freeOnly) {
+    if (!query && subjectFilter === "All" && yearFilter === "All" && scoreFilter === "all" && !freeOnly) {
       return [...list].sort((a, b) => Number(Boolean(b.isFreeSample)) - Number(Boolean(a.isFreeSample)));
     }
     return list;
-  }, [rawPapers, paperQ, subjectFilter, yearFilter, freeOnly]);
+  }, [rawPapers, paperQ, subjectFilter, yearFilter, customYearFrom, customYearTo, scoreFilter, freeOnly, quizAttempts]);
 
   const visiblePapersSlice = useMemo(
     () => filteredPapers.slice(0, visiblePapers),
@@ -357,6 +375,7 @@ export default function MockExamsPage() {
   }, [activeExam?.id, answers, submitted]);
 
   const handleDownloadPdf = (paper, includeAnswers = true) => {
+    if (!requireAuthForDownload(paper?.title || "this past paper PDF")) return;
     if (!paper.isFreeSample && !hasExamPass) {
       unlockExamPass();
       return;
@@ -595,6 +614,44 @@ export default function MockExamsPage() {
                       {yearOptions.map((y) => (
                         <option key={y} value={y}>{y === "All" ? "All Sittings (2019–2025)" : `${y} Examination Series`}</option>
                       ))}
+                      <option value="custom">Custom Date / Year Range...</option>
+                    </select>
+                    {yearFilter === "custom" && (
+                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <input
+                          type="number"
+                          min="2010"
+                          max="2030"
+                          value={customYearFrom}
+                          onChange={(e) => setCustomYearFrom(e.target.value)}
+                          placeholder="From (e.g. 2020)"
+                          aria-label="Custom start year"
+                          style={{ height: 42, width: "100%", padding: "0 10px", border: "1px solid var(--nu-border)", borderRadius: 6, fontSize: "0.86rem" }}
+                        />
+                        <span style={{ color: "#64748b", fontWeight: 700 }}>–</span>
+                        <input
+                          type="number"
+                          min="2010"
+                          max="2030"
+                          value={customYearTo}
+                          onChange={(e) => setCustomYearTo(e.target.value)}
+                          placeholder="To (e.g. 2025)"
+                          aria-label="Custom end year"
+                          style={{ height: 42, width: "100%", padding: "0 10px", border: "1px solid var(--nu-border)", borderRadius: 6, fontSize: "0.86rem" }}
+                        />
+                      </div>
+                    )}
+                    <select
+                      value={scoreFilter}
+                      onChange={(e) => setScoreFilter(e.target.value)}
+                      aria-label="Filter by score percentage"
+                      style={{ height: 42, padding: "0 10px", border: "1px solid var(--nu-border)", borderRadius: 6, fontSize: "0.88rem", background: "#fff" }}
+                    >
+                      <option value="all">All Score %</option>
+                      <option value="unattempted">Not Attempted Yet</option>
+                      <option value="passed">Passed (&ge; 60%)</option>
+                      <option value="high">High Score (&ge; 80%)</option>
+                      <option value="review">Needs Review (&lt; 60%)</option>
                     </select>
                     <button
                       type="button"

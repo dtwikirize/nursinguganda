@@ -28,9 +28,11 @@ import {
   computeParkland
 } from "../utils/clinicalCalculators";
 import { formatLabItemForUnit, QUICK_SI_US_CHEATSHEET } from "../utils/labUnits";
+import { useApp } from "../context/AppContext";
 import { downloadNursingTemplatePdf, NURSING_TEMPLATES } from "../utils/pdfExport";
 
 export default function ClinicalToolsPage({ initialTabOverride = "" }) {
+  const { requireAuthForDownload } = useApp();
   const [searchParams] = useSearchParams();
   const rawTab = initialTabOverride || searchParams.get("tab") || "calc";
   const initialTab = rawTab === "normal-values" ? "values" : rawTab;
@@ -810,7 +812,7 @@ export default function ClinicalToolsPage({ initialTabOverride = "" }) {
                       type="button"
                       className="nu-btn nu-btn-primary"
                       style={{ width: "100%", background: tpl.colorHex, borderColor: tpl.colorHex }}
-                      onClick={() => downloadNursingTemplatePdf(tpl.id, { withSample: includeSampleInTemplate })}
+                      onClick={() => requireAuthForDownload(tpl.title || "this clinical template PDF", () => downloadNursingTemplatePdf(tpl.id, { withSample: includeSampleInTemplate }))}
                     >
                       <Download size={15} /> Download Template (.pdf)
                     </button>

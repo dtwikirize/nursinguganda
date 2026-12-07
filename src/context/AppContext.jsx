@@ -39,6 +39,7 @@ export function AppProvider({ children }) {
   const [progress, setProgress] = useState({});
   const [quizAttempts, setQuizAttempts] = useState([]);
   const [certificates, setCertificates] = useState([]);
+  const [authDownloadPrompt, setAuthDownloadPrompt] = useState(null);
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem(CART_KEY);
@@ -241,6 +242,17 @@ export function AppProvider({ children }) {
     [cart]
   );
 
+  const requireAuthForDownload = (label = "this file", onAuthorized = null) => {
+    if (user) {
+      if (typeof onAuthorized === "function") onAuthorized();
+      return true;
+    }
+    setAuthDownloadPrompt({ label });
+    return false;
+  };
+
+  const closeAuthDownloadPrompt = () => setAuthDownloadPrompt(null);
+
   const value = {
     catalog,
     catalogLoading,
@@ -267,7 +279,10 @@ export function AppProvider({ children }) {
     toggleLessonComplete: handleToggleLesson,
     saveLessonNote,
     submitQuizResult: handleSubmitQuiz,
-    submitFinalEvaluation: handleSubmitFinalEvaluation
+    submitFinalEvaluation: handleSubmitFinalEvaluation,
+    authDownloadPrompt,
+    requireAuthForDownload,
+    closeAuthDownloadPrompt
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

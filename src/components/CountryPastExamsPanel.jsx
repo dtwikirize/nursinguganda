@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, CheckCircle2, ClipboardCheck, Download, Eye, EyeOff, RotateCcw } from "lucide-react";
 import ReferencesBox from "./ReferencesBox";
+import { useApp } from "../context/AppContext";
 import { COUNTRY_META } from "../data/countryCurricula";
 import { downloadPastPaperPdf } from "../utils/pdfExport";
 
@@ -11,6 +12,7 @@ import { downloadPastPaperPdf } from "../utils/pdfExport";
  * `/assets/data/country-exams/<countryKey>.json`.
  */
 export default function CountryPastExamsPanel({ countryKey, countryName, examBadge }) {
+  const { requireAuthForDownload } = useApp();
   const [suite, setSuite] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activePaperId, setActivePaperId] = useState("");
@@ -66,6 +68,7 @@ export default function CountryPastExamsPanel({ countryKey, countryName, examBad
 
   const exportPaperPdf = (includeAnswers) => {
     if (!activePaper) return;
+    if (!requireAuthForDownload(activePaper.title || `${countryName} Past Paper PDF`)) return;
     downloadPastPaperPdf(
       {
         paperCode: activePaper.paperCode,
