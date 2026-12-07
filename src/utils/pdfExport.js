@@ -75,27 +75,31 @@ export async function downloadPastPaperPdf(paper, { includeAnswers = true } = {}
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const marginX = 16;
+  const marginX = 20;
   const maxWidth = pageWidth - marginX * 2;
-  let y = 18;
+  const bottomLimit = pageHeight - 22;
+  let y = 22;
 
-  const ensureSpace = (neededMm = 14) => {
-    if (y + neededMm > pageHeight - 18) {
+  const ensureSpace = (neededMm = 16) => {
+    if (y + neededMm > bottomLimit) {
       doc.addPage();
-      y = 18;
+      y = 24;
     }
   };
 
-  const writeWrapped = (text, { fontSize = 10, bold = false, italic = false, color = [17, 24, 39], indent = 0, lineH = 4.9 } = {}) => {
+  const writeWrapped = (
+    text,
+    { font = "times", fontSize = 11.2, bold = false, italic = false, color = [17, 24, 39], indent = 0, lineH = 5.6, paraGap = 2.4 } = {}
+  ) => {
     const style = bold && italic ? "bolditalic" : bold ? "bold" : italic ? "italic" : "normal";
-    doc.setFont("helvetica", style);
+    doc.setFont(font, style);
     doc.setFontSize(fontSize);
     doc.setTextColor(color[0], color[1], color[2]);
     const paragraphs = cleanPdfText(text).split("\n");
     for (const para of paragraphs) {
       const trimmed = para.trim();
       if (!trimmed) {
-        y += 2.2;
+        y += 2.6;
         continue;
       }
       const lines = doc.splitTextToSize(trimmed, maxWidth - indent);
@@ -104,131 +108,172 @@ export async function downloadPastPaperPdf(paper, { includeAnswers = true } = {}
         doc.text(line, marginX + indent, y);
         y += lineH;
       }
-      y += 1.2;
+      y += paraGap;
     }
   };
 
-  // Top Header Banner (Dark Navy #0F2942)
+  const drawSectionBanner = (titleText) => {
+    ensureSpace(20);
+    y += 3;
+    doc.setFillColor(15, 41, 66);
+    doc.roundedRect(marginX, y, maxWidth, 12, 2, 2, "F");
+    doc.setFillColor(124, 58, 237);
+    doc.rect(marginX, y, 4, 12, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11.5);
+    doc.setTextColor(255, 255, 255);
+    doc.text(cleanPdfText(titleText), marginX + 8, y + 8);
+    y += 17;
+  };
+
+  const drawAnswerBox = (label, bodyText) => {
+    const cleanBody = cleanPdfText(bodyText);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10.2);
+    const wrapped = doc.splitTextToSize(cleanBody, maxWidth - 14);
+    const boxH = Math.max(16, wrapped.length * 5.2 + 13);
+    ensureSpace(boxH + 5);
+
+    doc.setFillColor(240, 245, 250);
+    doc.setDrawColor(30, 58, 95);
+    doc.setLineWidth(0.35);
+    doc.roundedRect(marginX + 2, y, maxWidth - 2, boxH, 2, 2, "FD");
+    doc.setFillColor(15, 41, 66);
+    doc.rect(marginX + 2, y, 2.5, boxH, "F");
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.8);
+    doc.setTextColor(15, 41, 66);
+    doc.text(cleanPdfText(label.toUpperCase()), marginX + 8, y + 7);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10.2);
+    doc.setTextColor(15, 41, 66);
+    doc.text(wrapped, marginX + 8, y + 13);
+    y += boxH + 5;
+  };
+
+  // Top Header Banner (Dark Navy #0F2942 + Purple Accent Strip)
   doc.setFillColor(15, 41, 66);
-  doc.rect(0, 0, pageWidth, 24, "F");
+  doc.rect(0, 0, pageWidth, 28, "F");
+  doc.setFillColor(124, 58, 237);
+  doc.rect(0, 28, pageWidth, 2, "F");
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(13);
+  doc.setFontSize(13.5);
   doc.setTextColor(255, 255, 255);
-  doc.text(cleanPdfText(paper.archiveBanner || "NURSING UGANDA  |  UHPAB & UNMEB REVISION ARCHIVE"), marginX, 11);
+  doc.text(cleanPdfText(paper.archiveBanner || "NURSING UGANDA  |  UHPAB & UNMEB REVISION ARCHIVE"), marginX, 12.5);
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
+  doc.setFontSize(9.5);
   doc.setTextColor(219, 234, 254);
   doc.text(
     cleanPdfText(`${paper.paperCode || "UNMEB"}  |  ${paper.programmeLabel || "Nursing & Midwifery"}  |  ${paper.seriesTag || "Past Paper"}`),
     marginX,
-    18
+    21
   );
 
-  y = 32;
-  writeWrapped(paper.title || "UNMEB Past Examination Paper", { fontSize: 13, bold: true, color: [15, 41, 66], lineH: 5.8 });
+  y = 40;
+  writeWrapped(paper.title || "UNMEB Past Examination Paper", { font: "times", fontSize: 16.5, bold: true, color: [15, 41, 66], lineH: 7.2, paraGap: 3 });
   writeWrapped(
-    `Total Marks: ${paper.totalMarks || 60} Marks   |   Duration: ${paper.duration || 120} Minutes   |   Edition: ${includeAnswers ? "Questions + Dark Navy Answers & Marking Guide" : "Student Practice Paper (Questions Only)"}`,
-    { fontSize: 9.5, italic: true, color: [71, 85, 105], lineH: 4.5 }
+    `Total Marks: ${paper.totalMarks || 60} Marks   |   Duration: ${paper.duration || 120} Minutes   |   Edition: ${includeAnswers ? "Questions + Marking Guide & Model Answers" : "Student Practice Paper (Questions Only)"}`,
+    { font: "helvetica", fontSize: 10, italic: true, color: [71, 85, 105], lineH: 5.0, paraGap: 4 }
   );
 
   doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
   doc.line(marginX, y, pageWidth - marginX, y);
-  y += 6;
+  y += 8;
 
   // Section A: Objective Questions (A-D)
   const sectionA = paper.sectionA || [];
   if (sectionA.length > 0) {
-    ensureSpace(16);
-    writeWrapped(`SECTION A: OBJECTIVE QUESTIONS (${sectionA.length} MARKS)`, { fontSize: 11.5, bold: true, color: [15, 41, 66], lineH: 5.5 });
-    y += 1;
+    drawSectionBanner(`SECTION A: OBJECTIVE QUESTIONS (${sectionA.length} MARKS)`);
 
     sectionA.forEach((q, idx) => {
-      ensureSpace(22);
-      writeWrapped(`${idx + 1}. ${q.prompt}`, { fontSize: 10, bold: true, color: [17, 24, 39] });
+      ensureSpace(26);
+      writeWrapped(`${idx + 1}. ${q.prompt}`, { font: "times", fontSize: 11.5, bold: true, color: [17, 24, 39], lineH: 5.8, paraGap: 2.2 });
       (q.options || []).forEach((opt, oi) => {
         const letter = String.fromCharCode(65 + oi);
         const isCorrect = includeAnswers && Number(q.answerIndex) === oi;
         writeWrapped(
-          `   ${letter}. ${opt}${isCorrect ? "   [CORRECT ANSWER]" : ""}`,
+          `${letter}.  ${opt}${isCorrect ? "   [CORRECT ANSWER]" : ""}`,
           {
-            fontSize: 9.5,
+            font: "helvetica",
+            fontSize: 10.6,
             bold: isCorrect,
             color: isCorrect ? [15, 41, 66] : [31, 41, 55],
-            indent: 4,
-            lineH: 4.5
+            indent: 6,
+            lineH: 5.4,
+            paraGap: 1.6
           }
         );
       });
       if (includeAnswers && q.explanation) {
-        writeWrapped(`Answer Rationale: ${q.explanation}`, {
-          fontSize: 9.2,
-          bold: false,
-          italic: true,
-          color: [15, 41, 66],
-          indent: 4,
-          lineH: 4.4
-        });
+        y += 1.5;
+        drawAnswerBox("Answer Rationale", q.explanation);
       }
-      y += 2;
+      y += 4;
     });
   }
 
   // Sections B & C: Structured Short & Long Clinical Scenario Essays
   const essays = paper.questions || [];
   if (essays.length > 0) {
-    ensureSpace(18);
-    y += 2;
-    writeWrapped(`SECTIONS B & C: STRUCTURED & CLINICAL SCENARIO ESSAYS`, { fontSize: 11.5, bold: true, color: [15, 41, 66], lineH: 5.5 });
-    y += 1;
+    drawSectionBanner("SECTIONS B & C: STRUCTURED & CLINICAL SCENARIO ESSAYS");
 
     essays.forEach((q, qi) => {
-      ensureSpace(26);
+      ensureSpace(28);
       writeWrapped(
-        `Question ${qi + 1} (${q.section || "Essay"} | ${q.marks || 10} Marks) - ${q.topic || ""}`,
-        { fontSize: 10.5, bold: true, color: [15, 41, 66] }
+        `Question ${qi + 1} (${q.section || "Essay"}  |  ${q.marks || 10} Marks)${q.topic ? ` — ${q.topic}` : ""}`,
+        { font: "helvetica", fontSize: 11.2, bold: true, color: [15, 41, 66], lineH: 5.8, paraGap: 2.2 }
       );
-      writeWrapped(q.prompt || "", { fontSize: 10, bold: true, color: [17, 24, 39] });
+      writeWrapped(q.prompt || "", { font: "times", fontSize: 11.5, bold: true, color: [17, 24, 39], lineH: 6.0, paraGap: 3.5 });
 
       if (includeAnswers) {
-        // Dark Navy Marking Points + Full Model Answer
         if (Array.isArray(q.markingPoints) && q.markingPoints.length > 0) {
-          ensureSpace(14);
-          writeWrapped(`Marking Scheme (${q.marks} Marks Breakdown):`, { fontSize: 9.8, bold: true, color: [15, 41, 66], indent: 2 });
-          for (const pt of q.markingPoints) {
-            writeWrapped(`* ${pt}`, { fontSize: 9.3, color: [15, 41, 66], indent: 5, lineH: 4.5 });
-          }
+          drawAnswerBox(`Marking Scheme (${q.marks || 10} Marks)`, q.markingPoints.map((pt) => `• ${pt}`).join("\n"));
         }
         if (q.subjectDefinition?.definition) {
-          ensureSpace(12);
-          writeWrapped(
-            `Definition (${q.subjectDefinition.term || q.topic || "Core Concept"}): ${q.subjectDefinition.definition}`,
-            { fontSize: 9.5, bold: false, color: [15, 41, 66], indent: 4, lineH: 4.6 }
-          );
+          drawAnswerBox(`Core Definition (${q.subjectDefinition.term || q.topic || "Concept"})`, q.subjectDefinition.definition);
         }
         if (q.modelAnswer) {
-          ensureSpace(14);
-          writeWrapped(`Model Examiner Answer:`, { fontSize: 9.8, bold: true, color: [15, 41, 66], indent: 2 });
-          writeWrapped(q.modelAnswer, { fontSize: 9.5, color: [15, 41, 66], indent: 4, lineH: 4.7 });
+          drawAnswerBox("Model Examiner Answer", q.modelAnswer);
         }
         if (q.examinerTip) {
-          writeWrapped(`Examiner Tip: ${q.examinerTip}`, { fontSize: 9.2, italic: true, color: [15, 41, 66], indent: 4, lineH: 4.4 });
+          writeWrapped(`Examiner Tip: ${q.examinerTip}`, { font: "helvetica", fontSize: 10, italic: true, color: [71, 85, 105], indent: 4, lineH: 5.0 });
         }
       } else {
-        y += 8;
+        y += 14;
       }
-      y += 3;
+      y += 5;
     });
   }
 
-  // Page Footer on all pages
+  // Running Header (pages 2..N) & Formal Footer (all pages)
   const totalPages = doc.getNumberOfPages();
   for (let p = 1; p <= totalPages; p++) {
     doc.setPage(p);
+    if (p > 1) {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.2);
+      doc.setTextColor(15, 41, 66);
+      doc.text(cleanPdfText(paper.title || "UNMEB Past Examination Paper").slice(0, 56), marginX, 12);
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(100, 116, 139);
+      doc.text(cleanPdfText(paper.paperCode || "UNMEB"), pageWidth - marginX, 12, { align: "right" });
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.25);
+      doc.line(marginX, 15, pageWidth - marginX, 15);
+    }
+    doc.setDrawColor(203, 213, 225);
+    doc.setLineWidth(0.25);
+    doc.line(marginX, pageHeight - 14, pageWidth - marginX, pageHeight - 14);
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
+    doc.setFontSize(8.2);
     doc.setTextColor(100, 116, 139);
-    doc.text("Nursing Uganda (nursinguganda.com) - Independent UHPAB / UNMEB Revision Archive (UCG 2023 & WHO Aligned)", marginX, pageHeight - 9);
-    doc.text(`Page ${p} of ${totalPages}`, pageWidth - marginX - 18, pageHeight - 9);
+    doc.text("Nursing Uganda (nursinguganda.com)  •  UHPAB / UNMEB Revision Archive (UCG 2023 & WHO Aligned)", marginX, pageHeight - 9);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(15, 41, 66);
+    doc.text(`Page ${p} of ${totalPages}`, pageWidth - marginX, pageHeight - 9, { align: "right" });
   }
 
   const safeSlug = String(paper.id || "unmeb-past-paper").replace(/[^a-z0-9-_]/gi, "-").toLowerCase();

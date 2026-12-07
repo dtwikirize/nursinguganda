@@ -10,6 +10,8 @@ import {
   FileText,
   Globe2,
   Lock,
+  Pause,
+  Play,
   RotateCcw,
   Search,
   ShoppingCart,
@@ -42,8 +44,38 @@ const WRONG_BG = "#FEF2F2";
 const WRONG_TEXT = "#7F1D1D";
 const WRONG_BADGE_BG = "#FEE2E2";
 
+const DRAFT_KEY = "nu_mock_drafts_v1";
+
+function readMockDrafts() {
+  try {
+    return JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function writeMockDraft(key, payload) {
+  try {
+    const all = readMockDrafts();
+    if (payload === null) delete all[key];
+    else all[key] = payload;
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(all));
+  } catch {}
+}
+
+function formatTimer(totalSec) {
+  const s = Math.max(0, Number(totalSec || 0));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
 export default function MockExamsPage() {
-  const { catalog, enrollments, addToCart, user } = useApp();
+  const { catalog, enrollments, addToCart, user, quizAttempts, submitQuizResult } = useApp();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const countryParam = searchParams.get("country") || "uganda";
@@ -53,7 +85,7 @@ export default function MockExamsPage() {
 
   const [data, setData] = useState(null);
   const [essayData, setEssayData] = useState(null);
-  const [modeTab, setModeTab] = useState("essays"); // "essays" (109 Past Papers Sec A+B+C) | "mcq" (Timed Drill Bank)
+  const modeTab = searchParams.get("mode") === "mcq" ? "mcq" : "essays";
   const [activeExam, setActiveExam] = useState(null);
   const [activeEssayPaper, setActiveEssayPaper] = useState(null);
 
@@ -61,6 +93,7 @@ export default function MockExamsPage() {
   const [paperQ, setPaperQ] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("All");
   const [yearFilter, setYearFilter] = useState("All");
+  const [freeOnly, setFreeOnly] = useState(false);
   const [visiblePapers, setVisiblePapers] = useState(24);
 
   // Practice state inside an opened past paper
@@ -68,11 +101,17 @@ export default function MockExamsPage() {
   const [showSectionAKey, setShowSectionAKey] = useState(false);
   const [essayDrafts, setEssayDrafts] = useState({});
   const [revealedEssays, setRevealedEssays] = useState({});
+  const [missedOnlyPaper, setMissedOnlyPaper] = useState(false);
 
   // Timed MCQ Drill state
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [missedOnlyDrill, setMissedOnlyDrill] = useState(false);
   const [examUnitMode, setExamUnitMode] = useState("si"); // "si" | "us"
+
+  // Live Countdown Timer (shared between activeEssayPaper & activeExam)
+  const [secondsLeft, setSecondsLeft] = useState(0);
+  const [timerRunning, setTimerRunning] = useState(false);
 
   useEffect(() => {
     Promise.all([
@@ -88,12 +127,72 @@ export default function MockExamsPage() {
 
   useEffect(() => {
     setVisiblePapers(24);
-  }, [paperQ, subjectFilter, yearFilter]);
+  }, [paperQ, subjectFilter, yearFilter, freeOnly]);
 
   const hasExamPass =
     Boolean(user?.isAdmin) || enrollments.includes("unmeb-mock-pass") || enrollments.length >= 1;
 
+  // Deep-link restoration for ?paper= and ?exam= once data loads
+  useEffect(() => {
+    if (!data && !essayData) return;
+    const pId = searchParams.get("paper");
+    const eId = searchParams.get("exam");
+    if (pId && essayData?.papers && activeEssayPaper?.id !== pId) {
+      const found = essayData.papers.find((p) => p.id === pId);
+      if (found && (found.isFreeSample || hasExamPass)) {
+        const saved = readMockDrafts()[`paper:${found.id}`] || {};
+        setActiveEssayPaper(found);
+        setActiveExam(null);
+        setSectionAAnswers(saved.sectionAAnswers || {});
+        setEssayDrafts(saved.essayDrafts || {});
+        setShowSectionAKey(false);
+        setRevealedEssays({});
+        setMissedOnlyPaper(false);
+        setSecondsLeft((found.duration || 120) * 60);
+        setTimerRunning(true);
+      }
+    } else if (eId && data?.exams && activeExam?.id !== eId) {
+      const found = data.exams.find((e) => e.id === eId);
+      if (found && (found.isFreeSample || hasExamPass)) {
+        const saved = readMockDrafts()[`exam:${found.id}`] || {};
+        setActiveExam(found);
+        setActiveEssayPaper(null);
+        setAnswers(saved.answers || {});
+        setSubmitted(false);
+        setMissedOnlyDrill(false);
+        setSecondsLeft((found.duration || 60) * 60);
+        setTimerRunning(true);
+      }
+    } else if (!pId && !eId) {
+      if (activeEssayPaper) setActiveEssayPaper(null);
+      if (activeExam) setActiveExam(null);
+    }
+  }, [searchParams, data, essayData, hasExamPass]);
+
+  // Countdown tick
+  useEffect(() => {
+    if (!timerRunning || secondsLeft <= 0) return;
+    if ((activeExam && submitted) || (activeEssayPaper && showSectionAKey)) return;
+    const t = setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(t);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(t);
+  }, [timerRunning, secondsLeft, activeExam, submitted, activeEssayPaper, showSectionAKey]);
+
   const rawPapers = essayData?.papers || [];
+  const freeSampleCount = useMemo(() => rawPapers.filter((p) => p.isFreeSample).length, [rawPapers]);
+
+  const bestScoreFor = (slug) => {
+    const matches = (quizAttempts || []).filter((a) => a.quizType === "mock_exam" && a.quizSlug === slug);
+    if (!matches.length) return null;
+    return Math.max(...matches.map((m) => Number(m.percent || 0)));
+  };
 
   const subjectOptions = useMemo(() => {
     const set = new Set();
@@ -113,14 +212,19 @@ export default function MockExamsPage() {
 
   const filteredPapers = useMemo(() => {
     const query = paperQ.trim().toLowerCase();
-    return rawPapers.filter((p) => {
+    const list = rawPapers.filter((p) => {
+      if (freeOnly && !p.isFreeSample) return false;
       if (subjectFilter !== "All" && p.subject !== subjectFilter) return false;
       if (yearFilter !== "All" && String(p.year || "") !== yearFilter) return false;
       if (!query) return true;
       const hay = `${p.title} ${p.paperCode || ""} ${p.subject || ""} ${p.programmeLabel || ""} ${p.seriesTag || ""} ${p.desc || ""}`.toLowerCase();
       return hay.includes(query);
     });
-  }, [rawPapers, paperQ, subjectFilter, yearFilter]);
+    if (!query && subjectFilter === "All" && yearFilter === "All" && !freeOnly) {
+      return [...list].sort((a, b) => Number(Boolean(b.isFreeSample)) - Number(Boolean(a.isFreeSample)));
+    }
+    return list;
+  }, [rawPapers, paperQ, subjectFilter, yearFilter, freeOnly]);
 
   const visiblePapersSlice = useMemo(
     () => filteredPapers.slice(0, visiblePapers),
@@ -161,10 +265,15 @@ export default function MockExamsPage() {
       unlockExamPass();
       return;
     }
+    const saved = readMockDrafts()[`exam:${exam.id}`] || {};
     setActiveExam(exam);
     setActiveEssayPaper(null);
-    setAnswers({});
+    setAnswers(saved.answers || {});
     setSubmitted(false);
+    setMissedOnlyDrill(false);
+    setSecondsLeft((exam.duration || 60) * 60);
+    setTimerRunning(true);
+    setSearchParams({ mode: "mcq", exam: exam.id });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -173,13 +282,79 @@ export default function MockExamsPage() {
       unlockExamPass();
       return;
     }
+    const saved = readMockDrafts()[`paper:${paper.id}`] || {};
     setActiveEssayPaper(paper);
     setActiveExam(null);
-    setSectionAAnswers({});
+    setSectionAAnswers(saved.sectionAAnswers || {});
+    setEssayDrafts(saved.essayDrafts || {});
     setShowSectionAKey(false);
     setRevealedEssays({});
+    setMissedOnlyPaper(false);
+    setSecondsLeft((paper.duration || 120) * 60);
+    setTimerRunning(true);
+    setSearchParams({ paper: paper.id });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const gradeActiveExam = () => {
+    if (!activeExam || submitted) return;
+    setSubmitted(true);
+    setTimerRunning(false);
+    const total = examQuestions.length;
+    const correct = examQuestions.reduce(
+      (acc, q, idx) => (answers[idx] === q.answerIndex ? acc + 1 : acc),
+      0
+    );
+    if (user && total > 0 && submitQuizResult) {
+      submitQuizResult({
+        quizType: "mock_exam",
+        quizSlug: activeExam.id,
+        quizTitle: activeExam.title,
+        score: correct,
+        totalQuestions: total,
+        sendEmail: false
+      });
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const gradePaperSectionA = (secA) => {
+    const nextReveal = !showSectionAKey;
+    setShowSectionAKey(nextReveal);
+    if (nextReveal) {
+      setTimerRunning(false);
+      const answeredCount = secA.filter((q) => sectionAAnswers[q.id] !== undefined).length;
+      if (user && answeredCount > 0 && resolvedActivePaper && submitQuizResult) {
+        const correctCount = secA.filter((q) => sectionAAnswers[q.id] === Number(q.answerIndex)).length;
+        submitQuizResult({
+          quizType: "mock_exam",
+          quizSlug: resolvedActivePaper.id,
+          quizTitle: `${resolvedActivePaper.paperCode} · ${resolvedActivePaper.title}`,
+          score: correctCount,
+          totalQuestions: secA.length,
+          sendEmail: false
+        });
+      }
+    }
+  };
+
+  // Auto-submit Timed MCQ Drill when timer expires
+  useEffect(() => {
+    if (activeExam && !submitted && timerRunning && secondsLeft === 0) {
+      gradeActiveExam();
+    }
+  }, [secondsLeft, activeExam, submitted, timerRunning]);
+
+  // Persist drafts to localStorage
+  useEffect(() => {
+    if (!activeEssayPaper?.id) return;
+    writeMockDraft(`paper:${activeEssayPaper.id}`, { sectionAAnswers, essayDrafts });
+  }, [activeEssayPaper?.id, sectionAAnswers, essayDrafts]);
+
+  useEffect(() => {
+    if (!activeExam?.id || submitted) return;
+    writeMockDraft(`exam:${activeExam.id}`, { answers });
+  }, [activeExam?.id, answers, submitted]);
 
   const handleDownloadPdf = (paper, includeAnswers = true) => {
     if (!paper.isFreeSample && !hasExamPass) {
@@ -280,7 +455,7 @@ export default function MockExamsPage() {
                   Exam Pass · $4.99
                 </button>
                 <button type="button" className="nu-btn nu-btn-outline" style={{ color: "#fff", borderColor: "#64748b" }} onClick={unlockAllAccess}>
-                  All-Access (83 Units) · $34.99
+                  All-Access ({catalog?.courses?.length || 85} Units) · $34.99
                 </button>
               </div>
             </div>
@@ -293,7 +468,7 @@ export default function MockExamsPage() {
                   <button
                     type="button"
                     className={`nu-tab ${modeTab === "essays" ? "active" : ""}`}
-                    onClick={() => setModeTab("essays")}
+                    onClick={() => setSearchParams({})}
                   >
                     <FileText size={15} style={{ marginRight: 6, verticalAlign: "text-bottom" }} />
                     UHPAB / UNMEB Past Papers Archive ({rawPapers.length})
@@ -301,7 +476,7 @@ export default function MockExamsPage() {
                   <button
                     type="button"
                     className={`nu-tab ${modeTab === "mcq" ? "active" : ""}`}
-                    onClick={() => setModeTab("mcq")}
+                    onClick={() => setSearchParams({ mode: "mcq" })}
                   >
                     <CheckCircle2 size={15} style={{ marginRight: 6, verticalAlign: "text-bottom" }} />
                     Timed MCQ Speed &amp; Full Mock Drills ({(data.exams || []).length})
@@ -421,6 +596,14 @@ export default function MockExamsPage() {
                         <option key={y} value={y}>{y === "All" ? "All Sittings (2019–2025)" : `${y} Examination Series`}</option>
                       ))}
                     </select>
+                    <button
+                      type="button"
+                      onClick={() => setFreeOnly((v) => !v)}
+                      className={`nu-btn ${freeOnly ? "nu-btn-primary" : "nu-btn-outline"}`}
+                      style={{ height: 42, fontSize: "0.84rem", justifyContent: "center" }}
+                    >
+                      <Sparkles size={14} /> {freeOnly ? `Showing Free Samples (${freeSampleCount})` : `Free Samples Only (${freeSampleCount})`}
+                    </button>
                   </div>
 
                   <div style={{ fontSize: "0.86rem", color: "var(--nu-ink-muted)", marginBottom: 14 }}>
@@ -437,6 +620,7 @@ export default function MockExamsPage() {
                   >
                     {visiblePapersSlice.map((paper) => {
                       const unlocked = paper.isFreeSample || hasExamPass;
+                      const bestPct = bestScoreFor(paper.id);
                       return (
                         <article
                           key={paper.id}
@@ -451,9 +635,16 @@ export default function MockExamsPage() {
                           }}
                         >
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                            <span className={`nu-badge ${unlocked ? "nu-badge-free" : "nu-badge-highyield"}`}>
-                              {paper.isFreeSample ? "Free Sample Paper" : unlocked ? "Unlocked" : "Exam Pass ($4.99)"}
-                            </span>
+                            <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                              <span className={`nu-badge ${unlocked ? "nu-badge-free" : "nu-badge-highyield"}`}>
+                                {paper.isFreeSample ? "Free Sample Paper" : unlocked ? "Unlocked" : "Exam Pass ($4.99)"}
+                              </span>
+                              {bestPct !== null && (
+                                <span style={{ padding: "2px 8px", borderRadius: 999, fontSize: "0.72rem", fontWeight: 700, background: bestPct >= 60 ? CORRECT_BADGE_BG : WRONG_BADGE_BG, color: bestPct >= 60 ? CORRECT_TEXT : WRONG_TEXT }}>
+                                  Best: {bestPct}%
+                                </span>
+                              )}
+                            </div>
                             <span style={{ fontSize: "0.8rem", color: "var(--nu-ink-muted)", display: "inline-flex", alignItems: "center", gap: 4 }}>
                               <Clock size={13} /> {paper.duration} min · {paper.totalMarks} Marks
                             </span>
@@ -520,12 +711,20 @@ export default function MockExamsPage() {
                 >
                   {data.exams.map((ex) => {
                     const unlocked = ex.isFreeSample || hasExamPass;
+                    const bestPct = bestScoreFor(ex.id);
                     return (
                       <article key={ex.id} style={{ border: "1px solid var(--nu-border)", borderRadius: 12, padding: 22, background: "#fff", display: "flex", flexDirection: "column", gap: 10 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                          <span className={`nu-badge ${unlocked ? "nu-badge-free" : "nu-badge-highyield"}`}>
-                            {ex.isFreeSample ? "Free Sample" : unlocked ? "Unlocked" : "Exam Pass ($4.99)"}
-                          </span>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                            <span className={`nu-badge ${unlocked ? "nu-badge-free" : "nu-badge-highyield"}`}>
+                              {ex.isFreeSample ? "Free Sample" : unlocked ? "Unlocked" : "Exam Pass ($4.99)"}
+                            </span>
+                            {bestPct !== null && (
+                              <span style={{ padding: "2px 8px", borderRadius: 999, fontSize: "0.72rem", fontWeight: 700, background: bestPct >= 60 ? CORRECT_BADGE_BG : WRONG_BADGE_BG, color: bestPct >= 60 ? CORRECT_TEXT : WRONG_TEXT }}>
+                                Best: {bestPct}%
+                              </span>
+                            )}
+                          </div>
                           <span style={{ fontSize: "0.82rem", color: "var(--nu-ink-muted)", display: "inline-flex", alignItems: "center", gap: 4 }}>
                             <Clock size={14} /> {ex.duration} min
                           </span>
@@ -599,7 +798,7 @@ export default function MockExamsPage() {
                   <button type="button" className="nu-btn nu-btn-outline" onClick={() => toggleAllRubrics(false)}>
                     <EyeOff size={14} /> Hide Answers
                   </button>
-                  <button type="button" className="nu-btn nu-btn-outline" onClick={() => setActiveEssayPaper(null)}>
+                  <button type="button" className="nu-btn nu-btn-outline" onClick={() => { setActiveEssayPaper(null); setTimerRunning(false); setSearchParams({}); }}>
                     Back to {rawPapers.length} Papers
                   </button>
                 </div>
@@ -615,6 +814,83 @@ export default function MockExamsPage() {
 
                 return (
                 <section style={{ marginBottom: 28 }}>
+                  {/* Sticky Exam Status & Timer Bar */}
+                  <div
+                    style={{
+                      position: "sticky",
+                      top: 68,
+                      zIndex: 20,
+                      marginBottom: 16,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      background: "rgba(255,255,255,0.96)",
+                      backdropFilter: "blur(6px)",
+                      border: "1px solid var(--nu-border)",
+                      boxShadow: "0 4px 14px rgba(15,23,42,0.06)",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 10
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 6,
+                          padding: "4px 10px",
+                          borderRadius: 999,
+                          fontWeight: 800,
+                          fontSize: "0.84rem",
+                          background: secondsLeft <= 60 ? WRONG_BADGE_BG : secondsLeft <= 300 ? "#FEF3C7" : NAVY_BG,
+                          color: secondsLeft <= 60 ? WRONG_TEXT : secondsLeft <= 300 ? "#92400E" : NAVY_TEXT
+                        }}
+                      >
+                        <Clock size={14} /> {formatTimer(secondsLeft)}
+                      </span>
+                      {!showSectionAKey && (
+                        <button
+                          type="button"
+                          onClick={() => setTimerRunning((v) => !v)}
+                          className="nu-btn nu-btn-outline"
+                          style={{ padding: "4px 10px", fontSize: "0.76rem", minHeight: 0 }}
+                        >
+                          {timerRunning ? <><Pause size={13} /> Pause</> : <><Play size={13} /> Resume</>}
+                        </button>
+                      )}
+                      <div style={{ fontSize: "0.82rem", color: "#334155", fontWeight: 600 }}>
+                        Answered <strong>{answeredSecA}</strong> / {secA.length}
+                      </div>
+                      <div style={{ width: 96, height: 6, background: "#e2e8f0", borderRadius: 999, overflow: "hidden" }}>
+                        <div style={{ width: `${secA.length ? Math.round((answeredSecA / secA.length) * 100) : 0}%`, height: "100%", background: "var(--nu-purple)" }} />
+                      </div>
+                    </div>
+
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      {showSectionAKey && answeredSecA > 0 && secA.length - correctSecA > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setMissedOnlyPaper((v) => !v)}
+                          className={`nu-btn ${missedOnlyPaper ? "nu-btn-primary" : "nu-btn-outline"}`}
+                          style={{ fontSize: "0.78rem", padding: "5px 10px", minHeight: 0 }}
+                        >
+                          {missedOnlyPaper ? "Show All" : `Missed Only (${secA.length - correctSecA})`}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className={`nu-btn ${showSectionAKey ? "nu-btn-outline" : "nu-btn-primary"}`}
+                        style={{ fontSize: "0.82rem", padding: "6px 12px", minHeight: 0 }}
+                        onClick={() => gradePaperSectionA(secA)}
+                      >
+                        {showSectionAKey ? <EyeOff size={14} /> : <CheckCircle2 size={14} />}
+                        {showSectionAKey ? "Hide Section A Answers" : "Check & Grade Section A"}
+                      </button>
+                    </div>
+                  </div>
+
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
                     <div>
                       <h3 style={{ margin: 0, color: "#0f172a" }}>
@@ -622,19 +898,10 @@ export default function MockExamsPage() {
                       </h3>
                       {!showSectionAKey && (
                         <small style={{ color: "#64748b" }}>
-                          Answered {answeredSecA} of {secA.length} · Select an option, then check answers to see green/red grading
+                          Draft answers auto-save locally · Select an option, then grade to see green/red feedback
                         </small>
                       )}
                     </div>
-                    <button
-                      type="button"
-                      className={`nu-btn ${showSectionAKey ? "nu-btn-outline" : "nu-btn-primary"}`}
-                      style={{ fontSize: "0.82rem" }}
-                      onClick={() => setShowSectionAKey((v) => !v)}
-                    >
-                      {showSectionAKey ? <EyeOff size={14} /> : <CheckCircle2 size={14} />}
-                      {showSectionAKey ? "Hide Section A Answers" : "Check & Grade Section A"}
-                    </button>
                   </div>
 
                   {showSectionAKey && (
@@ -668,13 +935,22 @@ export default function MockExamsPage() {
                         </span>
                       </div>
                       {answeredSecA > 0 && (
-                        <div style={{ display: "flex", gap: 8, fontSize: "0.78rem", fontWeight: 700 }}>
+                        <div style={{ display: "flex", gap: 8, fontSize: "0.78rem", fontWeight: 700, alignItems: "center", flexWrap: "wrap" }}>
                           <span style={{ padding: "2px 9px", borderRadius: 999, background: CORRECT_BADGE_BG, color: CORRECT_TEXT }}>
                             {correctSecA} Correct
                           </span>
                           <span style={{ padding: "2px 9px", borderRadius: 999, background: WRONG_BADGE_BG, color: WRONG_TEXT }}>
                             {answeredSecA - correctSecA} Incorrect
                           </span>
+                          {correctSecA < secA.length && (
+                            <Link
+                              to={`/topics?q=${encodeURIComponent(resolvedActivePaper.subject || resolvedActivePaper.title)}`}
+                              className="nu-btn nu-btn-outline"
+                              style={{ fontSize: "0.76rem", padding: "3px 10px", minHeight: 0, background: "#fff" }}
+                            >
+                              <BookOpen size={13} /> Review {resolvedActivePaper.subject || "Topic"} Notes
+                            </Link>
+                          )}
                         </div>
                       )}
                     </div>
@@ -686,6 +962,7 @@ export default function MockExamsPage() {
                       const hasChosen = chosen !== undefined;
                       const userIsCorrect = showSectionAKey && hasChosen && chosen === Number(q.answerIndex);
                       const userIsWrong = showSectionAKey && hasChosen && chosen !== Number(q.answerIndex);
+                      if (showSectionAKey && missedOnlyPaper && userIsCorrect) return null;
 
                       return (
                         <div
@@ -887,15 +1164,97 @@ export default function MockExamsPage() {
             </div>
           ) : (
             <div style={{ maxWidth: 820, margin: "0 auto" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, paddingBottom: 12, borderBottom: "1px solid var(--nu-border)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14, paddingBottom: 12, borderBottom: "1px solid var(--nu-border)" }}>
                 <div>
                   <h2 style={{ margin: 0 }}>{activeExam.title}</h2>
                   <small style={{ color: "var(--nu-ink-muted)" }}>{examQuestions.length} questions · {activeExam.duration} minutes</small>
                 </div>
-                <button type="button" className="nu-btn nu-btn-outline" onClick={() => setActiveExam(null)}>
+                <button type="button" className="nu-btn nu-btn-outline" onClick={() => { setActiveExam(null); setTimerRunning(false); setSearchParams({ mode: "mcq" }); }}>
                   Exit Exam
                 </button>
               </div>
+
+              {/* Sticky Drill Status & Timer Bar */}
+              {(() => {
+                const answeredDrill = Object.keys(answers).length;
+                return (
+                  <div
+                    style={{
+                      position: "sticky",
+                      top: 68,
+                      zIndex: 20,
+                      marginBottom: 18,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      background: "rgba(255,255,255,0.96)",
+                      backdropFilter: "blur(6px)",
+                      border: "1px solid var(--nu-border)",
+                      boxShadow: "0 4px 14px rgba(15,23,42,0.06)",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 10
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 6,
+                          padding: "4px 10px",
+                          borderRadius: 999,
+                          fontWeight: 800,
+                          fontSize: "0.84rem",
+                          background: secondsLeft <= 60 ? WRONG_BADGE_BG : secondsLeft <= 300 ? "#FEF3C7" : NAVY_BG,
+                          color: secondsLeft <= 60 ? WRONG_TEXT : secondsLeft <= 300 ? "#92400E" : NAVY_TEXT
+                        }}
+                      >
+                        <Clock size={14} /> {formatTimer(secondsLeft)}
+                      </span>
+                      {!submitted && (
+                        <button
+                          type="button"
+                          onClick={() => setTimerRunning((v) => !v)}
+                          className="nu-btn nu-btn-outline"
+                          style={{ padding: "4px 10px", fontSize: "0.76rem", minHeight: 0 }}
+                        >
+                          {timerRunning ? <><Pause size={13} /> Pause</> : <><Play size={13} /> Resume</>}
+                        </button>
+                      )}
+                      <div style={{ fontSize: "0.82rem", color: "#334155", fontWeight: 600 }}>
+                        Answered <strong>{answeredDrill}</strong> / {examQuestions.length}
+                      </div>
+                      <div style={{ width: 96, height: 6, background: "#e2e8f0", borderRadius: 999, overflow: "hidden" }}>
+                        <div style={{ width: `${examQuestions.length ? Math.round((answeredDrill / examQuestions.length) * 100) : 0}%`, height: "100%", background: "var(--nu-purple)" }} />
+                      </div>
+                    </div>
+
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      {!submitted ? (
+                        <button
+                          type="button"
+                          className="nu-btn nu-btn-primary"
+                          style={{ fontSize: "0.82rem", padding: "6px 14px", minHeight: 0 }}
+                          onClick={gradeActiveExam}
+                        >
+                          Submit &amp; Grade
+                        </button>
+                      ) : examQuestions.length - score > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setMissedOnlyDrill((v) => !v)}
+                          className={`nu-btn ${missedOnlyDrill ? "nu-btn-primary" : "nu-btn-outline"}`}
+                          style={{ fontSize: "0.78rem", padding: "5px 10px", minHeight: 0 }}
+                        >
+                          {missedOnlyDrill ? "Show All" : `Missed Only (${examQuestions.length - score})`}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {submitted && (() => {
                 const pct = examQuestions.length ? Math.round((score / examQuestions.length) * 100) : 0;
@@ -927,16 +1286,31 @@ export default function MockExamsPage() {
                       {score} correct (green) · {examQuestions.length - score} incorrect/unanswered (red). Review each rationale below.
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="nu-btn nu-btn-primary"
-                    onClick={() => {
-                      setAnswers({});
-                      setSubmitted(false);
-                    }}
-                  >
-                    <RotateCcw size={15} /> Retry Paper
-                  </button>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    {score < examQuestions.length && (
+                      <Link
+                        to="/topics"
+                        className="nu-btn nu-btn-outline"
+                        style={{ background: "#fff" }}
+                      >
+                        <BookOpen size={15} /> Review Study Topics
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      className="nu-btn nu-btn-primary"
+                      onClick={() => {
+                        writeMockDraft(`exam:${activeExam.id}`, null);
+                        setAnswers({});
+                        setSubmitted(false);
+                        setMissedOnlyDrill(false);
+                        setSecondsLeft((activeExam.duration || 60) * 60);
+                        setTimerRunning(true);
+                      }}
+                    >
+                      <RotateCcw size={15} /> Retry Paper
+                    </button>
+                  </div>
                 </div>
                 );
               })()}
@@ -946,6 +1320,7 @@ export default function MockExamsPage() {
                   const chosen = answers[qi];
                   const userIsCorrect = submitted && chosen === q.answerIndex;
                   const userIsWrong = submitted && chosen !== q.answerIndex;
+                  if (submitted && missedOnlyDrill && userIsCorrect) return null;
                   return (
                     <div
                       key={q.id}
@@ -1066,7 +1441,7 @@ export default function MockExamsPage() {
                   <button
                     type="button"
                     className="nu-btn nu-btn-primary nu-btn-lg"
-                    onClick={() => setSubmitted(true)}
+                    onClick={gradeActiveExam}
                   >
                     Submit &amp; Grade Exam
                   </button>
