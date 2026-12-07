@@ -1,6 +1,9 @@
-import { jsPDF } from "jspdf";
-import QRCode from "qrcode";
 import { getEbookTheme } from "./ebookThemes";
+
+async function loadJsPdf() {
+  const { jsPDF } = await import("jspdf");
+  return jsPDF;
+}
 
 function cleanPdfText(raw = "") {
   return String(raw || "")
@@ -35,7 +38,8 @@ export function resolvePastPaper(paper, archiveData) {
  * (never opens the browser print dialog). All answers, rationales, marking
  * guides, and model answers render in Dark Navy RGB (15, 41, 66).
  */
-export function downloadPastPaperPdf(paper, { includeAnswers = true } = {}) {
+export async function downloadPastPaperPdf(paper, { includeAnswers = true } = {}) {
+  const jsPDF = await loadJsPdf();
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -208,8 +212,9 @@ export function downloadPastPaperPdf(paper, { includeAnswers = true } = {}) {
  *  - Interior: Chapter divider banners, running headers, edge thumb tabs, clinical callout cards,
  *    bold lead-in terms, and shaded Master Bibliography.
  */
-export function downloadEbookPdf(ebook, themeOverrideId = "") {
+export async function downloadEbookPdf(ebook, themeOverrideId = "") {
   if (!ebook) return;
+  const jsPDF = await loadJsPdf();
   const theme = getEbookTheme(ebook, themeOverrideId);
   const P = theme.primaryRgb;
   const A = theme.accentRgb;
@@ -519,6 +524,7 @@ export function downloadEbookPdf(ebook, themeOverrideId = "") {
  */
 export async function downloadCertificatePdf(certificate, learnerName) {
   if (!certificate) return;
+  const jsPDF = await loadJsPdf();
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "landscape" });
   const w = doc.internal.pageSize.getWidth();
   const h = doc.internal.pageSize.getHeight();
@@ -612,6 +618,7 @@ export async function downloadCertificatePdf(certificate, learnerName) {
   try {
     const verifyCode = String(certificate.certificateCode || "NU-VERIFY");
     const verifyUrl = `https://nursinguganda.com/my-learning?verify=${encodeURIComponent(verifyCode)}`;
+    const { default: QRCode } = await import("qrcode");
     const qrDataUrl = await QRCode.toDataURL(verifyUrl, {
       width: 180,
       margin: 1,
@@ -774,7 +781,8 @@ function drawGridTable(doc, startX, startY, colWidths, headers, rows, headerRgb 
 /**
  * Generates and downloads clean structured Nursing Ward & Practical Exam Templates directly as `.pdf`.
  */
-export function downloadNursingTemplatePdf(templateId, { withSample = true } = {}) {
+export async function downloadNursingTemplatePdf(templateId, { withSample = true } = {}) {
+  const jsPDF = await loadJsPdf();
   const tpl = NURSING_TEMPLATES.find((t) => t.id === templateId) || NURSING_TEMPLATES[0];
   const isLandscape = tpl.orientation.toLowerCase().includes("landscape");
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: isLandscape ? "landscape" : "portrait" });
@@ -960,8 +968,9 @@ export function downloadNursingTemplatePdf(templateId, { withSample = true } = {
  * Exports an entire NCLEX-RN Course Unit (all topics, structured study tables,
  * takeaways, and textbooks references) as a crisp Obsidian Black & Blue PDF.
  */
-export function exportNclexUnitPdf(unit) {
+export async function exportNclexUnitPdf(unit) {
   if (!unit) return;
+  const jsPDF = await loadJsPdf();
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();

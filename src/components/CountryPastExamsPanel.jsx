@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, ClipboardCheck, Download, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { Link } from "react-router-dom";
+import { BookOpen, CheckCircle2, ClipboardCheck, Download, Eye, EyeOff, RotateCcw } from "lucide-react";
 import ReferencesBox from "./ReferencesBox";
+import { COUNTRY_META } from "../data/countryCurricula";
 import { downloadPastPaperPdf } from "../utils/pdfExport";
 
 /**
@@ -251,6 +253,48 @@ export default function CountryPastExamsPanel({ countryKey, countryName, examBad
             </button>
           )}
         </div>
+
+        {submitted && score < mcqs.length && (() => {
+          const missedDomains = Array.from(
+            new Set(
+              mcqs
+                .filter((q) => answers[q.id] !== q.answerIndex)
+                .map((q) => q.domain)
+                .filter(Boolean)
+            )
+          );
+          const countryRoute = COUNTRY_META[countryKey]?.route || "/topics";
+          return (
+            <div
+              style={{
+                marginTop: 16,
+                padding: "14px 16px",
+                borderRadius: 6,
+                background: "#fffbeb",
+                border: "1px solid #fde68a",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12
+              }}
+            >
+              <div style={{ fontSize: "0.86rem", color: "#1c1d1f" }}>
+                <strong>Weak-Area Remediation ({mcqs.length - score} missed):</strong>{" "}
+                {missedDomains.length > 0
+                  ? `Focus your revision on ${missedDomains.slice(0, 3).join(", ")}.`
+                  : `Review the rationales above and revisit ${countryName || "your"} study topics.`}
+              </div>
+              <Link
+                to={`${countryRoute}?tab=topics`}
+                className="nu-btn nu-btn-outline"
+                style={{ fontSize: "0.82rem", padding: "6px 12px" }}
+              >
+                <BookOpen size={14} /> Review {countryName || "Study"} Topics
+              </Link>
+            </div>
+          );
+        })()}
 
         {/* Section B: Country Structured Short-Essays / OSCE Prompts (when applicable) */}
         {structuredPrompts.length > 0 && (

@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronRight,
   FileText,
+  Globe2,
   GraduationCap,
   HeartPulse,
   LogOut,
@@ -1134,8 +1135,68 @@ export default function Navbar() {
               </div>
 
               <div className="nu-mobile-drawer-body">
+                {countryCtx && (
+                  <>
+                    <div className="nu-mobile-sec-title" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                      <CountryFlag code={countryCtx.meta.flag} width={14} />
+                      <span>{countryCtx.meta.academy}</span>
+                    </div>
+                    <Link to={countryCtx.meta.route} className="nu-mobile-link" onClick={() => setMobileOpen(false)}>
+                      <span className="nu-mobile-link-left">
+                        <Globe2 size={17} color="#0b57d0" />
+                        <span>{countryCtx.meta.shortName} Overview</span>
+                      </span>
+                      <ChevronRight size={16} />
+                    </Link>
+                    {(countryCtx.meta.key === "usa" || countryCtx.meta.key === "canada") && (
+                      <Link to="/nclex-rn" className="nu-mobile-link" style={{ color: "#0b57d0", fontWeight: 700 }} onClick={() => setMobileOpen(false)}>
+                        <span className="nu-mobile-link-left">
+                          <GraduationCap size={17} color="#0b57d0" />
+                          <span>NCLEX-RN ($99)</span>
+                        </span>
+                        <ChevronRight size={16} />
+                      </Link>
+                    )}
+                    <Link to={`${countryCtx.meta.route}?tab=curriculum`} className="nu-mobile-link" onClick={() => setMobileOpen(false)}>
+                      <span className="nu-mobile-link-left">
+                        <BookOpen size={17} />
+                        <span>{countryCtx.meta.shortName} Courses</span>
+                      </span>
+                      <ChevronRight size={16} />
+                    </Link>
+                    <Link to={`${countryCtx.meta.route}?tab=topics`} className="nu-mobile-link" onClick={() => setMobileOpen(false)}>
+                      <span className="nu-mobile-link-left">
+                        <FileText size={17} />
+                        <span>{countryCtx.meta.shortName} Topics</span>
+                      </span>
+                      <ChevronRight size={16} />
+                    </Link>
+                    <Link to={`${countryCtx.meta.route}?tab=practice`} className="nu-mobile-link" style={{ fontWeight: 700, color: "#0b57d0" }} onClick={() => setMobileOpen(false)}>
+                      <span className="nu-mobile-link-left">
+                        <Award size={17} color="#0b57d0" />
+                        <span>Past Exams &amp; Labs</span>
+                      </span>
+                      <ChevronRight size={16} />
+                    </Link>
+                    <Link to={`${countryCtx.meta.route}?tab=roadmap`} className="nu-mobile-link" onClick={() => setMobileOpen(false)}>
+                      <span className="nu-mobile-link-left">
+                        <Stethoscope size={17} />
+                        <span>Licensure Roadmap</span>
+                      </span>
+                      <ChevronRight size={16} />
+                    </Link>
+                    <Link to={`${countryCtx.meta.route}?tab=offers`} className="nu-mobile-link" onClick={() => setMobileOpen(false)}>
+                      <span className="nu-mobile-link-left">
+                        <ShoppingCart size={17} />
+                        <span>{countryCtx.meta.shortName} Prep Bundle</span>
+                      </span>
+                      <ChevronRight size={16} />
+                    </Link>
+                  </>
+                )}
+
                 {/* Expandable Primary Study Submenus */}
-                <div className="nu-mobile-sec-title">Learn &amp; Dashboard</div>
+                <div className="nu-mobile-sec-title" style={countryCtx ? { marginTop: 14 } : undefined}>Learn &amp; Dashboard</div>
                 <div className="nu-mobile-prog-group">
                   <button
                     type="button"

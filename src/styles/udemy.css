@@ -3915,6 +3915,64 @@ img {
   color: #ffffff;
   letter-spacing: 0.04em;
 }
+.nu-textbook-cover.is-light-cover {
+  box-shadow: inset 0 -10px 24px rgba(15, 23, 42, 0.07);
+}
+.nu-textbook-cover > .nu-textbook-topbar,
+.nu-textbook-cover > .nu-textbook-body,
+.nu-textbook-cover > .nu-textbook-foot {
+  position: relative;
+  z-index: 2;
+}
+.nu-cover-deco-split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 1;
+}
+.nu-cover-deco-triangle {
+  position: absolute;
+  top: 26px;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 68px solid #e5b7bc;
+  border-left: 68px solid transparent;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 1;
+}
+.nu-cover-deco-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 92px;
+  pointer-events: none;
+  z-index: 1;
+}
+.nu-cover-ecg-line {
+  width: 100%;
+  height: 16px;
+  display: block;
+  margin: 2px 0;
+}
+.nu-cover--frame .nu-textbook-window {
+  border-width: 3px;
+  box-shadow: 0 6px 16px rgba(9, 54, 107, 0.16);
+}
+.nu-cover--frosted .nu-textbook-window {
+  box-shadow: 0 6px 16px rgba(15, 43, 76, 0.12);
+}
+.nu-cover--swiss .nu-textbook-title {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
 
 /* ── Nursing Uganda NU loader ────────────────────────────────────────────── */
 @keyframes nuSpinCw {

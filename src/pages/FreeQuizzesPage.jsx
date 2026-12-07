@@ -322,6 +322,32 @@ export default function FreeQuizzesPage() {
                       </Link>
                     </div>
                   </div>
+                  {result.score < result.totalQuestions && (
+                    <div
+                      style={{
+                        marginTop: 14,
+                        paddingTop: 12,
+                        borderTop: "1px solid rgba(0,0,0,0.08)",
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 10
+                      }}
+                    >
+                      <div style={{ fontSize: "0.85rem", color: "#1f2937" }}>
+                        <strong>Review Missed Topics ({result.totalQuestions - result.score} missed):</strong>{" "}
+                        Re-read the core clinical notes for <em>{activeTopic.title}</em> before retaking.
+                      </div>
+                      <Link
+                        to={`/topics?q=${encodeURIComponent(activeTopic.title.split("(")[0].trim())}`}
+                        className="nu-btn nu-btn-outline"
+                        style={{ fontSize: "0.82rem", padding: "6px 12px" }}
+                      >
+                        Study {activeTopic.title.split("(")[0].trim()} Notes →
+                      </Link>
+                    </div>
+                  )}
                 </div>
               )}
 

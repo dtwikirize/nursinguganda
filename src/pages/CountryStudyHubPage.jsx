@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,6 +25,8 @@ import CountryPastExamsPanel from "../components/CountryPastExamsPanel";
 import NursingLoader from "../components/NursingLoader";
 import { setPageSeo } from "../components/RouteSeo";
 import { LessonSections } from "../components/TopicVisuals";
+import { formatUgxApprox, formatUsd, useApp } from "../context/AppContext";
+import { getAllAccessCartItem } from "../utils/offers";
 import {
   getCountryHubOfflineUrls,
   isOfflinePackSaved,
@@ -181,7 +183,11 @@ const COUNTRY_FEATURED_PLATES = {
 export default function CountryStudyHubPage({ forcedSlug = "" }) {
   const { countrySlug: paramSlug } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { catalog, enrollments, addToCart, user } = useApp();
+  const hasAllAccess = Boolean(user?.isAdmin) || enrollments.includes("all-access-pass");
+  const allAccessItem = useMemo(() => getAllAccessCartItem(catalog?.courses || []), [catalog?.courses]);
   const targetSlug = canonicalCountrySlug(forcedSlug || paramSlug || "united-kingdom-nmc");
   const countryKey = SLUG_TO_COUNTRY_KEY[targetSlug] || null;
   const countryMeta = countryKey ? COUNTRY_META[countryKey] : null;
@@ -1375,24 +1381,52 @@ export default function CountryStudyHubPage({ forcedSlug = "" }) {
                   </ul>
                 </div>
                 <div style={{ flex: "0 1 280px", background: "#f7f9fa", border: "1px solid #d1d7dc", borderRadius: 4, padding: 20 }}>
-                  <div style={{ fontSize: "0.78rem", color: "#6a6f73", fontWeight: 700 }}>Full Prep Access</div>
-                  <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "6px 0 14px" }}>
-                    <strong style={{ fontSize: "2rem", color: "#1c1d1f" }}>{curriculum.premiumOffer.price}</strong>
-                    <span style={{ textDecoration: "line-through", color: "#6a6f73", fontSize: "0.95rem" }}>{curriculum.premiumOffer.compareAt}</span>
+                  <div style={{ fontSize: "0.78rem", color: "#6a6f73", fontWeight: 700 }}>
+                    {hasAllAccess ? "All-Access Active" : "Full Platform All-Access Pass"}
                   </div>
-                  <Link
-                    to={curriculum.premiumOffer.ctaTo}
-                    className="nu-btn nu-btn-primary"
-                    style={{ width: "100%", justifyContent: "center", marginBottom: 10 }}
-                  >
-                    {curriculum.premiumOffer.ctaLabel} <ArrowRight size={15} />
-                  </Link>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "6px 0 4px" }}>
+                    <strong style={{ fontSize: "2rem", color: "#1c1d1f" }}>{formatUsd(allAccessItem.priceUsd)}</strong>
+                    <span style={{ fontSize: "0.82rem", color: "#6a6f73" }}>
+                      ({formatUgxApprox(allAccessItem.priceUsd)})
+                    </span>
+                  </div>
+                  <div style={{ fontSize: "0.76rem", color: "#6a6f73", marginBottom: 14 }}>
+                    Covers all {catalog?.courses?.length || 85} courses, 109+ mock papers &amp; {countryMeta?.shortName} study tracks.
+                  </div>
+                  {hasAllAccess ? (
+                    <Link
+                      to="/my-learning"
+                      className="nu-btn nu-btn-primary"
+                      style={{ width: "100%", justifyContent: "center", marginBottom: 10 }}
+                    >
+                      All-Access Unlocked · Go to Learning <ArrowRight size={15} />
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      className="nu-btn nu-btn-primary"
+                      style={{ width: "100%", justifyContent: "center", marginBottom: 10 }}
+                      onClick={() => {
+                        addToCart(allAccessItem);
+                        navigate("/checkout");
+                      }}
+                    >
+                      Unlock Full Access · {formatUsd(allAccessItem.priceUsd)} <ArrowRight size={15} />
+                    </button>
+                  )}
                   <Link
                     to={`${countryMeta.route}?tab=topics`}
                     className="nu-btn nu-btn-outline"
-                    style={{ width: "100%", justifyContent: "center" }}
+                    style={{ width: "100%", justifyContent: "center", marginBottom: 8 }}
                   >
                     Browse {countryMeta.shortName} Study Topics
+                  </Link>
+                  <Link
+                    to={curriculum.premiumOffer.ctaTo}
+                    className="nu-btn nu-btn-outline"
+                    style={{ width: "100%", justifyContent: "center" }}
+                  >
+                    {curriculum.premiumOffer.ctaLabel}
                   </Link>
                 </div>
               </div>
