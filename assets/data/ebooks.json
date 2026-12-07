@@ -28,6 +28,13 @@
                   "text": "By the end of this unit, the student shall be able to:"
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/digestive-tooth-structure.webp",
+                  "alt": "Coronal section of a molar tooth labeling crown, neck, root, enamel, dentin, gums, pulp, cementum, alveolar bone, and neurovascular supply",
+                  "caption": "Anatomy of a Tooth & Human Dentition — Details crown/neck/root divisions, enamel, dentine, cementum, neurovascular pulp cavity, and adult permanent (32) vs deciduous (20) dental formulas.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "bullet",
                   "text": "Identify various parts of the human body and their functions."
                 },
@@ -363,6 +370,13 @@
                 {
                   "type": "paragraph",
                   "text": "The human body is a biological machine that does not exist alone. Rather, it exists within two distinct environments that constantly interact to maintain life, health, and functionality. To understand human physiology, we must first understand the boundaries and contents of these two environments."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/female-reproductive-internal-external-organs.webp",
+                  "alt": "Side-by-side external vulval anatomy and coronal cutaway of internal uterus, endometrium, myometrium, fallopian tubes, fimbriae, ovaries, cervix, and vagina",
+                  "caption": "Internal & External Female Reproductive Organs — Clean dual anatomical view of external genitalia (mons pubis, clitoris, urethral orifice, labia majora/minora, introitus, perineum) and internal organs (uterine fundus, endometrium, myometrium, fallopian tubes, ovaries, cervix, vagina).",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -499,6 +513,13 @@
                 {
                   "type": "paragraph",
                   "text": "By the end of this unit, the student shall be able to:"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/atoms-molecules-epithelial-tissues.webp",
+                  "alt": "Chemical building blocks (atom, water molecule, compound) paired with primary epithelial tissue types (squamous, cuboidal, columnar, stratified)",
+                  "caption": "Atoms, Molecules, Compounds & Epithelial Tissues — Connects foundational chemistry (atoms, molecules, compounds) with the four primary epithelial tissue morphologies lining body surfaces, alveoli, renal tubules, and GI mucosa.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -789,6 +810,13 @@
                   "text": "By the end of this unit, the student shall be able to:"
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/whole-blood-composition-formed-elements.webp",
+                  "alt": "Centrifuged blood tube showing 55% plasma, <1% buffy coat, and 45% erythrocytes alongside magnified RBCs, WBCs, and platelets",
+                  "caption": "Whole Blood Composition & Formed Elements — Separates whole blood by centrifugation into straw-gold Plasma (55%), the Buffy Coat (<1% leukocytes and platelets), and Hematocrit/Erythrocytes (45%), with detailed cellular morphology.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "bullet",
                   "text": "Identify **various parts of the human body** and their functions."
                 },
@@ -965,6 +993,13 @@
                   "text": "By the end of this unit, the student shall be able to:"
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/medsurg-cardiovascular-mi-hf.webp",
+                  "alt": "Myocardial infarction coronary thrombus cutaway paired with normal versus atherosclerotic narrowed coronary artery",
+                  "caption": "Cardiovascular Emergencies: Myocardial Infarction & CAD — Illustrates acute coronary arterial occlusion causing myocardial ischaemic necrosis alongside progressive lipid plaque narrowing of the coronary lumen.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "bullet",
                   "text": "Identify **various parts of the human body** and their functions."
                 },
@@ -1127,6 +1162,13 @@
                 {
                   "type": "paragraph",
                   "text": "By the end of this unit, the student shall be able to:"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/medsurg-ntds-filariasis-schisto.webp",
+                  "alt": "Clinical bilateral lower-limb elephantiasis lymphoedema paired with CDC schistosomiasis freshwater snail transmission life cycle",
+                  "caption": "Tropical NTDs: Lymphatic Filariasis & Schistosomiasis — Illustrates chronic Wuchereria bancrofti lymphatic obstruction (elephantiasis) alongside snail-borne Schistosoma cercariae transmission to human portal and bladder veins.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -1361,6 +1403,24 @@
           ],
           "citation": "Ernstmeyer K, Christman E, editors. Nursing Fundamentals. 2nd ed. Eau Claire (WI): Chippewa Valley Technical College / Open RN; 2023."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/digestive-tooth-structure.webp",
+          "caption": "Anatomy of a Tooth & Human Dentition"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/female-reproductive-internal-external-organs.webp",
+          "caption": "Internal & External Female Reproductive Organs"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/atoms-molecules-epithelial-tissues.webp",
+          "caption": "Atoms, Molecules, Compounds & Epithelial Tissues"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/whole-blood-composition-formed-elements.webp",
+          "caption": "Whole Blood Composition & Formed Elements"
+        }
       ]
     },
     {
@@ -1388,6 +1448,13 @@
                 {
                   "type": "paragraph",
                   "text": "Terms used in Medical Nursing gives the foundation for recognizing disease patterns early, preventing avoidable complications and planning nursing care that fits the patient's condition and home situation."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/anatomical-position-directional-terms.webp",
+                  "alt": "Anterior and lateral human figures illustrating Superior, Inferior, Medial, Lateral, Proximal, Distal, Anterior, and Posterior directional terms",
+                  "caption": "Standard Anatomical Position & Directional Terms — Anterior and lateral clinical reference illustrating standard anatomical position (erect, palms forward) and paired directional terms used in patient assessment and surgical charting.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -1538,6 +1605,13 @@
                   "text": "General causes of disease in the human body gives the foundation for recognizing disease patterns early, preventing avoidable complications and planning nursing care that fits the patient's condition and home situation."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/levels-of-structural-organization.webp",
+                  "alt": "Diagram showing the 9 levels of structural organization from atom and molecule to organelle, cell, tissue, organ, organ system, and human organism",
+                  "caption": "Levels of Structural Organization in the Human Body — Traces the biological hierarchy from subatomic particles and molecules up to specialized cells, tissues, organs, integrated organ systems, and the complete human organism.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "paragraph",
                   "text": "In Certificate in Nursing - CN211: Medical Nursing (I) and Pharmacology (I), study general causes of disease in the human body by linking the disease process to the patient's symptoms, the nurse's observations, immediate comfort needs, medicines or procedures ordered, and prevention of complications."
                 }
@@ -1684,6 +1758,13 @@
                 {
                   "type": "paragraph",
                   "text": "Levels of disease prevention gives the foundation for recognizing disease patterns early, preventing avoidable complications and planning nursing care that fits the patient's condition and home situation."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/condition-sickle-cell.webp",
+                  "alt": "Peripheral blood smear showing crescent-shaped sickled erythrocytes alongside normal biconcave red blood cells",
+                  "caption": "Sickle Cell Disease (HbSS) Blood Smear — Peripheral blood film displaying rigid crescent-shaped drepanocytes responsible for microvascular vaso-occlusion, hemolysis, and acute chest syndrome.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -1834,6 +1915,13 @@
                   "text": "General principles of managing disease gives the foundation for recognizing disease patterns early, preventing avoidable complications and planning nursing care that fits the patient's condition and home situation."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/digestive-gerd-peptic-ulcer-disorders.webp",
+                  "alt": "Diagram comparing esophageal, gastric, and duodenal ulcer locations with mucosal/submucosal wall depth cross-section",
+                  "caption": "Digestive Disorders (GERD & Peptic Ulcer Disease) — Differentiates gastric vs duodenal peptic ulcer timing and depth alongside GERD reflux management and perforation red flags.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "paragraph",
                   "text": "In Certificate in Nursing - CN211: Medical Nursing (I) and Pharmacology (I), study general principles of managing disease by linking the disease process to the patient's symptoms, the nurse's observations, immediate comfort needs, medicines or procedures ordered, and prevention of complications."
                 }
@@ -1982,6 +2070,13 @@
                   "text": "General signs and symptoms of Cardiovascular disorders is studied as a cardiovascular nursing problem because it affects perfusion, oxygen delivery, workload of the heart, tissue viability and the patient's ability to perform daily activities."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/nursing-vitals-assessment.webp",
+                  "alt": "Nurse assessing adult patient blood pressure using sphygmomanometer cuff and stethoscope",
+                  "caption": "Clinical Vital Signs & Blood Pressure Measurement — Clinical bedside vital signs assessment plate showing proper brachial cuff placement and auscultation technique.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "paragraph",
                   "text": "In Certificate in Nursing - CN211: Medical Nursing (I) and Pharmacology (I), study general signs and symptoms of cardiovascular disorders by linking the disease process to the patient's symptoms, the nurse's observations, immediate comfort needs, medicines or procedures ordered, and prevention of complications."
                 }
@@ -2128,6 +2223,13 @@
                 {
                   "type": "paragraph",
                   "text": "Inflammatory disorders of the Heart and Blood Vessels is studied as a cardiovascular nursing problem because it affects perfusion, oxygen delivery, workload of the heart, tissue viability and the patient's ability to perform daily activities."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/heart-cardiovascular.webp",
+                  "alt": "Coronal cross-section of the human heart showing chambers, tricuspid/mitral/semilunar valves, and oxygenated vs deoxygenated blood flow",
+                  "caption": "Heart Chambers, Valves & Pulmonary/Systemic Flow — Detailed coronal cardiac section showing venous return via SVC/IVC into the Right Atrium and Ventricle (blue deoxygenated arrows) and pulmonary venous return into the Left Atrium, Left Ventricle, and Aorta (red oxygenated arrows).",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -2360,6 +2462,24 @@
           ],
           "citation": "Ernstmeyer K, Christman E, editors. Nursing Skills. 2nd ed. Eau Claire (WI): Chippewa Valley Technical College / Open RN; 2023."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/anatomical-position-directional-terms.webp",
+          "caption": "Standard Anatomical Position & Directional Terms"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/levels-of-structural-organization.webp",
+          "caption": "Levels of Structural Organization in the Human Body"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/condition-sickle-cell.webp",
+          "caption": "Sickle Cell Disease (HbSS) Blood Smear"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/digestive-gerd-peptic-ulcer-disorders.webp",
+          "caption": "Digestive Disorders (GERD & Peptic Ulcer Disease)"
+        }
       ]
     },
     {
@@ -2387,6 +2507,13 @@
                 {
                   "type": "paragraph",
                   "text": "This module unit is intended to provide students with the opportunity to learn techniques and approaches of providing nursing care for conditions related to surgical attention. The content in this unit includes, introduction to surgical nursing, common surgical conditions, pre- and post-operative management, natural body defense mechanisms and specific surgical conditions."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/medsurg-shock-haemorrhage-cpr.webp",
+                  "alt": "Proper adult CPR hand placement on lower sternum and underlying heart compression mechanics plus ABCDE haemorrhage shock guide",
+                  "caption": "Surgical Emergencies: Shock, Haemorrhage & Adult BLS/CPR — Demonstrates interlocked adult CPR heel placement on the lower sternum (5-6 cm depth, 100-120/min, 30:2) alongside acute haemorrhage shock resuscitation.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -2620,6 +2747,13 @@
                 {
                   "type": "bullet",
                   "text": "It is defined as the absence of micro-organisms that can cause disease."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/surgical-wound-sutures-closures.webp",
+                  "alt": "Comparison of surgical wound closure methods including interrupted, continuous, subcuticular, horizontal/vertical mattress, lock-stitch, strips, staples, and tissue glue",
+                  "caption": "Surgical Wound Sutures & Skin Closure Techniques — Visualizes core surgical wound closure patterns: simple interrupted, continuous, subcuticular, horizontal/vertical mattress, locking sutures, adhesive strips, staples, and glue.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -2977,6 +3111,13 @@
                 {
                   "type": "paragraph",
                   "text": "Peri-Operative care is the care rendered to a patient before, during and after the surgery ."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/female-perineum-external-genitalia.webp",
+                  "alt": "Lithotomy view of female external genitalia showing clitoris, labia, vaginal introitus, perineal body, external anal sphincter, and anus",
+                  "caption": "Female External Genitalia & Perineal Anatomy — Highlights external vulval landmarks, the central fibromuscular perineal body, and external anal sphincter integrity evaluated during antenatal exams and perineal repair.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -3605,6 +3746,13 @@
                 {
                   "type": "paragraph",
                   "text": "Post-operative nursing care refers to the specialized care provided to patients following a surgical procedure . This care focuses on monitoring, managing, and supporting the patient’s recovery through a variety of interventions and assessments."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/psych-mood-bipolar-suicide-safety.webp",
+                  "alt": "Bipolar I mania versus major depression mood wave curve paired with postpartum mood spectrum, grief stages, and 4-step suicide safety precautions",
+                  "caption": "Mood Disorders, Bipolar Cycle & Suicide Ward Safety — Contrasts DIGFAST mania and SIGECAPS major depression with maternal puerperal psychosis red flags and 1-to-1 ligature-free inpatient suicide precautions.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -4269,6 +4417,13 @@
                 {
                   "type": "paragraph",
                   "text": "The human body possesses a sophisticated array of natural defense mechanisms designed to protect against pathogens (e.g., bacteria, viruses, fungi) and foreign substances, as well as to repair damaged tissues. These defenses can be broadly categorized into **non-specific (innate) defenses** and **specific (adaptive) defenses** ."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/levels-of-structural-organization.webp",
+                  "alt": "Diagram showing the 9 levels of structural organization from atom and molecule to organelle, cell, tissue, organ, organ system, and human organism",
+                  "caption": "Levels of Structural Organization in the Human Body — Traces the biological hierarchy from subatomic particles and molecules up to specialized cells, tissues, organs, integrated organ systems, and the complete human organism.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -4584,6 +4739,13 @@
                   "text": "Pathogens are foreign disease-causing substances, such as bacteria and viruses, and people are exposed to them every day."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/immune-innate-adaptive-b-t-cells.webp",
+                  "alt": "3D White Blood Cells and B vs T Lymphocytes alongside Active/Passive immunity quadrant matrix and Type I-IV hypersensitivity reactions including SLE",
+                  "caption": "Innate Leukocytes, B vs T Immunity & Autoimmunity — Combines leukocyte phagocytosis and humoral B-cell vs cellular T-cell immunity with vaccine vs antiserum matrices and Type I-IV hypersensitivity / SLE pathophysiology.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "paragraph",
                   "text": "Antigens are attached to the surface of pathogens and stimulate an immune response in the body."
                 },
@@ -4821,6 +4983,24 @@
           ],
           "citation": "Ministry of Health Uganda. Uganda Clinical Guidelines 2023: National Guidelines for Management of Common Conditions. Kampala: MoH Uganda; 2023."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/medsurg-shock-haemorrhage-cpr.webp",
+          "caption": "Surgical Emergencies: Shock, Haemorrhage & Adult BLS/CPR"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/surgical-wound-sutures-closures.webp",
+          "caption": "Surgical Wound Sutures & Skin Closure Techniques"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/female-perineum-external-genitalia.webp",
+          "caption": "Female External Genitalia & Perineal Anatomy"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/psych-mood-bipolar-suicide-safety.webp",
+          "caption": "Mood Disorders, Bipolar Cycle & Suicide Ward Safety"
+        }
       ]
     },
     {
@@ -4848,6 +5028,13 @@
                 {
                   "type": "paragraph",
                   "text": "By the end of this section, the learner shall be able to:"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-newborn-resuscitation-apgar-kmc.webp",
+                  "alt": "Newborn drying, suctioning mouth then nose, APGAR 5-point score, Helping Babies Breathe bag-mask ventilation, and Kangaroo Mother Care",
+                  "caption": "Immediate Newborn Care, HBB Resuscitation & KMC — Walks through Golden Minute resuscitation (<60 seconds), APGAR scoring at 1 and 5 minutes, C-E clamp bag-valve-mask seal, Vitamin K1 + Tetracycline prophylaxis, and skin-to-skin Kangaroo Mother Care.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -5028,6 +5215,13 @@
                 {
                   "type": "paragraph",
                   "text": "By the end of this section, the learner shall be able to:"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-neonatal-jaundice-phototherapy.webp",
+                  "alt": "Clinical comparison of cephalocaudal newborn jaundice and infant receiving overhead phototherapy with protective eye patches",
+                  "caption": "Neonatal Jaundice, Kernicterus & Phototherapy Care — Pairs newborn cephalocaudal icterus inspection with safe phototherapy setup featuring opaque protective eye shields, maximal skin exposure, and frequent feeding.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -5216,6 +5410,13 @@
                 {
                   "type": "paragraph",
                   "text": "**Growth** is the process of physical increase in size, such as height and weight. It is a quantitative measure that also includes the maturation of body systems."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-malnutrition-kwashiorkor-marasmus.webp",
+                  "alt": "Side-by-side comparison of children with Kwashiorkor oedematous malnutrition vs Marasmus severe wasting and MUAC threshold",
+                  "caption": "Severe Acute Malnutrition: Kwashiorkor vs. Marasmus — Contrasts oedematous Kwashiorkor (moon face, bilateral pitting ankle oedema, distended abdomen, reddish sparse hair) with Marasmus (severe muscle wasting, visible ribs, old-man facies), MUAC <11.5 cm criteria, and F-75 to F-100 therapy.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -5632,6 +5833,13 @@
                 {
                   "type": "paragraph",
                   "text": "Growth monitoring involves regularly weighing a child, plotting the weight on a child health card (also known as a growth chart), interpreting the results, and counseling parents or caregivers. It's a proactive and preventative health measure to track a child's developmental progress over time and identify potential issues early."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-measles-rubeola-clinical.webp",
+                  "alt": "Child clinical progression of Measles showing Conjunctivitis, Coryza, Cough, intraoral Koplik spots, and cephalocaudal rash",
+                  "caption": "Measles (Rubeola): Clinical Signs & Vitamin A Care — Illustrates the classic measles 3 Cs prodrome (coryza, conjunctivitis, cough), pathognomonic bluish-white buccal Koplik spots, and downward hairline-to-trunk maculopapular rash.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -6116,6 +6324,13 @@
                 {
                   "type": "paragraph",
                   "text": "Balanced and sufficient nutritional intake is paramount for children. It serves multiple critical functions: promoting optimal growth and development, protecting and maintaining health, preventing nutritional deficiency conditions and various illnesses, and building reserves for periods of starvation or dietary stress. The term 'nutrition' itself is derived from 'nutricus', meaning 'to suckle at the breast', highlighting its fundamental connection to early life sustenance."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-unepi-immunization-schedule.webp",
+                  "alt": "Infant vaccination anatomical sites for Deltoid BCG/Measles and Anterolateral Thigh IM DPT-HepB-Hib/PCV10/IPV beside VVM stages 1-4",
+                  "caption": "Uganda UNEPI Immunization Sites & Vaccine Vial Monitor — Identifies pediatric anterolateral thigh (IM) and deltoid (ID/SC) injection landmarks alongside the 4-stage Vaccine Vial Monitor (VVM) usability key and +2 to +8 deg C cold chain.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -6472,6 +6687,13 @@
                 {
                   "type": "paragraph",
                   "text": "**Malnutrition** is a pathological state resulting from a relative or absolute deficiency or excess of one or more essential nutrients. It refers to any condition in which the body does not receive enough nutrients for proper function, encompassing both undernutrition and overnutrition."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-nephrotic-vs-nephritic-syndrome.webp",
+                  "alt": "Child with nephrotic periorbital and ascitic oedema paired with 3D glomerulus, Bowman capsule, afferent and efferent arteriole diagram",
+                  "caption": "Paediatric Nephrotic vs. Acute Nephritic Syndrome — Connects clinical nephrotic anasarca and periorbital puffiness with glomerular filtration barrier structure to distinguish proteinuric Nephrotic Syndrome from hypertensive haematuric Nephritic Syndrome.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -6889,6 +7111,24 @@
           ],
           "citation": "Ministry of Health Uganda. Uganda National Expanded Programme on Immunization (UNEPI) Standards and Field Guide. Kampala: MoH Uganda; 2022."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/paed-newborn-resuscitation-apgar-kmc.webp",
+          "caption": "Immediate Newborn Care, HBB Resuscitation & KMC"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/paed-neonatal-jaundice-phototherapy.webp",
+          "caption": "Neonatal Jaundice, Kernicterus & Phototherapy Care"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/paed-malnutrition-kwashiorkor-marasmus.webp",
+          "caption": "Severe Acute Malnutrition: Kwashiorkor vs. Marasmus"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/paed-measles-rubeola-clinical.webp",
+          "caption": "Measles (Rubeola): Clinical Signs & Vitamin A Care"
+        }
       ]
     },
     {
@@ -6916,6 +7156,13 @@
                 {
                   "type": "paragraph",
                   "text": "**Cholecystitis** is an inflammation of the gallbladder and/or the biliary tract. Acute cholecystitis typically causes pain, tenderness, and rigidity in the upper right abdomen, which may radiate to the midsternal area or right shoulder."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/medsurg-cardiovascular-mi-hf.webp",
+                  "alt": "Myocardial infarction coronary thrombus cutaway paired with normal versus atherosclerotic narrowed coronary artery",
+                  "caption": "Cardiovascular Emergencies: Myocardial Infarction & CAD — Illustrates acute coronary arterial occlusion causing myocardial ischaemic necrosis alongside progressive lipid plaque narrowing of the coronary lumen.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -7124,6 +7371,13 @@
                 {
                   "type": "paragraph",
                   "text": "REVIEW OF THE ANATOMY AND PHYSIOLOGY OF NERVOUS SYSTEM"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/medsurg-eye-glaucoma-cataract.webp",
+                  "alt": "Sectional anterior eye anatomy showing lens and Canal of Schlemm paired with real cataract lens opacity and glaucoma drainage block",
+                  "caption": "Ophthalmic Pathology: Glaucoma, Cataract & Anterior Eye Anatomy — Combines anterior eye cutaway (cornea, lens, iris, ciliary body, Canal of Schlemm), clinical lens cataract opacity, and glaucoma aqueous outflow block.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -7682,6 +7936,13 @@
                   "text": "The trigeminal nerve has 3 divisions i.e"
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/medsurg-asthma-copd-airways.webp",
+                  "alt": "Normal dilated bronchiole lumen compared against inflamed asthmatic bronchiole with smooth muscle constriction and excess mucus",
+                  "caption": "Asthma, Bronchitis & Obstructive Airway Disease — Contrasts patent healthy bronchiolar lumen against acute bronchospasm, mucosal wall oedema, and thick intraluminal mucus plugging.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "bullet",
                   "text": "The ophthalmic division(v1) that supplies the forehead , eyes, nose, meninges , paranasal sinuses and part of the nasal mucosa."
                 },
@@ -8174,6 +8435,13 @@
                   "text": "Bell’s Palsy is a disorder characterized by disruption of the motor branch of the facial nerve (CN VII) or paralysis of one side of the face in absence of stroke."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/neuro-cranial-nerves-trigeminal-bells-palsy.webp",
+                  "alt": "Ventral brainstem 12 cranial nerves paired with LMN Bell's palsy vs UMN stroke forehead-sparing diagram and V1-V3 trigeminal sensory zones",
+                  "caption": "12 Cranial Nerves, Bell's Palsy vs Stroke & CN V Neuralgia — Illustrates brainstem origins of Cranial Nerves I-XII, the clinical forehead-sparing test distinguishing Bell's palsy from stroke, and V1-V3 trigeminal care.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "paragraph",
                   "text": "Bell’s palsy is a type of facial paralysis that results in a temporary inability to control the facial muscles on the affected side of the face due to compression of the seventh cranial nerve."
                 },
@@ -8404,6 +8672,13 @@
                 {
                   "type": "paragraph",
                   "text": "Parkinson’s disease is a neurodegenerative disorder characterized by the progressive loss of dopamine-producing cells in a specific region of the brain called the substantia nigra."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/medsurg-haematology-sickle-transfusion.webp",
+                  "alt": "Crescent sickle red blood cells occluding capillary flow paired with nurse verifying IV blood transfusion",
+                  "caption": "Haematology: Sickle Cell Disease & Blood Transfusion Safety — Depicts rigid sickle erythrocytes triggering capillary vaso-occlusion compared with normal pliable biconcave RBCs and bedside blood transfusion safety.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -8744,6 +9019,13 @@
                 {
                   "type": "paragraph",
                   "text": "Spinal cord compression (SCC) results from processes that compress or displace arterial, venous, and cerebrospinal fluid spaces, as well as the cord itself ."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/neuro-spinal-cord-myelitis-polio-tetanus.webp",
+                  "alt": "Posterior spinal cord and cranial meningeal layers paired with cord compression red flags, polio LMN signs, opisthotonos tetanus arch, and HTIG care",
+                  "caption": "Spinal Cord, Meninges, Polio LMN & Tetanus Opisthotonos — Unites spinal cord and meningeal anatomy with log-rolling precautions, LMN poliomyelitis, rigid opisthotonos tetanus positioning, and dark quiet room nursing care.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -9575,6 +9857,24 @@
           ],
           "citation": "Ernstmeyer K, Christman E, editors. Nursing Skills. 2nd ed. Eau Claire (WI): Chippewa Valley Technical College / Open RN; 2023."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/medsurg-cardiovascular-mi-hf.webp",
+          "caption": "Cardiovascular Emergencies: Myocardial Infarction & CAD"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/medsurg-eye-glaucoma-cataract.webp",
+          "caption": "Ophthalmic Pathology: Glaucoma, Cataract & Anterior Eye Anatomy"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/medsurg-asthma-copd-airways.webp",
+          "caption": "Asthma, Bronchitis & Obstructive Airway Disease"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/neuro-cranial-nerves-trigeminal-bells-palsy.webp",
+          "caption": "12 Cranial Nerves, Bell's Palsy vs Stroke & CN V Neuralgia"
+        }
       ]
     },
     {
@@ -9602,6 +9902,13 @@
                 {
                   "type": "paragraph",
                   "text": "The Nursing process is an organized, systematic, dynamic method of giving individualized nursing care that focuses on identifying and treating unique responses of individuals or groups, to actual or potential alterations in health. (Nursing procedure Manual, 2015)"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/foundations-nursing-process-adpie.webp",
+                  "alt": "Five-step circular ADPIE nursing process workflow paired with stethoscope physical assessment and blood pressure vascular resistance illustration",
+                  "caption": "The Nursing Process (ADPIE) & Clinical Reasoning — Breaks down the cyclic Assessment, Diagnosis, Planning (SMART), Implementation, and Evaluation nursing framework paired with haemodynamic assessment.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -9750,6 +10057,13 @@
                 {
                   "type": "paragraph",
                   "text": "Addressing is any protective cover for the wound. It is usually a cotton material."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp",
+                  "alt": "Uganda UNMC 5-stage registration pathway, UHPAB national exams, and Uganda MoH 7-tier health facility referral hierarchy",
+                  "caption": "Uganda Nurses & Midwives Council (UNMC) & MoH 7-Tier Referral System — Comprehensive guide to Ugandan nursing and midwifery registration, UHPAB state boards, and clinical referral tiers from HC II to National Referral Hospital.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -11862,6 +12176,13 @@
                 {
                   "type": "paragraph",
                   "text": "Wound care is the planned assessment, cleaning, protection and monitoring of damaged tissue so healing occurs without avoidable infection or breakdown."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/surgical-wound-sutures-closures.webp",
+                  "alt": "Comparison of surgical wound closure methods including interrupted, continuous, subcuticular, horizontal/vertical mattress, lock-stitch, strips, staples, and tissue glue",
+                  "caption": "Surgical Wound Sutures & Skin Closure Techniques — Visualizes core surgical wound closure patterns: simple interrupted, continuous, subcuticular, horizontal/vertical mattress, locking sutures, adhesive strips, staples, and glue.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -12022,6 +12343,13 @@
                 {
                   "type": "paragraph",
                   "text": "Drug administration is a safety procedure, not just giving tablets or injections. The nurse protects the patient by verifying the order, patient, medicine, dose, route, time, indication, allergies, response and documentation."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/pharmacology-insulin-diabetes-therapy.webp",
+                  "alt": "3D insulin vial, prefilled insulin pen, and U-100 syringe alongside rapid, short, intermediate NPH, and long-acting insulin kinetics",
+                  "caption": "Insulin Delivery, Onset Profiles & Antidiabetic Drugs — Compares rapid, regular soluble, NPH, and glargine insulin peaks, safe 'Clear-before-Cloudy' syringe mixing, metformin contrast precautions, and hypoglycaemia (<3.9 mmol/L) rescue.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -12182,6 +12510,13 @@
                 {
                   "type": "paragraph",
                   "text": "Blood transfusion refers to the intravenous replacement of lost or destroyed blood with compatible human blood."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/blood-transfusion-clinical-procedure.webp",
+                  "alt": "Nurse administering blood transfusion via wide-bore peripheral IV cannula from a blood bag on an IV pole",
+                  "caption": "Blood Transfusion | Intravenous Administration Setup — Illustrates bedside intravenous blood product transfusion setup using dedicated blood-filter tubing, wide-bore cannula, and continuous clinical monitoring.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -12832,6 +13167,13 @@
                   "text": "Define the term **last offices** ."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/foundations-palliative-end-of-life-care.webp",
+                  "alt": "Four domains of Cicely Saunders Total Pain paired with SPIKES breaking bad news steps and respectful Last Office post-mortem checklist",
+                  "caption": "Palliative Care, Total Pain, SPIKES & Last Office Dignity — Combines physical, psychological, social, and spiritual 'Total Pain' care with SPIKES compassionate disclosure and dignified Last Office procedures.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "bullet",
                   "text": "Perform **preliminary steps** of last offices."
                 },
@@ -13276,6 +13618,24 @@
           ],
           "citation": "Potter PA, Perry AG, Stockert PA, Hall AM. Fundamentals of Nursing. 11th ed. St. Louis: Elsevier; 2023."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/foundations-nursing-process-adpie.webp",
+          "caption": "The Nursing Process (ADPIE) & Clinical Reasoning"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp",
+          "caption": "Uganda Nurses & Midwives Council (UNMC) & MoH 7-Tier Referral System"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/surgical-wound-sutures-closures.webp",
+          "caption": "Surgical Wound Sutures & Skin Closure Techniques"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/pharmacology-insulin-diabetes-therapy.webp",
+          "caption": "Insulin Delivery, Onset Profiles & Antidiabetic Drugs"
+        }
       ]
     },
     {
@@ -13303,6 +13663,13 @@
                 {
                   "type": "paragraph",
                   "text": "This module introduces students to the concept of Microbiology and its importance to medical science. It covers the classification of microorganisms, their characteristics, their role in spreading infection and disease, simple microbial laboratory tests, and concepts of immunity and immunization."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/micro-bacterial-cell-taxonomy-gram.webp",
+                  "alt": "Eukaryotic cell organelles compared with prokaryotic bacterial cell, Gram-positive vs Gram-negative cell walls, bacterial shapes, and 4-phase growth curve",
+                  "caption": "Microbiology: Bacterial Cell, Gram Stain & Growth Curve — Contrasts membrane-bound eukaryotic cells with prokaryotic bacterial anatomy, Crystal Violet vs Safranin Gram staining, morphology, and antibiotic Log-phase targeting.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -13533,6 +13900,13 @@
                   "text": "The human body is not sterile; it is home to a vast and complex community of microorganisms. **Normal Flora** (also called the normal microbiota or commensals ) are the microorganisms that live on or inside the body of a healthy person without causing disease under normal circumstances."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-malnutrition-kwashiorkor-marasmus.webp",
+                  "alt": "Side-by-side comparison of children with Kwashiorkor oedematous malnutrition vs Marasmus severe wasting and MUAC threshold",
+                  "caption": "Severe Acute Malnutrition: Kwashiorkor vs. Marasmus — Contrasts oedematous Kwashiorkor (moon face, bilateral pitting ankle oedema, distended abdomen, reddish sparse hair) with Marasmus (severe muscle wasting, visible ribs, old-man facies), MUAC <11.5 cm criteria, and F-75 to F-100 therapy.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "bullet",
                   "text": "The majority of normal flora are **bacteria** and some yeasts."
                 },
@@ -13667,6 +14041,13 @@
                 {
                   "type": "paragraph",
                   "text": "Microorganisms are a ubiquitous part of our world. While many are harmless or even beneficial (like our normal flora), a subset known as **pathogens** possess the ability to cause disease. The **pathological effects** of microorganisms refer to the full spectrum of **harmful changes and damage they inflict on a host** . This damage is a dynamic process involving direct cell injury, toxin-mediated damage, and often, collateral damage from the host's own immune response. The ultimate result is tissue injury, organ dysfunction, and systemic illness."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-measles-rubeola-clinical.webp",
+                  "alt": "Child clinical progression of Measles showing Conjunctivitis, Coryza, Cough, intraoral Koplik spots, and cephalocaudal rash",
+                  "caption": "Measles (Rubeola): Clinical Signs & Vitamin A Care — Illustrates the classic measles 3 Cs prodrome (coryza, conjunctivitis, cough), pathognomonic bluish-white buccal Koplik spots, and downward hairline-to-trunk maculopapular rash.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -13847,6 +14228,13 @@
                 {
                   "type": "paragraph",
                   "text": "Accurate diagnosis of infectious diseases relies heavily on laboratory analysis. For nurses and midwives, understanding the principles of laboratory tests, especially how to properly collect and handle specimens, is a critical skill. The quality of a lab result is only as good as the quality of the specimen collected. This unit covers the essential equipment, specimen types, and procedures used in a clinical microbiology laboratory."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-newborn-resuscitation-apgar-kmc.webp",
+                  "alt": "Newborn drying, suctioning mouth then nose, APGAR 5-point score, Helping Babies Breathe bag-mask ventilation, and Kangaroo Mother Care",
+                  "caption": "Immediate Newborn Care, HBB Resuscitation & KMC — Walks through Golden Minute resuscitation (<60 seconds), APGAR scoring at 1 and 5 minutes, C-E clamp bag-valve-mask seal, Vitamin K1 + Tetracycline prophylaxis, and skin-to-skin Kangaroo Mother Care.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -13999,6 +14387,13 @@
                 {
                   "type": "paragraph",
                   "text": "**Infection** is the successful invasion and multiplication of micro-organism in the body to cause disease. There are many different species of micro-organisms that affect the human body as a host and cause a disease."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/safety-occupational-hazards-ppe-fire.webp",
+                  "alt": "NIOSH Hierarchy of Controls inverted pyramid alongside healthcare PPE donning photo, safety goggles, sharps box, and RACE/PASS fire steps",
+                  "caption": "Occupational Health & Safety: Hazard Controls, PPE & Fire — Pairs the NIOSH Hierarchy of Controls and five hospital hazard classes with proper PPE donning/doffing sequence, 3/4 sharps safety, and PASS fire response.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -14333,6 +14728,13 @@
                   "text": "**Immunization** is a process of deliberate inoculation of live attenuated or dead vaccines and toxoids to induce immunity against a specific disease. Immunization against a specific disease provides artificially acquired active immunity. The principle of immunization is to increase specific immunity to infection by administration of either immune serum (passive immunization) or by administration of an antigen (active immunization)."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/paed-unepi-immunization-schedule.webp",
+                  "alt": "Infant vaccination anatomical sites for Deltoid BCG/Measles and Anterolateral Thigh IM DPT-HepB-Hib/PCV10/IPV beside VVM stages 1-4",
+                  "caption": "Uganda UNEPI Immunization Sites & Vaccine Vial Monitor — Identifies pediatric anterolateral thigh (IM) and deltoid (ID/SC) injection landmarks alongside the 4-stage Vaccine Vial Monitor (VVM) usability key and +2 to +8 deg C cold chain.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "paragraph",
                   "text": "Artificially acquired immunity against some diseases may require periodic **booster injections** to keep an adequate antibody level (or antibody titer) circulating in the blood. A booster injection is the administration of an additional dose of the vaccine to boost the production of antibodies to a level that will maintain the desired immunity. The booster is given months or years after the initial vaccine and may be needed because the life of some antibodies is short."
                 }
@@ -14597,6 +14999,24 @@
           ],
           "citation": "Parker N, Schneegurt M, Tu AT, Forster BM, Lister P. Microbiology. Houston: OpenStax, Rice University; 2016."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/micro-bacterial-cell-taxonomy-gram.webp",
+          "caption": "Microbiology: Bacterial Cell, Gram Stain & Growth Curve"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/paed-malnutrition-kwashiorkor-marasmus.webp",
+          "caption": "Severe Acute Malnutrition: Kwashiorkor vs. Marasmus"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/paed-measles-rubeola-clinical.webp",
+          "caption": "Measles (Rubeola): Clinical Signs & Vitamin A Care"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/paed-newborn-resuscitation-apgar-kmc.webp",
+          "caption": "Immediate Newborn Care, HBB Resuscitation & KMC"
+        }
       ]
     },
     {
@@ -14624,6 +15044,13 @@
                 {
                   "type": "paragraph",
                   "text": "By the end of this unit, the student shall be able to:"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/research-nursing-process-study-designs.webp",
+                  "alt": "Five-chapter nursing research proposal workflow alongside six-tier Evidence-Based Study Design Hierarchy pyramid",
+                  "caption": "Applied Nursing Research: Process, Sampling & Study Designs — Structures the five-chapter nursing research proposal (PICO, literature, Kish-Leslie sampling, REC/IRB ethics, APA) with the clinical evidence hierarchy pyramid.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -14804,6 +15231,13 @@
                 {
                   "type": "paragraph",
                   "text": "For-example, to steal is wrong by law and it’s punishable by law. To tell lies is not wrong by law but is wrong by the ethical standards of behavior."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/informatics-telehealth-health-entrepreneurship.webp",
+                  "alt": "Clinician holding Electronic Medical Record terminal with DIKW nursing informatics hierarchy and health entrepreneurship planning steps",
+                  "caption": "Nursing Informatics, Digital HMIS & Health Entrepreneurship — Links Data-Information-Knowledge-Wisdom (DIKW) EHR workflows and HMIS/DHIS2 governance with ethical nurse-led clinic entrepreneurship and business planning.",
+                  "autoEnrichedFigure": true
                 }
               ]
             },
@@ -15102,6 +15536,13 @@
                   "text": "By the end of this topic, you should be able to:"
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/ethics-medico-legal-nursing-principles.webp",
+                  "alt": "Four bioethical pillars Autonomy, Beneficence, Non-Maleficence, and Justice paired with UNMC licensure, NDA medicines, and consent rules",
+                  "caption": "Nursing Ethics, Patient Rights & Medico-Legal Practice — Outlines the four foundational bioethical principles alongside UNMC Annual Practising Licence scope, malpractice elements, consent verification, and charting law.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "bullet",
                   "text": "Understand the relationship between **nursing and the law** ."
                 },
@@ -15288,6 +15729,13 @@
                 {
                   "type": "paragraph",
                   "text": "These are guidelines that should be observed as a nurse carries out all nursing procedures:"
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/foundations-palliative-end-of-life-care.webp",
+                  "alt": "Four domains of Cicely Saunders Total Pain paired with SPIKES breaking bad news steps and respectful Last Office post-mortem checklist",
+                  "caption": "Palliative Care, Total Pain, SPIKES & Last Office Dignity — Combines physical, psychological, social, and spiritual 'Total Pain' care with SPIKES compassionate disclosure and dignified Last Office procedures.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "bullet",
@@ -15788,6 +16236,13 @@
                 {
                   "type": "paragraph",
                   "text": "Waste is any material – solid, liquid, or gas – that is unwanted and/or unvalued, and has been discarded or discharged by its owner ."
+                },
+                {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/leadership-hrm-uganda-health-policies.webp",
+                  "alt": "Uganda Ministry of Health 7-tier referral pyramid from VHT HC I to National Referral Mulago paired with HRM, FEFO stores, and IDSR surveillance",
+                  "caption": "Uganda Health Referral System, HRM & Resource Management — Maps Uganda's seven-tier health facility referral ladder alongside human resource management, FEFO medicine stewardship, budgeting, and IDSR disease notification.",
+                  "autoEnrichedFigure": true
                 },
                 {
                   "type": "paragraph",
@@ -16314,6 +16769,13 @@
                   "text": "Safe and effective patient lifting and positioning are crucial skills for nurses to prevent injury to both the patient and themselves, promote patient comfort, and facilitate various procedures and recovery."
                 },
                 {
+                  "type": "figure",
+                  "src": "/assets/images/medical-illustrations/safety-occupational-hazards-ppe-fire.webp",
+                  "alt": "NIOSH Hierarchy of Controls inverted pyramid alongside healthcare PPE donning photo, safety goggles, sharps box, and RACE/PASS fire steps",
+                  "caption": "Occupational Health & Safety: Hazard Controls, PPE & Fire — Pairs the NIOSH Hierarchy of Controls and five hospital hazard classes with proper PPE donning/doffing sequence, 3/4 sharps safety, and PASS fire response.",
+                  "autoEnrichedFigure": true
+                },
+                {
                   "type": "paragraph",
                   "text": "This PEX focuses on demonstrating:"
                 },
@@ -16735,6 +17197,24 @@
             "clinical"
           ],
           "citation": "Uganda Nurses and Midwives Examinations Board (UNMEB). National Nursing and Midwifery Training Curricula & Examination Syllabi. Kampala: MoES; 2022."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/images/medical-illustrations/research-nursing-process-study-designs.webp",
+          "caption": "Applied Nursing Research: Process, Sampling & Study Designs"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/informatics-telehealth-health-entrepreneurship.webp",
+          "caption": "Nursing Informatics, Digital HMIS & Health Entrepreneurship"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/ethics-medico-legal-nursing-principles.webp",
+          "caption": "Nursing Ethics, Patient Rights & Medico-Legal Practice"
+        },
+        {
+          "src": "/assets/images/medical-illustrations/foundations-palliative-end-of-life-care.webp",
+          "caption": "Palliative Care, Total Pain, SPIKES & Last Office Dignity"
         }
       ]
     },

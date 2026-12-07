@@ -5,6 +5,38 @@ async function loadJsPdf() {
   return jsPDF;
 }
 
+async function loadImageForPdf(rawUrl) {
+  if (!rawUrl || typeof window === "undefined") return null;
+  try {
+    const url = rawUrl.startsWith("http") || rawUrl.startsWith("data:")
+      ? rawUrl
+      : `${window.location.origin}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    const loaded = await new Promise((resolve) => {
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
+    if (!loaded || !img.naturalWidth || !img.naturalHeight) return null;
+    const maxPx = 1200;
+    const scale = Math.min(1, maxPx / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    return { dataUrl: canvas.toDataURL("image/jpeg", 0.88), width: w, height: h };
+  } catch {
+    return null;
+  }
+}
+
 function cleanPdfText(raw = "") {
   return String(raw || "")
     .replace(/\r\n/g, "\n")
@@ -224,11 +256,32 @@ export async function downloadEbookPdf(ebook, themeOverrideId = "") {
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const marginX = 18;
+  const marginX = 22;
   const maxWidth = pageWidth - marginX * 2;
+  const bottomLimit = pageHeight - 23;
   let y = 26;
 
-  // ── PAGE 1: FULL-BLEED COLORED TEXTBOOK COVER PAGE ──
+  // Preload cover image + chapter figures in parallel for crisp PDF embedding
+  const figureUrls = new Set();
+  if (ebook.coverImage) figureUrls.add(ebook.coverImage);
+  for (const ch of ebook.chapters || []) {
+    for (const sec of ch.sections || []) {
+      for (const blk of sec.blocks || []) {
+        if (blk?.type === "figure" && (blk.src || blk.image)) {
+          figureUrls.add(blk.src || blk.image);
+        }
+      }
+    }
+  }
+  const imageCache = new Map();
+  await Promise.all(
+    Array.from(figureUrls).map(async (src) => {
+      const loaded = await loadImageForPdf(src);
+      if (loaded) imageCache.set(src, loaded);
+    })
+  );
+
+  // ── PAGE 1: FORMAL COLORED TEXTBOOK COVER PAGE ──
   doc.setFillColor(P[0], P[1], P[2]);
   doc.rect(0, 0, pageWidth, pageHeight, "F");
 
@@ -240,90 +293,113 @@ export async function downloadEbookPdf(ebook, themeOverrideId = "") {
 
   // Top publisher ribbon
   doc.setFillColor(A[0], A[1], A[2]);
-  doc.rect(24, 24, pageWidth - 40, 11, "F");
+  doc.rect(24, 22, pageWidth - 40, 11, "F");
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(255, 255, 255);
-  doc.text(cleanPdfText(`NURSING UGANDA CLINICAL PRESS   |   ${theme.vol}   |   OPEN ACCESS HANDBOOK`), 28, 31);
-
-  // Decorative subtle geometry blocks (clean medical editorial grid look)
-  doc.setFillColor(S[0], S[1], S[2]);
-  doc.rect(24, 152, pageWidth - 40, 82, "F");
-  doc.setFillColor(A[0], A[1], A[2]);
-  doc.rect(24, 152, 4, 82, "F");
+  doc.text(cleanPdfText(`NURSING UGANDA CLINICAL PRESS   |   ${theme.vol}   |   OPEN ACCESS TEXTBOOK`), 28, 29);
 
   // Cover Series & Title
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
+  doc.setFontSize(10.5);
   doc.setTextColor(226, 232, 240);
-  doc.text(cleanPdfText(`${theme.series}   •   ${(ebook.category || "CLINICAL NURSING").toUpperCase()}`), 24, 52);
+  doc.text(cleanPdfText(`${theme.series}   •   ${(ebook.category || "CLINICAL NURSING").toUpperCase()}`), 24, 46);
 
-  doc.setFont("helvetica", "bold");
+  doc.setFont("times", "bold");
   doc.setFontSize(26);
   doc.setTextColor(255, 255, 255);
   const coverTitleLines = doc.splitTextToSize(cleanPdfText(ebook.title || "Nursing Uganda Clinical eBook"), pageWidth - 44);
-  doc.text(coverTitleLines, 24, 70);
+  doc.text(coverTitleLines, 24, 62);
 
-  const subStartY = 70 + coverTitleLines.length * 10.5 + 4;
+  const subStartY = 62 + coverTitleLines.length * 10.5 + 4;
   if (ebook.subtitle) {
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(12.5);
+    doc.setFont("times", "italic");
+    doc.setFontSize(13);
     doc.setTextColor(226, 232, 240);
     doc.text(doc.splitTextToSize(cleanPdfText(ebook.subtitle), pageWidth - 44), 24, subStartY);
   }
 
-  // Edition Pill Box on lower light panel
+  // Cover Specimen Image Window
+  const coverAsset = ebook.coverImage ? imageCache.get(ebook.coverImage) : null;
+  if (coverAsset) {
+    const winX = 24;
+    const winY = 114;
+    const winW = pageWidth - 40;
+    const winH = 74;
+    doc.setFillColor(255, 255, 255);
+    doc.roundedRect(winX, winY, winW, winH, 2.5, 2.5, "F");
+    doc.setDrawColor(A[0], A[1], A[2]);
+    doc.setLineWidth(1.2);
+    doc.roundedRect(winX, winY, winW, winH, 2.5, 2.5, "S");
+    const pad = 2.5;
+    const ratio = Math.min((winW - pad * 2) / coverAsset.width, (winH - pad * 2) / coverAsset.height);
+    const drawW = coverAsset.width * ratio;
+    const drawH = coverAsset.height * ratio;
+    doc.addImage(coverAsset.dataUrl, "JPEG", winX + (winW - drawW) / 2, winY + (winH - drawH) / 2, drawW, drawH);
+  }
+
+  // Lower Editorial Panel
+  const panelY = coverAsset ? 196 : 154;
+  const panelH = coverAsset ? 72 : 84;
+  doc.setFillColor(S[0], S[1], S[2]);
+  doc.rect(24, panelY, pageWidth - 40, panelH, "F");
+  doc.setFillColor(A[0], A[1], A[2]);
+  doc.rect(24, panelY, 4, panelH, "F");
+
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
+  doc.setFontSize(10.5);
   doc.setTextColor(P[0], P[1], P[2]);
-  doc.text("CURRICULUM ALIGNMENT & EDITORIAL CREDENTIALS", 34, 165);
+  doc.text("CURRICULUM ALIGNMENT & EDITORIAL CREDENTIALS", 34, panelY + 12);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(30, 41, 59);
   const coverMetaLines = [
     `Clinical Reviewer: ${ebook.clinicalReviewer || "Nursing Uganda Clinical Review Desk"}`,
-    `Standards: Uganda Clinical Guidelines (UCG 2023), UNMEB / UHPAB Syllabi, WHO, Open RN & OpenStax`,
-    `Contents: ${(ebook.chapters || []).length} Structured Chapters   |   ${(ebook.references || []).length} Master References   |   Theme: ${theme.label}`,
-    `Updated Edition: ${ebook.updatedAt || "2026"}   |   Published by nursinguganda.com`
+    `Standards: Uganda Clinical Guidelines (UCG 2023), UNMEB / UHPAB Syllabi & WHO`,
+    `Contents: ${(ebook.chapters || []).length} Structured Chapters   |   ${(ebook.references || []).length} References`,
+    `Edition: ${ebook.updatedAt || "2026"}   |   Published by nursinguganda.com`
   ];
   coverMetaLines.forEach((line, idx) => {
-    doc.text(cleanPdfText(`• ${line}`), 34, 177 + idx * 10.5);
+    doc.text(cleanPdfText(`• ${line}`), 34, panelY + 23 + idx * 10.5);
   });
 
   // Cover bottom strip
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(255, 255, 255);
-  doc.text("nursinguganda.com   |   Free Peer-Reviewed Nursing & Midwifery Revision Series", 24, pageHeight - 16);
+  doc.text("nursinguganda.com   |   Free Peer-Reviewed Nursing & Midwifery Revision Series", 24, pageHeight - 14);
 
   // Track active chapter name per page for running headers & thumb tabs
   const pageChapters = {};
-  let currentRunningSection = "Table of Contents";
+  let currentRunningSection = "Editorial Imprint";
 
   const addInteriorPage = (chapterTag = currentRunningSection) => {
     doc.addPage();
     const pgNo = doc.getNumberOfPages();
     pageChapters[pgNo] = chapterTag;
-    y = 24;
+    y = 26;
   };
 
-  const ensureSpace = (neededMm = 14) => {
-    if (y + neededMm > pageHeight - 20) {
+  const ensureSpace = (neededMm = 16) => {
+    if (y + neededMm > bottomLimit) {
       addInteriorPage(currentRunningSection);
     }
   };
 
-  const writeWrapped = (text, { fontSize = 10, bold = false, italic = false, color = [30, 41, 59], indent = 0, lineH = 4.9 } = {}) => {
+  const writeWrapped = (
+    text,
+    { font = "times", fontSize = 11.5, bold = false, italic = false, color = [24, 33, 47], indent = 0, lineH = 6.0, paraGap = 3.0 } = {}
+  ) => {
     const style = bold && italic ? "bolditalic" : bold ? "bold" : italic ? "italic" : "normal";
-    doc.setFont("helvetica", style);
+    doc.setFont(font, style);
     doc.setFontSize(fontSize);
     doc.setTextColor(color[0], color[1], color[2]);
     const paragraphs = cleanPdfText(text).split("\n");
     for (const para of paragraphs) {
       const trimmed = para.trim();
       if (!trimmed) {
-        y += 2;
+        y += 3;
         continue;
       }
       const lines = doc.splitTextToSize(trimmed, maxWidth - indent);
@@ -332,115 +408,203 @@ export async function downloadEbookPdf(ebook, themeOverrideId = "") {
         doc.text(line, marginX + indent, y);
         y += lineH;
       }
-      y += 1.2;
+      y += paraGap;
     }
   };
 
   const drawCalloutBox = (label, bodyText) => {
     const cleanBody = cleanPdfText(bodyText);
-    const wrapped = doc.splitTextToSize(cleanBody, maxWidth - 12);
-    const boxHeight = Math.max(15, wrapped.length * 4.5 + 11);
-    ensureSpace(boxHeight + 4);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10.5);
+    const wrapped = doc.splitTextToSize(cleanBody, maxWidth - 14);
+    const boxHeight = Math.max(18, wrapped.length * 5.4 + 14);
+    ensureSpace(boxHeight + 6);
 
     doc.setFillColor(T[0], T[1], T[2]);
     doc.setDrawColor(A[0], A[1], A[2]);
     doc.setLineWidth(0.35);
     doc.roundedRect(marginX, y, maxWidth, boxHeight, 2, 2, "FD");
     doc.setFillColor(A[0], A[1], A[2]);
-    doc.rect(marginX, y, 2.2, boxHeight, "F");
+    doc.rect(marginX, y, 2.5, boxHeight, "F");
 
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.2);
+    doc.setFontSize(10);
     doc.setTextColor(A[0], A[1], A[2]);
-    doc.text(cleanPdfText(label.toUpperCase()), marginX + 6, y + 6);
+    doc.text(cleanPdfText(label.toUpperCase()), marginX + 7, y + 7.5);
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(9.4);
+    doc.setFontSize(10.5);
     doc.setTextColor(P[0], P[1], P[2]);
-    doc.text(wrapped, marginX + 6, y + 11.5);
-    y += boxHeight + 4;
+    doc.text(wrapped, marginX + 7, y + 14);
+    y += boxHeight + 6;
   };
 
-  // ── PAGE 2: TABLE OF CONTENTS & EDITORIAL OVERVIEW ──
-  addInteriorPage("Table of Contents");
-  doc.setFillColor(S[0], S[1], S[2]);
-  doc.roundedRect(marginX, y, maxWidth, 16, 2, 2, "F");
-  doc.setFillColor(P[0], P[1], P[2]);
-  doc.rect(marginX, y, 3, 16, "F");
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(13);
-  doc.setTextColor(P[0], P[1], P[2]);
-  doc.text("TABLE OF CONTENTS & CHAPTER ROADMAP", marginX + 7, y + 10);
-  y += 22;
-
-  (ebook.chapters || []).forEach((ch, idx) => {
-    ensureSpace(12);
-    doc.setFillColor(idx % 2 === 0 ? 248 : 255, idx % 2 === 0 ? 250 : 255, idx % 2 === 0 ? 252 : 255);
-    doc.rect(marginX, y - 4, maxWidth, 8.5, "F");
-    doc.setFont("helvetica", "bold");
+  const drawFigureBox = (figNumLabel, src, caption) => {
+    const asset = imageCache.get(src);
+    if (!asset) return;
+    const capText = cleanPdfText(`${figNumLabel}: ${caption || ""}`);
+    doc.setFont("helvetica", "italic");
     doc.setFontSize(9.8);
-    doc.setTextColor(A[0], A[1], A[2]);
-    doc.text(`CH ${String(ch.chapterNumber).padStart(2, "0")}`, marginX + 3, y + 1.2);
-    doc.setTextColor(P[0], P[1], P[2]);
-    doc.text(cleanPdfText(ch.title), marginX + 20, y + 1.2);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.8);
-    doc.setTextColor(100, 116, 139);
-    doc.text(`${ch.wordCount || ""} words`, pageWidth - marginX - 2, y + 1.2, { align: "right" });
-    y += 9.5;
-  });
+    const capLines = doc.splitTextToSize(capText, maxWidth - 12);
 
-  y += 6;
-  drawCalloutBox(
-    "HOW TO USE THIS TEXTBOOK FOR EXAMS",
-    "Read bold definitions first, master highlighted Nursing Priority & Safety pearls for clinical scenarios, and verify every protocol against the cited Uganda Clinical Guidelines 2023 and WHO references at the end of each volume."
+    const availW = maxWidth - 10;
+    const maxImgH = 68;
+    const ratio = Math.min(availW / asset.width, maxImgH / asset.height);
+    const imgW = asset.width * ratio;
+    const imgH = asset.height * ratio;
+    const totalBoxH = imgH + capLines.length * 4.8 + 14;
+
+    ensureSpace(totalBoxH + 6);
+
+    doc.setFillColor(248, 250, 252);
+    doc.setDrawColor(203, 213, 225);
+    doc.setLineWidth(0.35);
+    doc.roundedRect(marginX, y, maxWidth, totalBoxH, 2, 2, "FD");
+
+    doc.addImage(asset.dataUrl, "JPEG", marginX + (maxWidth - imgW) / 2, y + 5, imgW, imgH);
+
+    doc.setFont("helvetica", "italic");
+    doc.setFontSize(9.8);
+    doc.setTextColor(71, 85, 105);
+    doc.text(capLines, marginX + 6, y + imgH + 10);
+    y += totalBoxH + 6;
+  };
+
+  // ── PAGE 2: FORMAL TITLE & EDITORIAL IMPRINT PAGE ──
+  addInteriorPage("Editorial Imprint");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.setTextColor(A[0], A[1], A[2]);
+  doc.text(cleanPdfText(`${theme.series}  •  ${theme.vol}`), marginX, y + 4);
+  y += 14;
+
+  doc.setFont("times", "bold");
+  doc.setFontSize(22);
+  doc.setTextColor(P[0], P[1], P[2]);
+  const titlePageLines = doc.splitTextToSize(cleanPdfText(ebook.title || "Nursing Uganda Clinical eBook"), maxWidth);
+  doc.text(titlePageLines, marginX, y);
+  y += titlePageLines.length * 9.5 + 4;
+
+  if (ebook.subtitle) {
+    doc.setFont("times", "italic");
+    doc.setFontSize(13);
+    doc.setTextColor(71, 85, 105);
+    const subLines = doc.splitTextToSize(cleanPdfText(ebook.subtitle), maxWidth);
+    doc.text(subLines, marginX, y);
+    y += subLines.length * 6.5 + 8;
+  }
+
+  doc.setDrawColor(A[0], A[1], A[2]);
+  doc.setLineWidth(0.8);
+  doc.line(marginX, y, marginX + 54, y);
+  y += 12;
+
+  writeWrapped(
+    `Published by Nursing Uganda Clinical Press (nursinguganda.com). Prepared for nursing and midwifery students and clinicians aligned with Uganda Clinical Guidelines (UCG 2023), UNMEB / UHPAB curricula, and WHO clinical protocols.`,
+    { font: "times", fontSize: 11.5, lineH: 6.2, paraGap: 5 }
+  );
+  writeWrapped(
+    `Clinical Reviewer: ${ebook.clinicalReviewer || "Nursing Uganda Clinical Review Desk"}\nEdition Year: ${ebook.updatedAt || "2026"}\nLicense: Free Open-Access Educational Study Edition`,
+    { font: "helvetica", fontSize: 10.5, color: [51, 65, 85], lineH: 6.0, paraGap: 6 }
   );
 
+  y += 4;
+  drawCalloutBox(
+    "HOW TO USE THIS TEXTBOOK FOR EXAMS",
+    "Read bold clinical definitions first, study the embedded anatomical and clinical figures carefully, master highlighted Nursing Priority & Safety pearls, and verify protocols against the bibliography at the end of this volume."
+  );
+
+  // ── PAGE 3: TABLE OF CONTENTS (PAGE NUMBERS FILLED ON SECOND PASS) ──
+  currentRunningSection = "Table of Contents";
+  addInteriorPage(currentRunningSection);
+  doc.setFillColor(S[0], S[1], S[2]);
+  doc.roundedRect(marginX, y, maxWidth, 17, 2, 2, "F");
+  doc.setFillColor(P[0], P[1], P[2]);
+  doc.rect(marginX, y, 3.5, 17, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(13.5);
+  doc.setTextColor(P[0], P[1], P[2]);
+  doc.text("TABLE OF CONTENTS", marginX + 8, y + 11);
+  y += 25;
+
+  const tocEntries = [];
+  (ebook.chapters || []).forEach((ch, idx) => {
+    ensureSpace(14);
+    const rowPage = doc.getNumberOfPages();
+    const rowY = y;
+    doc.setFillColor(idx % 2 === 0 ? 248 : 255, idx % 2 === 0 ? 250 : 255, idx % 2 === 0 ? 252 : 255);
+    doc.rect(marginX, y - 5, maxWidth, 10.5, "F");
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.setTextColor(A[0], A[1], A[2]);
+    doc.text(`CH ${String(ch.chapterNumber).padStart(2, "0")}`, marginX + 3, y + 1.5);
+
+    doc.setFont("times", "bold");
+    doc.setFontSize(11.5);
+    doc.setTextColor(P[0], P[1], P[2]);
+    const chLabel = cleanPdfText(ch.title).slice(0, 62);
+    doc.text(chLabel, marginX + 21, y + 1.5);
+
+    tocEntries.push({ chapterNumber: ch.chapterNumber, page: rowPage, y: rowY + 1.5 });
+    y += 12;
+  });
+
   // ── CHAPTER PAGES ──
+  const chapterStartPages = {};
   for (const ch of ebook.chapters || []) {
     currentRunningSection = `Chapter ${ch.chapterNumber}: ${ch.title}`;
     addInteriorPage(currentRunningSection);
+    chapterStartPages[ch.chapterNumber] = doc.getNumberOfPages();
 
-    // Chapter Opener Colored Header Card (OpenStax / Elsevier Style)
-    const chTitleLines = doc.splitTextToSize(cleanPdfText(ch.title), maxWidth - 16);
-    const headerH = 20 + chTitleLines.length * 6.5;
+    // Formal Chapter Opener Banner
+    doc.setFont("times", "bold");
+    doc.setFontSize(19);
+    const chTitleLines = doc.splitTextToSize(cleanPdfText(ch.title), maxWidth - 18);
+    const headerH = 22 + chTitleLines.length * 8.2;
     doc.setFillColor(P[0], P[1], P[2]);
     doc.roundedRect(marginX, y, maxWidth, headerH, 2.5, 2.5, "F");
     doc.setFillColor(A[0], A[1], A[2]);
-    doc.rect(marginX, y, 4.5, headerH, "F");
+    doc.rect(marginX, y, 5, headerH, "F");
 
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
+    doc.setFontSize(10);
     doc.setTextColor(219, 234, 254);
-    doc.text(`CHAPTER ${String(ch.chapterNumber).padStart(2, "0")}   |   ${cleanPdfText(theme.series)}`, marginX + 9, y + 8);
+    doc.text(`CHAPTER ${String(ch.chapterNumber).padStart(2, "0")}   |   ${cleanPdfText(theme.series)}`, marginX + 10, y + 9);
 
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(15.5);
+    doc.setFont("times", "bold");
+    doc.setFontSize(19);
     doc.setTextColor(255, 255, 255);
-    doc.text(chTitleLines, marginX + 9, y + 17);
-    y += headerH + 6;
+    doc.text(chTitleLines, marginX + 10, y + 19);
+    y += headerH + 9;
 
     if (ch.excerpt) {
-      drawCalloutBox("CHAPTER CLINICAL SUMMARY", ch.excerpt);
+      drawCalloutBox("CHAPTER CLINICAL OVERVIEW", ch.excerpt);
     }
 
+    let figIndex = 0;
     for (const sec of ch.sections || []) {
       if (!sec.title || /^references?$/i.test(sec.title.trim())) continue;
-      ensureSpace(16);
+      ensureSpace(20);
+      y += 3;
 
-      // Section Heading with subtle Accent Rule
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(11.5);
+      // Formal Section Heading with Accent Rule
+      doc.setFont("times", "bold");
+      doc.setFontSize(14);
       doc.setTextColor(P[0], P[1], P[2]);
-      doc.text(cleanPdfText(sec.title), marginX, y);
-      y += 2;
+      const secTitleLines = doc.splitTextToSize(cleanPdfText(sec.title), maxWidth);
+      for (const sLine of secTitleLines) {
+        ensureSpace(7.5);
+        doc.text(sLine, marginX, y);
+        y += 6.5;
+      }
       doc.setDrawColor(A[0], A[1], A[2]);
-      doc.setLineWidth(0.5);
-      doc.line(marginX, y, marginX + 38, y);
-      y += 5;
+      doc.setLineWidth(0.6);
+      doc.line(marginX, y - 2.5, marginX + 44, y - 2.5);
+      y += 4;
 
       const isPrioritySec = /nursing priority|safety|alert|teaching|uganda|mnemonic|warning/i.test(sec.title);
-      if (isPrioritySec && (sec.blocks || []).length > 0 && (sec.blocks || []).length <= 4) {
+      if (isPrioritySec && (sec.blocks || []).length > 0 && (sec.blocks || []).length <= 4 && !(sec.blocks || []).some((b) => b.type === "figure")) {
         const joined = sec.blocks.map((b) => (b.text || "").replace(/\*\*/g, "").replace(/==/g, "")).filter(Boolean).join("\n");
         if (joined.length < 750) {
           drawCalloutBox(sec.title, joined);
@@ -449,37 +613,74 @@ export async function downloadEbookPdf(ebook, themeOverrideId = "") {
       }
 
       for (const blk of sec.blocks || []) {
-        const txt = (blk.text || "").replace(/\*\*/g, "").replace(/==/g, "");
+        if (blk?.type === "figure" && (blk.src || blk.image)) {
+          figIndex++;
+          drawFigureBox(`Figure ${ch.chapterNumber}.${figIndex}`, blk.src || blk.image, blk.caption || blk.alt || sec.title);
+          continue;
+        }
+        const txt = (blk?.text || "").replace(/\*\*/g, "").replace(/==/g, "");
         if (!txt.trim()) continue;
         if (/^(Clinical Pearl|Nursing Priority|Key Warning|Mnemonic|Note):/i.test(txt.trim())) {
           const idx = txt.indexOf(":");
           drawCalloutBox(txt.slice(0, idx), txt.slice(idx + 1).trim());
         } else if (blk.type === "bullet") {
-          writeWrapped(`• ${txt}`, { fontSize: 9.7, color: [31, 41, 55], indent: 4, lineH: 4.7 });
+          writeWrapped(`•  ${txt}`, { font: "times", fontSize: 11.2, color: [31, 41, 55], indent: 6, lineH: 5.8, paraGap: 2.2 });
         } else {
-          writeWrapped(txt, { fontSize: 9.9, color: [17, 24, 39], indent: 0, lineH: 4.9 });
+          writeWrapped(txt, { font: "times", fontSize: 11.5, color: [17, 24, 39], indent: 0, lineH: 6.0, paraGap: 3.2 });
         }
       }
-      y += 2;
+      y += 3;
     }
   }
 
   // ── MASTER BIBLIOGRAPHY PAGE ──
+  let bibPage = null;
   if (Array.isArray(ebook.references) && ebook.references.length > 0) {
     currentRunningSection = "Master Clinical Bibliography";
     addInteriorPage(currentRunningSection);
+    bibPage = doc.getNumberOfPages();
     doc.setFillColor(P[0], P[1], P[2]);
-    doc.roundedRect(marginX, y, maxWidth, 14, 2, 2, "F");
+    doc.roundedRect(marginX, y, maxWidth, 16, 2, 2, "F");
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
+    doc.setFontSize(12.5);
     doc.setTextColor(255, 255, 255);
-    doc.text("MASTER CLINICAL & TEXTBOOK BIBLIOGRAPHY", marginX + 6, y + 9.5);
-    y += 20;
+    doc.text("MASTER CLINICAL & TEXTBOOK BIBLIOGRAPHY", marginX + 7, y + 10.5);
+    y += 24;
 
     ebook.references.forEach((ref, i) => {
       const cit = typeof ref === "string" ? ref : `${ref.citation || ""}${ref.url ? ` (${ref.url})` : ""}`;
-      writeWrapped(`${i + 1}. ${cit}`, { fontSize: 9.2, color: P, indent: 2, lineH: 4.5 });
+      writeWrapped(`${i + 1}. ${cit}`, { font: "times", fontSize: 10.5, color: P, indent: 3, lineH: 5.4, paraGap: 2.6 });
     });
+  }
+
+  // Second pass: Fill exact page numbers into the Table of Contents
+  for (const entry of tocEntries) {
+    const targetPg = chapterStartPages[entry.chapterNumber];
+    if (!targetPg) continue;
+    doc.setPage(entry.page);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.setTextColor(A[0], A[1], A[2]);
+    doc.text(`p. ${targetPg}`, pageWidth - marginX - 3, entry.y, { align: "right" });
+  }
+  if (bibPage && tocEntries.length > 0) {
+    const lastToc = tocEntries[tocEntries.length - 1];
+    const bibRowY = lastToc.y + 12;
+    if (bibRowY < bottomLimit) {
+      doc.setPage(lastToc.page);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(A[0], A[1], A[2]);
+      doc.text("REF", marginX + 3, bibRowY);
+      doc.setFont("times", "bold");
+      doc.setFontSize(11.5);
+      doc.setTextColor(P[0], P[1], P[2]);
+      doc.text("Master Clinical & Textbook Bibliography", marginX + 21, bibRowY);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(A[0], A[1], A[2]);
+      doc.text(`p. ${bibPage}`, pageWidth - marginX - 3, bibRowY, { align: "right" });
+    }
   }
 
   // Apply Running Header, Outer Thumb Index Tab, and Folio Footer on pages 2..N
@@ -492,26 +693,26 @@ export async function downloadEbookPdf(ebook, themeOverrideId = "") {
 
     // Running Header
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(7.8);
+    doc.setFontSize(8.2);
     doc.setTextColor(P[0], P[1], P[2]);
-    doc.text(cleanPdfText(ebook.title || "Nursing Uganda Study eBook").slice(0, 48), marginX, 11);
+    doc.text(cleanPdfText(ebook.title || "Nursing Uganda Study eBook").slice(0, 44), marginX, 12);
 
     doc.setFont("helvetica", "normal");
     doc.setTextColor(A[0], A[1], A[2]);
-    doc.text(cleanPdfText(pageChapters[p] || "").slice(0, 42), pageWidth - marginX, 11, { align: "right" });
+    doc.text(cleanPdfText(pageChapters[p] || "").slice(0, 40), pageWidth - marginX, 12, { align: "right" });
 
     doc.setDrawColor(203, 213, 225);
     doc.setLineWidth(0.25);
-    doc.line(marginX, 13.5, pageWidth - marginX, 13.5);
+    doc.line(marginX, 15, pageWidth - marginX, 15);
 
     // Folio Footer
-    doc.line(marginX, pageHeight - 13, pageWidth - marginX, pageHeight - 13);
-    doc.setFontSize(8);
+    doc.line(marginX, pageHeight - 14, pageWidth - marginX, pageHeight - 14);
+    doc.setFontSize(8.2);
     doc.setTextColor(100, 116, 139);
-    doc.text("Nursing Uganda (nursinguganda.com)  •  Free Open-Access Study Textbook", marginX, pageHeight - 8);
+    doc.text("Nursing Uganda (nursinguganda.com)  •  Free Open-Access Study Textbook", marginX, pageHeight - 9);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(P[0], P[1], P[2]);
-    doc.text(`Page ${p} of ${totalPages}`, pageWidth - marginX, pageHeight - 8, { align: "right" });
+    doc.text(`Page ${p} of ${totalPages}`, pageWidth - marginX, pageHeight - 9, { align: "right" });
   }
 
   const safeSlug = String(ebook.slug || "study-ebook").replace(/[^a-z0-9-_]/gi, "-").toLowerCase();
