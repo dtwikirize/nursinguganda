@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Globe2,
   GraduationCap,
   Layers,
   ShoppingCart,
@@ -11,12 +12,13 @@ import {
   X
 } from "lucide-react";
 import { formatUgxApprox, formatUsd, useApp } from "../context/AppContext";
+import { getActiveCountryContext } from "../utils/countryTheme";
 import { UNMEB_PASS_ITEM, getAllAccessCartItem, getProgrammeBundleItem } from "../utils/offers";
 
 const DISMISS_KEY = "nu_popup_dismissed_at";
 const DISMISS_WINDOW_MS = 24 * 60 * 60 * 1000;
 
-/** One dismissal silences the spotlight everywhere for 24 hours. */
+/** One dismissal silences auto-opening everywhere for 24 hours. */
 function dismissedToday() {
   try {
     const at = Number(localStorage.getItem(DISMISS_KEY) || 0);
@@ -37,6 +39,8 @@ export default function ContextOfferPopup() {
     path.startsWith("/checkout") ||
     path.startsWith("/nodadmin");
 
+  const countryCtx = useMemo(() => getActiveCountryContext(path), [path]);
+
   const hasAllAccess =
     Boolean(user?.isAdmin) ||
     enrollments.includes("all-access-pass") ||
@@ -52,43 +56,20 @@ export default function ContextOfferPopup() {
     if (path.startsWith("/learn/")) return "learn";
     if (path.startsWith("/course/")) return "course";
     if (path.startsWith("/nclex-rn")) return "nclex";
-    if (
-      path.startsWith("/global-nursing") ||
-      path.startsWith("/nursing-uk") ||
-      path.startsWith("/nursing-usa") ||
-      path.startsWith("/nursing-canada") ||
-      path.startsWith("/nursing-australia")
-    ) {
-      return "global";
-    }
+    if (countryCtx) return "country";
+    if (path.startsWith("/global-nursing")) return "global";
     if (path.startsWith("/ebooks")) return "books";
     if (path.startsWith("/mock-exams") || path.startsWith("/quizzes")) return "exams";
-    if (path.startsWith("/topics") || path.startsWith("/dictionary") || path.startsWith("/clinical-tools") || path.startsWith("/templates")) {
+    if (
+      path.startsWith("/topics") ||
+      path.startsWith("/dictionary") ||
+      path.startsWith("/clinical-tools") ||
+      path.startsWith("/templates")
+    ) {
       return "topics";
     }
     return "home";
-  }, [path]);
-
-  // Smart rotating spotlight modes: "nclex" | "books" | "offer" | "exams"
-  const availableModes = useMemo(() => {
-    const list = [];
-    if (zone === "cart") return ["offer"];
-    if (zone === "learn" || zone === "course") {
-      if (!hasAllAccess) list.push("offer");
-      list.push("nclex", "books");
-      return list;
-    }
-    if (zone === "global") return ["nclex", "books", ...(!hasAllAccess ? ["offer"] : [])];
-    if (zone === "books") return ["books", "nclex", ...(!hasAllAccess ? ["offer"] : [])];
-    if (zone === "topics") return ["books", "nclex", ...(!hasAllAccess ? ["offer"] : [])];
-    if (zone === "exams") return [...(!hasAllAccess ? ["offer"] : []), "nclex", "books"];
-    if (zone === "nclex") return ["nclex", "books"];
-    // Home page rotates across NCLEX-RN, New Books, and All-Access
-    return ["nclex", "books", ...(!hasAllAccess ? ["offer"] : [])];
-  }, [zone, hasAllAccess]);
-
-  const [modeIdx, setModeIdx] = useState(0);
-  const activeMode = availableModes[modeIdx % availableModes.length] || "nclex";
+  }, [path, countryCtx]);
 
   const activeCourse = useMemo(() => {
     const courses = catalog?.courses || [];
@@ -105,59 +86,110 @@ export default function ContextOfferPopup() {
     return getProgrammeBundleItem(prog, catalog?.courses || []);
   }, [activeCourse, catalog]);
 
+  const unitEnrolled = activeCourse ? isEnrolled(activeCourse.slug, activeCourse.isFree) : false;
+
+  // Smart, non-repetitive spotlight modes tailored to the current route & user state.
+  const availableModes = useMemo(() => {
+    if (zone === "cart") {
+      return !hasAllAccess && cart.length > 0 ? ["offer"] : [];
+    }
+
+    if (zone === "learn" || zone === "course") {
+      if (hasAllAccess || unitEnrolled || activeCourse?.isFree) return [];
+      return ["offer", "books"];
+    }
+
+    if (zone === "country" && countryCtx) {
+      const isNclexCountry = countryCtx.key === "usa" || countryCtx.key === "canada";
+      if (hasAllAccess) return ["books"];
+      return isNclexCountry ? ["country", "nclex", "offer"] : ["country", "offer", "books"];
+    }
+
+    if (zone === "global") {
+      return hasAllAccess ? ["books"] : ["global", "offer", "nclex"];
+    }
+
+    if (zone === "exams") {
+      if (hasExamPass) return [];
+      return ["offer", "books"];
+    }
+
+    if (zone === "books") {
+      return hasAllAccess ? [] : ["offer", "nclex"];
+    }
+
+    if (zone === "topics") {
+      return hasAllAccess ? ["books"] : ["books", "offer"];
+    }
+
+    if (zone === "nclex") {
+      // Already on NCLEX-RN — don't pitch NCLEX-RN back to them.
+      return hasAllAccess ? [] : ["books", "offer"];
+    }
+
+    // Home page: prioritize All-Access & Free Books first, with NCLEX-RN as an option.
+    if (hasAllAccess) return ["books"];
+    return ["offer", "books", "nclex"];
+  }, [zone, countryCtx, hasAllAccess, hasExamPass, unitEnrolled, activeCourse, cart.length]);
+
+  // Whether the popup is allowed to auto-open on engagement (vs. manual FAB click only).
+  const shouldAutoOpen = useMemo(() => {
+    if (isHiddenRoute || availableModes.length === 0) return false;
+    if (zone === "cart" || zone === "nclex") return false;
+    if (hasAllAccess) return false;
+    if ((zone === "learn" || zone === "course") && (unitEnrolled || activeCourse?.isFree)) return false;
+    if (zone === "exams" && hasExamPass) return false;
+    return true;
+  }, [isHiddenRoute, availableModes.length, zone, hasAllAccess, unitEnrolled, activeCourse, hasExamPass]);
+
+  const [modeIdx, setModeIdx] = useState(0);
+  const activeMode = availableModes[modeIdx % Math.max(availableModes.length, 1)] || "offer";
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     setModeIdx(0);
     setOpen(false);
-    if (isHiddenRoute) return;
-    // Never interrupt an active checkout.
-    if (zone === "cart") return;
+    if (!shouldAutoOpen) return;
     if (dismissedToday()) return;
 
-    // Engagement-based rather than a short timer. The popup used to cover the
-    // hero 4.8s after load, before most visitors had finished reading it.
-    // It now waits for a reader who is actually engaged, half a screen of
-    // scrolling, or exit intent, with a long timer only as a last resort.
+    // Conditional engagement trigger: only show after meaningful scroll (>=55%
+    // on scrollable pages) OR exit-intent after at least 10 seconds on the page.
     let fired = false;
+    const mountedAt = Date.now();
     const show = () => {
       if (fired) return;
       fired = true;
       setOpen(true);
     };
     const onScroll = () => {
+      const total = document.documentElement.scrollHeight;
+      if (total <= window.innerHeight * 1.35) return;
       const seen = window.scrollY + window.innerHeight;
-      if (seen > document.documentElement.scrollHeight * 0.5) show();
+      if (seen >= total * 0.55) show();
     };
     const onExitIntent = (e) => {
-      if (e.clientY <= 0) show();
+      if (e.clientY <= 0 && Date.now() - mountedAt >= 10000) show();
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     document.addEventListener("mouseout", onExitIntent);
-    const fallback = setTimeout(show, 20000);
 
     return () => {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("scroll", onScroll, { capture: true });
       document.removeEventListener("mouseout", onExitIntent);
-      clearTimeout(fallback);
     };
-  }, [zone, path, isHiddenRoute]);
+  }, [shouldAutoOpen, path]);
 
   const handleClose = () => {
     setOpen(false);
     try {
-      // One dismissal silences the popup everywhere for 24 hours. It was
-      // previously keyed per zone, so a visitor moving between sections was
-      // interrupted again on each one despite having closed it each time.
       localStorage.setItem(DISMISS_KEY, String(Date.now()));
     } catch {}
   };
 
-  if (isHiddenRoute) return null;
-  if (zone === "cart" && cart.length === 0) return null;
+  if (isHiddenRoute || availableModes.length === 0) return null;
 
   const allAccessItem = getAllAccessCartItem(catalog?.courses || []);
 
@@ -168,22 +200,62 @@ export default function ContextOfferPopup() {
     navigate("/checkout");
   };
 
-  // Build popup card content by activeMode
-  let badgeIcon = <Sparkles size={14} />;
-  let fabText = "NCLEX-RN · New Books";
-  let kicker = "INTERNATIONAL LICENSING TRACK";
-  let headline = "NCLEX-RN Complete 16-Unit Academy ($99)";
-  let body = "Prepare for US, Canadian & Australian licensure with NGN 6-step Clinical Judgment lessons, High-Yield Pharmacology, and 4 adaptive CAT exams.";
-  let priceMeta = "$99.00 · complete 16-unit academy";
-  let primaryLabel = "Open NCLEX-RN Academy";
-  let primaryAction = () => { setOpen(false); navigate("/nclex-rn"); };
-  let secondaryLabel = "Try CAT Mock Exams";
-  let secondaryAction = () => { setOpen(false); navigate("/nclex-rn/exams"); };
+  let badgeIcon = <Layers size={14} />;
+  let fabText = "Full platform access";
+  let kicker = "FULL PLATFORM ALL-ACCESS";
+  let headline = "Units from $2.49, or unlock everything";
+  let body = "Paid units start at $2.49 each. The Full Platform All-Access Pass covers all 85 courses and 109+ mock papers in one purchase.";
+  let priceMeta = `${formatUsd(allAccessItem.priceUsd)} ($${allAccessItem.separatelyUsd.toFixed(2)} if bought separately) · ${formatUgxApprox(allAccessItem.priceUsd)}`;
+  let primaryLabel = `Full All-Access · ${formatUsd(allAccessItem.priceUsd)}`;
+  let primaryAction = () => buyNow(allAccessItem);
+  let secondaryLabel = "Browse All Courses";
+  let secondaryAction = () => { setOpen(false); navigate("/courses"); };
 
-  if (activeMode === "books") {
+  if (activeMode === "country" && countryCtx) {
+    const offer = countryCtx.curriculum?.premiumOffer;
+    const isOnHubPage = path === countryCtx.meta.route || path === `/global-nursing/${countryCtx.meta.slug}`;
+    badgeIcon = <Globe2 size={14} />;
+    fabText = `${countryCtx.meta.shortName} · ${countryCtx.meta.examBadge}`;
+    kicker = offer?.badge || `${countryCtx.meta.shortName.toUpperCase()} LICENSURE TRACK`;
+    headline = offer?.title || `${countryCtx.meta.academy} Complete Study Pack`;
+    body = offer?.features?.slice(0, 2).join(" · ") || `Localized ${countryCtx.meta.shortName} clinical topics, ${countryCtx.meta.unitLabel}, and ${countryCtx.meta.examBadge} practice.`;
+    priceMeta = `${offer?.price || "$14.99"} · ${countryCtx.meta.examBadge}`;
+    primaryLabel = isOnHubPage ? `View ${countryCtx.meta.shortName} Prep Pack` : `Open ${countryCtx.meta.shortName} Prep Pack`;
+    primaryAction = () => {
+      setOpen(false);
+      navigate(`${countryCtx.meta.route}?tab=offers`);
+    };
+    secondaryLabel = `${countryCtx.meta.shortName} Past Exams`;
+    secondaryAction = () => {
+      setOpen(false);
+      navigate(`${countryCtx.meta.route}?tab=practice`);
+    };
+  } else if (activeMode === "global") {
+    badgeIcon = <Globe2 size={14} />;
+    fabText = "8 Country Hubs";
+    kicker = "GLOBAL NURSING LICENSURE";
+    headline = "Localized Study Hubs for 8 Countries";
+    body = "Prepare for UK NMC, Kenya NCK, Tanzania TNMC, Uganda UNMC, Gulf Prometric, USA, Canada, and Australia with local lab units and drug names.";
+    priceMeta = "Free study notes + country-specific exam prep packs";
+    primaryLabel = "Explore All-Access Pass";
+    primaryAction = () => buyNow(allAccessItem);
+    secondaryLabel = "Browse Country Hubs";
+    secondaryAction = () => { setOpen(false); navigate("/global-nursing"); };
+  } else if (activeMode === "nclex") {
+    badgeIcon = <Sparkles size={14} />;
+    fabText = "NCLEX-RN Academy";
+    kicker = "INTERNATIONAL LICENSING TRACK";
+    headline = "NCLEX-RN Complete 16-Unit Academy ($99)";
+    body = "Prepare for US, Canadian & Australian licensure with NGN 6-step Clinical Judgment lessons, High-Yield Pharmacology, and 4 adaptive CAT exams.";
+    priceMeta = "$99.00 · complete 16-unit academy";
+    primaryLabel = "Open NCLEX-RN Academy";
+    primaryAction = () => { setOpen(false); navigate("/nclex-rn"); };
+    secondaryLabel = "Try CAT Mock Exams";
+    secondaryAction = () => { setOpen(false); navigate("/nclex-rn/exams"); };
+  } else if (activeMode === "books") {
     badgeIcon = <BookOpen size={14} />;
-    fabText = "New · 87 Full Books";
-    kicker = "NEW · 79 COMPLETE TEXTBOOKS ADDED";
+    fabText = "87 Free Books";
+    kicker = "FREE TEXTBOOKS & CLINICAL GUIDES";
     headline = "Read Full-Book Pharmacology & Clinical Guides";
     body = "Explore 87 free nursing & medical books featuring organized whole-book chapters, sticky side Table of Contents, and instant PDF exports.";
     priceMeta = "100% Free Open Study Access · All 87 Books";
@@ -192,53 +264,32 @@ export default function ContextOfferPopup() {
     secondaryLabel = "Browse 87 Free Books";
     secondaryAction = () => { setOpen(false); navigate("/ebooks"); };
   } else if (activeMode === "offer") {
-    badgeIcon = <Layers size={14} />;
-    fabText = "Full platform access";
-    kicker = "FULL PLATFORM ALL-ACCESS";
-    headline = "Units from $2.49, or unlock everything";
-    body = "Paid units start at $2.49 each. The Full Platform All-Access Pass covers all 85 courses and 109+ mock papers in one purchase.";
-    priceMeta = `${formatUsd(allAccessItem.priceUsd)} ($${allAccessItem.separatelyUsd.toFixed(2)} if bought separately) · ${formatUgxApprox(allAccessItem.priceUsd)}`;
-    primaryLabel = `Full All-Access · ${formatUsd(allAccessItem.priceUsd)}`;
-    primaryAction = () => buyNow(allAccessItem);
-    secondaryLabel = "Browse All Courses";
-    secondaryAction = () => { setOpen(false); navigate("/courses"); };
-
     if (zone === "learn" && activeCourse) {
-      const unitEnrolled = isEnrolled(activeCourse.slug, activeCourse.isFree);
-      if (!activeCourse.isFree && !unitEnrolled) {
-        kicker = "STUDY PREVIEW";
-        headline = `Unlock Full ${activeCourse.title}`;
-        body = `Get all ${activeCourse.lessonCount} clinical topics, quizzes & the certificate for this unit, or unlock every course sitewide.`;
-        priceMeta = `${formatUsd(activeCourse.priceUsd)} (${formatUgxApprox(activeCourse.priceUsd)})`;
-        primaryLabel = `Unlock Unit · ${formatUsd(activeCourse.priceUsd)}`;
-        primaryAction = () => buyNow(activeCourse);
-        secondaryLabel = `All-Access (85 Units) · ${formatUsd(allAccessItem.priceUsd)}`;
-        secondaryAction = () => buyNow(allAccessItem);
-      }
+      kicker = "STUDY PREVIEW";
+      headline = `Unlock Full ${activeCourse.title}`;
+      body = `Get all ${activeCourse.lessonCount} clinical topics, quizzes & the certificate for this unit, or unlock every course sitewide.`;
+      priceMeta = `${formatUsd(activeCourse.priceUsd)} (${formatUgxApprox(activeCourse.priceUsd)})`;
+      primaryLabel = `Unlock Unit · ${formatUsd(activeCourse.priceUsd)}`;
+      primaryAction = () => buyNow(activeCourse);
+      secondaryLabel = `All-Access (85 Units) · ${formatUsd(allAccessItem.priceUsd)}`;
+      secondaryAction = () => buyNow(allAccessItem);
     } else if (zone === "course" && activeCourse) {
-      const unitEnrolled = isEnrolled(activeCourse.slug, activeCourse.isFree);
-      if (!activeCourse.isFree && !unitEnrolled) {
-        kicker = "SINGLE UNIT OR FULL ACCESS";
-        headline = "Choose a single unit or everything";
-        body = `Enroll in ${activeCourse.title} for ${formatUsd(activeCourse.priceUsd)}, or unlock ALL 85 courses + 109 past papers.`;
-        primaryLabel = `Full All-Access · ${formatUsd(allAccessItem.priceUsd)}`;
-        primaryAction = () => buyNow(allAccessItem);
-        secondaryLabel = activeProgBundle
-          ? `${activeCourse.programmeLabel} Bundle · ${formatUsd(activeProgBundle.priceUsd)}`
-          : `Single Unit · ${formatUsd(activeCourse.priceUsd)}`;
-        secondaryAction = () => buyNow(activeProgBundle || activeCourse);
-      }
+      kicker = "SINGLE UNIT OR FULL ACCESS";
+      headline = "Choose a single unit or everything";
+      body = `Enroll in ${activeCourse.title} for ${formatUsd(activeCourse.priceUsd)}, or unlock ALL 85 courses + 109 past papers.`;
+      primaryLabel = `Full All-Access · ${formatUsd(allAccessItem.priceUsd)}`;
+      primaryAction = () => buyNow(allAccessItem);
+      secondaryLabel = activeProgBundle
+        ? `${activeCourse.programmeLabel} Bundle · ${formatUsd(activeProgBundle.priceUsd)}`
+        : `Single Unit · ${formatUsd(activeCourse.priceUsd)}`;
+      secondaryAction = () => buyNow(activeProgBundle || activeCourse);
     } else if (zone === "exams") {
       kicker = "UNMEB EXAM PREP";
       headline = "Unlock All 109+ Past Papers & Full Courses";
       body = "Practice timed UNMEB & UHPAB mock exams with complete marking guides, or unlock every study course & exam bank together.";
-      priceMeta = !hasExamPass
-        ? `${formatUsd(UNMEB_PASS_ITEM.priceUsd)} (${formatUgxApprox(UNMEB_PASS_ITEM.priceUsd)})`
-        : `${formatUsd(allAccessItem.priceUsd)} (${formatUgxApprox(allAccessItem.priceUsd)})`;
-      primaryLabel = !hasExamPass
-        ? `Unlock Past Papers · ${formatUsd(UNMEB_PASS_ITEM.priceUsd)}`
-        : `Full All-Access · ${formatUsd(allAccessItem.priceUsd)}`;
-      primaryAction = () => buyNow(!hasExamPass ? UNMEB_PASS_ITEM : allAccessItem);
+      priceMeta = `${formatUsd(UNMEB_PASS_ITEM.priceUsd)} (${formatUgxApprox(UNMEB_PASS_ITEM.priceUsd)})`;
+      primaryLabel = `Unlock Past Papers · ${formatUsd(UNMEB_PASS_ITEM.priceUsd)}`;
+      primaryAction = () => buyNow(UNMEB_PASS_ITEM);
       secondaryLabel = `All 85 Courses + Papers · ${formatUsd(allAccessItem.priceUsd)}`;
       secondaryAction = () => buyNow(allAccessItem);
     } else if (zone === "cart") {
@@ -252,13 +303,21 @@ export default function ContextOfferPopup() {
     }
   }
 
+  const getModeLabel = (m) => {
+    if (m === "country" && countryCtx) return `${countryCtx.meta.shortName} Prep`;
+    if (m === "global") return "Global Hubs";
+    if (m === "nclex") return "NCLEX-RN ($99)";
+    if (m === "books") return "87 Free Books";
+    return "All-Access Pass";
+  };
+
   if (!open) {
     return (
       <button
         type="button"
         className="nu-offer-fab nu-no-print"
         onClick={() => setOpen(true)}
-        aria-label="Open NCLEX-RN, New Books & Offers spotlight"
+        aria-label={`Open ${fabText} spotlight`}
       >
         {badgeIcon} {fabText}
       </button>
@@ -290,7 +349,7 @@ export default function ContextOfferPopup() {
                 cursor: "pointer"
               }}
             >
-              {m === "nclex" ? "NCLEX-RN ($99)" : m === "books" ? "New 87 Books" : "All-Access Pass"}
+              {getModeLabel(m)}
             </button>
           ))}
         </div>
