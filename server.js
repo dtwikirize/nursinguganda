@@ -57,8 +57,8 @@ const validEbookSlugs = new Set(ebooksBySlug.keys());
 const validCountrySlugs = new Set((globalNursingData?.countries || []).map((c) => String(c.slug || "").toLowerCase()).filter(Boolean));
 const validTopicSlugs = new Set(topicsBySlug.keys());
 
-// Normalize optional AdSense Publisher ID from Hostinger env (accepts "ca-pub-XXXX" or "pub-XXXX")
-const RAW_ADSENSE_ID = String(process.env.ADSENSE_CLIENT_ID || process.env.ADSENSE_PUB_ID || "").trim();
+// Normalize AdSense Publisher ID from Hostinger env (defaults to Nursing Uganda's pub-9406306860085868)
+const RAW_ADSENSE_ID = String(process.env.ADSENSE_CLIENT_ID || process.env.ADSENSE_PUB_ID || "ca-pub-9406306860085868").trim();
 const ADSENSE_PUB_NUM = RAW_ADSENSE_ID.replace(/^(ca-)?pub-/i, "").replace(/\D+/g, "");
 const ADSENSE_CLIENT_ID = ADSENSE_PUB_NUM ? `ca-pub-${ADSENSE_PUB_NUM}` : "";
 const ADSENSE_SELLER_ID = ADSENSE_PUB_NUM ? `pub-${ADSENSE_PUB_NUM}` : "";
@@ -578,15 +578,20 @@ function sendRouteSpaHtml(res, filePath, reqPath) {
         .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/i, `<meta name="twitter:image" content="${escAttr(meta.image)}" />`);
     }
   }
-  // Auto-inject AdSense verification meta & script on public content routes when ADSENSE_CLIENT_ID is set in Hostinger env
-  if (ADSENSE_CLIENT_ID && !html.includes("google-adsense-account")) {
-    const tags = [`<meta name="google-adsense-account" content="${escAttr(ADSENSE_CLIENT_ID)}" />`];
-    if (!NO_ADS_ROUTE_RE.test(clean)) {
+  // Auto-inject AdSense verification meta & script on public content routes
+  if (ADSENSE_CLIENT_ID) {
+    const tags = [];
+    if (!html.includes("google-adsense-account")) {
+      tags.push(`<meta name="google-adsense-account" content="${escAttr(ADSENSE_CLIENT_ID)}" />`);
+    }
+    if (!NO_ADS_ROUTE_RE.test(clean) && !html.includes("adsbygoogle.js")) {
       tags.push(
         `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escAttr(ADSENSE_CLIENT_ID)}" crossorigin="anonymous"></script>`
       );
     }
-    html = html.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
+    if (tags.length > 0) {
+      html = html.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
+    }
   }
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
   return res.type("text/html; charset=utf-8").send(html);
