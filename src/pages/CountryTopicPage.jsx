@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import CountryFlag from "../components/CountryFlag";
 import NursingLoader from "../components/NursingLoader";
+import StudyShareBar from "../components/StudyShareBar";
 import { setPageSeo } from "../components/RouteSeo";
 import { LessonSections } from "../components/TopicVisuals";
 import {
@@ -256,6 +257,13 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               ) : (
                 <p style={{ color: "#334155", lineHeight: 1.7 }}>{lesson.excerpt}</p>
               )}
+
+              <StudyShareBar
+                path={isCountryNative ? `${meta.topicsBase}/${lesson?.slug || topicSlug}` : `/topics/${indexEntry?.slug || topicSlug}`}
+                heading="Revising with classmates? Share these clinical notes to your WhatsApp group:"
+                label="Share Notes on WhatsApp"
+                shareText={`Nursing Study Notes — ${lesson.title} (${meta.guidelineAuthority}):`}
+              />
 
               {/* Prev / Next Topic Navigation */}
               <div style={{ marginTop: 32, paddingTop: 20, borderTop: "1px solid #e2e8f0", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}>

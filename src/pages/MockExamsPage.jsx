@@ -24,6 +24,7 @@ import CountryPastExamsPanel from "../components/CountryPastExamsPanel";
 import EssayAnswerPanel from "../components/EssayAnswerPanel";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
+import StudyShareBar from "../components/StudyShareBar";
 import { useApp } from "../context/AppContext";
 import { COUNTRY_META } from "../data/countryCurricula";
 import { UNMEB_PASS_ITEM, getAllAccessCartItem } from "../utils/offers";
@@ -455,6 +456,15 @@ export default function MockExamsPage() {
             <strong>Section C (Clinical Scenario Essays)</strong> across 18 Certificate &amp; Diploma Nursing and Midwifery subjects (2019–2025).
             Check answers with instant green/red grading, review structured model essays, or save any paper directly as a binary <strong>.pdf</strong> file.
           </p>
+          <div style={{ marginTop: 14 }}>
+            <StudyShareBar
+              compact
+              variant="dark"
+              path="/mock-exams"
+              label="Share Past Papers on WhatsApp"
+              shareText="109+ UNMEB & UHPAB Nursing and Midwifery Past Papers with Dark Navy PDF Answers on Nursing Uganda:"
+            />
+          </div>
         </div>
       </section>
 
@@ -858,6 +868,12 @@ export default function MockExamsPage() {
                   <button type="button" className="nu-btn nu-btn-outline" onClick={() => { setActiveEssayPaper(null); setTimerRunning(false); setSearchParams({}); }}>
                     Back to {rawPapers.length} Papers
                   </button>
+                  <StudyShareBar
+                    compact
+                    path="/mock-exams"
+                    label="Share Paper"
+                    shareText={`Revise ${resolvedActivePaper.title} (${resolvedActivePaper.paperCode}) with marking guide PDF on Nursing Uganda:`}
+                  />
                 </div>
               </div>
 

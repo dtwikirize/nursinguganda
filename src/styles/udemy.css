@@ -6107,7 +6107,107 @@ img {
   .nu-xmas-banner,
   .nu-xmas-snowfall,
   .nu-xmas-side-wrap,
-  .nu-xmas-santa-hat {
+  .nu-xmas-santa-hat,
+  .nu-share-card,
+  .nu-share-inline {
     display: none !important;
   }
+}
+
+/* ── 1-Click WhatsApp Class-Group & Study Link Share Bar ────────────────── */
+.nu-share-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 13px 16px;
+  margin-top: 16px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.nu-share-card--dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nu-share-copy {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.nu-share-card--dark .nu-share-copy {
+  color: #f8fafc;
+}
+
+.nu-share-inline {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nu-share-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nu-share-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #15803d;
+  border: 1px solid #166534;
+  color: #ffffff;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.nu-share-wa-btn:hover {
+  background: #166534;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nu-share-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.nu-share-copy-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.nu-share-copy-btn--dark {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.nu-share-copy-btn--dark:hover {
+  background: rgba(255, 255, 255, 0.24);
 }

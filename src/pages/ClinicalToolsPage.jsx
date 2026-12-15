@@ -21,6 +21,7 @@ import {
 import AdSlot from "../components/AdSlot";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
+import StudyShareBar from "../components/StudyShareBar";
 import {
   computeAbg,
   computeNews2,
@@ -140,6 +141,15 @@ export default function ClinicalToolsPage({ initialTabOverride = "" }) {
           <p className="nu-cl-subtitle" style={{ maxWidth: 760 }}>
             Bedside IV drip rate calculators, OSCE checklists, toggleable <strong>SI (Uganda/UK) vs US (NCLEX)</strong> lab values, and 8 printable ward &amp; logbook PDF worksheets.
           </p>
+          <div style={{ marginTop: 14 }}>
+            <StudyShareBar
+              compact
+              variant="dark"
+              path={tab === "templates" ? "/templates" : "/clinical-tools"}
+              label="Share Free Ward Tools & PDFs"
+              shareText="Free Nursing IV Drip Calculators, SI/US Lab Ranges & 8 Printable Ward PDF Templates (Partograph, Care Plan, Kardex) on Nursing Uganda:"
+            />
+          </div>
         </div>
       </section>
 

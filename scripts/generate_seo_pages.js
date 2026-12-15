@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * Generates clean, AdSense-safe canonical static SEO pages and sitemap.xml:
- *  - 95 Course Landing pages (/course/<slug>/index.html) with Course + Breadcrumb Schema
- *  - 8 Free Referenced eBook pages (/ebooks/<slug>/index.html) with Book + Breadcrumb Schema
- *  - Clean sitemap.xml (includes /quizzes, 116 canonical URLs, no thin/checkout/login pages)
+ * Generates clean, AdSense-safe canonical static SEO pages, sitemap.xml, and sitemap-images.xml:
+ *  - 85 Course Landing pages (/course/<slug>/index.html) with Course + Breadcrumb Schema
+ *  - 87 Free Referenced eBook pages (/ebooks/<slug>/index.html) with Book + Breadcrumb Schema
+ *  - 8 Country Licensure Hub pages (/seo/nursing-<country>/index.html) with Article + Breadcrumb Schema
+ *  - 2 NCLEX-RN Hub pages (/seo/nclex-rn/index.html & /seo/nclex-rn/exams/index.html)
+ *  - 779 Canonical Clinical Study Topic pages (/seo/topics/<slug>/index.html) with MedicalWebPage Schema
+ *  - Clean sitemap.xml & sitemap-images.xml (covering curated medical diagrams, Wikiversity plates & 146 OSCE instruments)
  */
 const fs = require("node:fs");
 const path = require("node:path");
@@ -22,14 +25,33 @@ function esc(val) {
     .replace(/'/g, "&#39;");
 }
 
-function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, ogType = "article", jsonLd = null, bodyHtml,
+/** Escapes HTML and converts inline **bold** markers into <strong> tags. */
+function richInline(val) {
+  return esc(val).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+}
+
+function toAbsUrl(webPath) {
+  if (!webPath) return DEFAULT_IMG;
+  if (/^https?:\/\//i.test(webPath)) return webPath;
+  return `${SITE_URL}${webPath.startsWith("/") ? "" : "/"}${webPath}`;
+}
+
+function buildHtml({
+  title,
+  description,
+  canonicalUrl,
+  imageUrl = DEFAULT_IMG,
+  ogType = "article",
+  jsonLd = null,
+  bodyHtml,
   lang = "en-UG",
   geoRegion = "UG",
   geoPlace = "Kampala, Uganda",
   keywords = "nursing courses Uganda, UNMEB past papers, UHPAB revision Uganda, midwifery courses Uganda, Uganda Clinical Guidelines 2023",
   heroBg = "#1c1d1f",
   rail = "#a137f2",
-  ink = "#4c1d95" }) {
+  ink = "#4c1d95"
+}) {
   const schemaScript = jsonLd
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : "";
@@ -56,12 +78,12 @@ function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, o
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${esc(imageUrl)}" />${schemaScript}
   <style>
-    body{font-family:Inter,system-ui,sans-serif;margin:0;color:#1c1d1f;background:#fff;line-height:1.6}
+    body{font-family:Inter,system-ui,sans-serif;margin:0;color:#1c1d1f;background:#fff;line-height:1.65}
     .wrap{max-width:920px;margin:0 auto;padding:32px 20px}
     .hero{background:${heroBg};color:#fff;padding:36px 20px;border-bottom:4px solid ${rail}}
-    .hero .eyebrow{font-size:0.82rem;letter-spacing:.04em;text-transform:uppercase;opacity:.82}
-    .hero p{max-width:60ch;opacity:.92}
-    .btn{display:inline-block;background:#fff;color:${heroBg};padding:12px 20px;font-weight:700;text-decoration:none;border-radius:6px;margin-top:14px;margin-right:10px}
+    .hero .eyebrow{font-size:0.82rem;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+    .hero p{max-width:65ch;opacity:.92}
+    .btn{display:inline-block;background:#fff;color:${heroBg};padding:11px 18px;font-weight:700;text-decoration:none;border-radius:6px;margin-top:14px;margin-right:10px}
     .btn-alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
     .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:22px 0 4px}
     .facts div{background:#fff;padding:12px 16px}
@@ -70,8 +92,19 @@ function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, o
     .refs{background:#f7f9fa;border-left:4px solid ${rail};padding:16px 20px;margin-top:28px}
     .nav{display:flex;flex-wrap:wrap;gap:14px;padding:16px 0;border-top:1px solid #d1d7dc;margin-top:32px;font-size:0.9rem}
     .nav a{color:${ink};text-decoration:none;font-weight:600}
-    h1{margin:0 0 10px;font-size:1.9rem} h2{margin-top:28px;padding-left:10px;border-left:4px solid ${rail}}
-    ol,ul{max-width:70ch}
+    h1{margin:0 0 10px;font-size:1.9rem;line-height:1.25}
+    h2{margin-top:28px;padding-left:10px;border-left:4px solid ${rail};font-size:1.3rem}
+    h3{margin-top:20px;font-size:1.08rem}
+    ol,ul,p{max-width:72ch}
+    figure{margin:20px 0;padding:12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;max-width:720px}
+    figure img{max-width:100%;height:auto;display:block;border-radius:4px}
+    figcaption{font-size:.84rem;color:#334155;margin-top:8px}
+    .attr{font-size:.75rem;color:#64748b;margin-top:4px}
+    table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.9rem}
+    th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:#f1f5f9;font-weight:700}
+    .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}
+    .related a{display:block;padding:10px 12px;border:1px solid #e2e8f0;border-radius:6px;color:${ink};text-decoration:none;font-weight:600;font-size:.9rem}
   </style>
 </head>
 <body>
@@ -83,33 +116,125 @@ function buildHtml({ title, description, canonicalUrl, imageUrl = DEFAULT_IMG, o
 const HUB_FOOTER_LINKS = `
   <nav class="nav" aria-label="Nursing Uganda Hubs">
     <a href="/">Home</a>
-    <a href="/courses">83 Nursing Courses</a>
+    <a href="/courses">85 Nursing Courses</a>
     <a href="/topics">779 Nurse Topics</a>
+    <a href="/nclex-rn">NCLEX-RN Academy</a>
     <a href="/mock-exams">109 UHPAB/UNMEB Past Papers (.pdf)</a>
     <a href="/quizzes">Free Mixed Topic Quizzes</a>
-    <a href="/ebooks">Free eBooks (.pdf)</a>
+    <a href="/ebooks">87 Free eBooks (.pdf)</a>
     <a href="/dictionary">A-Z Medical Dictionary</a>
-    <a href="/medical-images">Medical Images Dictionary</a>
-    <a href="/instruments">Instrument Atlas</a>
+    <a href="/medical-images">Medical Images Atlas</a>
+    <a href="/instruments">146 OSCE Instruments</a>
     <a href="/clinical-tools">Dosage Calculator</a>
+    <a href="/templates">Printable Ward PDFs</a>
+    <a href="/global-nursing">Global Nursing (8 Countries)</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
-    <a href="/terms">Terms</a>
   </nav>`;
+
+/** Renders structured lesson sections into clean semantic HTML for search crawlers. */
+function renderLessonSectionsHtml(sections = []) {
+  const parts = [];
+  for (const sec of sections) {
+    if (!sec) continue;
+    if (sec.title) {
+      parts.push(`<h2>${esc(sec.title)}</h2>`);
+    }
+    const blocks = Array.isArray(sec.blocks) ? sec.blocks : [];
+    let bulletBuf = [];
+    const flushBullets = () => {
+      if (bulletBuf.length > 0) {
+        parts.push(`<ul>${bulletBuf.map((b) => `<li>${b}</li>`).join("")}</ul>`);
+        bulletBuf = [];
+      }
+    };
+
+    for (const b of blocks) {
+      if (!b) continue;
+      if (b.type === "bullet" && b.text) {
+        bulletBuf.push(richInline(b.text));
+        continue;
+      }
+      flushBullets();
+
+      if (b.type === "subheading" && b.text) {
+        parts.push(`<h3>${richInline(b.text)}</h3>`);
+      } else if (b.type === "paragraph" && b.text) {
+        parts.push(`<p>${richInline(b.text)}</p>`);
+      } else if (b.type === "figure" && b.src) {
+        const attr = b.attribution?.license
+          ? `<div class="attr">Credit: ${esc(b.attribution.author || "Author")} &middot; Licence: ${
+              b.attribution.licenseUrl
+                ? `<a href="${esc(b.attribution.licenseUrl)}" rel="noopener noreferrer">${esc(b.attribution.license)}</a>`
+                : esc(b.attribution.license)
+            }${
+              b.attribution.sourceUrl
+                ? ` &middot; <a href="${esc(b.attribution.sourceUrl)}" rel="noopener noreferrer">${esc(b.attribution.source || "Source")}</a>`
+                : ""
+            }${b.attribution.modified ? ` &middot; ${esc(b.attribution.modified)}` : ""}</div>`
+          : "";
+        parts.push(
+          `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || b.caption || "Clinical diagram")}" loading="lazy" />${
+            b.caption ? `<figcaption>${richInline(b.caption)}</figcaption>` : ""
+          }${attr}</figure>`
+        );
+      } else if (b.type === "table" && Array.isArray(b.rows)) {
+        const titleHtml = b.title ? `<h3>${richInline(b.title)}</h3>` : "";
+        const headHtml = Array.isArray(b.headers) && b.headers.length
+          ? `<thead><tr>${b.headers.map((h) => `<th>${richInline(h)}</th>`).join("")}</tr></thead>`
+          : "";
+        const rowsHtml = b.rows
+          .map(
+            (row) =>
+              `<tr>${(Array.isArray(row) ? row : [])
+                .map((cell) => {
+                  const txt = Array.isArray(cell) ? cell.map(richInline).join("<br/>") : richInline(cell);
+                  return `<td>${txt}</td>`;
+                })
+                .join("")}</tr>`
+          )
+          .join("");
+        parts.push(`${titleHtml}<table>${headHtml}<tbody>${rowsHtml}</tbody></table>`);
+      }
+    }
+    flushBullets();
+  }
+  return parts.join("\n");
+}
 
 function main() {
   const catalog = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "catalog.json"), "utf8"));
   const ebooks = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "ebooks.json"), "utf8")).ebooks || [];
 
+  // Map page URL -> array of { loc, title, caption } for sitemap-images.xml
+  const pageImagesMap = new Map();
+  const addPageImage = (pageUrl, imgLoc, title, caption) => {
+    if (!pageUrl || !imgLoc) return;
+    const absImg = toAbsUrl(imgLoc);
+    if (!pageImagesMap.has(pageUrl)) pageImagesMap.set(pageUrl, []);
+    const list = pageImagesMap.get(pageUrl);
+    if (list.length >= 980) return; // Google Image Sitemap max is 1,000 images per <url>
+    if (list.some((x) => x.loc === absImg)) return;
+    list.push({
+      loc: absImg,
+      title: String(title || "").trim().slice(0, 140),
+      caption: String(caption || "").trim().slice(0, 260)
+    });
+  };
+
   // Remove legacy duplicate courses/ static dump so /courses routes cleanly to SPA
   fs.rmSync(path.join(ROOT, "courses"), { recursive: true, force: true });
   fs.rmSync(path.join(ROOT, "course"), { recursive: true, force: true });
   fs.rmSync(path.join(ROOT, "ebooks"), { recursive: true, force: true });
+  fs.rmSync(path.join(ROOT, "global-nursing"), { recursive: true, force: true });
+  fs.rmSync(path.join(ROOT, "seo"), { recursive: true, force: true });
 
   const urls = [
     { loc: `${SITE_URL}/`, priority: "1.0" },
     { loc: `${SITE_URL}/courses`, priority: "0.9" },
     { loc: `${SITE_URL}/topics`, priority: "0.9" },
+    { loc: `${SITE_URL}/nclex-rn`, priority: "0.95" },
+    { loc: `${SITE_URL}/nclex-rn/exams`, priority: "0.9" },
     { loc: `${SITE_URL}/ebooks`, priority: "0.9" },
     { loc: `${SITE_URL}/mock-exams`, priority: "0.95" },
     { loc: `${SITE_URL}/quizzes`, priority: "0.85" },
@@ -126,11 +251,16 @@ function main() {
     { loc: `${SITE_URL}/contact`, priority: "0.5" }
   ];
 
-  // Generate canonical Course Landing SEO pages (/course/<slug>/index.html)
+  // Cache parsed course JSONs so both /course/<slug> and 779 /topics/<slug> reuse them in memory
+  const courseCache = new Map();
+
+  // 1. Generate canonical Course Landing SEO pages (/course/<slug>/index.html)
   for (const c of catalog.courses) {
     const courseJsonPath = path.join(DATA_DIR, "courses", `${c.slug}.json`);
     if (!fs.existsSync(courseJsonPath)) continue;
     const courseData = JSON.parse(fs.readFileSync(courseJsonPath, "utf8"));
+    courseCache.set(c.slug, courseData);
+
     const canonical = `${SITE_URL}/course/${c.slug}`;
     urls.push({ loc: canonical, priority: "0.8" });
 
@@ -138,7 +268,12 @@ function main() {
       .map(
         (g) =>
           `<h3>${esc(g.title)}</h3><ul>${(g.topics || [])
-            .map((t) => `<li>${esc(t.title)} (${t.readMinutes} min${t.isFreePreview ? " (Free Preview)" : ""})</li>`)
+            .map(
+              (t) =>
+                `<li><a href="/topics/${esc(t.slug)}">${esc(t.title)}</a> (${t.readMinutes} min${
+                  t.isFreePreview ? " · Free Preview" : ""
+                })</li>`
+            )
             .join("")}</ul>`
       )
       .join("");
@@ -147,7 +282,8 @@ function main() {
       .map((r) => `<li>${esc(r.citation)}</li>`)
       .join("");
 
-    const courseImage = c.thumbnail ? (c.thumbnail.startsWith("http") ? c.thumbnail : `${SITE_URL}${c.thumbnail.startsWith("/") ? "" : "/"}${c.thumbnail}`) : DEFAULT_IMG;
+    const courseImage = toAbsUrl(c.thumbnail);
+    addPageImage(canonical, courseImage, c.title, c.subtitle);
 
     const jsonLd = {
       "@context": "https://schema.org",
@@ -222,7 +358,7 @@ function main() {
     return mb >= 10 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
   };
 
-  // Generate canonical Free eBook SEO pages (/ebooks/<slug>/index.html)
+  // 2. Generate canonical Free eBook SEO pages (/ebooks/<slug>/index.html)
   for (const eb of ebooks) {
     const canonical = `${SITE_URL}/ebooks/${eb.slug}`;
     urls.push({ loc: canonical, priority: "0.85" });
@@ -235,7 +371,11 @@ function main() {
       .map((r) => `<li>${esc(r.citation)}</li>`)
       .join("");
 
-    const ebImg = eb.coverImage ? `${SITE_URL}${eb.coverImage.startsWith("/") ? "" : "/"}${eb.coverImage}` : DEFAULT_IMG;
+    const ebImg = toAbsUrl(eb.coverImage);
+    if (eb.coverImage) {
+      addPageImage(canonical, ebImg, eb.title, eb.subtitle);
+    }
+
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
@@ -273,9 +413,11 @@ function main() {
             <h1>${esc(eb.title)}</h1>
             <p>${esc(eb.subtitle)}</p>
             <a class="btn" href="/ebooks/${esc(eb.slug)}">Read Free eBook Online</a>
-            ${originals.has(eb.slug)
-              ? `<a class="btn btn-alt" href="${esc(originals.get(eb.slug).url)}" download>Download Original Textbook (.pdf) &middot; ${originals.get(eb.slug).pages} pp., ${formatMb(originals.get(eb.slug).bytes)}</a>`
-              : ""}
+            ${
+              originals.has(eb.slug)
+                ? `<a class="btn btn-alt" href="${esc(originals.get(eb.slug).url)}" download>Download Original Textbook (.pdf) &middot; ${originals.get(eb.slug).pages} pp., ${formatMb(originals.get(eb.slug).bytes)}</a>`
+                : ""
+            }
           </div>
         </header>
         <main class="wrap">
@@ -293,34 +435,177 @@ function main() {
     fs.writeFileSync(outPath, html);
   }
 
-  // Generate Global Nursing Licensure SEO pages (/global-nursing/<slug>/index.html)
-  // Per-country locale, search intent and palette. Mirrors src/data/countryThemes.js
-  // so a static stub and its interactive hub read as the same page.
+  // 3. Generate NCLEX-RN Academy & CAT Exams crawler SEO pages (/seo/nclex-rn/...)
+  const nclexImg = `${SITE_URL}/assets/images/medical-illustrations/nclex-ngn-cat-question-formats.webp`;
+  const nclexRoadmapImg = `${SITE_URL}/assets/images/medical-illustrations/nclex-foreign-rn-licensure-roadmap.webp`;
+  const nclexCurriculumImg = `${SITE_URL}/assets/images/medical-illustrations/nclex-24week-curriculum-value-map.webp`;
+  addPageImage(`${SITE_URL}/nclex-rn`, nclexImg, "Next-Gen NCLEX-RN CAT Question Formats", "Next-Gen NCLEX-RN clinical judgment question types and adaptive CAT blueprint.");
+  addPageImage(`${SITE_URL}/nclex-rn`, nclexRoadmapImg, "Foreign-Trained RN to US Licensure Roadmap", "Step-by-step credential evaluation, ATT, Pearson VUE NCLEX-RN, and visa sponsorship pathway.");
+  addPageImage(`${SITE_URL}/nclex-rn`, nclexCurriculumImg, "24-Week NCLEX-RN Study Curriculum Map", "Structured 16-unit, 24-week Next-Gen NCLEX-RN mastery schedule.");
+
+  const nclexCoursePath = path.join(DATA_DIR, "nclex-rn-course.json");
+  const nclexUnits = fs.existsSync(nclexCoursePath)
+    ? JSON.parse(fs.readFileSync(nclexCoursePath, "utf8")).units || []
+    : [];
+  const nclexSyllabusHtml = nclexUnits
+    .map(
+      (u, idx) =>
+        `<h3>Unit ${idx + 1}: ${esc(u.title)}</h3><p>${esc(u.subtitle || u.summary || "")}</p>`
+    )
+    .join("");
+
+  const nclexHtml = buildHtml({
+    title: "NCLEX-RN Complete 16-Unit Academy & Next-Gen CAT Prep | Nursing Uganda",
+    description:
+      "Prepare for US, Canadian & Australian RN licensure: 16 structured Next-Gen NCLEX-RN units, 48 high-yield clinical judgment topics, 54 visual plates, 24-week study tracker, and 4 adaptive CAT mock exams.",
+    canonicalUrl: `${SITE_URL}/nclex-rn`,
+    imageUrl: nclexImg,
+    ogType: "website",
+    lang: "en-US",
+    geoRegion: "US",
+    geoPlace: "United States",
+    keywords: "NCLEX-RN preparation, Next Gen NCLEX course, foreign nurse NCLEX review, NGN clinical judgment, CAT practice exam nursing",
+    heroBg: "#0A2342",
+    rail: "#2563EB",
+    ink: "#1D4ED8",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name: "NCLEX-RN Complete 16-Unit Academy",
+      description:
+        "Next-Gen NCLEX-RN preparation featuring 16 clinical units, 48 topics, 54 clinical diagrams, and 4 adaptive CAT mock exams aligned with the NCSBN Test Plan.",
+      provider: { "@type": "EducationalOrganization", name: "Nursing Uganda", sameAs: SITE_URL },
+      url: `${SITE_URL}/nclex-rn`
+    },
+    bodyHtml: `
+      <header class="hero">
+        <div class="wrap" style="padding:0">
+          <div class="eyebrow">International RN Licensure · US, Canada &amp; Australia</div>
+          <h1>Next-Gen NCLEX-RN Complete 16-Unit Academy</h1>
+          <p>Master the NCSBN Clinical Judgment Measurement Model (CJMM), high-yield pharmacology, physiological adaptation, prioritization &amp; delegation, and 4 full-length Computer Adaptive Testing (CAT) exams.</p>
+          <a class="btn" href="/nclex-rn">Open NCLEX-RN Academy</a>
+          <a class="btn btn-alt" href="/nclex-rn/exams">Try Adaptive CAT Mock Exams</a>
+        </div>
+      </header>
+      <main class="wrap">
+        <h2>16-Unit Next-Gen NCLEX-RN Curriculum</h2>
+        ${nclexSyllabusHtml || "<p>16 comprehensive units covering Safe & Effective Care, Health Promotion, Psychosocial Integrity, and Physiological Integrity.</p>"}
+        ${HUB_FOOTER_LINKS}
+      </main>`
+  });
+  fs.mkdirSync(path.join(ROOT, "seo", "nclex-rn", "exams"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "seo", "nclex-rn", "index.html"), nclexHtml);
+
+  const nclexExamsHtml = buildHtml({
+    title: "Next-Gen NCLEX-RN Practice CAT Exams & NGN Case Studies | Nursing Uganda",
+    description:
+      "Practice timed and tutor-mode Computer Adaptive Testing (CAT) NCLEX-RN mock exams featuring 6-question unfolding NGN case studies, bow-tie items, matrix grids, and clinical rationales.",
+    canonicalUrl: `${SITE_URL}/nclex-rn/exams`,
+    imageUrl: nclexImg,
+    ogType: "website",
+    lang: "en-US",
+    geoRegion: "US",
+    geoPlace: "United States",
+    keywords: "NCLEX CAT practice exam, Next Gen NCLEX case studies, NGN bow tie questions, free NCLEX sample test",
+    heroBg: "#0A2342",
+    rail: "#2563EB",
+    ink: "#1D4ED8",
+    bodyHtml: `
+      <header class="hero">
+        <div class="wrap" style="padding:0">
+          <div class="eyebrow">NCSBN Next-Gen Format · Adaptive CAT Simulator</div>
+          <h1>Next-Gen NCLEX-RN Practice CAT Exams</h1>
+          <p>Simulate real Pearson VUE NCLEX-RN exam conditions with adaptive difficulty, unfolding 6-step clinical judgment case studies, SATA partial-credit scoring, and illustrated rationales.</p>
+          <a class="btn" href="/nclex-rn/exams">Launch CAT Exam Simulator</a>
+          <a class="btn btn-alt" href="/nclex-rn">View 16-Unit Study Curriculum</a>
+        </div>
+      </header>
+      <main class="wrap">
+        <h2>Included Assessment Formats</h2>
+        <ul>
+          <li>Unfolding 6-Question Clinical Judgment Case Studies (Recognize Cues to Evaluate Outcomes)</li>
+          <li>Next-Gen Bow-Tie, Extended Multiple Response (SATA), and Matrix Grid Questions</li>
+          <li>Tutor Mode with Step-by-Step Clinical Rationales and SI / US Conventional Lab Values</li>
+        </ul>
+        ${HUB_FOOTER_LINKS}
+      </main>`
+  });
+  fs.writeFileSync(path.join(ROOT, "seo", "nclex-rn", "exams", "index.html"), nclexExamsHtml);
+
+  // 4. Generate Global Nursing Licensure SEO pages (/seo/nursing-<country>/index.html)
   const COUNTRY_IDENTITY = {
-    "united-kingdom-nmc": { lang: "en-GB", geoRegion: "GB", geoPlace: "London, United Kingdom",
+    "united-kingdom-nmc": {
+      lang: "en-GB",
+      geoRegion: "GB",
+      geoPlace: "London, United Kingdom",
       keywords: "NMC CBT revision, NMC OSCE preparation, UK nurse registration for international nurses, NEWS2 escalation, IELTS 7.0 nursing",
-      heroBg: "#0A1F44", rail: "#005EB8", ink: "#005EB8" },
-    "united-states-nclex": { lang: "en-US", geoRegion: "US", geoPlace: "United States",
+      heroBg: "#0A1F44",
+      rail: "#005EB8",
+      ink: "#005EB8"
+    },
+    "united-states-nclex": {
+      lang: "en-US",
+      geoRegion: "US",
+      geoPlace: "United States",
       keywords: "NCLEX-RN preparation, Next Gen NCLEX, CGFNS credential evaluation, US RN licensure for foreign nurses, EB-3 nurse visa",
-      heroBg: "#991B1B", rail: "#0A2342", ink: "#991B1B" },
-    "canada-nnas-nclex": { lang: "en-CA", geoRegion: "CA", geoPlace: "Canada",
+      heroBg: "#991B1B",
+      rail: "#0A2342",
+      ink: "#991B1B"
+    },
+    "canada-nnas-nclex": {
+      lang: "en-CA",
+      geoRegion: "CA",
+      geoPlace: "Canada",
       keywords: "NNAS application, NCLEX-RN Canada, REx-PN preparation, CNO registration, BCCNM registration, CELBAN nursing English",
-      heroBg: "#14181D", rail: "#C8102E", ink: "#C8102E" },
-    "australia-ahpra-nmba": { lang: "en-AU", geoRegion: "AU", geoPlace: "Australia",
+      heroBg: "#14181D",
+      rail: "#C8102E",
+      ink: "#C8102E"
+    },
+    "australia-ahpra-nmba": {
+      lang: "en-AU",
+      geoRegion: "AU",
+      geoPlace: "Australia",
       keywords: "Ahpra IQNM pathway, NMBA outcomes based assessment, Australia nursing OSCE Adelaide, NSQHS standards, ISBAR handover",
-      heroBg: "#8A3B12", rail: "#FFB81C", ink: "#A14616" },
-    "kenya-nck": { lang: "en-KE", geoRegion: "KE", geoPlace: "Nairobi, Kenya",
+      heroBg: "#8A3B12",
+      rail: "#FFB81C",
+      ink: "#A14616"
+    },
+    "kenya-nck": {
+      lang: "en-KE",
+      geoRegion: "KE",
+      geoPlace: "Nairobi, Kenya",
       keywords: "Nursing Council of Kenya licensure, KRCHN exam revision, NCK portal registration, KEML protocols, KEPI immunisation",
-      heroBg: "#046A38", rail: "#BB0000", ink: "#046A38" },
-    "uganda-unmc-uhpab": { lang: "en-UG", geoRegion: "UG", geoPlace: "Kampala, Uganda",
+      heroBg: "#046A38",
+      rail: "#BB0000",
+      ink: "#046A38"
+    },
+    "uganda-unmc-uhpab": {
+      lang: "en-UG",
+      geoRegion: "UG",
+      geoPlace: "Kampala, Uganda",
       keywords: "UHPAB past papers, UNMEB revision Uganda, UNMC registration, Uganda Clinical Guidelines 2023, nursing courses Uganda",
-      heroBg: "#1A1208", rail: "#F2C200", ink: "#8A6A00" },
-    "tanzania-tnmc": { lang: "en-TZ", geoRegion: "TZ", geoPlace: "Dodoma, Tanzania",
+      heroBg: "#1A1208",
+      rail: "#F2C200",
+      ink: "#8A6A00"
+    },
+    "tanzania-tnmc": {
+      lang: "en-TZ",
+      geoRegion: "TZ",
+      geoPlace: "Dodoma, Tanzania",
       keywords: "TNMC licensing examination, NACTVET equivalence nursing, Tanzania standard treatment guidelines, TNMC-OIS registration",
-      heroBg: "#0C6291", rail: "#FDC500", ink: "#0C6291" },
-    "gulf-dha-doh-scfhs": { lang: "en-AE", geoRegion: "AE", geoPlace: "Dubai, United Arab Emirates",
+      heroBg: "#0C6291",
+      rail: "#FDC500",
+      ink: "#0C6291"
+    },
+    "gulf-dha-doh-scfhs": {
+      lang: "en-AE",
+      geoRegion: "AE",
+      geoPlace: "Dubai, United Arab Emirates",
       keywords: "DHA nursing exam, DOH Abu Dhabi licence, SCFHS Mumaris plus, DataFlow PSV nursing, Prometric nursing exam preparation",
-      heroBg: "#0E6E73", rail: "#D9B45B", ink: "#0E6E73" }
+      heroBg: "#0E6E73",
+      rail: "#D9B45B",
+      ink: "#0E6E73"
+    }
   };
   const globalDataPath = path.join(DATA_DIR, "global-nursing.json");
   const COUNTRY_FLAGSHIP_PLATES = {
@@ -343,9 +628,8 @@ function main() {
     "tanzania-tnmc": "/nursing-tanzania",
     "gulf-dha-doh-scfhs": "/nursing-gulf"
   };
+
   if (fs.existsSync(globalDataPath)) {
-    fs.rmSync(path.join(ROOT, "global-nursing"), { recursive: true, force: true });
-    fs.rmSync(path.join(ROOT, "seo"), { recursive: true, force: true });
     for (const route of Object.values(COUNTRY_HUB_ROUTE)) {
       fs.rmSync(path.join(ROOT, route.slice(1)), { recursive: true, force: true });
     }
@@ -355,9 +639,10 @@ function main() {
       const canonical = `${SITE_URL}${hubRoute}`;
       const imageUrl = COUNTRY_FLAGSHIP_PLATES[c.slug] || DEFAULT_IMG;
       const identity = COUNTRY_IDENTITY[c.slug] || COUNTRY_IDENTITY["uganda-unmc-uhpab"];
-      // "Nursing in the United Kingdom", not "Nursing in United Kingdom".
       const theCountry = /^(United |UAE)/.test(c.country) ? `the ${c.country}` : c.country;
       urls.push({ loc: canonical, priority: "0.85" });
+      addPageImage(canonical, imageUrl, `Becoming a Registered Nurse in ${c.country} (${c.council})`, c.summary);
+
       const stepsHtml = (c.steps || []).map((s) => `<li>${esc(s)}</li>`).join("");
       const docsHtml = (c.documents || []).map((d) => `<li>${esc(d)}</li>`).join("");
       const html = buildHtml({
@@ -424,13 +709,202 @@ function main() {
     }
   }
 
-  // Canonical public article for each of the 779 lesson bodies (/topics/<slug>).
+  // 5. Pre-render all 779 Canonical Clinical Study Topic pages (/seo/topics/<slug>/index.html)
   const lessonsIndexPath = path.join(DATA_DIR, "canonical-lessons-index.json");
+  let topicPagesCount = 0;
   if (fs.existsSync(lessonsIndexPath)) {
-    const lessons = JSON.parse(fs.readFileSync(lessonsIndexPath, "utf8"));
-    for (const lesson of Array.isArray(lessons) ? lessons : []) {
-      if (!lesson?.slug) continue;
-      urls.push({ loc: `${SITE_URL}/topics/${lesson.slug}`, priority: "0.75" });
+    const lessonsIndex = JSON.parse(fs.readFileSync(lessonsIndexPath, "utf8"));
+    const list = Array.isArray(lessonsIndex) ? lessonsIndex : [];
+
+    // Group by category for fast related-topic internal links
+    const byCategory = new Map();
+    for (const item of list) {
+      if (!item?.slug) continue;
+      const cat = item.category || "Clinical Study";
+      if (!byCategory.has(cat)) byCategory.set(cat, []);
+      byCategory.get(cat).push(item);
+    }
+
+    for (const entry of list) {
+      if (!entry?.slug) continue;
+      const canonical = `${SITE_URL}/topics/${entry.slug}`;
+      urls.push({ loc: canonical, priority: "0.75" });
+
+      let cData = courseCache.get(entry.courseSlug);
+      if (!cData && entry.courseSlug) {
+        const p = path.join(DATA_DIR, "courses", `${entry.courseSlug}.json`);
+        if (fs.existsSync(p)) {
+          cData = JSON.parse(fs.readFileSync(p, "utf8"));
+          courseCache.set(entry.courseSlug, cData);
+        }
+      }
+
+      let lesson = null;
+      if (cData?.lessons) {
+        lesson = Array.isArray(cData.lessons)
+          ? cData.lessons.find((l) => l.slug === entry.slug) || null
+          : cData.lessons[entry.slug] || null;
+      }
+
+      const titleBase = lesson?.title || entry.title || entry.slug;
+      const descBase = String(lesson?.excerpt || entry.excerpt || `${titleBase} — structured clinical nursing & midwifery study notes referenced to WHO and Uganda Clinical Guidelines 2023.`).slice(0, 280);
+
+      // Extract first figure in the lesson for og:image & register lesson figures in image sitemap
+      let leadImage = cData?.thumbnail ? toAbsUrl(cData.thumbnail) : DEFAULT_IMG;
+      if (Array.isArray(lesson?.sections)) {
+        for (const sec of lesson.sections) {
+          for (const b of sec?.blocks || []) {
+            if (b?.type === "figure" && b.src) {
+              const absFig = toAbsUrl(b.src);
+              if (leadImage === DEFAULT_IMG || leadImage.includes("/udemy/")) {
+                leadImage = absFig;
+              }
+              addPageImage(canonical, absFig, b.alt || titleBase, b.caption || descBase);
+            }
+          }
+        }
+      }
+
+      const sectionsHtml = Array.isArray(lesson?.sections) && lesson.sections.length > 0
+        ? renderLessonSectionsHtml(lesson.sections)
+        : `<p>${esc(descBase)}</p>`;
+
+      const refsList = lesson?.references?.length ? lesson.references : cData?.references || [];
+      const refsHtml = refsList
+        .slice(0, 8)
+        .map((r) => `<li>${esc(typeof r === "string" ? r : r.citation || r.title || "")}</li>`)
+        .filter((x) => x !== "<li></li>")
+        .join("");
+
+      const siblings = (byCategory.get(entry.category || "Clinical Study") || [])
+        .filter((s) => s.slug !== entry.slug)
+        .slice(0, 6);
+      const relatedHtml = siblings.length
+        ? `<section><h2>Related ${esc(entry.category || "Nursing")} Study Topics</h2><div class="related">${siblings
+            .map((s) => `<a href="/topics/${esc(s.slug)}">${esc(s.title)}</a>`)
+            .join("")}</div></section>`
+        : "";
+
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Nurse Study Topics", item: `${SITE_URL}/topics` },
+              { "@type": "ListItem", position: 3, name: titleBase, item: canonical }
+            ]
+          },
+          {
+            "@type": "MedicalWebPage",
+            name: titleBase,
+            headline: titleBase,
+            description: descBase,
+            specialty: entry.category || "Nursing",
+            inLanguage: "en-UG",
+            image: leadImage,
+            isPartOf: entry.courseSlug
+              ? {
+                  "@type": "Course",
+                  name: entry.courseTitle || "Nursing Course",
+                  url: `${SITE_URL}/course/${entry.courseSlug}`
+                }
+              : undefined,
+            publisher: { "@type": "EducationalOrganization", name: "Nursing Uganda", sameAs: SITE_URL },
+            url: canonical
+          }
+        ]
+      };
+
+      const topicHtml = buildHtml({
+        title: `${titleBase} | Nursing Study Notes | Nursing Uganda`,
+        description: descBase,
+        canonicalUrl: canonical,
+        imageUrl: leadImage,
+        jsonLd,
+        keywords: `${titleBase}, ${entry.category || "nursing"} notes, ${entry.programmeLabel || "nursing"} revision, Uganda Clinical Guidelines 2023, WHO nursing protocols, NCLEX review`,
+        bodyHtml: `
+          <header class="hero">
+            <div class="wrap" style="padding:0">
+              <div class="eyebrow">${esc(entry.category || "Clinical Study")} &middot; ${esc(entry.programmeLabel || "Nursing & Midwifery")} &middot; ${entry.readMinutes || 15} min read</div>
+              <h1>${esc(titleBase)}</h1>
+              <p>${esc(descBase)}</p>
+              ${
+                entry.courseSlug
+                  ? `<a class="btn" href="/course/${esc(entry.courseSlug)}">Part of: ${esc(entry.courseTitle || "View Full Course")}</a>`
+                  : ""
+              }
+              <a class="btn btn-alt" href="/quizzes">Take Free Nursing Topic Quizzes</a>
+            </div>
+          </header>
+          <main class="wrap">
+            <article>
+              ${sectionsHtml}
+            </article>
+            ${
+              refsHtml
+                ? `<section class="refs"><h3>Clinical Guidelines &amp; Textbook References</h3><ol>${refsHtml}</ol></section>`
+                : ""
+            }
+            ${relatedHtml}
+            ${HUB_FOOTER_LINKS}
+          </main>`
+      });
+
+      const outPath = path.join(ROOT, "seo", "topics", entry.slug, "index.html");
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, topicHtml);
+      topicPagesCount += 1;
+    }
+  }
+
+  // 6. Populate curated Medical Atlas & 146 OSCE Instruments into sitemap-images.xml
+  const medImagesPath = path.join(DATA_DIR, "medical-images.json");
+  if (fs.existsSync(medImagesPath)) {
+    const raw = JSON.parse(fs.readFileSync(medImagesPath, "utf8"));
+    const items = Array.isArray(raw) ? raw : raw.images || [];
+    for (const img of items) {
+      const src = img.file || img.src;
+      if (!src) continue;
+      addPageImage(
+        `${SITE_URL}/medical-images`,
+        src,
+        img.title || img.alt || "Clinical Medical Illustration",
+        img.summary || img.clinicalPearl || img.alt || ""
+      );
+    }
+  }
+
+  const wvPlatesPath = path.join(DATA_DIR, "wikiversity-plates.json");
+  if (fs.existsSync(wvPlatesPath)) {
+    const wvRaw = JSON.parse(fs.readFileSync(wvPlatesPath, "utf8"));
+    const wvItems = Array.isArray(wvRaw) ? wvRaw : wvRaw.plates || wvRaw.images || [];
+    for (const p of wvItems) {
+      const src = p.src || p.file;
+      if (!src) continue;
+      addPageImage(
+        `${SITE_URL}/medical-images`,
+        src,
+        p.title || p.alt || "Blausen Medical Anatomy Illustration",
+        p.caption || p.summary || p.alt || ""
+      );
+    }
+  }
+
+  const instrumentsPath = path.join(DATA_DIR, "medical-instruments.json");
+  if (fs.existsSync(instrumentsPath)) {
+    const instRaw = JSON.parse(fs.readFileSync(instrumentsPath, "utf8"));
+    for (const cat of instRaw.categories || []) {
+      for (const it of cat.items || []) {
+        if (!it.image) continue;
+        addPageImage(
+          `${SITE_URL}/instruments`,
+          it.image,
+          `${it.name} — ${it.category || "Medical & Surgical Instrument"}`,
+          `${it.use || ""} Sterilization: ${it.sterilization || ""}`.trim()
+        );
+      }
     }
   }
 
@@ -449,7 +923,36 @@ ${urls
 </urlset>
 `;
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml);
-  console.log(`Generated ${catalog.courses.length} course SEO pages, ${ebooks.length} eBook SEO pages, and sitemap.xml (${urls.length} URLs).`);
+
+  // Build sitemap-images.xml
+  let totalImageEntries = 0;
+  const imageUrlBlocks = [];
+  for (const [pageUrl, imgs] of pageImagesMap.entries()) {
+    if (!imgs.length) continue;
+    totalImageEntries += imgs.length;
+    const imgTags = imgs
+      .map(
+        (im) => `    <image:image>
+      <image:loc>${esc(im.loc)}</image:loc>${
+        im.title ? `\n      <image:title>${esc(im.title)}</image:title>` : ""
+      }${im.caption ? `\n      <image:caption>${esc(im.caption)}</image:caption>` : ""}
+    </image:image>`
+      )
+      .join("\n");
+    imageUrlBlocks.push(`  <url>\n    <loc>${esc(pageUrl)}</loc>\n${imgTags}\n  </url>`);
+  }
+
+  const sitemapImagesXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${imageUrlBlocks.join("\n")}
+</urlset>
+`;
+  fs.writeFileSync(path.join(ROOT, "sitemap-images.xml"), sitemapImagesXml);
+
+  console.log(
+    `Generated ${catalog.courses.length} course pages, ${ebooks.length} eBook pages, ${topicPagesCount} topic pages, sitemap.xml (${urls.length} URLs), and sitemap-images.xml (${totalImageEntries} image tags across ${imageUrlBlocks.length} pages).`
+  );
 }
 
 main();

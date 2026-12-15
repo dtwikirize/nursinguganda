@@ -6,6 +6,7 @@ import EbookCover from "../components/EbookCover";
 import MedicalImageFrame from "../components/MedicalImageFrame";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
+import StudyShareBar from "../components/StudyShareBar";
 import { setPageSeo } from "../components/RouteSeo";
 import TopicVisuals, { LessonSections } from "../components/TopicVisuals";
 import { useApp } from "../context/AppContext";
@@ -299,6 +300,15 @@ export default function EbookReaderPage() {
               </div>
 
               {downloadedMsg && <p className="nu-ebook-panel__status">{downloadedMsg}</p>}
+
+              <div style={{ marginTop: 8 }}>
+                <StudyShareBar
+                  compact
+                  path={`/ebooks/${ebook.slug}`}
+                  label="Share Free Book on WhatsApp"
+                  shareText={`Free Nursing Textbook PDF on Nursing Uganda — ${ebook.title}:`}
+                />
+              </div>
 
               <details className="nu-ebook-panel__more">
                 <summary>Email me a copy of the link</summary>

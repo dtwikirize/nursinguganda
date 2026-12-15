@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import NursingLoader from "../components/NursingLoader";
 import QuestionRationalePlate from "../components/QuestionRationalePlate";
+import StudyShareBar from "../components/StudyShareBar";
 import { useApp } from "../context/AppContext";
 import { findQuestionVisualPlate, useQuestionPlateIndexReady } from "../utils/questionPlateMatcher";
 import { gradeQuizResponses } from "../utils/quizGenerator";
@@ -149,6 +150,15 @@ export default function FreeQuizzesPage() {
             <strong> ~70% Single-Choice</strong>, <strong>~15% Multi-Choice</strong>, and <strong>~15% True/False</strong>.
             Sign in so your scores save and results email directly to your inbox.
           </p>
+          <div style={{ marginTop: 14 }}>
+            <StudyShareBar
+              compact
+              variant="dark"
+              path={activeTopicId ? `/quizzes?topic=${activeTopicId}` : "/quizzes"}
+              label="Share Free Quizzes on WhatsApp"
+              shareText="Practice 270 Free Nursing & Midwifery Topic Quiz Questions (with clinical rationales) on Nursing Uganda:"
+            />
+          </div>
         </div>
       </section>
 
@@ -348,6 +358,12 @@ export default function FreeQuizzesPage() {
                       </Link>
                     </div>
                   )}
+                  <StudyShareBar
+                    path={`/quizzes?topic=${activeTopic.id}`}
+                    heading="Challenge your classmates on WhatsApp:"
+                    label="Share My Score on WhatsApp"
+                    shareText={`I just scored ${result.score}/${result.totalQuestions} (${result.percent}%) on the ${activeTopic.title} Nursing Quiz on Nursing Uganda! Test yourself free:`}
+                  />
                 </div>
               )}
 

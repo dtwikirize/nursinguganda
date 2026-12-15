@@ -30,17 +30,32 @@ function readJsonSafe(filePath, fallback = null) {
 const catalogData = readJsonSafe(path.join(DATA_DIR, "catalog.json"), { courses: [] });
 const ebooksData = readJsonSafe(path.join(DATA_DIR, "ebooks.json"), { ebooks: [] });
 const globalNursingData = readJsonSafe(path.join(DATA_DIR, "global-nursing.json"), { countries: [] });
+const lessonsIndexData = readJsonSafe(path.join(DATA_DIR, "canonical-lessons-index.json"), []);
 
 // Advertised counts are derived from the data, never hand-maintained. A stale
 // hardcoded "83" previously shipped in the /courses <title> and <h1>.
 const COURSE_COUNT = (catalogData?.courses || []).length;
+const EBOOK_COUNT = (ebooksData?.ebooks || []).length;
+
+const coursesBySlug = new Map(
+  (catalogData?.courses || []).filter((c) => c?.slug).map((c) => [String(c.slug).toLowerCase(), c])
+);
+const ebooksBySlug = new Map(
+  (ebooksData?.ebooks || []).filter((b) => b?.slug).map((b) => [String(b.slug).toLowerCase(), b])
+);
+const topicsBySlug = new Map(
+  (Array.isArray(lessonsIndexData) ? lessonsIndexData : [])
+    .filter((t) => t?.slug)
+    .map((t) => [String(t.slug).toLowerCase(), t])
+);
 
 const validCourseSlugs = new Set([
   ...(catalogData?.courses || []).map((c) => String(c.slug || "").toLowerCase()),
   ...(catalogData?.fullCourses || []).map((c) => String(c.slug || "").toLowerCase())
 ].filter(Boolean));
-const validEbookSlugs = new Set((ebooksData?.ebooks || []).map((b) => String(b.slug || "").toLowerCase()).filter(Boolean));
+const validEbookSlugs = new Set(ebooksBySlug.keys());
 const validCountrySlugs = new Set((globalNursingData?.countries || []).map((c) => String(c.slug || "").toLowerCase()).filter(Boolean));
+const validTopicSlugs = new Set(topicsBySlug.keys());
 
 // Security Headers
 app.use((req, res, next) => {
@@ -74,8 +89,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// Block direct access to sensitive config, source, or legacy PHP/SQL files
-const BLOCKED_PATH_RE = /(\/\.(env|git|htaccess)|\/(package(-lock)?\.json|server\.js|vite\.config\.\w+)$|\/(scripts|src)\/|\.(php|sql|bak|log)$)/i;
+// Block direct access to sensitive config, source, crawler-internal /seo tree, or legacy PHP/SQL files
+const BLOCKED_PATH_RE = /(\/\.(env|git|htaccess)|\/(package(-lock)?\.json|server\.js|vite\.config\.\w+)$|\/(scripts|src|seo)(\/|$)|\.(php|sql|bak|log)$)/i;
 app.use((req, res, next) => {
   if (BLOCKED_PATH_RE.test(req.path)) {
     return res.status(404).type("text/plain").send("Not found");
@@ -117,6 +132,14 @@ app.get("/robots.txt", (_req, res) => {
   if (!file) return res.status(404).type("text/plain").send("Not found");
   res.setHeader("Cache-Control", "public, max-age=3600");
   return res.type("text/plain; charset=utf-8").sendFile(file);
+});
+
+app.get(["/sitemap.xml", "/sitemap-images.xml"], (req, res) => {
+  const name = req.path.replace(/^\/+/, "");
+  const file = resolveRootOrDist(name);
+  if (!file) return res.status(404).type("text/plain").send("Not found");
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  return res.type("application/xml; charset=utf-8").sendFile(file);
 });
 
 app.get("/llms.txt", (_req, res) => {
@@ -297,10 +320,14 @@ function isValidDynamicRoute(reqPath) {
   if (countryMatch && validCountrySlugs.size > 0) {
     return validCountrySlugs.has(countryMatch[1].toLowerCase());
   }
+  const topicMatch = clean.match(/^\/topics\/([^/]+)$/i);
+  if (topicMatch && validTopicSlugs.size > 0) {
+    return validTopicSlugs.has(topicMatch[1].toLowerCase());
+  }
   return true;
 }
 
-const BOT_UA_RE = /(googlebot|adsbot-google|mediapartners-google|bingbot|slurp|duckduckbot|facebookexternalhit|twitterbot|whatsapp)/i;
+const BOT_UA_RE = /(googlebot|adsbot-google|mediapartners-google|bingbot|slurp|duckduckbot|applebot|facebookexternalhit|facebot|twitterbot|whatsapp|telegrambot|linkedinbot|discordbot|slackbot|pinterest)/i;
 const SPA_ROUTE_RE = /^\/($|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|medical-images|instruments|clinical-tools|templates|global-nursing|nursing-gulf|nursing-uk|nursing-usa|nursing-canada|nursing-australia|nursing-uganda|nursing-kenya|nursing-tanzania|nclex-rn|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/|$)/i;
 
 // Markdown negotiation & `.md` routes
@@ -328,9 +355,9 @@ const SEO_ROUTE_META = {
     h1: "UNMEB & UHPAB Past Papers Archive (109 Papers)"
   },
   "/ebooks": {
-    title: "Free Referenced Nursing & Midwifery Study eBooks (Direct PDF) | Nursing Uganda",
-    description: "Download 8 peer-reviewed nursing and midwifery PDF eBooks citing Uganda Clinical Guidelines 2023, WHO protocols, OpenStax, and Open RN textbooks.",
-    h1: "Free Referenced Study eBooks"
+    title: `${EBOOK_COUNT || 87} Free Referenced Nursing & Midwifery Study eBooks (Direct PDF) | Nursing Uganda`,
+    description: `Read and download ${EBOOK_COUNT || 87} free peer-reviewed nursing, midwifery, pharmacology & clinical PDF study eBooks citing Uganda Clinical Guidelines 2023, WHO protocols, OpenStax, and Open RN.`,
+    h1: `Free Referenced Study eBooks (${EBOOK_COUNT || 87} Books)`
   },
   "/quizzes": {
     title: "Free Nursing & Midwifery Topic Quizzes (270 Mixed Qs) | Nursing Uganda",
@@ -367,6 +394,66 @@ const SEO_ROUTE_META = {
     description: "Compare nursing licensure requirements, exams (UNMEB/UHPAB, NCK, TNMC, NMC CBT/OSCE, NCLEX-RN, Prometric), English scores & lab units across 8 countries.",
     h1: "Becoming a Nurse in Different Countries | Global Licensure Hub"
   },
+  "/nclex-rn": {
+    title: "NCLEX-RN Academy (16 Units, 54 Clinical Plates & Adaptive CAT Exams) | Nursing Uganda",
+    description: "Next-Gen NCLEX-RN preparation for international nurses: 16 structured units, 48 clinical judgment topics, 54 visual plates, 24-week study plan, and 4 adaptive CAT mock exams.",
+    h1: "Next-Gen NCLEX-RN Complete 16-Unit Academy",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/nclex-ngn-cat-question-formats.webp"
+  },
+  "/nclex-rn/exams": {
+    title: "Next-Gen NCLEX-RN Practice CAT Exams & Unfolding Case Studies | Nursing Uganda",
+    description: "Timed and tutor-mode Computer Adaptive Testing (CAT) NCLEX-RN practice exams featuring 6-step NGN case studies, bow-tie items, matrix grids, and illustrated rationales.",
+    h1: "Next-Gen NCLEX-RN Practice CAT Exams",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/nclex-ngn-cat-question-formats.webp"
+  },
+  "/nursing-uk": {
+    title: "Nursing in the UK: NMC CBT & 10-Station OSCE Study Hub | Nursing Uganda",
+    description: "Complete roadmap to practicing as an RN in the NHS: NMC Test of Competence (CBT Part A Numeracy & Part B Clinical), 10-Station OSCE, NEWS2 escalation & Sepsis Six.",
+    h1: "Nursing in the United Kingdom (NMC Licensure Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/hub-uk-nmc-pathway-news2.webp"
+  },
+  "/nursing-usa": {
+    title: "Nursing in the USA: Next-Gen NCLEX-RN & CGFNS Licensure Hub | Nursing Uganda",
+    description: "Foreign nurse pathway to practicing in the United States: CGFNS CES credential evaluation, State Board ATT, Pearson VUE CAT exam, and EB-3 visa sponsorship.",
+    h1: "Nursing in the United States (NCLEX-RN & CGFNS Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/nclex-foreign-rn-licensure-roadmap.webp"
+  },
+  "/nursing-canada": {
+    title: "Nursing in Canada: NNAS, NCLEX-RN & REx-PN Licensure Hub | Nursing Uganda",
+    description: "Canadian provincial nurse registration guide: NNAS Advisory Report, CNO/BCCNM requirements, NCLEX-RN vs REx-PN, SI lab units, and cultural safety competencies.",
+    h1: "Nursing in Canada (NNAS, NCLEX-RN & REx-PN Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/hub-canada-nnas-rexpn.webp"
+  },
+  "/nursing-australia": {
+    title: "Nursing in Australia: Ahpra & NMBA Stream B OBA Hub | Nursing Uganda",
+    description: "Outcomes-Based Assessment (OBA) guide for international nurses: IQNM self-check, Stage 1 NCLEX-RN, Stage 2 Clinical OSCE, and NSQHS ISBAR clinical handover.",
+    h1: "Nursing in Australia (Ahpra & NMBA OBA Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/hub-australia-oba-isbar.webp"
+  },
+  "/nursing-kenya": {
+    title: "Nursing in Kenya: NCK Licensure & KRCHN/BScN Practice Hub | Nursing Uganda",
+    description: "Kenya Nursing Council (NCK) national licensure pipeline: Papers I, II & III, internship logbook, KEMSA Severe Malaria Artesunate & Pritchard Eclampsia protocols.",
+    h1: "Nursing in Kenya (NCK Licensure & Study Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/hub-kenya-nck-pathway.webp"
+  },
+  "/nursing-uganda": {
+    title: "Nursing in Uganda: UNMC Licensure, UHPAB/UNMEB & UCG 2023 Hub | Nursing Uganda",
+    description: "Uganda Nurses and Midwives Council registration, Certificate/Diploma/BScN curriculum units, 109 UHPAB/UNMEB past papers, and Uganda Clinical Guidelines 2023.",
+    h1: "Nursing in Uganda (UNMC & UHPAB Study Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/hub-uganda-unmc-pathway.webp"
+  },
+  "/nursing-tanzania": {
+    title: "Nursing in Tanzania: TNMC Licensure & Standard Treatment Guidelines Hub | Nursing Uganda",
+    description: "Tanzania Nursing and Midwifery Council (TNMC) registration, NACTVET equivalence, TNMC-OIS licensing examination, and STG/NEMLIT clinical notes.",
+    h1: "Nursing in Tanzania (TNMC Licensure Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/hub-tanzania-tnmc-pathway.webp"
+  },
+  "/nursing-gulf": {
+    title: "Nursing in UAE & Gulf: DHA, DOH, MOHAP & Saudi SCFHS Prometric Hub | Nursing Uganda",
+    description: "Gulf nursing licensure guide covering DataFlow Primary Source Verification, Dubai DHA, Abu Dhabi DOH, Saudi SCFHS Mumaris+, and Prometric exam preparation.",
+    h1: "Nursing in UAE & Gulf (DHA, DOH & SCFHS Prometric Hub)",
+    image: "https://nursinguganda.com/assets/images/medical-illustrations/hub-gulf-dha-doh-scfhs.webp"
+  },
   "/about": {
     title: "About Nursing Uganda & Institutional Non-Affiliation | Nursing Uganda",
     description: "Learn about Nursing Uganda's independent clinical revision mission for Ugandan and international nursing and midwifery students.",
@@ -398,10 +485,60 @@ function escAttr(s = "") {
   return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function resolveDynamicRouteMeta(clean) {
+  if (SEO_ROUTE_META[clean]) return SEO_ROUTE_META[clean];
+
+  const topicMatch = clean.match(/^\/topics\/([^/]+)$/i);
+  if (topicMatch) {
+    const t = topicsBySlug.get(topicMatch[1].toLowerCase());
+    if (t) {
+      return {
+        title: `${t.title} | Nursing Study Notes | Nursing Uganda`,
+        description: String(t.excerpt || `${t.title} — clinical nursing & midwifery study notes aligned with WHO and Uganda Clinical Guidelines 2023.`).slice(0, 260),
+        h1: t.title
+      };
+    }
+  }
+
+  const courseMatch = clean.match(/^\/course\/([^/]+)$/i);
+  if (courseMatch) {
+    const c = coursesBySlug.get(courseMatch[1].toLowerCase());
+    if (c) {
+      const img = c.thumbnail
+        ? (/^https?:\/\//i.test(c.thumbnail) ? c.thumbnail : `https://nursinguganda.com${c.thumbnail.startsWith("/") ? "" : "/"}${c.thumbnail}`)
+        : null;
+      return {
+        title: `${c.title} | ${c.programmeLabel} | Nursing Uganda`,
+        description: String(c.subtitle || c.title).slice(0, 260),
+        h1: c.title,
+        image: img
+      };
+    }
+  }
+
+  const ebookMatch = clean.match(/^\/ebooks\/([^/]+)$/i);
+  if (ebookMatch) {
+    const b = ebooksBySlug.get(ebookMatch[1].toLowerCase());
+    if (b) {
+      const img = b.coverImage
+        ? (/^https?:\/\//i.test(b.coverImage) ? b.coverImage : `https://nursinguganda.com${b.coverImage.startsWith("/") ? "" : "/"}${b.coverImage}`)
+        : null;
+      return {
+        title: `${b.title} (Free PDF & Study Guide) | Nursing Uganda`,
+        description: String(b.subtitle || b.title).slice(0, 260),
+        h1: b.title,
+        image: img
+      };
+    }
+  }
+
+  return null;
+}
+
 function sendRouteSpaHtml(res, filePath, reqPath) {
   const clean = reqPath === "/" ? "/" : reqPath.replace(/\/+$/, "");
   let html = fs.readFileSync(filePath, "utf8");
-  const meta = SEO_ROUTE_META[clean];
+  const meta = resolveDynamicRouteMeta(clean);
   if (meta) {
     const url = `https://nursinguganda.com${clean}`;
     html = html
@@ -414,13 +551,18 @@ function sendRouteSpaHtml(res, filePath, reqPath) {
       .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/i, `<meta name="twitter:title" content="${escAttr(meta.title)}" />`)
       .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/i, `<meta name="twitter:description" content="${escAttr(meta.description)}" />`)
       .replace(/<h1>[\s\S]*?<\/h1>/i, `<h1>${escAttr(meta.h1)}</h1>`);
+    if (meta.image) {
+      html = html
+        .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/i, `<meta property="og:image" content="${escAttr(meta.image)}" />`)
+        .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/i, `<meta name="twitter:image" content="${escAttr(meta.image)}" />`);
+    }
   }
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
   return res.type("text/html; charset=utf-8").send(html);
 }
 
 // Match Hostinger .htaccess behavior: human browsers get React SPA index.html on valid app routes;
-// AI agents asking for Accept: text/markdown get concise Markdown; bots get static HTML when present.
+// AI agents asking for Accept: text/markdown get concise Markdown; bots/social previews get pre-rendered static HTML when present, or route-injected SPA HTML.
 app.use((req, res, next) => {
   if (req.method !== "GET" || !SPA_ROUTE_RE.test(req.path)) {
     return next();
@@ -435,23 +577,34 @@ app.use((req, res, next) => {
       return res.type("text/markdown; charset=utf-8").send(md);
     }
   }
+  const clean = req.path === "/" ? "/" : req.path.replace(/\/+$/, "");
+  const distIndex = path.join(DIST_DIR, "index.html");
+  const rootIndex = path.join(__dirname, "index.html");
+  const targetIndex = fs.existsSync(distIndex) ? distIndex : rootIndex;
+
   if (!BOT_UA_RE.test(req.headers["user-agent"] || "")) {
-    const distIndex = path.join(DIST_DIR, "index.html");
-    const rootIndex = path.join(__dirname, "index.html");
-    const targetIndex = fs.existsSync(distIndex) ? distIndex : rootIndex;
-    setAgentDiscoveryHeaders(res, { includeHeroPreload: req.path === "/" });
+    setAgentDiscoveryHeaders(res, { includeHeroPreload: clean === "/" });
     return sendRouteSpaHtml(res, targetIndex, req.path);
   }
-  // If search bot visits hub route without static pre-rendered subfolder, serve route-injected SPA HTML instead of generic root tags
-  if (SEO_ROUTE_META[req.path.replace(/\/+$/, "") || "/"]) {
-    const distIndex = path.join(DIST_DIR, "index.html");
-    const rootIndex = path.join(__dirname, "index.html");
-    const targetIndex = fs.existsSync(distIndex) ? distIndex : rootIndex;
-    setAgentDiscoveryHeaders(res, { includeHeroPreload: req.path === "/" });
-    return sendRouteSpaHtml(res, targetIndex, req.path);
+
+  // Search & social bots (Googlebot, Bingbot, WhatsApp, Telegram, X, Facebook, LinkedIn):
+  // 1. Check pre-rendered crawler stub under seo/<route>/index.html (/topics/*, /nursing-*, /nclex-rn*)
+  // 2. Check pre-rendered static folder <route>/index.html (/course/*, /ebooks/*)
+  // 3. Fallback to route-injected SPA HTML so valid routes never 404 to crawlers
+  if (clean !== "/") {
+    const relRoute = clean.replace(/^\/+/, "");
+    const staticSeoFile =
+      resolveRootOrDist(path.join("seo", relRoute, "index.html")) ||
+      resolveRootOrDist(path.join(relRoute, "index.html"));
+    if (staticSeoFile) {
+      setAgentDiscoveryHeaders(res, { includeHeroPreload: false });
+      res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+      return res.type("text/html; charset=utf-8").sendFile(staticSeoFile);
+    }
   }
-  setAgentDiscoveryHeaders(res, { includeHeroPreload: req.path === "/" });
-  next();
+
+  setAgentDiscoveryHeaders(res, { includeHeroPreload: clean === "/" });
+  return sendRouteSpaHtml(res, targetIndex, req.path);
 });
 
 function setAssetCacheHeaders(res, filePath) {

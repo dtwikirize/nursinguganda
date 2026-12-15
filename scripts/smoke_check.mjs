@@ -68,4 +68,17 @@ assert.ok(hubsJson?.hubs && Object.keys(hubsJson.hubs).length >= 8, "Expected >=
 const globalJson = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "data", "global-nursing.json"), "utf8"));
 assert.ok(Array.isArray(globalJson?.countries) && globalJson.countries.length >= 8, "Expected >=8 countries in global-nursing.json");
 
-console.log(`SMOKE PASS: ${countryMetas.length} country hubs, ${medImages.length} curated plates, offers & JSON manifests verified.`);
+// 5. Sitemaps & pre-rendered crawler SEO coverage
+const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+assert.ok(sitemapXml.includes("https://nursinguganda.com/nclex-rn</loc>"), "Missing /nclex-rn in sitemap.xml");
+assert.ok(sitemapXml.includes("https://nursinguganda.com/topics/"), "Missing /topics/ URLs in sitemap.xml");
+
+const sitemapImagesXml = fs.readFileSync(path.join(ROOT, "sitemap-images.xml"), "utf8");
+assert.ok(sitemapImagesXml.includes("<image:loc>"), "Missing <image:loc> tags in sitemap-images.xml");
+assert.ok(fs.existsSync(path.join(ROOT, "seo", "nclex-rn", "index.html")), "Missing pre-rendered seo/nclex-rn/index.html");
+assert.ok(fs.existsSync(path.join(ROOT, "seo", "topics", "pelvic-inflammatory-diseases-pid", "index.html")), "Missing pre-rendered topic SEO page");
+
+const robotsTxt = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
+assert.ok(robotsTxt.includes("sitemap-images.xml"), "Missing sitemap-images.xml in robots.txt");
+
+console.log(`SMOKE PASS: ${countryMetas.length} country hubs, ${medImages.length} curated plates, sitemaps, pre-rendered SEO & JSON manifests verified.`);
