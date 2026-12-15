@@ -22,6 +22,7 @@ import {
 import { useApp } from "../context/AppContext";
 import { getActiveCountryContext } from "../utils/countryTheme";
 import CountryFlag from "./CountryFlag";
+import { SantaHatBadge } from "./ChristmasBranding";
 import nuLogoUganda from "../../assets/images/brand/nursing-uganda-logo-light.svg";
 import nuLogoUg from "../../assets/images/brand/nursing-ug-logo-light.svg";
 
@@ -354,7 +355,8 @@ export default function Navbar() {
       >
         <div className="nu-nav-inner">
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-            <Link to={countryCtx ? countryCtx.meta.route : "/"} className="nu-logo" aria-label={countryCtx ? `${countryCtx.meta.academy} Home` : "Nursing Uganda Home"}>
+            <Link to={countryCtx ? countryCtx.meta.route : "/"} className="nu-logo nu-logo--xmas" aria-label={countryCtx ? `${countryCtx.meta.academy} Home` : "Nursing Uganda Home"}>
+              <SantaHatBadge />
               <img src={logoSrc} alt="Nursing Uganda" width="154" height="34" className="nu-logo-img" />
             </Link>
             {countryCtx && (

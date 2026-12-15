@@ -14,6 +14,7 @@ import {
 import { formatUgxApprox, formatUsd, useApp } from "../context/AppContext";
 import { getActiveCountryContext } from "../utils/countryTheme";
 import { UNMEB_PASS_ITEM, getAllAccessCartItem, getProgrammeBundleItem } from "../utils/offers";
+import { ChristmasTreeIcon, HollySprigIcon } from "./ChristmasBranding";
 
 const DISMISS_KEY = "nu_popup_dismissed_at";
 const DISMISS_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -115,21 +116,21 @@ export default function ContextOfferPopup() {
     }
 
     if (zone === "books") {
-      return hasAllAccess ? [] : ["offer", "nclex"];
+      return hasAllAccess ? ["xmas"] : ["offer", "nclex", "xmas"];
     }
 
     if (zone === "topics") {
-      return hasAllAccess ? ["books"] : ["books", "offer"];
+      return hasAllAccess ? ["xmas", "books"] : ["books", "offer", "xmas"];
     }
 
     if (zone === "nclex") {
       // Already on NCLEX-RN — don't pitch NCLEX-RN back to them.
-      return hasAllAccess ? [] : ["books", "offer"];
+      return hasAllAccess ? ["xmas", "books"] : ["books", "offer", "xmas"];
     }
 
-    // Home page: prioritize All-Access & Free Books first, with NCLEX-RN as an option.
-    if (hasAllAccess) return ["books"];
-    return ["offer", "books", "nclex"];
+    // Home page: prioritize Festive All-Access, Holiday Wishes & Free Books, with NCLEX-RN as an option.
+    if (hasAllAccess) return ["xmas", "books", "nclex"];
+    return ["offer", "xmas", "books", "nclex"];
   }, [zone, countryCtx, hasAllAccess, hasExamPass, unitEnrolled, activeCourse, cart.length]);
 
   // Whether the popup is allowed to auto-open on engagement (vs. manual FAB click only).
@@ -252,6 +253,17 @@ export default function ContextOfferPopup() {
     primaryAction = () => { setOpen(false); navigate("/nclex-rn"); };
     secondaryLabel = "Try CAT Mock Exams";
     secondaryAction = () => { setOpen(false); navigate("/nclex-rn/exams"); };
+  } else if (activeMode === "xmas") {
+    badgeIcon = <ChristmasTreeIcon size={15} />;
+    fabText = "Holiday Study Pack";
+    kicker = "MERRY CHRISTMAS & HAPPY HOLIDAYS";
+    headline = "Festive Revision Wishes from Nursing Uganda";
+    body = "Enjoy open holiday access to 87 referenced nursing eBooks, 270+ free clinical quiz questions, and structured exam prep across 8 countries.";
+    priceMeta = "Free Holiday Study Resources · Open 24/7";
+    primaryLabel = "Explore 87 Free eBooks";
+    primaryAction = () => { setOpen(false); navigate("/ebooks"); };
+    secondaryLabel = "Try Free Topic Quizzes";
+    secondaryAction = () => { setOpen(false); navigate("/quizzes"); };
   } else if (activeMode === "books") {
     badgeIcon = <BookOpen size={14} />;
     fabText = "87 Free Books";
@@ -304,6 +316,7 @@ export default function ContextOfferPopup() {
   }
 
   const getModeLabel = (m) => {
+    if (m === "xmas") return "Holiday Wishes";
     if (m === "country" && countryCtx) return `${countryCtx.meta.shortName} Prep`;
     if (m === "global") return "Global Hubs";
     if (m === "nclex") return "NCLEX-RN ($99)";
@@ -315,17 +328,21 @@ export default function ContextOfferPopup() {
     return (
       <button
         type="button"
-        className="nu-offer-fab nu-no-print"
+        className="nu-offer-fab nu-offer-fab--xmas nu-no-print"
         onClick={() => setOpen(true)}
         aria-label={`Open ${fabText} spotlight`}
       >
-        {badgeIcon} {fabText}
+        <ChristmasTreeIcon size={16} /> {fabText}
       </button>
     );
   }
 
   return (
-    <aside className="nu-offer-popup nu-no-print" role="dialog" aria-label="Featured Nursing Spotlight">
+    <aside className="nu-offer-popup nu-offer-popup--xmas nu-no-print" role="dialog" aria-label="Featured Nursing Spotlight">
+      <div className="nu-offer-xmas-strip">
+        <HollySprigIcon size={16} />
+        <span>FESTIVE HOLIDAY EDITION · 2026</span>
+      </div>
       <button type="button" className="nu-offer-close" onClick={handleClose} aria-label="Close spotlight popup">
         <X size={16} />
       </button>

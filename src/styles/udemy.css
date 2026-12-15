@@ -5563,3 +5563,551 @@ img {
   align-self: start;
   justify-self: start;
 }
+
+/* ── Festive Christmas Seasonal Branding (2026) ─────────────────────────── */
+.nu-xmas-banner {
+  position: relative;
+  background: linear-gradient(90deg, #064e3b 0%, #14532d 18%, #881337 42%, #991b1b 52%, #7f1d1d 68%, #064e3b 100%);
+  color: #ffffff;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.55);
+  padding: 9px 46px 8px 16px;
+  overflow: hidden;
+  z-index: 65;
+}
+
+.nu-xmas-banner :focus-visible,
+.nu-xmas-side-wrap :focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+
+/* Decorative glowing string lights along top edge */
+.nu-xmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.nu-xmas-bulb {
+  width: 6px;
+  height: 6px;
+  border-radius: 0 0 999px 999px;
+  display: inline-block;
+  animation: nuXmasTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+.nu-xmas-bulb:nth-child(even) {
+  animation-delay: 1.1s;
+}
+
+.nu-xmas-bulb:nth-child(3n) {
+  animation-delay: 0.55s;
+}
+
+.nu-xmas-bulb--red {
+  background: #ff4d6d;
+  box-shadow: 0 0 7px 1px rgba(255, 77, 109, 0.9);
+}
+
+.nu-xmas-bulb--gold {
+  background: #fde047;
+  box-shadow: 0 0 7px 1px rgba(253, 224, 71, 0.9);
+}
+
+.nu-xmas-bulb--green {
+  background: #4ade80;
+  box-shadow: 0 0 7px 1px rgba(74, 222, 128, 0.9);
+}
+
+.nu-xmas-bulb--ice {
+  background: #bae6fd;
+  box-shadow: 0 0 7px 1px rgba(186, 230, 253, 0.85);
+}
+
+@keyframes nuXmasTwinkle {
+  0% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.nu-xmas-banner-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.nu-xmas-banner-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+.nu-xmas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 7px;
+  border-radius: 999px;
+  background: rgba(6, 78, 59, 0.78);
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  color: #fef08a;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.nu-xmas-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: #fffbeb;
+  text-align: center;
+}
+
+.nu-xmas-text strong {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.nu-xmas-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nu-xmas-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.nu-xmas-cta:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.nu-xmas-cta--gold {
+  background: #fbbf24;
+  border-color: #fde68a;
+  color: #451a03;
+}
+
+.nu-xmas-cta--gold:hover {
+  background: #fcd34d;
+}
+
+.nu-xmas-snow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(15, 23, 42, 0.28);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nu-xmas-snow-btn.is-on {
+  background: rgba(186, 230, 253, 0.22);
+  border-color: rgba(186, 230, 253, 0.65);
+  color: #ffffff;
+}
+
+.nu-xmas-snow-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.nu-xmas-close {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 38px;
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nu-xmas-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Santa Hat perched on Navbar Logo */
+.nu-logo--xmas {
+  position: relative;
+}
+
+.nu-xmas-santa-hat {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  width: 24px;
+  height: 20px;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.24));
+  z-index: 2;
+}
+
+@media (max-width: 860px) {
+  .nu-xmas-santa-hat {
+    top: -9px;
+    left: -6px;
+    width: 21px;
+    height: 17px;
+  }
+}
+
+/* Homepage Hero Card Festive Ribbon & Candy-Cane Top Trim */
+.nu-hero-card--xmas {
+  border-top: 4px solid #b91c1c;
+  position: relative;
+}
+
+/* Festive Christmas Theme for Right-Side Spotlight Popup & FAB */
+.nu-offer-fab--xmas {
+  background: linear-gradient(135deg, #064e3b 0%, #991b1b 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.72);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(127, 29, 29, 0.32);
+}
+
+.nu-offer-fab--xmas:hover {
+  background: linear-gradient(135deg, #065f46 0%, #b91c1c 100%);
+}
+
+.nu-offer-popup--xmas {
+  border: 1.5px solid #fca5a5;
+  border-top: 5px solid #b91c1c;
+}
+
+.nu-offer-xmas-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 3px 10px 3px 7px;
+  margin-bottom: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fef2f2 0%, #f0fdf4 100%);
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.nu-xmas-hero-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 8px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fef2f2 0%, #fffbeb 55%, #f0fdf4 100%);
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+/* Gentle CSS Snowfall Overlay */
+.nu-xmas-snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 75;
+  overflow: hidden;
+}
+
+.nu-xmas-flake {
+  position: absolute;
+  top: -24px;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.38), 0 0 2px rgba(56, 189, 248, 0.45);
+  user-select: none;
+  will-change: transform;
+  animation-name: nuXmasSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes nuXmasSnowFall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--nu-flake-drift, 16px), 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 104vh, 0) rotate(360deg);
+  }
+}
+
+/* Left-Side Docked Festive Ornament Badge & Holiday Greeting Card */
+.nu-xmas-side-wrap {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 87;
+}
+
+.nu-xmas-side-tab-group {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #064e3b 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.7);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26);
+  padding: 3px 6px 3px 4px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nu-xmas-side-tab-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(127, 29, 29, 0.34);
+}
+
+.nu-xmas-side-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  padding: 4px 8px 4px 6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nu-xmas-side-tab-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.nu-xmas-side-tab-copy strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fef08a;
+}
+
+.nu-xmas-side-tab-copy small {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.nu-xmas-side-tab-dismiss {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 2px;
+}
+
+.nu-xmas-side-tab-dismiss:hover {
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+.nu-xmas-side-card {
+  width: min(330px, calc(100vw - 32px));
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #fca5a5;
+  border-top: 5px solid #b91c1c;
+  border-radius: 14px;
+  padding: 15px 16px 13px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+  animation: nuPopupSlideIn 0.22s ease-out;
+}
+
+.nu-xmas-side-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.nu-xmas-side-kicker {
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #15803d;
+}
+
+.nu-xmas-side-icon-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nu-xmas-side-icon-close:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.nu-xmas-side-title {
+  margin: 0 0 6px;
+  font-family: var(--nu-font-serif);
+  font-size: 1.04rem;
+  line-height: 1.28;
+  color: #7f1d1d;
+}
+
+.nu-xmas-side-body {
+  margin: 0 0 11px;
+  font-size: 0.81rem;
+  line-height: 1.46;
+  color: #475569;
+}
+
+.nu-xmas-side-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.nu-xmas-side-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecdd3;
+  color: #881337;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.nu-xmas-side-link:hover {
+  background: #fee2e2;
+  border-color: #fda4af;
+}
+
+.nu-xmas-side-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.nu-xmas-side-snow-toggle,
+.nu-xmas-side-hide-btn {
+  border: 0;
+  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748b;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.nu-xmas-side-snow-toggle:hover,
+.nu-xmas-side-hide-btn:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .nu-xmas-side-wrap {
+    display: none;
+  }
+  .nu-xmas-banner {
+    padding: 8px 40px 7px 12px;
+  }
+  .nu-xmas-text span {
+    display: none;
+  }
+  .nu-xmas-snow-label {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nu-xmas-cta--gold {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nu-xmas-snowfall {
+    display: none !important;
+  }
+  .nu-xmas-bulb {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .nu-xmas-banner,
+  .nu-xmas-snowfall,
+  .nu-xmas-side-wrap,
+  .nu-xmas-santa-hat {
+    display: none !important;
+  }
+}

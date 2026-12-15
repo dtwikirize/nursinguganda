@@ -6,6 +6,7 @@ import RouteSeo from "./components/RouteSeo";
 import NursingLoader from "./components/NursingLoader";
 import ContextOfferPopup from "./components/ContextOfferPopup";
 import AuthDownloadModal from "./components/AuthDownloadModal";
+import ChristmasBranding from "./components/ChristmasBranding";
 import HomePage from "./pages/HomePage";
 import { recoverFromChunkError } from "./utils/appRecovery";
 import { COUNTRY_META, SLUG_TO_COUNTRY_KEY } from "./data/countryCurricula";
@@ -203,6 +204,7 @@ export default function App() {
       <a className="nu-skip-link" href="#nu-main">
         Skip to main content
       </a>
+      <ChristmasBranding />
       {!hideNav && <Navbar />}
       <ContextOfferPopup />
       <AuthDownloadModal />

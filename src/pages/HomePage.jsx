@@ -21,6 +21,7 @@ import CourseCard from "../components/CourseCard";
 import CountryFlag from "../components/CountryFlag";
 import EbookCover from "../components/EbookCover";
 import NursingLoader from "../components/NursingLoader";
+import { HollySprigIcon } from "../components/ChristmasBranding";
 import { formatUsd, useApp } from "../context/AppContext";
 import { getAllAccessCartItem } from "../utils/offers";
 import promoVideoUrl from "../../assets/videos/nursing-uganda-promo.mp4";
@@ -166,7 +167,11 @@ export default function HomePage() {
           decoding="sync"
           className="nu-hero-bg"
         />
-        <div className="nu-hero-card">
+        <div className="nu-hero-card nu-hero-card--xmas">
+          <div className="nu-xmas-hero-ribbon">
+            <HollySprigIcon size={17} />
+            <span>Season&apos;s Greetings · Festive Nursing Revision</span>
+          </div>
           <h1>Clinical &amp; licensing mastery for nurses worldwide</h1>
           <p>
             Structured Certificate, Diploma, BScN &amp; NCLEX-RN courses, 87 free referenced textbooks, and timed licensing exams aligned with WHO, Uganda MoH 2023, Saunders &amp; NCSBN standards.
