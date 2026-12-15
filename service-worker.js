@@ -17,7 +17,7 @@
  * Bump CACHE_VERSION to retire every old cache in one go.
  * ========================================================================== */
 
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const PREFIX = "nu";
 
 const SHELL_CACHE = `${PREFIX}-shell-${CACHE_VERSION}`;

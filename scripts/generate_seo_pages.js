@@ -532,6 +532,108 @@ function main() {
   });
   fs.writeFileSync(path.join(ROOT, "seo", "nclex-rn", "exams", "index.html"), nclexExamsHtml);
 
+  // 3b. Pre-render Legal, Privacy, Editorial, About & Contact Trust pages (/seo/<slug>/index.html)
+  // Ensures AdSense automated policy bots (Mediapartners-Google / Googlebot) read full statutory
+  // AdSense cookie disclosures, medical disclaimers, non-affiliation notices, and contact details in plain HTML.
+  const TRUST_SEO_PAGES = [
+    {
+      slug: "about",
+      title: "About Nursing Uganda & Institutional Non-Affiliation | Nursing Uganda",
+      description: "Learn about Nursing Uganda's independent clinical revision mission in Kampala, Uganda: 85 courses, 779 clinical study topics, 87 free referenced eBooks, and 109 past papers.",
+      bodyHtml: `
+        <header class="hero"><div class="wrap" style="padding:0"><div class="eyebrow">Independent Nursing &amp; Midwifery Education · Kampala, Uganda</div><h1>About Nursing Uganda</h1><p>Structured supplementary nursing and midwifery education tailored for Ugandan, East African, and international learners.</p></div></header>
+        <main class="wrap">
+          <h2>1. Our Educational Mission</h2>
+          <p>Nursing Uganda (nursinguganda.com) provides ${catalog.courses.length} structured course units, 779 clinical study topics, 146-item visual OSCE instrument atlases, self-assessment quizzes, ${ebooks.length} referenced eBooks, and 109 UNMEB/UHPAB &amp; international licensing study modules to support Certificate, Diploma, BScN, and international RN learners.</p>
+          <h2>2. Independent Platform Notice (Non-Affiliation)</h2>
+          <p>Nursing Uganda is an independent educational technology platform based in Kampala, Uganda. We are NOT an examining body, degree-granting institution, or statutory regulator, and are not officially endorsed by or affiliated with UNMEB, UHPAB, UNMC, the Ministry of Health Uganda (MoH), NCHE, NCSBN, or the UK NMC.</p>
+          <h2>3. Evidence-Based Curriculum Structure</h2>
+          <p>Every course unit, free study eBook, and medical dictionary entry is organized around published syllabi and cross-checked against Uganda Clinical Guidelines (MoH 2023), WHO maternal/child manuals, Saunders &amp; NCSBN clinical judgment frameworks, OpenStax, and Open RN clinical textbooks.</p>
+          ${HUB_FOOTER_LINKS}
+        </main>`
+    },
+    {
+      slug: "editorial-policy",
+      title: "Editorial & Clinical Review Policy (UCG 2023 & WHO Aligned) | Nursing Uganda",
+      description: "How Nursing Uganda verifies clinical accuracy, attributes Creative Commons medical illustrations, and prioritizes national clinical guidelines.",
+      bodyHtml: `
+        <header class="hero"><div class="wrap" style="padding:0"><div class="eyebrow">Clinical Governance &amp; Source Attribution</div><h1>Editorial &amp; Clinical Guideline Policy</h1><p>How Nursing Uganda verifies accuracy, handles national clinical guidelines, and separates revision aid from bedside authority.</p></div></header>
+        <main class="wrap">
+          <h2>1. Authoritative Primary Clinical Sources</h2>
+          <p>Study materials cite Uganda Clinical Guidelines 2023 (Ministry of Health Uganda), UNMEB/UHPAB syllabi, UNMC Scope of Practice, WHO Guidelines, Open RN, OpenStax, and the WikiJournal of Medicine on Wikiversity.</p>
+          <h2>2. Medical Illustration Sources &amp; Licensing</h2>
+          <p>Clinical plates are either drawn in-house or reproduced from openly licensed collections including the Medical gallery of Blausen Medical 2014 (WikiJournal of Medicine / Wikiversity) under Creative Commons Attribution and Attribution-ShareAlike licences, with full author and licence credit displayed alongside every figure.</p>
+          <h2>3. Corrections &amp; Clinical Review Desk</h2>
+          <p>Report any clinical guideline update or correction to <a href="mailto:editorial@nursinguganda.com">editorial@nursinguganda.com</a>.</p>
+          ${HUB_FOOTER_LINKS}
+        </main>`
+    },
+    {
+      slug: "privacy-policy",
+      title: "Privacy & Cookies Policy (Data Protection & Google AdSense Notice) | Nursing Uganda",
+      description: "How nursinguganda.com protects personal data under the Uganda Data Protection & Privacy Act 2019 and GDPR, including Google AdSense cookie disclosures and opt-out controls.",
+      bodyHtml: `
+        <header class="hero"><div class="wrap" style="padding:0"><div class="eyebrow">Data Protection &amp; Cookie Disclosure</div><h1>Privacy Policy &amp; Data Protection Notice</h1><p>How nursinguganda.com collects, secures, and protects your personal data under the Uganda Data Protection and Privacy Act 2019 and international standards.</p></div></header>
+        <main class="wrap">
+          <h2>1. Data Controller &amp; Contact Information</h2>
+          <p>Nursing Uganda (Kampala, Republic of Uganda) operates https://nursinguganda.com. For privacy, data export, or account deletion requests, email <a href="mailto:support@nursinguganda.com">support@nursinguganda.com</a>.</p>
+          <h2>2. Personal Data We Collect</h2>
+          <p>We collect account identity details (name, email, hashed credentials or Google OAuth identifier), academic progress &amp; quiz records, PayPal transaction references (never raw payment card numbers), and security/anti-abuse logs.</p>
+          <h2>3. Cookies, Local Storage &amp; Google AdSense Advertising</h2>
+          <p>Nursing Uganda uses strictly necessary authentication session cookies and browser localStorage. Free educational resource hubs (Free eBooks, Clinical Study Topics, Medical Dictionary, Instrument Atlas, and Clinical Tools) may display advertisements served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to nursinguganda.com or other websites. Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visit to nursinguganda.com and/or other sites on the Internet.</p>
+          <p>Users may opt out of personalized advertising at any time by selecting Essential Only in our site Cookie Preferences, by visiting <a href="https://adssettings.google.com" rel="noopener noreferrer">Google Ads Settings</a>, or by visiting <a href="https://www.aboutads.info" rel="noopener noreferrer">www.aboutads.info</a>. Paid course players, /login, /cart, /checkout, and /my-learning remain strictly ad-free.</p>
+          ${HUB_FOOTER_LINKS}
+        </main>`
+    },
+    {
+      slug: "terms",
+      title: "Terms of Service, Medical Disclaimer & Certificate Policy | Nursing Uganda",
+      description: "Educational terms of use, strict clinical & medical disclaimer, refund policy, and Certificate of Study Completion scope for Nursing Uganda.",
+      bodyHtml: `
+        <header class="hero"><div class="wrap" style="padding:0"><div class="eyebrow">Terms of Use &amp; Clinical Disclaimer</div><h1>Terms of Service &amp; Medical Disclaimer</h1><p>Binding educational terms, medical disclaimers, intellectual property rules, and refund policy governing nursinguganda.com.</p></div></header>
+        <main class="wrap">
+          <h2>1. Strict Medical &amp; Clinical Disclaimer</h2>
+          <p>All notes, illustrations, eBooks, instrument plates, drug dosage calculators, quizzes, and mock exams on Nursing Uganda are strictly supplementary educational aids and do not constitute medical advice, diagnosis, or prescription. Always verify dosages and clinical interventions against official Ministry of Health guidelines and licensed prescriber orders.</p>
+          <h2>2. Certificate of Study Completion Scope</h2>
+          <p>Digital Certificates of Study Completion attest solely to self-paced revision on Nursing Uganda and do not confer academic credit, UNMEB transcripts, or UNMC licensure.</p>
+          <h2>3. Payments, Access &amp; Refunds</h2>
+          <p>Payments are processed securely via PayPal. Billing inquiries or duplicate charge issues reported within 7 days to <a href="mailto:support@nursinguganda.com">support@nursinguganda.com</a> are reviewed promptly.</p>
+          ${HUB_FOOTER_LINKS}
+        </main>`
+    },
+    {
+      slug: "contact",
+      title: "Contact Student Support, Clinical Editorial & Legal Desk | Nursing Uganda",
+      description: "Contact Nursing Uganda in Kampala, Uganda: support@nursinguganda.com for student & billing help, or editorial@nursinguganda.com for clinical review.",
+      bodyHtml: `
+        <header class="hero"><div class="wrap" style="padding:0"><div class="eyebrow">Kampala, Republic of Uganda · Mon–Sat Support</div><h1>Contact, Support &amp; Legal Compliance Desk</h1><p>Reach student billing support, clinical reviewers, or our data protection desk.</p></div></header>
+        <main class="wrap">
+          <h2>Direct Contact Channels</h2>
+          <ul>
+            <li><strong>Student &amp; Billing Support:</strong> <a href="mailto:support@nursinguganda.com">support@nursinguganda.com</a></li>
+            <li><strong>Clinical Editorial &amp; Corrections Desk:</strong> <a href="mailto:editorial@nursinguganda.com">editorial@nursinguganda.com</a></li>
+            <li><strong>Location &amp; Hours:</strong> Kampala, Republic of Uganda · Monday–Saturday (24–48h response SLA)</li>
+          </ul>
+          ${HUB_FOOTER_LINKS}
+        </main>`
+    }
+  ];
+
+  for (const tp of TRUST_SEO_PAGES) {
+    const tpOut = path.join(ROOT, "seo", tp.slug, "index.html");
+    fs.mkdirSync(path.dirname(tpOut), { recursive: true });
+    fs.writeFileSync(
+      tpOut,
+      buildHtml({
+        title: tp.title,
+        description: tp.description,
+        canonicalUrl: `${SITE_URL}/${tp.slug}`,
+        ogType: "website",
+        bodyHtml: tp.bodyHtml
+      })
+    );
+  }
+
   // 4. Generate Global Nursing Licensure SEO pages (/seo/nursing-<country>/index.html)
   const COUNTRY_IDENTITY = {
     "united-kingdom-nmc": {

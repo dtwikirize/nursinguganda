@@ -10,6 +10,7 @@ import {
   Layers,
   ShieldCheck
 } from "lucide-react";
+import AdSlot from "../components/AdSlot";
 import CountryFlag from "../components/CountryFlag";
 import NursingLoader from "../components/NursingLoader";
 import StudyShareBar from "../components/StudyShareBar";
@@ -257,6 +258,8 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
               ) : (
                 <p style={{ color: "#334155", lineHeight: 1.7 }}>{lesson.excerpt}</p>
               )}
+
+              <AdSlot slot="topic-article-bottom" />
 
               <StudyShareBar
                 path={isCountryNative ? `${meta.topicsBase}/${lesson?.slug || topicSlug}` : `/topics/${indexEntry?.slug || topicSlug}`}

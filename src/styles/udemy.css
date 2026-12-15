@@ -6211,3 +6211,104 @@ img {
 .nu-share-copy-btn--dark:hover {
   background: rgba(255, 255, 255, 0.24);
 }
+
+/* ── Compact Cookie & Privacy Consent Bar (AdSense / UK-EEA Compliant) ──── */
+.nu-cookie-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(780px, calc(100vw - 24px));
+  z-index: 95;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nu-cookie-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nu-cookie-icon {
+  color: #4ade80;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.nu-cookie-copy p {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.nu-cookie-copy a {
+  color: #fde68a;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.nu-cookie-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nu-cookie-btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nu-cookie-btn--alt {
+  background: transparent;
+  border: 1px solid #64748b;
+  color: #f1f5f9;
+}
+
+.nu-cookie-btn--alt:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nu-cookie-btn--primary {
+  background: #16a34a;
+  border: 1px solid #15803d;
+  color: #ffffff;
+}
+
+.nu-cookie-btn--primary:hover {
+  background: #15803d;
+}
+
+@media (max-width: 680px) {
+  .nu-cookie-banner {
+    flex-direction: column;
+    align-items: stretch;
+    bottom: 10px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .nu-cookie-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media print {
+  .nu-cookie-banner {
+    display: none !important;
+  }
+}

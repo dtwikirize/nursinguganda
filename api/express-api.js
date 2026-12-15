@@ -1217,10 +1217,13 @@ function createApiRouter() {
 
   router.get("/config", async (_req, res) => {
     const cfg = dbConfig();
+    const rawAdsense = String(process.env.ADSENSE_CLIENT_ID || process.env.ADSENSE_PUB_ID || "").trim();
+    const pubNum = rawAdsense.replace(/^(ca-)?pub-/i, "").replace(/\D+/g, "");
     res.json({
       paypalClientId: process.env.PAYPAL_CLIENT_ID || "sb",
       paypalMode: process.env.PAYPAL_MODE || "sandbox",
       googleClientId: process.env.GOOGLE_CLIENT_ID || "",
+      adsenseClientId: pubNum ? `ca-pub-${pubNum}` : "",
       smtpConfigured: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS),
       dbConfigured: Boolean(cfg.database && cfg.user)
     });
@@ -2297,6 +2300,43 @@ function createApiRouter() {
     });
     await sendBrandedEmail(pool, { to: cleanEmail, ...mail, category: "transactional" });
     return res.json({ ok: true, email: cleanEmail });
+  });
+
+  // Public Contact & Support Desk Form (/contact)
+  router.post("/contact", writeRateLimiter, async (req, res) => {
+    const cleanEmail = normalizeEmail(req.body?.email || "");
+    const cleanName = sanitizeText(req.body?.name || "", 120);
+    const topic = sanitizeText(req.body?.topic || "General Support", 80);
+    const message = sanitizeText(req.body?.message || "", 2400);
+    if (!cleanEmail) return res.status(400).json({ error: "Please enter a valid email address." });
+    if (!cleanName || cleanName.length < 2) return res.status(400).json({ error: "Please enter your name." });
+    if (!message || message.length < 10) return res.status(400).json({ error: "Please enter a clear message (at least 10 characters)." });
+
+    let pool = null;
+    try {
+      pool = await getPool();
+    } catch {}
+
+    const destDesk = topic.toLowerCase().includes("clinical") || topic.toLowerCase().includes("editorial")
+      ? "editorial@nursinguganda.com"
+      : "support@nursinguganda.com";
+
+    if (pool) {
+      try {
+        await sendBrandedEmail(pool, {
+          to: destDesk,
+          subject: `[Contact Desk · ${topic}] ${cleanName} (${cleanEmail})`,
+          html: `<div style="font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a;max-width:620px"><h2 style="margin:0 0 12px">New Contact Inquiry — Nursing Uganda</h2><p><strong>From:</strong> ${cleanName} &lt;${cleanEmail}&gt;<br/><strong>Department:</strong> ${topic}</p><div style="padding:14px 16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;white-space:pre-wrap">${message.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</div></div>`,
+          text: `From: ${cleanName} <${cleanEmail}>\nDepartment: ${topic}\n\n${message}`,
+          category: "transactional"
+        });
+      } catch {}
+    }
+
+    return res.json({
+      ok: true,
+      desk: destDesk
+    });
   });
 
   // 1-Click HMAC-Signed Unsubscribe Link

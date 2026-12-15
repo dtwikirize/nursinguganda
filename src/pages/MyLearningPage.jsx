@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import CertificateCard from "../components/CertificateCard";
 import { useApp } from "../context/AppContext";
+import { EBOOK_COUNT } from "../data/siteCounts";
 import { fetchSecurityEvents } from "../lib/api";
 
 const SIDEBAR_ITEMS = [
@@ -513,9 +514,9 @@ export default function MyLearningPage() {
               <div className="nu-admin-card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
                 <div>
                   <h3 style={{ margin: "0 0 4px" }}>Free Referenced Study eBooks</h3>
-                  <small style={{ color: "var(--nu-ink-muted)" }}>Download 8 full curriculum textbooks with WHO &amp; Uganda MoH 2023 citations.</small>
+                  <small style={{ color: "var(--nu-ink-muted)" }}>Download {EBOOK_COUNT} full curriculum textbooks with WHO &amp; Uganda MoH 2023 citations.</small>
                 </div>
-                <Link to="/ebooks" className="nu-btn nu-btn-primary">Browse 8 Free eBooks</Link>
+                <Link to="/ebooks" className="nu-btn nu-btn-primary">Browse {EBOOK_COUNT} Free eBooks</Link>
               </div>
 
               <div className="nu-admin-card">

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-import { COURSE_COUNT } from "../data/siteCounts";
+import { COURSE_COUNT, EBOOK_COUNT } from "../data/siteCounts";
 
 const SITE_URL = "https://nursinguganda.com";
 const DEFAULT_IMAGE = `${SITE_URL}/assets/images/udemy/hero-banner.webp`;
@@ -28,9 +28,9 @@ const ROUTE_META = {
       "Practice 109 UHPAB and UNMEB past papers (2019–2025) featuring Section A MCQs, Section B Short Essays, and Section C Clinical Scenarios with Dark Navy marking guides and direct binary PDF downloads."
   },
   "/ebooks": {
-    title: "Free Referenced Nursing & Midwifery Study eBooks (Direct PDF) | Nursing Uganda",
+    title: `${EBOOK_COUNT} Free Referenced Nursing & Midwifery Study eBooks (Direct PDF) | Nursing Uganda`,
     description:
-      "Download 8 free peer-reviewed nursing and midwifery PDF study eBooks citing Uganda Clinical Guidelines 2023, WHO protocols, OpenStax, and Open RN textbooks."
+      `Read and download ${EBOOK_COUNT} free peer-reviewed nursing, midwifery, pharmacology & clinical PDF study eBooks citing Uganda Clinical Guidelines 2023, WHO protocols, OpenStax, and Open RN textbooks.`
   },
   "/quizzes": {
     title: "Free Nursing & Midwifery Topic Quizzes (270 Mixed Qs) | Nursing Uganda",

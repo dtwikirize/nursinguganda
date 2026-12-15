@@ -57,10 +57,16 @@ const validEbookSlugs = new Set(ebooksBySlug.keys());
 const validCountrySlugs = new Set((globalNursingData?.countries || []).map((c) => String(c.slug || "").toLowerCase()).filter(Boolean));
 const validTopicSlugs = new Set(topicsBySlug.keys());
 
+// Normalize optional AdSense Publisher ID from Hostinger env (accepts "ca-pub-XXXX" or "pub-XXXX")
+const RAW_ADSENSE_ID = String(process.env.ADSENSE_CLIENT_ID || process.env.ADSENSE_PUB_ID || "").trim();
+const ADSENSE_PUB_NUM = RAW_ADSENSE_ID.replace(/^(ca-)?pub-/i, "").replace(/\D+/g, "");
+const ADSENSE_CLIENT_ID = ADSENSE_PUB_NUM ? `ca-pub-${ADSENSE_PUB_NUM}` : "";
+const ADSENSE_SELLER_ID = ADSENSE_PUB_NUM ? `pub-${ADSENSE_PUB_NUM}` : "";
+
 // Security Headers
 app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
   // Required for Google Identity Services & PayPal popup communication
@@ -75,12 +81,12 @@ app.use((req, res, next) => {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://analytics.onebigfile.com https://accounts.google.com https://apis.google.com https://www.paypal.com https://www.sandbox.paypal.com https://pagead2.googlesyndication.com",
+      "script-src 'self' 'unsafe-inline' https://analytics.onebigfile.com https://accounts.google.com https://apis.google.com https://www.paypal.com https://www.sandbox.paypal.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
       "style-src 'self' 'unsafe-inline' https://accounts.google.com",
-      "font-src 'self' data:",
-      "img-src 'self' data: blob: https://*.googleusercontent.com https://www.paypalobjects.com https://*.paypal.com https://pagead2.googlesyndication.com",
-      "connect-src 'self' https://analytics.onebigfile.com https://accounts.google.com https://oauth2.googleapis.com https://www.paypal.com https://www.sandbox.paypal.com https://api-m.paypal.com https://api-m.sandbox.paypal.com",
-      "frame-src 'self' https://accounts.google.com https://www.paypal.com https://www.sandbox.paypal.com https://googleads.g.doubleclick.net https://www.youtube.com https://www.youtube-nocookie.com",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "img-src 'self' data: blob: https://*.googleusercontent.com https://www.paypalobjects.com https://*.paypal.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://adservice.google.com https://*.adtrafficquality.google https://www.google.com",
+      "connect-src 'self' https://analytics.onebigfile.com https://accounts.google.com https://oauth2.googleapis.com https://www.paypal.com https://www.sandbox.paypal.com https://api-m.paypal.com https://api-m.sandbox.paypal.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://adservice.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
+      "frame-src 'self' https://accounts.google.com https://www.paypal.com https://www.sandbox.paypal.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self' https://accounts.google.com https://www.paypal.com https://www.sandbox.paypal.com"
@@ -132,6 +138,19 @@ app.get("/robots.txt", (_req, res) => {
   if (!file) return res.status(404).type("text/plain").send("Not found");
   res.setHeader("Cache-Control", "public, max-age=3600");
   return res.type("text/plain; charset=utf-8").sendFile(file);
+});
+
+app.get("/ads.txt", (_req, res) => {
+  const file = resolveRootOrDist("ads.txt");
+  if (file) {
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.type("text/plain; charset=utf-8").sendFile(file);
+  }
+  if (ADSENSE_SELLER_ID) {
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.type("text/plain; charset=utf-8").send(`google.com, ${ADSENSE_SELLER_ID}, DIRECT, f08c47fec0942fa0\n`);
+  }
+  return res.status(404).type("text/plain").send("Not found");
 });
 
 app.get(["/sitemap.xml", "/sitemap-images.xml"], (req, res) => {
@@ -327,7 +346,7 @@ function isValidDynamicRoute(reqPath) {
   return true;
 }
 
-const BOT_UA_RE = /(googlebot|adsbot-google|mediapartners-google|bingbot|slurp|duckduckbot|applebot|facebookexternalhit|facebot|twitterbot|whatsapp|telegrambot|linkedinbot|discordbot|slackbot|pinterest)/i;
+const BOT_UA_RE = /(googlebot|google-inspectiontool|googleother|google-display-ads-bot|google-adwords-instant|adsbot-google|mediapartners-google|bingbot|slurp|duckduckbot|applebot|facebookexternalhit|facebot|twitterbot|whatsapp|telegrambot|linkedinbot|discordbot|slackbot|pinterest)/i;
 const SPA_ROUTE_RE = /^\/($|courses|course|learn|topics|ebooks|quizzes|mock-exams|dictionary|medical-images|instruments|clinical-tools|templates|global-nursing|nursing-gulf|nursing-uk|nursing-usa|nursing-canada|nursing-australia|nursing-uganda|nursing-kenya|nursing-tanzania|nclex-rn|cart|checkout|login|my-learning|nodadmin|about|editorial-policy|privacy-policy|terms|contact)(\/|$)/i;
 
 // Markdown negotiation & `.md` routes
@@ -535,6 +554,8 @@ function resolveDynamicRouteMeta(clean) {
   return null;
 }
 
+const NO_ADS_ROUTE_RE = /^\/(login|cart|checkout|nodadmin|my-learning)(\/|$)/i;
+
 function sendRouteSpaHtml(res, filePath, reqPath) {
   const clean = reqPath === "/" ? "/" : reqPath.replace(/\/+$/, "");
   let html = fs.readFileSync(filePath, "utf8");
@@ -556,6 +577,16 @@ function sendRouteSpaHtml(res, filePath, reqPath) {
         .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/i, `<meta property="og:image" content="${escAttr(meta.image)}" />`)
         .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/i, `<meta name="twitter:image" content="${escAttr(meta.image)}" />`);
     }
+  }
+  // Auto-inject AdSense verification meta & script on public content routes when ADSENSE_CLIENT_ID is set in Hostinger env
+  if (ADSENSE_CLIENT_ID && !html.includes("google-adsense-account")) {
+    const tags = [`<meta name="google-adsense-account" content="${escAttr(ADSENSE_CLIENT_ID)}" />`];
+    if (!NO_ADS_ROUTE_RE.test(clean)) {
+      tags.push(
+        `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escAttr(ADSENSE_CLIENT_ID)}" crossorigin="anonymous"></script>`
+      );
+    }
+    html = html.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
   }
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
   return res.type("text/html; charset=utf-8").send(html);

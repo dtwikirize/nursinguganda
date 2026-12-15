@@ -4,7 +4,6 @@ import { BookOpen, GraduationCap, Sparkles, X } from "lucide-react";
 
 const BANNER_DISMISS_KEY = "nu_xmas_banner_dismissed_2026";
 const SIDE_DISMISS_KEY = "nu_xmas_side_dismissed_2026";
-const SIDE_AUTOSHOWN_KEY = "nu_xmas_side_autoshown_2026";
 const SNOW_PREF_KEY = "nu_xmas_snow_enabled_2026";
 
 /**
@@ -290,25 +289,13 @@ export default function ChristmasBranding() {
     }
   });
 
+  // Starts minimized as the compact bauble pill so initial page load never
+  // covers main editorial content (strict Better Ads & Google AdSense review compliance).
   const [sideOpen, setSideOpen] = useState(false);
 
   useEffect(() => {
     setSideOpen(false);
-    if (focusedStudy || sideDismissed) return undefined;
-    let alreadyShown = false;
-    try {
-      alreadyShown = sessionStorage.getItem(SIDE_AUTOSHOWN_KEY) === "1";
-    } catch {}
-    if (alreadyShown) return undefined;
-
-    const timer = setTimeout(() => {
-      setSideOpen(true);
-      try {
-        sessionStorage.setItem(SIDE_AUTOSHOWN_KEY, "1");
-      } catch {}
-    }, 900);
-    return () => clearTimeout(timer);
-  }, [pathname, focusedStudy, sideDismissed]);
+  }, [pathname]);
 
   const toggleSnow = () => {
     setSnowEnabled((prev) => {

@@ -12,6 +12,7 @@ import {
   PAST_PAPER_COUNT
 } from "../data/siteCounts";
 import { getActiveCountryContext } from "../utils/countryTheme";
+import { openCookiePreferences } from "./CookieConsentBanner";
 import CountryFlag from "./CountryFlag";
 
 const GLOBAL_HUBS = [
@@ -251,6 +252,24 @@ export default function Footer() {
               <li><Link to="/editorial-policy">Editorial &amp; Clinical Review</Link></li>
               <li><Link to="/contact">Student Support &amp; Contact</Link></li>
               <li><Link to="/privacy-policy">Privacy &amp; Cookies Policy</Link></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  style={{
+                    background: "none",
+                    border: 0,
+                    padding: 0,
+                    color: "inherit",
+                    font: "inherit",
+                    cursor: "pointer",
+                    textDecoration: "underline",
+                    opacity: 0.9
+                  }}
+                >
+                  Cookie Preferences
+                </button>
+              </li>
               <li><Link to="/terms">Terms &amp; Medical Disclaimer</Link></li>
               <li>
                 <a
@@ -330,7 +349,7 @@ export default function Footer() {
 
         <div className="nu-footer-bottom">
           <span>
-            © {new Date().getFullYear()} Nursing Uganda (nursinguganda.com). Independent educational revision resource | NOT affiliated with or an official credential from UNMEB, UHPAB, UNMC, or the Ministry of Health Uganda. Updated Nov 2026.{" "}
+            © {new Date().getFullYear()} Nursing Uganda (nursinguganda.com). Independent educational revision resource | NOT affiliated with or an official credential from UNMEB, UHPAB, UNMC, or the Ministry of Health Uganda. Updated Dec 2026.{" "}
             <Link to="/terms" style={{ color: "#e2e8f0", textDecoration: "underline" }}>
               Read Medical &amp; Certificate Disclaimers
             </Link>

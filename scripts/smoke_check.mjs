@@ -76,6 +76,8 @@ assert.ok(sitemapXml.includes("https://nursinguganda.com/topics/"), "Missing /to
 const sitemapImagesXml = fs.readFileSync(path.join(ROOT, "sitemap-images.xml"), "utf8");
 assert.ok(sitemapImagesXml.includes("<image:loc>"), "Missing <image:loc> tags in sitemap-images.xml");
 assert.ok(fs.existsSync(path.join(ROOT, "seo", "nclex-rn", "index.html")), "Missing pre-rendered seo/nclex-rn/index.html");
+assert.ok(fs.existsSync(path.join(ROOT, "seo", "privacy-policy", "index.html")), "Missing pre-rendered seo/privacy-policy/index.html");
+assert.ok(fs.existsSync(path.join(ROOT, "seo", "contact", "index.html")), "Missing pre-rendered seo/contact/index.html");
 assert.ok(fs.existsSync(path.join(ROOT, "seo", "topics", "pelvic-inflammatory-diseases-pid", "index.html")), "Missing pre-rendered topic SEO page");
 
 const robotsTxt = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");

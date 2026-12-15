@@ -7,6 +7,8 @@ import NursingLoader from "./components/NursingLoader";
 import ContextOfferPopup from "./components/ContextOfferPopup";
 import AuthDownloadModal from "./components/AuthDownloadModal";
 import ChristmasBranding from "./components/ChristmasBranding";
+import CookieConsentBanner from "./components/CookieConsentBanner";
+import { COURSE_COUNT } from "./data/siteCounts";
 import HomePage from "./pages/HomePage";
 import { recoverFromChunkError } from "./utils/appRecovery";
 import { COUNTRY_META, SLUG_TO_COUNTRY_KEY } from "./data/countryCurricula";
@@ -280,7 +282,7 @@ export default function App() {
                   </p>
                   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                     <a href="/" className="nu-btn nu-btn-primary">Return Home</a>
-                    <a href="/courses" className="nu-btn nu-btn-outline">Browse 83 Courses</a>
+                    <a href="/courses" className="nu-btn nu-btn-outline">Browse {COURSE_COUNT} Courses</a>
                   </div>
                 </div>
               </main>
@@ -291,6 +293,7 @@ export default function App() {
         </div>
       </AppErrorBoundary>
       {!hideFooter && <Footer />}
+      <CookieConsentBanner />
     </>
   );
 }
