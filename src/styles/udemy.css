@@ -96,7 +96,7 @@ img {
   background: #000000;
   color: #ffffff;
   font-size: 0.84rem;
-  padding: 0 42px 0 16px;
+  padding: 0 54px 0 16px;
   display: flex;
   align-items: stretch;
   justify-content: center;
@@ -154,7 +154,7 @@ img {
 }
 .nu-promo-close {
   position: absolute;
-  right: 12px;
+  right: 4px;
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
@@ -1997,14 +1997,21 @@ img {
     display: inline-flex;
   }
   .nu-promo-bar {
-    padding: 0 38px 0 10px;
+    padding: 0 52px 0 10px;
     justify-content: flex-start;
   }
   .nu-notes-two-col {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .nu-notes-two-col > article {
+    min-width: 0;
+    max-width: 100%;
+    padding: 20px 14px !important;
+    overflow-wrap: break-word;
   }
   .nu-notes-two-col aside {
     position: static !important;
+    min-width: 0;
   }
   .nu-nav-inner {
     height: auto;
@@ -3461,7 +3468,7 @@ img {
 
 @media (max-width: 480px) {
   .nu-promo-bar {
-    padding: 0 34px 0 8px;
+    padding: 0 50px 0 8px;
     justify-content: flex-start;
   }
 
@@ -6311,4 +6318,16 @@ img {
   .nu-cookie-banner {
     display: none !important;
   }
+}
+
+/* Keep sticky navbar from covering smooth-scrolled topic headings */
+.nu-notes-two-col article h2,
+.nu-notes-two-col article h3 {
+  scroll-margin-top: 90px;
+}
+
+/* Never show both bottom Cookie Consent bar and Spotlight FAB/Popup at once */
+body.nu-cookie-open .nu-offer-fab,
+body.nu-cookie-open .nu-offer-popup {
+  display: none !important;
 }

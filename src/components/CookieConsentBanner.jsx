@@ -36,6 +36,12 @@ export default function CookieConsentBanner() {
     return () => window.removeEventListener("nu-open-cookie-prefs", onOpen);
   }, []);
 
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+    document.body.classList.toggle("nu-cookie-open", visible);
+    return () => document.body.classList.remove("nu-cookie-open");
+  }, [visible]);
+
   const saveChoice = (choice) => {
     try {
       localStorage.setItem(COOKIE_CONSENT_KEY, choice);
