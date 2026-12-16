@@ -624,14 +624,14 @@ function getMailer() {
   return _transporter;
 }
 
-async function sendSecurityEmail({ to, subject, html, text }) {
+async function sendSecurityEmail({ to, subject, html, text, fromName = "Nursing Uganda" }) {
   const mailer = getMailer();
   if (!mailer || !to) {
     console.info(`[Mail Preview -> ${to || "admin"}] ${subject}`);
     return false;
   }
   try {
-    const from = process.env.SMTP_FROM || `"Nursing Uganda Security" <${process.env.SMTP_USER}>`;
+    const from = process.env.SMTP_FROM || `"${fromName}" <${process.env.SMTP_USER}>`;
     await mailer.sendMail({ from, to, subject, text, html });
     return true;
   } catch (err) {
@@ -681,7 +681,8 @@ async function sendBrandedEmail(pool, { to, subject, html, text, category = "tra
     }
   }
 
-  const sent = await sendSecurityEmail({ to, subject, html, text });
+  const fromName = category === "security" ? "Nursing Uganda Security" : "Nursing Uganda";
+  const sent = await sendSecurityEmail({ to, subject, html, text, fromName });
   if (pool) {
     try {
       await pool.query(
