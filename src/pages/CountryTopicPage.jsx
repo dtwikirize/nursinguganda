@@ -8,6 +8,7 @@ import {
   Clock,
   FileText,
   Layers,
+  Printer,
   ShieldCheck
 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
@@ -227,6 +228,27 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
                 <span style={{ fontSize: "0.8rem", color: "#64748b", display: "inline-flex", alignItems: "center", gap: 4 }}>
                   <FileText size={14} /> {(lesson.wordCount || indexEntry.wordCount || 2000).toLocaleString()} words
                 </span>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="nu-no-print"
+                  style={{
+                    marginLeft: "auto",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                    padding: "4px 10px",
+                    borderRadius: 6,
+                    border: "1px solid #cbd5e1",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    fontSize: "0.76rem",
+                    fontWeight: 700,
+                    cursor: "pointer"
+                  }}
+                >
+                  <Printer size={13} /> Print / Save PDF
+                </button>
               </div>
 
               <h1 style={{ margin: "0 0 14px", fontSize: "clamp(1.5rem, 2.5vw, 2.05rem)", color: "#0f172a", lineHeight: 1.25 }}>
@@ -296,7 +318,29 @@ export default function CountryTopicPage({ countryKey: forcedKey = "" }) {
                   </h3>
                   <ul style={{ margin: 0, paddingLeft: 16, display: "grid", gap: 6, fontSize: "0.8rem", color: "#475569" }}>
                     {headings.map((h, i) => (
-                      <li key={i}>{h}</li>
+                      <li key={i}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const target = Array.from(document.querySelectorAll("article h2, article h3"))
+                              .find((el) => el.textContent?.trim().toLowerCase() === String(h || "").trim().toLowerCase());
+                            target?.scrollIntoView({ behavior: "smooth", block: "start" });
+                          }}
+                          style={{
+                            background: "none",
+                            border: 0,
+                            padding: 0,
+                            textAlign: "left",
+                            color: "#334155",
+                            font: "inherit",
+                            cursor: "pointer",
+                            textDecoration: "none",
+                            lineHeight: 1.35
+                          }}
+                        >
+                          {h}
+                        </button>
+                      </li>
                     ))}
                   </ul>
                 </div>
