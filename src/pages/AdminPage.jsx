@@ -7,23 +7,43 @@ import {
   Clock,
   CreditCard,
   Eye,
+  Globe2,
   Lock,
   Mail,
+  MonitorSmartphone,
   RefreshCw,
   Search,
   Send,
   ShieldAlert,
+  TrendingUp,
   Users
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 
 const TABS = [
   { id: "overview", label: "Overview", icon: BarChart3 },
+  { id: "analytics", label: "Site Analytics", icon: Activity },
   { id: "emails", label: "Emails & Digest", icon: Mail },
   { id: "payments", label: "Payments", icon: CreditCard },
   { id: "users", label: "Learners", icon: Users },
   { id: "security", label: "Security", icon: ShieldAlert }
 ];
+
+const ANALYTICS_PERIODS = [
+  { id: "24h", label: "Last 24 Hours" },
+  { id: "7d", label: "7 Days (Week)" },
+  { id: "30d", label: "30 Days (Month)" },
+  { id: "1y", label: "1 Year" },
+  { id: "all", label: "All Time" }
+];
+
+function formatDuration(sec = 0) {
+  const s = Math.max(0, Math.round(Number(sec || 0)));
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}m ${String(rem).padStart(2, "0")}s`;
+}
 
 const DEFAULT_ROW_CAP = 15;
 
@@ -37,6 +57,8 @@ export default function AdminPage() {
   const [showAllRows, setShowAllRows] = useState(false);
 
   const [overview, setOverview] = useState(null);
+  const [analyticsData, setAnalyticsData] = useState(null);
+  const [analyticsPeriod, setAnalyticsPeriod] = useState("7d");
   const [emailsData, setEmailsData] = useState(null);
   const [paymentsData, setPaymentsData] = useState(null);
   const [usersData, setUsersData] = useState(null);
@@ -71,11 +93,13 @@ export default function AdminPage() {
     setPreviewLoading(false);
   };
 
-  const loadSection = async (sec) => {
+  const loadSection = async (sec, periodOverride = analyticsPeriod) => {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`/api/admin?section=${encodeURIComponent(sec)}`, { credentials: "include" });
+      const qs = new URLSearchParams({ section: sec });
+      if (sec === "analytics") qs.set("period", periodOverride);
+      const res = await fetch(`/api/admin?${qs.toString()}`, { credentials: "include" });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Failed to load admin data.");
@@ -83,6 +107,7 @@ export default function AdminPage() {
         return;
       }
       if (sec === "overview") setOverview(data);
+      if (sec === "analytics") setAnalyticsData(data);
       if (sec === "emails") {
         setEmailsData(data);
         loadEmailPreview(previewTpl, previewMonth);
@@ -100,9 +125,9 @@ export default function AdminPage() {
     setTableFilter("");
     setShowAllRows(false);
     if (user?.isAdmin) {
-      loadSection(tab);
+      loadSection(tab, analyticsPeriod);
     }
-  }, [user, tab]);
+  }, [user, tab, analyticsPeriod]);
 
   const handleSaveCampaign = async (e) => {
     e.preventDefault();
@@ -225,6 +250,12 @@ export default function AdminPage() {
     return q ? list.filter((ev) => `${ev.eventType} ${ev.email} ${ev.ipAddress} ${ev.details}`.toLowerCase().includes(q)) : list;
   }, [securityData, tableFilter]);
 
+  const filteredTopPages = useMemo(() => {
+    const list = analyticsData?.topPages || [];
+    const q = tableFilter.trim().toLowerCase();
+    return q ? list.filter((p) => String(p.path || "").toLowerCase().includes(q)) : list;
+  }, [analyticsData, tableFilter]);
+
   if (!user || !user.isAdmin) {
     return (
       <main className="nu-section" style={{ minHeight: "56vh" }}>
@@ -314,13 +345,235 @@ export default function AdminPage() {
           </div>
         )}
 
+        {tab === "analytics" && (
+          <div style={{ display: "grid", gap: 18 }}>
+            {/* Period Filter Strip */}
+            <div className="nu-admin-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, padding: "14px 18px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <Calendar size={17} color="#A137F2" />
+                <strong style={{ fontSize: "0.94rem" }}>Traffic Period:</strong>
+              </div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="group" aria-label="Select analytics time period">
+                {ANALYTICS_PERIODS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setAnalyticsPeriod(p.id)}
+                    className={`nu-btn ${analyticsPeriod === p.id ? "nu-btn-primary" : "nu-btn-outline"}`}
+                    style={{ height: 34, padding: "0 12px", fontSize: "0.8rem" }}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {analyticsData && (
+              <>
+                {/* 5 Key Analytics Metrics */}
+                <div className="nu-admin-kpi-grid nu-admin-kpi-grid--compact">
+                  <div className="nu-admin-kpi">
+                    <small>Total Visits</small>
+                    <strong>{Number(analyticsData.summary?.totalVisits || 0).toLocaleString()}</strong>
+                    <span>{ANALYTICS_PERIODS.find((x) => x.id === analyticsPeriod)?.label}</span>
+                  </div>
+                  <div className="nu-admin-kpi">
+                    <small>Unique Visitors</small>
+                    <strong>{Number(analyticsData.summary?.uniqueVisitors || 0).toLocaleString()}</strong>
+                    <span>{analyticsData.summary?.pagesPerVisit || 0} pages / visit</span>
+                  </div>
+                  <div className="nu-admin-kpi">
+                    <small>Bounce Rate</small>
+                    <strong>{Number(analyticsData.summary?.bounceRate || 0).toFixed(1)}%</strong>
+                    <span>Single-page sessions</span>
+                  </div>
+                  <div className="nu-admin-kpi">
+                    <small>Avg. Duration</small>
+                    <strong>{formatDuration(analyticsData.summary?.avgDurationSec || 0)}</strong>
+                    <span>Time on page / session</span>
+                  </div>
+                  <div className="nu-admin-kpi">
+                    <small>Mobile Traffic</small>
+                    <strong>{Number(analyticsData.summary?.mobileShare || 0).toFixed(1)}%</strong>
+                    <span>{(100 - Number(analyticsData.summary?.mobileShare || 0)).toFixed(1)}% desktop</span>
+                  </div>
+                </div>
+
+                {/* Trend Chart */}
+                <div className="nu-admin-card">
+                  <h3 style={{ margin: "0 0 14px", fontSize: "1rem", display: "flex", alignItems: "center", gap: 8 }}>
+                    <TrendingUp size={16} color="#A137F2" /> Visits &amp; Unique Visitors Trend ({ANALYTICS_PERIODS.find((x) => x.id === analyticsPeriod)?.label})
+                  </h3>
+                  {(analyticsData.trend || []).length === 0 ? (
+                    <p style={{ margin: 0, color: "var(--nu-ink-muted)", fontSize: "0.88rem" }}>No visit data recorded in this period yet.</p>
+                  ) : (
+                    <div style={{ display: "grid", gap: 8 }}>
+                      {(() => {
+                        const maxTrend = Math.max(1, ...analyticsData.trend.map((t) => Number(t.visits || 0)));
+                        return analyticsData.trend.slice(-31).map((row) => (
+                          <div key={row.label} style={{ display: "grid", gridTemplateColumns: "92px 1fr 120px", alignItems: "center", gap: 10, fontSize: "0.82rem" }}>
+                            <span style={{ fontWeight: 600, color: "#475569" }}>{row.label}</span>
+                            <div style={{ height: 11, background: "#f1f5f9", borderRadius: 999, overflow: "hidden" }}>
+                              <div
+                                style={{
+                                  height: "100%",
+                                  width: `${Math.max(4, Math.round((Number(row.visits || 0) / maxTrend) * 100))}%`,
+                                  background: "linear-gradient(90deg, #8710d8, #a137f2)",
+                                  borderRadius: 999
+                                }}
+                              />
+                            </div>
+                            <span style={{ textAlign: "right", fontWeight: 700, color: "#0f172a" }}>
+                              {Number(row.visits || 0).toLocaleString()} ({Number(row.uniqueVisitors || 0).toLocaleString()} uniq)
+                            </span>
+                          </div>
+                        ));
+                      })()}
+                    </div>
+                  )}
+                </div>
+
+                {/* Most Visited Pages Table */}
+                <div className="nu-admin-card">
+                  <AdminTableHeader
+                    title={`Most Visited Pages (${filteredTopPages.length})`}
+                    filter={tableFilter}
+                    onFilter={setTableFilter}
+                    total={filteredTopPages.length}
+                    showAll={showAllRows}
+                    onToggleShowAll={() => setShowAllRows((v) => !v)}
+                  />
+                  <div className="nu-admin-table-wrap">
+                    <table className="nu-admin-table">
+                      <thead>
+                        <tr>
+                          <th>Page Path</th>
+                          <th>Visits</th>
+                          <th>Unique Visitors</th>
+                          <th>Share %</th>
+                          <th>Avg. Time</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sliceRows(filteredTopPages).map((pg) => {
+                          const totalV = Math.max(1, Number(analyticsData.summary?.totalVisits || 1));
+                          const share = ((Number(pg.visits || 0) / totalV) * 100).toFixed(1);
+                          return (
+                            <tr key={pg.path}>
+                              <td><code>{pg.path}</code></td>
+                              <td><strong>{Number(pg.visits || 0).toLocaleString()}</strong></td>
+                              <td>{Number(pg.uniqueVisitors || 0).toLocaleString()}</td>
+                              <td>{share}%</td>
+                              <td>{formatDuration(pg.avgDurationSec || 0)}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Countries & Referrers + Devices Split */}
+                <div className="nu-admin-split-grid">
+                  <div className="nu-admin-card">
+                    <h3 style={{ margin: "0 0 12px", fontSize: "1rem", display: "flex", alignItems: "center", gap: 8 }}>
+                      <Globe2 size={16} color="#A137F2" /> Top Countries
+                    </h3>
+                    <div className="nu-admin-table-wrap">
+                      <table className="nu-admin-table">
+                        <thead>
+                          <tr><th>Country</th><th>Visits</th><th>Unique</th></tr>
+                        </thead>
+                        <tbody>
+                          {(analyticsData.countries || []).map((c) => (
+                            <tr key={c.country}>
+                              <td><strong>{c.country}</strong></td>
+                              <td>{Number(c.visits || 0).toLocaleString()}</td>
+                              <td>{Number(c.uniqueVisitors || 0).toLocaleString()}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div className="nu-admin-card">
+                    <h3 style={{ margin: "0 0 12px", fontSize: "1rem", display: "flex", alignItems: "center", gap: 8 }}>
+                      <MonitorSmartphone size={16} color="#A137F2" /> Traffic Sources &amp; Devices
+                    </h3>
+                    <div className="nu-admin-table-wrap" style={{ marginBottom: 14 }}>
+                      <table className="nu-admin-table">
+                        <thead>
+                          <tr><th>Referrer Source</th><th>Visits</th><th>Unique</th></tr>
+                        </thead>
+                        <tbody>
+                          {(analyticsData.referrers || []).map((r) => (
+                            <tr key={r.source}>
+                              <td><strong>{r.source}</strong></td>
+                              <td>{Number(r.visits || 0).toLocaleString()}</td>
+                              <td>{Number(r.uniqueVisitors || 0).toLocaleString()}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                      {(analyticsData.devices || []).map((d) => (
+                        <span key={d.deviceType} className="nu-badge nu-badge-highyield">
+                          {d.deviceType}: {Number(d.visits || 0).toLocaleString()} visits
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recent Visits Log */}
+                <div className="nu-admin-card">
+                  <h3 style={{ margin: "0 0 12px", fontSize: "1rem", display: "flex", alignItems: "center", gap: 8 }}>
+                    <Clock size={16} color="#A137F2" /> Recent Visits ({(analyticsData.recentVisits || []).length})
+                  </h3>
+                  <div className="nu-admin-table-wrap">
+                    <table className="nu-admin-table">
+                      <thead>
+                        <tr><th>Page</th><th>Country</th><th>Device</th><th>Duration</th><th>Referrer</th><th>Time</th></tr>
+                      </thead>
+                      <tbody>
+                        {(analyticsData.recentVisits || []).slice(0, 25).map((v) => (
+                          <tr key={v.id}>
+                            <td><code>{v.path}</code></td>
+                            <td>{v.country || "-"}</td>
+                            <td>{v.deviceType}</td>
+                            <td>{formatDuration(v.durationSec || 0)}</td>
+                            <td style={{ maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis" }}>{v.referrer || "Direct"}</td>
+                            <td>{new Date(v.createdAt).toLocaleString()}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
         {tab === "overview" && overview && (
           <div style={{ display: "grid", gap: 16 }}>
             <div className="nu-admin-kpi-grid nu-admin-kpi-grid--compact">
-              <div className="nu-admin-kpi">
+              <div
+                className="nu-admin-kpi"
+                role="button"
+                tabIndex={0}
+                onClick={() => setTab("analytics")}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") setTab("analytics");
+                }}
+                style={{ cursor: "pointer" }}
+                title="Open detailed Site Analytics"
+              >
                 <small>Site Visits</small>
                 <strong>{Number(overview.visitStats?.totalVisits || 0).toLocaleString()}</strong>
-                <span>{Number(overview.visitStats?.visitsToday || 0)} today &middot; {Number(overview.visitStats?.uniqueToday || 0)} uniq</span>
+                <span>{Number(overview.visitStats?.visitsToday || 0)} today &middot; {Number(overview.visitStats?.uniqueToday || 0)} uniq &rarr;</span>
               </div>
               <div className="nu-admin-kpi">
                 <small>Registered Learners</small>

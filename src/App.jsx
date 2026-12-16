@@ -185,18 +185,51 @@ export default function App() {
 
   useEffect(() => {
     if (location.pathname.startsWith("/nodadmin")) return;
+    const path = location.pathname;
+    const enteredAt = Date.now();
+    let tz = "";
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch {}
+
     const sendTrack = () => {
       fetch("/api/track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          path: location.pathname,
-          referrer: document.referrer || ""
+          path,
+          referrer: document.referrer || "",
+          tz
         })
       }).catch(() => {});
     };
     const timer = setTimeout(sendTrack, 700);
-    return () => clearTimeout(timer);
+
+    let sentDuration = false;
+    const sendDuration = () => {
+      if (sentDuration) return;
+      const durationSec = Math.round((Date.now() - enteredAt) / 1000);
+      if (durationSec < 2) return;
+      sentDuration = true;
+      const payload = JSON.stringify({ event: "duration", path, durationSec });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));
+      } else {
+        fetch("/api/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: payload
+        }).catch(() => {});
+      }
+    };
+
+    window.addEventListener("pagehide", sendDuration);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", sendDuration);
+      sendDuration();
+    };
   }, [location.pathname]);
 
   return (

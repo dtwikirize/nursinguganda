@@ -278,6 +278,11 @@ const SUBSCRIBER_MIGRATION_COLUMNS = [
   ["last_monthly_sent_ym", "VARCHAR(16) NULL"]
 ];
 
+const PAGE_VISIT_MIGRATION_COLUMNS = [
+  ["country", "VARCHAR(8) NOT NULL DEFAULT ''"],
+  ["duration_sec", "INT NOT NULL DEFAULT 0"]
+];
+
 let _pool = null;
 let _schemaReady = false;
 let _catalogCache = null;
@@ -431,6 +436,15 @@ async function getPool() {
     for (const [colName, colDef] of SUBSCRIBER_MIGRATION_COLUMNS) {
       if (!existingSubCols.has(colName)) {
         await _pool.query(`ALTER TABLE email_subscribers ADD COLUMN ${colName} ${colDef}`);
+      }
+    }
+    const [pvCols] = await _pool.query(
+      "SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'page_visits'"
+    );
+    const existingPvCols = new Set(pvCols.map((c) => c.COLUMN_NAME));
+    for (const [colName, colDef] of PAGE_VISIT_MIGRATION_COLUMNS) {
+      if (!existingPvCols.has(colName)) {
+        await _pool.query(`ALTER TABLE page_visits ADD COLUMN ${colName} ${colDef}`);
       }
     }
     _schemaReady = true;
@@ -2370,18 +2384,59 @@ function createApiRouter() {
     </body></html>`);
   });
 
-  // Privacy-Preserving First-Party Page Visit Analytics
-  const trackLimiter = rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false });
+  // Privacy-Preserving First-Party Page Visit Analytics (with country & duration)
+  const TZ_COUNTRY_MAP = {
+    "Africa/Kampala": "UG",
+    "Africa/Nairobi": "KE",
+    "Africa/Dar_es_Salaam": "TZ",
+    "Africa/Kigali": "RW",
+    "Africa/Lagos": "NG",
+    "Africa/Accra": "GH",
+    "Africa/Johannesburg": "ZA",
+    "Europe/London": "GB",
+    "Asia/Dubai": "AE",
+    "Asia/Riyadh": "SA",
+    "Asia/Qatar": "QA",
+    "Asia/Manila": "PH",
+    "Asia/Kolkata": "IN",
+    "Australia/Sydney": "AU",
+    "Australia/Melbourne": "AU",
+    "Australia/Adelaide": "AU",
+    "America/Toronto": "CA",
+    "America/Vancouver": "CA",
+    "America/New_York": "US",
+    "America/Chicago": "US",
+    "America/Los_Angeles": "US"
+  };
+
+  function resolveVisitCountry(req, bodyTz = "") {
+    const hdr =
+      req.headers["cf-ipcountry"] ||
+      req.headers["x-vercel-ip-country"] ||
+      req.headers["x-country-code"] ||
+      req.headers["x-geo-country"] ||
+      "";
+    const cleanHdr = String(hdr).trim().toUpperCase();
+    if (/^[A-Z]{2}$/.test(cleanHdr) && cleanHdr !== "XX" && cleanHdr !== "T1") {
+      return cleanHdr;
+    }
+    const tz = String(bodyTz || "").trim();
+    if (TZ_COUNTRY_MAP[tz]) return TZ_COUNTRY_MAP[tz];
+    const lang = String(req.headers["accept-language"] || "");
+    const langMatch = lang.match(/^[a-z]{2}-([A-Z]{2})/);
+    if (langMatch) return langMatch[1];
+    return "";
+  }
+
+  const trackLimiter = rateLimit({ windowMs: 60 * 1000, max: 180, standardHeaders: true, legacyHeaders: false });
   router.post("/track", trackLimiter, async (req, res) => {
     const pool = await getPool().catch(() => null);
     if (!pool) return res.json({ ok: false });
 
     const rawPath = sanitizeText(req.body?.path || "/", 255);
-    if (rawPath.startsWith("/admin")) return res.json({ ok: true });
+    if (rawPath.startsWith("/admin") || rawPath.startsWith("/nodadmin")) return res.json({ ok: true });
     const cleanPath = rawPath.split("?")[0] || "/";
-    const referrer = sanitizeText(req.body?.referrer || "", 240);
     const ua = String(req.headers["user-agent"] || "");
-    const deviceType = /mobile|android|iphone|ipad/i.test(ua) ? "mobile" : "desktop";
     const dayKey = new Date().toISOString().slice(0, 10);
     const visitorHash = crypto
       .createHmac("sha256", sessionSecret())
@@ -2389,10 +2444,33 @@ function createApiRouter() {
       .digest("hex")
       .slice(0, 32);
 
+    if (req.body?.event === "duration") {
+      const dur = Math.max(0, Math.min(3600, Math.round(Number(req.body?.durationSec || 0))));
+      if (dur > 0) {
+        try {
+          await pool.query(
+            `UPDATE page_visits
+             SET duration_sec = GREATEST(duration_sec, ?)
+             WHERE visitor_hash = ? AND path = ? AND visit_date = CURDATE()
+             ORDER BY id DESC
+             LIMIT 1`,
+            [dur, visitorHash, cleanPath]
+          );
+        } catch {
+          // non-fatal
+        }
+      }
+      return res.json({ ok: true });
+    }
+
+    const referrer = sanitizeText(req.body?.referrer || "", 240);
+    const deviceType = /mobile|android|iphone|ipad/i.test(ua) ? "mobile" : "desktop";
+    const country = resolveVisitCountry(req, req.body?.tz);
+
     try {
       await pool.query(
-        "INSERT INTO page_visits (path, referrer, visitor_hash, device_type, visit_date) VALUES (?, ?, ?, ?, CURDATE())",
-        [cleanPath, referrer, visitorHash, deviceType]
+        "INSERT INTO page_visits (path, referrer, visitor_hash, device_type, country, visit_date) VALUES (?, ?, ?, ?, ?, CURDATE())",
+        [cleanPath, referrer, visitorHash, deviceType, country]
       );
     } catch {
       // non-fatal
@@ -2481,6 +2559,160 @@ function createApiRouter() {
           totalLimit: DAILY_TOTAL_EMAIL_LIMIT,
           hostingerMax: 100
         }
+      });
+    }
+
+    if (section === "analytics") {
+      const period = String(req.query.period || "7d").toLowerCase();
+      let whereClause = "visit_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)";
+      let trendSelect = "DATE_FORMAT(visit_date, '%Y-%m-%d') AS label, visit_date AS sortKey";
+      let trendGroup = "visit_date";
+
+      if (period === "24h") {
+        whereClause = "created_at >= DATE_SUB(NOW(), INTERVAL 24 HOUR)";
+        trendSelect = "DATE_FORMAT(created_at, '%H:00') AS label, DATE_FORMAT(created_at, '%Y-%m-%d %H') AS sortKey";
+        trendGroup = "sortKey, label";
+      } else if (period === "30d") {
+        whereClause = "visit_date >= DATE_SUB(CURDATE(), INTERVAL 29 DAY)";
+      } else if (period === "1y") {
+        whereClause = "visit_date >= DATE_SUB(CURDATE(), INTERVAL 364 DAY)";
+        trendSelect = "DATE_FORMAT(visit_date, '%Y-%m') AS label, DATE_FORMAT(visit_date, '%Y-%m') AS sortKey";
+        trendGroup = "sortKey, label";
+      } else if (period === "all") {
+        whereClause = "1 = 1";
+        trendSelect = "DATE_FORMAT(visit_date, '%Y-%m') AS label, DATE_FORMAT(visit_date, '%Y-%m') AS sortKey";
+        trendGroup = "sortKey, label";
+      }
+
+      const [[agg]] = await pool.query(
+        `SELECT
+          COUNT(*) AS totalVisits,
+          COUNT(DISTINCT visitor_hash) AS uniqueVisitors,
+          SUM(device_type = 'mobile') AS mobileVisits,
+          COALESCE(AVG(NULLIF(duration_sec, 0)), 0) AS avgRecordedDurationSec
+         FROM page_visits
+         WHERE ${whereClause}`
+      );
+
+      const [[sessionAgg]] = await pool.query(
+        `SELECT
+          COUNT(*) AS sessions,
+          SUM(pvCount = 1) AS singlePageSessions,
+          COALESCE(AVG(CASE WHEN pvCount > 1 THEN spanSec ELSE NULL END), 0) AS avgSessionSpanSec
+         FROM (
+           SELECT
+             visitor_hash,
+             COUNT(*) AS pvCount,
+             TIMESTAMPDIFF(SECOND, MIN(created_at), MAX(created_at)) AS spanSec
+           FROM page_visits
+           WHERE ${whereClause}
+           GROUP BY visitor_hash
+         ) s`
+      );
+
+      const totalVisits = Number(agg?.totalVisits || 0);
+      const uniqueVisitors = Number(agg?.uniqueVisitors || 0);
+      const sessions = Number(sessionAgg?.sessions || 0);
+      const singlePageSessions = Number(sessionAgg?.singlePageSessions || 0);
+      const bounceRate = sessions > 0 ? Math.round((singlePageSessions / sessions) * 1000) / 10 : 0;
+      const recordedAvg = Number(agg?.avgRecordedDurationSec || 0);
+      const spanAvg = Number(sessionAgg?.avgSessionSpanSec || 0);
+      const avgDurationSec = Math.round(recordedAvg > 0 ? recordedAvg : spanAvg);
+      const pagesPerVisit = uniqueVisitors > 0 ? Math.round((totalVisits / uniqueVisitors) * 100) / 100 : 0;
+      const mobileShare = totalVisits > 0 ? Math.round((Number(agg?.mobileVisits || 0) / totalVisits) * 1000) / 10 : 0;
+
+      const [trend] = await pool.query(
+        `SELECT ${trendSelect}, COUNT(*) AS visits, COUNT(DISTINCT visitor_hash) AS uniqueVisitors
+         FROM page_visits
+         WHERE ${whereClause}
+         GROUP BY ${trendGroup}
+         ORDER BY sortKey ASC`
+      );
+
+      const [topPages] = await pool.query(
+        `SELECT
+          path,
+          COUNT(*) AS visits,
+          COUNT(DISTINCT visitor_hash) AS uniqueVisitors,
+          ROUND(COALESCE(AVG(NULLIF(duration_sec, 0)), 0)) AS avgDurationSec
+         FROM page_visits
+         WHERE ${whereClause}
+         GROUP BY path
+         ORDER BY visits DESC
+         LIMIT 30`
+      );
+
+      const [countries] = await pool.query(
+        `SELECT
+          COALESCE(NULLIF(country, ''), 'Unknown') AS country,
+          COUNT(*) AS visits,
+          COUNT(DISTINCT visitor_hash) AS uniqueVisitors
+         FROM page_visits
+         WHERE ${whereClause}
+         GROUP BY COALESCE(NULLIF(country, ''), 'Unknown')
+         ORDER BY visits DESC
+         LIMIT 20`
+      );
+
+      const [rawRefs] = await pool.query(
+        `SELECT referrer, COUNT(*) AS visits, COUNT(DISTINCT visitor_hash) AS uniqueVisitors
+         FROM page_visits
+         WHERE ${whereClause}
+         GROUP BY referrer
+         ORDER BY visits DESC
+         LIMIT 100`
+      );
+
+      const refMap = new Map();
+      for (const r of rawRefs) {
+        let source = "Direct / Bookmark";
+        const ref = String(r.referrer || "").trim();
+        if (ref) {
+          try {
+            source = new URL(ref).hostname.replace(/^www\./i, "") || ref;
+          } catch {
+            source = ref.slice(0, 60);
+          }
+        }
+        const cur = refMap.get(source) || { source, visits: 0, uniqueVisitors: 0 };
+        cur.visits += Number(r.visits || 0);
+        cur.uniqueVisitors += Number(r.uniqueVisitors || 0);
+        refMap.set(source, cur);
+      }
+      const referrers = [...refMap.values()].sort((a, b) => b.visits - a.visits).slice(0, 15);
+
+      const [devices] = await pool.query(
+        `SELECT device_type AS deviceType, COUNT(*) AS visits, COUNT(DISTINCT visitor_hash) AS uniqueVisitors
+         FROM page_visits
+         WHERE ${whereClause}
+         GROUP BY device_type
+         ORDER BY visits DESC`
+      );
+
+      const [recentVisits] = await pool.query(
+        `SELECT id, path, referrer, country, device_type AS deviceType, duration_sec AS durationSec, created_at AS createdAt
+         FROM page_visits
+         WHERE ${whereClause}
+         ORDER BY id DESC
+         LIMIT 60`
+      );
+
+      return res.json({
+        period,
+        summary: {
+          totalVisits,
+          uniqueVisitors,
+          bounceRate,
+          avgDurationSec,
+          pagesPerVisit,
+          mobileShare
+        },
+        trend,
+        topPages,
+        countries,
+        referrers,
+        devices,
+        recentVisits
       });
     }
 
