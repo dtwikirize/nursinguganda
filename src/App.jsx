@@ -229,6 +229,7 @@ export default function App() {
           <Route path="/mock-exams/:paperSlug" element={<MockExamsPage />} />
           <Route path="/quizzes" element={<FreeQuizzesPage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
+          <Route path="/dictionary/:termSlug" element={<DictionaryPage />} />
           <Route path="/medical-images" element={<MedicalImagesPage />} />
           <Route path="/instruments" element={<InstrumentsPage />} />
           <Route path="/instruments/:instrumentSlug" element={<InstrumentsPage />} />

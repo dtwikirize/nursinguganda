@@ -1,13 +1,17 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { BookOpen, Lightbulb, Search, ShieldCheck, Sparkles, Stethoscope } from "lucide-react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft, BookOpen, Lightbulb, Search, ShieldCheck, Stethoscope, X } from "lucide-react";
 import AdSlot from "../components/AdSlot";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
+import { setPageSeo } from "../components/RouteSeo";
+import StudyShareBar from "../components/StudyShareBar";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export default function DictionaryPage() {
+  const { termSlug } = useParams();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialTab = searchParams.get("tab") === "abbreviations" ? "abbr" : "terms";
   const initialQ = searchParams.get("q") || "";
@@ -28,6 +32,32 @@ export default function DictionaryPage() {
       .then((r) => r.json())
       .then(setData);
   }, []);
+
+  const activeTerm = useMemo(() => {
+    if (!termSlug || !data?.terms) return null;
+    const key = termSlug.toLowerCase();
+    return data.terms.find((t) => (t.slug || t.id || "").toLowerCase() === key) || null;
+  }, [termSlug, data]);
+
+  const relatedTerms = useMemo(() => {
+    if (!activeTerm || !data?.terms) return [];
+    const slugKey = activeTerm.slug || activeTerm.id;
+    return data.terms
+      .filter((t) => (t.slug || t.id) !== slugKey && (t.category === activeTerm.category || t.bodySystem === activeTerm.bodySystem))
+      .slice(0, 6);
+  }, [activeTerm, data]);
+
+  useEffect(() => {
+    if (!activeTerm) return;
+    setTab("terms");
+    setPageSeo({
+      title: `${activeTerm.term} — Medical Definition & Nursing Priority | Nursing Uganda`,
+      description: `${activeTerm.simpleDefinition || activeTerm.definition} ${activeTerm.clinicalContext || ""}`.trim().slice(0, 260),
+      canonicalPath: `/dictionary/${activeTerm.slug || activeTerm.id}`,
+      type: "article"
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [activeTerm]);
 
   const categories = useMemo(() => {
     if (!data?.terms) return [{ name: "All", count: 0 }];
@@ -125,6 +155,86 @@ export default function DictionaryPage() {
 
       <section className="nu-section" style={{ paddingTop: 24 }}>
         <div className="nu-container">
+          {activeTerm && (
+            <article
+              style={{
+                background: "#ffffff",
+                border: "1.5px solid #d8b4fe",
+                borderTop: "4px solid #8710d8",
+                borderRadius: 12,
+                padding: 24,
+                marginBottom: 24,
+                boxShadow: "0 10px 28px rgba(15, 23, 42, 0.06)"
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap", marginBottom: 10 }}>
+                <div>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 6 }}>
+                    <span className="nu-badge nu-badge-highyield">{activeTerm.category} &middot; {activeTerm.bodySystem}</span>
+                    {activeTerm.difficulty && <span className="nu-badge nu-badge-free">{activeTerm.difficulty}</span>}
+                  </div>
+                  <h2 style={{ margin: 0, fontSize: "1.55rem", color: "#0f172a" }}>{activeTerm.term}</h2>
+                  {activeTerm.pronunciation && (
+                    <div className="nu-dict-pron" style={{ marginTop: 4 }}>/{activeTerm.pronunciation}/</div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate("/dictionary")}
+                  className="nu-btn nu-btn-outline"
+                  style={{ height: 36, padding: "0 12px", fontSize: "0.82rem" }}
+                >
+                  <X size={15} /> All {data.terms.length} Terms
+                </button>
+              </div>
+
+              <p style={{ fontSize: "1.02rem", fontWeight: 600, color: "#1e293b", margin: "0 0 8px" }}>
+                {activeTerm.simpleDefinition}
+              </p>
+              {activeTerm.definition && activeTerm.definition !== activeTerm.simpleDefinition && (
+                <p style={{ fontSize: "0.94rem", color: "#334155", margin: "0 0 12px", lineHeight: 1.65 }}>
+                  {activeTerm.definition}
+                </p>
+              )}
+
+              <div className="nu-dict-priority" style={{ marginBottom: 12 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 700, color: "#5b21b6", marginBottom: 3 }}>
+                  <Stethoscope size={14} /> Nursing &amp; UNMEB Priority
+                </div>
+                <span>{activeTerm.clinicalContext}</span>
+              </div>
+
+              {activeTerm.mnemonics && (
+                <div className="nu-dict-mnemonic" style={{ marginBottom: 14 }}>
+                  <Lightbulb size={14} style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><strong>Mnemonic:</strong> {activeTerm.mnemonics}</span>
+                </div>
+              )}
+
+              <StudyShareBar
+                compact
+                path={`/dictionary/${activeTerm.slug || activeTerm.id}`}
+                label="Share Term on WhatsApp"
+                shareText={`${activeTerm.term} — ${activeTerm.simpleDefinition} (Nursing Uganda Medical Dictionary):`}
+              />
+
+              {relatedTerms.length > 0 && (
+                <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid #f1f5f9", display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+                  <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#64748b" }}>Related terms:</span>
+                  {relatedTerms.map((rt) => (
+                    <Link
+                      key={rt.id}
+                      to={`/dictionary/${rt.slug || rt.id}`}
+                      style={{ fontSize: "0.78rem", fontWeight: 700, color: "#6d28d9", background: "#f5f3ff", padding: "3px 10px", borderRadius: 999, textDecoration: "none" }}
+                    >
+                      {rt.term}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </article>
+          )}
+
           {/* Top Switch Tabs */}
           <div className="nu-tabs" style={{ marginBottom: 18, flexWrap: "wrap", gap: 6 }}>
             <button
@@ -275,7 +385,11 @@ export default function DictionaryPage() {
                         <article key={t.id} className="nu-dict-card">
                           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                             <div>
-                              <h2 className="nu-dict-term">{t.term}</h2>
+                              <h2 className="nu-dict-term">
+                                <Link to={`/dictionary/${t.slug || t.id}`} style={{ color: "inherit", textDecoration: "none" }}>
+                                  {t.term}
+                                </Link>
+                              </h2>
                               {t.pronunciation && (
                                 <div className="nu-dict-pron">/{t.pronunciation}/</div>
                               )}

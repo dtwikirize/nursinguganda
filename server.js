@@ -33,6 +33,7 @@ const globalNursingData = readJsonSafe(path.join(DATA_DIR, "global-nursing.json"
 const lessonsIndexData = readJsonSafe(path.join(DATA_DIR, "canonical-lessons-index.json"), []);
 const papersData = readJsonSafe(path.join(DATA_DIR, "unmeb-essay-papers.json"), { papers: [] });
 const instrumentsData = readJsonSafe(path.join(DATA_DIR, "medical-instruments.json"), { categories: [] });
+const dictionaryData = readJsonSafe(path.join(DATA_DIR, "dictionary.json"), { terms: [] });
 
 // Advertised counts are derived from the data, never hand-maintained. A stale
 // hardcoded "83" previously shipped in the /courses <title> and <h1>.
@@ -59,6 +60,11 @@ const instrumentsBySlug = new Map(
     .filter((it) => it?.slug)
     .map((it) => [String(it.slug).toLowerCase(), it])
 );
+const termsBySlug = new Map(
+  (dictionaryData?.terms || [])
+    .filter((t) => t?.slug || t?.id)
+    .map((t) => [String(t.slug || t.id).toLowerCase(), t])
+);
 
 const validCourseSlugs = new Set([
   ...(catalogData?.courses || []).map((c) => String(c.slug || "").toLowerCase()),
@@ -69,6 +75,7 @@ const validCountrySlugs = new Set((globalNursingData?.countries || []).map((c) =
 const validTopicSlugs = new Set(topicsBySlug.keys());
 const validPaperSlugs = new Set(papersBySlug.keys());
 const validInstrumentSlugs = new Set(instrumentsBySlug.keys());
+const validTermSlugs = new Set(termsBySlug.keys());
 
 // Normalize AdSense Publisher ID from Hostinger env (defaults to Nursing Uganda's pub-9406306860085868)
 const RAW_ADSENSE_ID = String(process.env.ADSENSE_CLIENT_ID || process.env.ADSENSE_PUB_ID || "ca-pub-9406306860085868").trim();
@@ -364,6 +371,10 @@ function isValidDynamicRoute(reqPath) {
   if (instMatch && validInstrumentSlugs.size > 0) {
     return validInstrumentSlugs.has(instMatch[1].toLowerCase());
   }
+  const termMatch = clean.match(/^\/dictionary\/([^/]+)$/i);
+  if (termMatch && validTermSlugs.size > 0) {
+    return validTermSlugs.has(termMatch[1].toLowerCase());
+  }
   return true;
 }
 
@@ -596,6 +607,18 @@ function resolveDynamicRouteMeta(clean) {
         description: `${it.use || ""} Sterilization: ${it.sterilization || "WHO/UNMC IPC standards"}.`.slice(0, 260),
         h1: it.name,
         image: img
+      };
+    }
+  }
+
+  const termMatch = clean.match(/^\/dictionary\/([^/]+)$/i);
+  if (termMatch) {
+    const t = termsBySlug.get(termMatch[1].toLowerCase());
+    if (t) {
+      return {
+        title: `${t.term} — Medical Definition & Nursing Priority | Nursing Uganda`,
+        description: `${t.simpleDefinition || t.definition || t.term} ${t.clinicalContext || ""}`.trim().slice(0, 260),
+        h1: t.term
       };
     }
   }

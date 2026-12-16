@@ -1210,6 +1210,96 @@ function main() {
     }
   }
 
+  // 8. Pre-render all 1,079 Medical Dictionary Terms (/seo/dictionary/<slug>/index.html)
+  let dictionaryPagesCount = 0;
+  const dictPath = path.join(DATA_DIR, "dictionary.json");
+  if (fs.existsSync(dictPath)) {
+    const dictJson = JSON.parse(fs.readFileSync(dictPath, "utf8"));
+    const terms = dictJson.terms || [];
+    const byDictCat = new Map();
+    for (const t of terms) {
+      const cat = t.category || "General";
+      if (!byDictCat.has(cat)) byDictCat.set(cat, []);
+      byDictCat.get(cat).push(t);
+    }
+
+    for (const t of terms) {
+      const tSlug = t.slug || t.id;
+      if (!tSlug) continue;
+      const canonical = `${SITE_URL}/dictionary/${tSlug}`;
+      urls.push({ loc: canonical, priority: "0.7" });
+
+      const descText = `${t.simpleDefinition || t.definition || t.term} ${t.clinicalContext || ""}`.trim().slice(0, 280);
+      const relatedTerms = (byDictCat.get(t.category || "General") || [])
+        .filter((other) => (other.slug || other.id) !== tSlug)
+        .slice(0, 6);
+      const relatedTermsHtml = relatedTerms.length
+        ? `<section><h2>Related ${esc(t.category || "Medical")} Terms</h2><div class="related">${relatedTerms
+            .map((rt) => `<a href="/dictionary/${esc(rt.slug || rt.id)}">${esc(rt.term)}</a>`)
+            .join("")}</div></section>`
+        : "";
+
+      const dictJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Medical Dictionary", item: `${SITE_URL}/dictionary` },
+              { "@type": "ListItem", position: 3, name: t.term, item: canonical }
+            ]
+          },
+          {
+            "@type": "DefinedTerm",
+            name: t.term,
+            description: t.definition || t.simpleDefinition || t.term,
+            inDefinedTermSet: `${SITE_URL}/dictionary`,
+            url: canonical
+          }
+        ]
+      };
+
+      const dictHtml = buildHtml({
+        title: `${t.term} — Medical Definition & Nursing Priority | Nursing Uganda`,
+        description: descText,
+        canonicalUrl: canonical,
+        jsonLd: dictJsonLd,
+        keywords: `${t.term}, ${t.term} meaning, ${t.term} nursing definition, ${t.category || ""} terminology, ${t.bodySystem || ""} medical dictionary`,
+        bodyHtml: `
+          <header class="hero">
+            <div class="wrap" style="padding:0">
+              <div class="eyebrow">A–Z Medical Dictionary &middot; ${esc(t.category || "Clinical")} &middot; ${esc(t.bodySystem || "General")}</div>
+              <h1>${esc(t.term)}</h1>
+              ${t.pronunciation ? `<p><em>/${esc(t.pronunciation)}/</em></p>` : ""}
+              <p>${esc(t.simpleDefinition || t.definition || "")}</p>
+              <a class="btn" href="/dictionary/${esc(tSlug)}">View in Medical Dictionary</a>
+              <a class="btn btn-alt" href="/dictionary">Browse All 1,079 Medical Terms</a>
+            </div>
+          </header>
+          <main class="wrap">
+            <dl class="facts">
+              <div><dt>Clinical Category</dt><dd>${esc(t.category || "Clinical")}</dd></div>
+              <div><dt>Body System</dt><dd>${esc(t.bodySystem || "General")}</dd></div>
+              ${t.partOfSpeech ? `<div><dt>Part of Speech</dt><dd>${esc(t.partOfSpeech)}</dd></div>` : ""}
+              ${t.difficulty ? `<div><dt>Study Level</dt><dd>${esc(t.difficulty)}</dd></div>` : ""}
+            </dl>
+            <h2>Clinical Definition</h2>
+            <p>${esc(t.definition || t.simpleDefinition || "")}</p>
+            ${t.clinicalContext ? `<h2>Nursing &amp; UNMEB Priority</h2><p>${esc(t.clinicalContext)}</p>` : ""}
+            ${t.mnemonics ? `<h2>Memory Aid / Mnemonic</h2><p>${esc(t.mnemonics)}</p>` : ""}
+            ${relatedTermsHtml}
+            ${HUB_FOOTER_LINKS}
+          </main>`
+      });
+
+      const dictOutPath = path.join(ROOT, "seo", "dictionary", tSlug, "index.html");
+      fs.mkdirSync(path.dirname(dictOutPath), { recursive: true });
+      fs.writeFileSync(dictOutPath, dictHtml);
+      dictionaryPagesCount += 1;
+    }
+  }
+
   const today = new Date().toISOString().slice(0, 10);
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1253,7 +1343,7 @@ ${imageUrlBlocks.join("\n")}
   fs.writeFileSync(path.join(ROOT, "sitemap-images.xml"), sitemapImagesXml);
 
   console.log(
-    `Generated ${catalog.courses.length} course pages, ${ebooks.length} eBook pages, ${topicPagesCount} topic pages, ${instrumentPagesCount} instrument pages, ${paperPagesCount} past paper pages, sitemap.xml (${urls.length} URLs), and sitemap-images.xml (${totalImageEntries} image tags across ${imageUrlBlocks.length} pages).`
+    `Generated ${catalog.courses.length} course pages, ${ebooks.length} eBook pages, ${topicPagesCount} topic pages, ${instrumentPagesCount} instrument pages, ${paperPagesCount} past paper pages, ${dictionaryPagesCount} dictionary pages, sitemap.xml (${urls.length} URLs), and sitemap-images.xml (${totalImageEntries} image tags across ${imageUrlBlocks.length} pages).`
   );
 }
 
