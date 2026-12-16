@@ -5,6 +5,27 @@ import { BookOpen, GraduationCap, Sparkles, X } from "lucide-react";
 const BANNER_DISMISS_KEY = "nu_xmas_banner_dismissed_2026";
 const SIDE_DISMISS_KEY = "nu_xmas_side_dismissed_2026";
 const SNOW_PREF_KEY = "nu_xmas_snow_enabled_2026";
+const BANNER_VARIANT_KEY = "nu_xmas_banner_variant_2026";
+
+const BANNER_VARIANTS = [
+  { id: "garland", num: "1", label: "Evergreen & Gold" },
+  { id: "midnight", num: "2", label: "Midnight Frost" },
+  { id: "candy", num: "3", label: "Velvet Candy Cane" },
+  { id: "minimal", num: "4", label: "Clean Ivory & Holly" }
+];
+
+function resolveInitialVariant(search = "") {
+  try {
+    const q = new URLSearchParams(search).get("xmas");
+    if (q) {
+      const byNumOrId = BANNER_VARIANTS.find((v) => v.num === q || v.id === q.toLowerCase());
+      if (byNumOrId) return byNumOrId.id;
+    }
+    const saved = localStorage.getItem(BANNER_VARIANT_KEY);
+    if (BANNER_VARIANTS.some((v) => v.id === saved)) return saved;
+  } catch {}
+  return "midnight";
+}
 
 /**
  * Custom crisp vector Santa Hat perched on the top-left corner of the Navbar logo.
@@ -187,9 +208,11 @@ function isFocusedStudyRoute(pathname = "") {
 }
 
 /**
- * Top Festive Christmas Banner + String Lights + Snow Toggle.
+ * Top Festive Christmas Banner (4 Switchable Designs) + Snow Toggle.
  */
 export function ChristmasTopBanner({ snowEnabled, onToggleSnow }) {
+  const location = useLocation();
+  const [variant, setVariant] = useState(() => resolveInitialVariant(location.search));
   const [dismissed, setDismissed] = useState(() => {
     try {
       return sessionStorage.getItem(BANNER_DISMISS_KEY) === "1";
@@ -198,7 +221,26 @@ export function ChristmasTopBanner({ snowEnabled, onToggleSnow }) {
     }
   });
 
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("xmas");
+    if (!q) return;
+    const match = BANNER_VARIANTS.find((v) => v.num === q || v.id === q.toLowerCase());
+    if (match) {
+      setVariant(match.id);
+      try {
+        localStorage.setItem(BANNER_VARIANT_KEY, match.id);
+      } catch {}
+    }
+  }, [location.search]);
+
   if (dismissed) return null;
+
+  const selectVariant = (id) => {
+    setVariant(id);
+    try {
+      localStorage.setItem(BANNER_VARIANT_KEY, id);
+    } catch {}
+  };
 
   const handleDismiss = () => {
     setDismissed(true);
@@ -208,34 +250,45 @@ export function ChristmasTopBanner({ snowEnabled, onToggleSnow }) {
   };
 
   return (
-    <div className="nu-xmas-banner nu-no-print" role="region" aria-label="Christmas seasonal greeting">
-      {/* Decorative glowing string lights along top edge */}
-      <div className="nu-xmas-lights" aria-hidden="true">
-        {BULB_COLORS.map((color, idx) => (
-          <span key={idx} className={`nu-xmas-bulb nu-xmas-bulb--${color}`} />
-        ))}
-      </div>
+    <div
+      className={`nu-xmas-banner nu-xmas-banner--${variant} nu-no-print`}
+      role="region"
+      aria-label="Christmas seasonal greeting"
+    >
+      {/* Top accent bar: twinkling lights for garland/midnight, candy-cane stripe for candy, holly trim for minimal */}
+      {(variant === "garland" || variant === "midnight") && (
+        <div className="nu-xmas-lights" aria-hidden="true">
+          {BULB_COLORS.map((color, idx) => (
+            <span key={idx} className={`nu-xmas-bulb nu-xmas-bulb--${color}`} />
+          ))}
+        </div>
+      )}
+      {variant === "candy" && <div className="nu-xmas-candy-trim" aria-hidden="true" />}
 
       <div className="nu-xmas-banner-inner">
         <div className="nu-xmas-banner-main">
           <span className="nu-xmas-pill">
-            <ChristmasTreeIcon size={16} />
-            <span>MERRY CHRISTMAS</span>
+            {variant === "minimal" || variant === "candy" ? (
+              <HollySprigIcon size={16} />
+            ) : (
+              <ChristmasTreeIcon size={16} />
+            )}
+            <span>{variant === "midnight" ? "HOLIDAY EDITION" : "MERRY CHRISTMAS"}</span>
           </span>
 
           <p className="nu-xmas-text">
-            <strong>Season&apos;s Greetings to Nurses &amp; Midwives!</strong>{" "}
-            <span>Revise this holiday with 87 free referenced eBooks, quizzes &amp; study packs.</span>
+            <strong>Season&apos;s Greetings, Nurses &amp; Midwives!</strong>{" "}
+            <span>87 free eBooks &amp; 270+ quizzes open all holiday.</span>
           </p>
         </div>
 
         <div className="nu-xmas-banner-actions">
           <Link to="/ebooks" className="nu-xmas-cta">
-            <GiftBoxIcon size={15} />
+            <GiftBoxIcon size={14} />
             <span>87 Free eBooks</span>
           </Link>
           <Link to="/courses" className="nu-xmas-cta nu-xmas-cta--gold">
-            <span>Holiday Courses</span>
+            <span>Courses</span>
           </Link>
           <button
             type="button"
@@ -245,8 +298,23 @@ export function ChristmasTopBanner({ snowEnabled, onToggleSnow }) {
             title={snowEnabled ? "Pause festive snowfall" : "Turn on festive snowfall"}
           >
             <span aria-hidden="true">❄</span>
-            <span className="nu-xmas-snow-label">{snowEnabled ? "Snow On" : "Snow Off"}</span>
+            <span className="nu-xmas-snow-label">{snowEnabled ? "Snow" : "Off"}</span>
           </button>
+
+          <div className="nu-xmas-variant-switch" role="group" aria-label="Switch Christmas banner style">
+            {BANNER_VARIANTS.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                title={`Banner Style ${v.num}: ${v.label}`}
+                aria-pressed={variant === v.id}
+                onClick={() => selectVariant(v.id)}
+                className={`nu-xmas-var-dot${variant === v.id ? " is-active" : ""}`}
+              >
+                {v.num}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

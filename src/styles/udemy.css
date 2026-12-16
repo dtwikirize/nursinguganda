@@ -5572,15 +5572,161 @@ img {
   justify-self: start;
 }
 
-/* ── Festive Christmas Seasonal Branding (2026) ─────────────────────────── */
+/* ── Festive Christmas Seasonal Branding (2026 · 4 Banner Variants) ─────── */
 .nu-xmas-banner {
   position: relative;
-  background: linear-gradient(90deg, #064e3b 0%, #14532d 18%, #881337 42%, #991b1b 52%, #7f1d1d 68%, #064e3b 100%);
+  background: linear-gradient(90deg, #052e16 0%, #14532d 48%, #064e3b 100%);
   color: #ffffff;
   border-bottom: 2px solid rgba(251, 191, 36, 0.55);
-  padding: 9px 46px 8px 16px;
+  padding: 9px 48px 8px 16px;
   overflow: hidden;
   z-index: 65;
+}
+
+/* Variant 1: Evergreen & Gold */
+.nu-xmas-banner--garland {
+  background: radial-gradient(circle at 18% 50%, rgba(251, 191, 36, 0.14), transparent 40%),
+    linear-gradient(90deg, #052e16 0%, #14532d 50%, #064e3b 100%);
+  border-bottom: 2px solid #eab308;
+}
+
+/* Variant 2: Midnight Navy & Frost (Signature Clinical Brand Fit) */
+.nu-xmas-banner--midnight {
+  background: radial-gradient(circle at 82% 40%, rgba(192, 132, 252, 0.22), transparent 45%),
+    linear-gradient(90deg, #0f2942 0%, #1e1b4b 52%, #0f172a 100%);
+  border-bottom: 2px solid #c084fc;
+}
+.nu-xmas-banner--midnight .nu-xmas-pill {
+  background: rgba(161, 55, 242, 0.28);
+  border-color: rgba(216, 180, 254, 0.65);
+  color: #f3e8ff;
+}
+.nu-xmas-banner--midnight .nu-xmas-text strong {
+  color: #e9d5ff;
+}
+
+/* Variant 3: Velvet Crimson & Candy Cane */
+.nu-xmas-banner--candy {
+  background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 50%, #881337 100%);
+  border-bottom: 2px solid #fde047;
+  padding-top: 11px;
+}
+.nu-xmas-candy-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff 0px,
+    #ffffff 8px,
+    #dc2626 8px,
+    #dc2626 16px,
+    #15803d 16px,
+    #15803d 20px
+  );
+}
+.nu-xmas-banner--candy .nu-xmas-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(253, 224, 71, 0.72);
+  color: #fef08a;
+}
+
+/* Variant 4: Clean Clinical Ivory & Holly */
+.nu-xmas-banner--minimal {
+  background: linear-gradient(90deg, #fffbeb 0%, #ffffff 50%, #fef2f2 100%);
+  color: #0f172a;
+  border-bottom: 2px solid #dc2626;
+}
+.nu-xmas-banner--minimal .nu-xmas-pill {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+  box-shadow: none;
+}
+.nu-xmas-banner--minimal .nu-xmas-text {
+  color: #334155;
+}
+.nu-xmas-banner--minimal .nu-xmas-text strong {
+  color: #991b1b;
+}
+.nu-xmas-banner--minimal .nu-xmas-cta {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+.nu-xmas-banner--minimal .nu-xmas-cta:hover {
+  background: #e2e8f0;
+}
+.nu-xmas-banner--minimal .nu-xmas-cta--gold {
+  background: #15803d;
+  border-color: #166534;
+  color: #ffffff;
+}
+.nu-xmas-banner--minimal .nu-xmas-cta--gold:hover {
+  background: #166534;
+}
+.nu-xmas-banner--minimal .nu-xmas-snow-btn {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+.nu-xmas-banner--minimal .nu-xmas-snow-btn.is-on {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.nu-xmas-banner--minimal .nu-xmas-close {
+  color: #475569;
+}
+.nu-xmas-banner--minimal .nu-xmas-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.nu-xmas-banner--minimal .nu-xmas-var-dot {
+  border-color: #cbd5e1;
+  color: #475569;
+  background: #ffffff;
+}
+.nu-xmas-banner--minimal .nu-xmas-var-dot.is-active {
+  background: #991b1b;
+  border-color: #991b1b;
+  color: #ffffff;
+}
+
+.nu-xmas-variant-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.nu-xmas-var-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.nu-xmas-var-dot:hover {
+  transform: scale(1.08);
+}
+
+.nu-xmas-var-dot.is-active {
+  background: #fbbf24;
+  border-color: #fde68a;
+  color: #1c1d1f;
 }
 
 .nu-xmas-banner :focus-visible,
