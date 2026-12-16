@@ -994,19 +994,219 @@ function main() {
     }
   }
 
+  let instrumentPagesCount = 0;
   const instrumentsPath = path.join(DATA_DIR, "medical-instruments.json");
   if (fs.existsSync(instrumentsPath)) {
     const instRaw = JSON.parse(fs.readFileSync(instrumentsPath, "utf8"));
-    for (const cat of instRaw.categories || []) {
-      for (const it of cat.items || []) {
-        if (!it.image) continue;
+    const allInst = (instRaw.categories || []).flatMap((cat) => cat.items || []);
+    for (const it of allInst) {
+      if (!it.slug) continue;
+      const canonical = `${SITE_URL}/instruments/${it.slug}`;
+      urls.push({ loc: canonical, priority: "0.75" });
+
+      const absInstImg = it.image ? toAbsUrl(it.image) : DEFAULT_IMG;
+      if (it.image) {
         addPageImage(
           `${SITE_URL}/instruments`,
           it.image,
           `${it.name} — ${it.category || "Medical & Surgical Instrument"}`,
           `${it.use || ""} Sterilization: ${it.sterilization || ""}`.trim()
         );
+        addPageImage(
+          canonical,
+          it.image,
+          `${it.name} — OSCE Instrument Plate`,
+          `${it.use || ""} Sterilization: ${it.sterilization || ""}`.trim()
+        );
       }
+
+      const relatedInst = allInst
+        .filter((other) => other.category === it.category && other.slug !== it.slug)
+        .slice(0, 6);
+      const relatedInstHtml = relatedInst.length
+        ? `<section><h2>Related ${esc(it.category || "OSCE")} Instruments</h2><div class="related">${relatedInst
+            .map((r) => `<a href="/instruments/${esc(r.slug)}">${esc(r.name)}</a>`)
+            .join("")}</div></section>`
+        : "";
+
+      const instJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "OSCE Instrument Atlas", item: `${SITE_URL}/instruments` },
+              { "@type": "ListItem", position: 3, name: it.name, item: canonical }
+            ]
+          },
+          {
+            "@type": "MedicalWebPage",
+            name: `${it.name} — Clinical Use, Sterilization & OSCE Guide`,
+            description: it.use || it.name,
+            image: absInstImg,
+            inLanguage: "en-UG",
+            publisher: { "@type": "EducationalOrganization", name: "Nursing Uganda", sameAs: SITE_URL },
+            url: canonical
+          }
+        ]
+      };
+
+      const instHtml = buildHtml({
+        title: `${it.name} — Clinical Use, Sterilization & OSCE Guide | Nursing Uganda`,
+        description: `${it.use || ""} Sterilization & IPC: ${it.sterilization || "UNMC/WHO IPC standards"}.`.trim().slice(0, 280),
+        canonicalUrl: canonical,
+        imageUrl: absInstImg,
+        jsonLd: instJsonLd,
+        keywords: `${it.name}, ${it.name} uses, ${it.name} sterilization, ${it.category || "OSCE"} instruments, UNMEB OSCE practical guide`,
+        bodyHtml: `
+          <header class="hero">
+            <div class="wrap" style="padding:0">
+              <div class="eyebrow">UNMEB OSCE Instrument Atlas &middot; ${esc(it.category || "Clinical Equipment")}</div>
+              <h1>${esc(it.name)}</h1>
+              <p>${esc(it.use || "")}</p>
+              <a class="btn" href="/instruments/${esc(it.slug)}">Open Interactive OSCE Inspector</a>
+              <a class="btn btn-alt" href="/instruments">Browse All 146 Instruments</a>
+            </div>
+          </header>
+          <main class="wrap">
+            ${it.image ? `<figure><img src="/${esc(String(it.image).replace(/^\//, ""))}" alt="${esc(it.imageAlt || it.name)}" /><figcaption>${esc(it.name)} &mdash; ${esc(it.category || "")}</figcaption></figure>` : ""}
+            <dl class="facts">
+              <div><dt>Clinical Category</dt><dd>${esc(it.category || "Clinical Equipment")}</dd></div>
+              <div><dt>Sterilization / IPC</dt><dd>${esc(it.sterilization || "WHO / UNMC IPC Standards")}</dd></div>
+            </dl>
+            <h2>Clinical Use &amp; Indications</h2>
+            <p>${esc(it.use || "")}</p>
+            <h2>Pre-Procedure Setup &amp; Preparation</h2>
+            <p>${esc(it.preparation || "")}</p>
+            <h2>Patient Safety Watchpoint</h2>
+            <p>${esc(it.safety || "")}</p>
+            ${
+              Array.isArray(it.examPoints) && it.examPoints.length
+                ? `<h2>UNMEB OSCE Practical Checklist</h2><ol>${it.examPoints.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ol>`
+                : ""
+            }
+            ${relatedInstHtml}
+            ${HUB_FOOTER_LINKS}
+          </main>`
+      });
+
+      const instOutPath = path.join(ROOT, "seo", "instruments", it.slug, "index.html");
+      fs.mkdirSync(path.dirname(instOutPath), { recursive: true });
+      fs.writeFileSync(instOutPath, instHtml);
+      instrumentPagesCount += 1;
+    }
+  }
+
+  // 7. Pre-render all 109 UNMEB & UHPAB Past Papers (/seo/mock-exams/<id>/index.html)
+  let paperPagesCount = 0;
+  const papersPath = path.join(DATA_DIR, "unmeb-essay-papers.json");
+  if (fs.existsSync(papersPath)) {
+    const papersJson = JSON.parse(fs.readFileSync(papersPath, "utf8"));
+    const papers = papersJson.papers || [];
+    const toLookup = (bank) =>
+      Array.isArray(bank)
+        ? new Map(bank.filter((x) => x?.id).map((x) => [x.id, x]))
+        : new Map(Object.entries(bank || {}));
+    const mcqMap = toLookup(papersJson.mcqBank);
+    const essayMap = toLookup(papersJson.essayBank);
+
+    for (const p of papers) {
+      if (!p?.id) continue;
+      const canonical = `${SITE_URL}/mock-exams/${p.id}`;
+      urls.push({ loc: canonical, priority: "0.8" });
+
+      const sampleMcqs = (p.mcqIds || [])
+        .map((id) => mcqMap.get(id))
+        .filter(Boolean)
+        .slice(0, 5);
+      const sampleEssays = (p.essayIds || [])
+        .map((id) => essayMap.get(id))
+        .filter(Boolean)
+        .slice(0, 4);
+
+      const relatedPapers = papers
+        .filter((other) => other.id !== p.id && (other.subject === p.subject || other.programmeLabel === p.programmeLabel))
+        .slice(0, 6);
+      const relatedPapersHtml = relatedPapers.length
+        ? `<section><h2>Related UNMEB &amp; UHPAB Past Papers</h2><div class="related">${relatedPapers
+            .map((rp) => `<a href="/mock-exams/${esc(rp.id)}">${esc(rp.title)}</a>`)
+            .join("")}</div></section>`
+        : "";
+
+      const paperJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "UNMEB Past Papers", item: `${SITE_URL}/mock-exams` },
+              { "@type": "ListItem", position: 3, name: p.title, item: canonical }
+            ]
+          },
+          {
+            "@type": "LearningResource",
+            name: p.title,
+            description: p.desc || p.title,
+            educationalLevel: p.programmeLabel || "Nursing & Midwifery",
+            learningResourceType: "Past Examination Paper",
+            inLanguage: "en-UG",
+            provider: { "@type": "EducationalOrganization", name: "Nursing Uganda", sameAs: SITE_URL },
+            url: canonical
+          }
+        ]
+      };
+
+      const paperHtml = buildHtml({
+        title: `${p.title} | UNMEB & UHPAB Past Paper PDF | Nursing Uganda`,
+        description: `${p.programmeLabel || "Nursing & Midwifery"} · ${p.duration || 120} min · ${p.totalMarks || 50} marks. ${p.desc || ""}`.trim().slice(0, 280),
+        canonicalUrl: canonical,
+        jsonLd: paperJsonLd,
+        keywords: `${p.title}, ${p.paperCode || ""}, ${p.subject || ""}, UNMEB past papers PDF, UHPAB past papers with answers, ${p.programmeLabel || ""}`,
+        heroBg: "#0F2942",
+        rail: "#1E3A5F",
+        ink: "#0F2942",
+        bodyHtml: `
+          <header class="hero">
+            <div class="wrap" style="padding:0">
+              <div class="eyebrow">${esc(p.paperCode || "PAST PAPER")} &middot; ${esc(p.seriesTag || "UNMEB / UHPAB Series")} &middot; ${esc(p.programmeLabel || "")}</div>
+              <h1>${esc(p.title)}</h1>
+              <p>${esc(p.desc || "")}</p>
+              <a class="btn" href="/mock-exams/${esc(p.id)}">Open Interactive Paper &amp; PDF</a>
+              <a class="btn btn-alt" href="/mock-exams">Browse All 109 Past Papers</a>
+            </div>
+          </header>
+          <main class="wrap">
+            <dl class="facts">
+              <div><dt>Paper Code</dt><dd>${esc(p.paperCode || "N/A")}</dd></div>
+              <div><dt>Subject</dt><dd>${esc(p.subject || "Nursing & Midwifery")}</dd></div>
+              <div><dt>Duration &amp; Marks</dt><dd>${p.duration || 120} minutes &middot; ${p.totalMarks || 50} Marks</dd></div>
+              <div><dt>Access</dt><dd>${p.isFreeSample ? "Free Sample Paper" : "Exam Pass ($4.99) / All-Access"}</dd></div>
+            </dl>
+            ${
+              sampleMcqs.length
+                ? `<h2>Section A: Sample Objective Questions</h2><ol>${sampleMcqs
+                    .map((m) => `<li>${esc(m.prompt || m.question || "")}</li>`)
+                    .join("")}</ol>`
+                : ""
+            }
+            ${
+              sampleEssays.length
+                ? `<h2>Sections B &amp; C: Essay &amp; Clinical Scenario Prompts</h2><ol>${sampleEssays
+                    .map((e) => `<li><strong>${esc(e.section || "Essay")}:</strong> ${esc(e.prompt || e.question || "")}</li>`)
+                    .join("")}</ol>`
+                : ""
+            }
+            ${relatedPapersHtml}
+            ${HUB_FOOTER_LINKS}
+          </main>`
+      });
+
+      const paperOutPath = path.join(ROOT, "seo", "mock-exams", p.id, "index.html");
+      fs.mkdirSync(path.dirname(paperOutPath), { recursive: true });
+      fs.writeFileSync(paperOutPath, paperHtml);
+      paperPagesCount += 1;
     }
   }
 
@@ -1053,7 +1253,7 @@ ${imageUrlBlocks.join("\n")}
   fs.writeFileSync(path.join(ROOT, "sitemap-images.xml"), sitemapImagesXml);
 
   console.log(
-    `Generated ${catalog.courses.length} course pages, ${ebooks.length} eBook pages, ${topicPagesCount} topic pages, sitemap.xml (${urls.length} URLs), and sitemap-images.xml (${totalImageEntries} image tags across ${imageUrlBlocks.length} pages).`
+    `Generated ${catalog.courses.length} course pages, ${ebooks.length} eBook pages, ${topicPagesCount} topic pages, ${instrumentPagesCount} instrument pages, ${paperPagesCount} past paper pages, sitemap.xml (${urls.length} URLs), and sitemap-images.xml (${totalImageEntries} image tags across ${imageUrlBlocks.length} pages).`
   );
 }
 

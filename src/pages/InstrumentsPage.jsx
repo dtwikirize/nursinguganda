@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -14,6 +14,8 @@ import AdSlot from "../components/AdSlot";
 import MedicalImageFrame from "../components/MedicalImageFrame";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
+import { setPageSeo } from "../components/RouteSeo";
+import StudyShareBar from "../components/StudyShareBar";
 
 const INSTRUMENT_REFS = [
   {
@@ -53,6 +55,8 @@ function getSterileBadge(sterilizationText = "") {
 }
 
 export default function InstrumentsPage() {
+  const { instrumentSlug } = useParams();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialCatParam = searchParams.get("cat") || "";
   const initialQParam = searchParams.get("q") || "";
@@ -79,6 +83,21 @@ export default function InstrumentsPage() {
     return data.categories.flatMap((c) => c.items || []);
   }, [data]);
 
+  useEffect(() => {
+    if (!allItems.length || !instrumentSlug) return;
+    const match = allItems.find((it) => it.slug === instrumentSlug);
+    if (match) {
+      setSelected(match);
+      setPageSeo({
+        title: `${match.name} — Clinical Use, Sterilization & OSCE Guide | Nursing Uganda`,
+        description: `${match.use} Sterilization: ${match.sterilization || "UNMC/WHO IPC standards"}.`,
+        canonicalPath: `/instruments/${match.slug}`,
+        image: match.image ? `https://nursinguganda.com/${String(match.image).replace(/^\//, "")}` : undefined,
+        type: "article"
+      });
+    }
+  }, [allItems, instrumentSlug]);
+
   const categoryButtons = useMemo(() => {
     if (!data?.categories) return [{ title: "All", label: "All Instruments", count: 0 }];
     return [
@@ -104,9 +123,19 @@ export default function InstrumentsPage() {
 
   const handleSelectInstrument = (item) => {
     setSelected(item);
+    if (item?.slug && instrumentSlug !== item.slug) {
+      navigate(`/instruments/${item.slug}`);
+    }
     setTimeout(() => {
       detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }, 40);
+  };
+
+  const handleCloseInspector = () => {
+    setSelected(null);
+    if (instrumentSlug) {
+      navigate("/instruments");
+    }
   };
 
   if (!data) {
@@ -228,7 +257,7 @@ export default function InstrumentsPage() {
                   type="button"
                   className="nu-btn nu-btn-outline"
                   style={{ height: 36, padding: "0 12px", fontSize: "0.84rem" }}
-                  onClick={() => setSelected(null)}
+                  onClick={handleCloseInspector}
                 >
                   <X size={15} /> Close Inspector
                 </button>
@@ -287,6 +316,13 @@ export default function InstrumentsPage() {
                       </ol>
                     </div>
                   )}
+
+                  <StudyShareBar
+                    compact
+                    path={`/instruments/${selected.slug}`}
+                    label="Share OSCE Card on WhatsApp"
+                    shareText={`OSCE Instrument Guide — ${selected.name} (${selected.category}): ${selected.use}`}
+                  />
                 </div>
               </div>
             </div>

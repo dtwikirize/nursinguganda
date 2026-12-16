@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   BookOpen,
   CheckCircle2,
@@ -24,6 +24,7 @@ import CountryPastExamsPanel from "../components/CountryPastExamsPanel";
 import EssayAnswerPanel from "../components/EssayAnswerPanel";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
+import { setPageSeo } from "../components/RouteSeo";
 import StudyShareBar from "../components/StudyShareBar";
 import { useApp } from "../context/AppContext";
 import { COUNTRY_META } from "../data/countryCurricula";
@@ -78,6 +79,7 @@ function formatTimer(totalSec) {
 export default function MockExamsPage() {
   const { catalog, enrollments, addToCart, user, quizAttempts, submitQuizResult, requireAuthForDownload } = useApp();
   const navigate = useNavigate();
+  const { paperSlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const countryParam = searchParams.get("country") || "uganda";
   const selectedCountry = COUNTRY_META[countryParam] ? countryParam : "uganda";
@@ -136,10 +138,26 @@ export default function MockExamsPage() {
   const hasExamPass =
     Boolean(user?.isAdmin) || enrollments.includes("unmeb-mock-pass") || enrollments.length >= 1;
 
-  // Deep-link restoration for ?paper= and ?exam= once data loads
+  // Deep-link restoration for /mock-exams/:paperSlug, ?paper=, and ?exam= once data loads
+  const targetPaperParam = paperSlug || searchParams.get("paper") || "";
+  const routePaper = useMemo(
+    () => (paperSlug && essayData?.papers ? essayData.papers.find((p) => p.id === paperSlug) || null : null),
+    [paperSlug, essayData]
+  );
+
+  useEffect(() => {
+    if (!routePaper) return;
+    setPageSeo({
+      title: `${routePaper.title} | UNMEB & UHPAB Past Paper | Nursing Uganda`,
+      description: `${routePaper.programmeLabel} · ${routePaper.duration} min · ${routePaper.totalMarks} marks. ${routePaper.desc}`,
+      canonicalPath: `/mock-exams/${routePaper.id}`,
+      type: "article"
+    });
+  }, [routePaper]);
+
   useEffect(() => {
     if (!data && !essayData) return;
-    const pId = searchParams.get("paper");
+    const pId = targetPaperParam;
     const eId = searchParams.get("exam");
     if (pId && essayData?.papers && activeEssayPaper?.id !== pId) {
       const found = essayData.papers.find((p) => p.id === pId);
@@ -311,7 +329,7 @@ export default function MockExamsPage() {
     setMissedOnlyPaper(false);
     setSecondsLeft((paper.duration || 120) * 60);
     setTimerRunning(true);
-    setSearchParams({ paper: paper.id });
+    navigate(`/mock-exams/${paper.id}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -470,7 +488,42 @@ export default function MockExamsPage() {
 
       <section className="nu-section">
         <div className="nu-container">
-          {!hasExamPass && !activeExam && !resolvedActivePaper && (
+          {routePaper && !resolvedActivePaper && (
+            <div
+              style={{
+                border: "2px solid #1E3A5F",
+                background: "#F0F5FA",
+                borderRadius: 12,
+                padding: 22,
+                marginBottom: 22,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 16
+              }}
+            >
+              <div style={{ maxWidth: 680 }}>
+                <span className="nu-badge nu-badge-highyield" style={{ marginBottom: 8 }}>
+                  {routePaper.paperCode} · {routePaper.seriesTag} · {routePaper.totalMarks} Marks
+                </span>
+                <h2 style={{ margin: "0 0 6px", color: NAVY_TEXT }}>{routePaper.title}</h2>
+                <p style={{ margin: "0 0 8px", fontSize: "0.9rem", color: "#334155" }}>{routePaper.desc}</p>
+                <small style={{ color: "#475569", fontWeight: 600 }}>
+                  {routePaper.programmeLabel} · {routePaper.duration} minutes · Section A MCQs &amp; Sections B/C Essays
+                </small>
+              </div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <button type="button" className="nu-btn nu-btn-primary" onClick={() => startEssayPaper(routePaper)}>
+                  <Lock size={15} /> Unlock All {rawPapers.length} Papers · $4.99
+                </button>
+                <button type="button" className="nu-btn nu-btn-outline" onClick={() => navigate("/mock-exams")}>
+                  Browse All Papers
+                </button>
+              </div>
+            </div>
+          )}
+          {!hasExamPass && !activeExam && !resolvedActivePaper && !routePaper && (
             <div className="nu-allaccess-banner" style={{ marginBottom: 20 }}>
               <div className="nu-allaccess-copy">
                 <span className="nu-allaccess-eyebrow">PAST PAPER PASS OR FULL SITE ACCESS</span>
@@ -865,12 +918,12 @@ export default function MockExamsPage() {
                   <button type="button" className="nu-btn nu-btn-outline" onClick={() => toggleAllRubrics(false)}>
                     <EyeOff size={14} /> Hide Answers
                   </button>
-                  <button type="button" className="nu-btn nu-btn-outline" onClick={() => { setActiveEssayPaper(null); setTimerRunning(false); setSearchParams({}); }}>
+                  <button type="button" className="nu-btn nu-btn-outline" onClick={() => { setActiveEssayPaper(null); setTimerRunning(false); navigate("/mock-exams"); }}>
                     Back to {rawPapers.length} Papers
                   </button>
                   <StudyShareBar
                     compact
-                    path="/mock-exams"
+                    path={`/mock-exams/${resolvedActivePaper.id}`}
                     label="Share Paper"
                     shareText={`Revise ${resolvedActivePaper.title} (${resolvedActivePaper.paperCode}) with marking guide PDF on Nursing Uganda:`}
                   />

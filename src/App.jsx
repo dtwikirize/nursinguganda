@@ -226,10 +226,12 @@ export default function App() {
           <Route path="/ebooks/:slug" element={<EbookReaderPage />} />
 
           <Route path="/mock-exams" element={<MockExamsPage />} />
+          <Route path="/mock-exams/:paperSlug" element={<MockExamsPage />} />
           <Route path="/quizzes" element={<FreeQuizzesPage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/medical-images" element={<MedicalImagesPage />} />
           <Route path="/instruments" element={<InstrumentsPage />} />
+          <Route path="/instruments/:instrumentSlug" element={<InstrumentsPage />} />
           <Route path="/clinical-tools" element={<ClinicalToolsPage />} />
           <Route path="/templates" element={<ClinicalToolsPage initialTabOverride="templates" />} />
           <Route path="/global-nursing" element={<GlobalNursingPage />} />

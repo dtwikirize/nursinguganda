@@ -31,6 +31,8 @@ const catalogData = readJsonSafe(path.join(DATA_DIR, "catalog.json"), { courses:
 const ebooksData = readJsonSafe(path.join(DATA_DIR, "ebooks.json"), { ebooks: [] });
 const globalNursingData = readJsonSafe(path.join(DATA_DIR, "global-nursing.json"), { countries: [] });
 const lessonsIndexData = readJsonSafe(path.join(DATA_DIR, "canonical-lessons-index.json"), []);
+const papersData = readJsonSafe(path.join(DATA_DIR, "unmeb-essay-papers.json"), { papers: [] });
+const instrumentsData = readJsonSafe(path.join(DATA_DIR, "medical-instruments.json"), { categories: [] });
 
 // Advertised counts are derived from the data, never hand-maintained. A stale
 // hardcoded "83" previously shipped in the /courses <title> and <h1>.
@@ -48,6 +50,15 @@ const topicsBySlug = new Map(
     .filter((t) => t?.slug)
     .map((t) => [String(t.slug).toLowerCase(), t])
 );
+const papersBySlug = new Map(
+  (papersData?.papers || []).filter((p) => p?.id).map((p) => [String(p.id).toLowerCase(), p])
+);
+const instrumentsBySlug = new Map(
+  (instrumentsData?.categories || [])
+    .flatMap((c) => c.items || [])
+    .filter((it) => it?.slug)
+    .map((it) => [String(it.slug).toLowerCase(), it])
+);
 
 const validCourseSlugs = new Set([
   ...(catalogData?.courses || []).map((c) => String(c.slug || "").toLowerCase()),
@@ -56,6 +67,8 @@ const validCourseSlugs = new Set([
 const validEbookSlugs = new Set(ebooksBySlug.keys());
 const validCountrySlugs = new Set((globalNursingData?.countries || []).map((c) => String(c.slug || "").toLowerCase()).filter(Boolean));
 const validTopicSlugs = new Set(topicsBySlug.keys());
+const validPaperSlugs = new Set(papersBySlug.keys());
+const validInstrumentSlugs = new Set(instrumentsBySlug.keys());
 
 // Normalize AdSense Publisher ID from Hostinger env (defaults to Nursing Uganda's pub-9406306860085868)
 const RAW_ADSENSE_ID = String(process.env.ADSENSE_CLIENT_ID || process.env.ADSENSE_PUB_ID || "ca-pub-9406306860085868").trim();
@@ -343,6 +356,14 @@ function isValidDynamicRoute(reqPath) {
   if (topicMatch && validTopicSlugs.size > 0) {
     return validTopicSlugs.has(topicMatch[1].toLowerCase());
   }
+  const paperMatch = clean.match(/^\/mock-exams\/([^/]+)$/i);
+  if (paperMatch && validPaperSlugs.size > 0) {
+    return validPaperSlugs.has(paperMatch[1].toLowerCase());
+  }
+  const instMatch = clean.match(/^\/instruments\/([^/]+)$/i);
+  if (instMatch && validInstrumentSlugs.size > 0) {
+    return validInstrumentSlugs.has(instMatch[1].toLowerCase());
+  }
   return true;
 }
 
@@ -546,6 +567,34 @@ function resolveDynamicRouteMeta(clean) {
         title: `${b.title} (Free PDF & Study Guide) | Nursing Uganda`,
         description: String(b.subtitle || b.title).slice(0, 260),
         h1: b.title,
+        image: img
+      };
+    }
+  }
+
+  const paperMatch = clean.match(/^\/mock-exams\/([^/]+)$/i);
+  if (paperMatch) {
+    const p = papersBySlug.get(paperMatch[1].toLowerCase());
+    if (p) {
+      return {
+        title: `${p.title} | UNMEB & UHPAB Past Paper PDF | Nursing Uganda`,
+        description: `${p.programmeLabel || "Nursing & Midwifery"} · ${p.duration || 120} min · ${p.totalMarks || 50} marks. ${p.desc || ""}`.slice(0, 260),
+        h1: p.title
+      };
+    }
+  }
+
+  const instMatch = clean.match(/^\/instruments\/([^/]+)$/i);
+  if (instMatch) {
+    const it = instrumentsBySlug.get(instMatch[1].toLowerCase());
+    if (it) {
+      const img = it.image
+        ? (/^https?:\/\//i.test(it.image) ? it.image : `https://nursinguganda.com/${it.image.replace(/^\//, "")}`)
+        : null;
+      return {
+        title: `${it.name} — Clinical Use, Sterilization & OSCE Guide | Nursing Uganda`,
+        description: `${it.use || ""} Sterilization: ${it.sterilization || "WHO/UNMC IPC standards"}.`.slice(0, 260),
+        h1: it.name,
         image: img
       };
     }

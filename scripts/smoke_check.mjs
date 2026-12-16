@@ -72,6 +72,8 @@ assert.ok(Array.isArray(globalJson?.countries) && globalJson.countries.length >=
 const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 assert.ok(sitemapXml.includes("https://nursinguganda.com/nclex-rn</loc>"), "Missing /nclex-rn in sitemap.xml");
 assert.ok(sitemapXml.includes("https://nursinguganda.com/topics/"), "Missing /topics/ URLs in sitemap.xml");
+assert.ok(sitemapXml.includes("https://nursinguganda.com/mock-exams/"), "Missing /mock-exams/ URLs in sitemap.xml");
+assert.ok(sitemapXml.includes("https://nursinguganda.com/instruments/"), "Missing /instruments/ URLs in sitemap.xml");
 
 const sitemapImagesXml = fs.readFileSync(path.join(ROOT, "sitemap-images.xml"), "utf8");
 assert.ok(sitemapImagesXml.includes("<image:loc>"), "Missing <image:loc> tags in sitemap-images.xml");
@@ -79,6 +81,8 @@ assert.ok(fs.existsSync(path.join(ROOT, "seo", "nclex-rn", "index.html")), "Miss
 assert.ok(fs.existsSync(path.join(ROOT, "seo", "privacy-policy", "index.html")), "Missing pre-rendered seo/privacy-policy/index.html");
 assert.ok(fs.existsSync(path.join(ROOT, "seo", "contact", "index.html")), "Missing pre-rendered seo/contact/index.html");
 assert.ok(fs.existsSync(path.join(ROOT, "seo", "topics", "pelvic-inflammatory-diseases-pid", "index.html")), "Missing pre-rendered topic SEO page");
+assert.ok(fs.existsSync(path.join(ROOT, "seo", "mock-exams", "uhpab-anatomy-i-2025-may", "index.html")), "Missing pre-rendered past paper SEO page");
+assert.ok(fs.existsSync(path.join(ROOT, "seo", "instruments", "aed-defibrillator-pads", "index.html")), "Missing pre-rendered instrument SEO page");
 
 const robotsTxt = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
 assert.ok(robotsTxt.includes("sitemap-images.xml"), "Missing sitemap-images.xml in robots.txt");
