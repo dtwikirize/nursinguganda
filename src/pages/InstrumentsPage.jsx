@@ -11,6 +11,7 @@ import {
   X
 } from "lucide-react";
 import AdSlot from "../components/AdSlot";
+import FlashcardDrill from "../components/FlashcardDrill";
 import MedicalImageFrame from "../components/MedicalImageFrame";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
@@ -64,6 +65,7 @@ export default function InstrumentsPage() {
   const [q, setQ] = useState(initialQParam);
   const [cat, setCat] = useState("All");
   const [selected, setSelected] = useState(null);
+  const [flashcardMode, setFlashcardMode] = useState(false);
   const detailRef = useRef(null);
 
   useEffect(() => {
@@ -191,8 +193,17 @@ export default function InstrumentsPage() {
               />
             </div>
 
-            <div style={{ fontSize: "0.88rem", color: "var(--nu-ink-muted)", fontWeight: 600 }}>
-              Showing <strong>{filtered.length}</strong> of {data.count} clinical instruments
+            <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className={`nu-btn ${flashcardMode ? "nu-btn-primary" : "nu-btn-outline"}`}
+                style={{ height: 40, padding: "0 14px", fontSize: "0.84rem" }}
+                onClick={() => setFlashcardMode((v) => !v)}
+              >
+                <Sparkles size={15} /> {flashcardMode ? "Close OSCE Flashcards" : "OSCE Flashcards (10 Cards)"}
+              </button>
+              <div style={{ fontSize: "0.88rem", color: "var(--nu-ink-muted)", fontWeight: 600 }}>
+                Showing <strong>{filtered.length}</strong> of {data.count} clinical instruments
               {(q || cat !== "All") && (
                 <button
                   type="button"
@@ -213,8 +224,19 @@ export default function InstrumentsPage() {
                   Reset filters
                 </button>
               )}
+              </div>
             </div>
           </div>
+
+          {flashcardMode && (
+            <FlashcardDrill
+              items={filtered.length >= 4 ? filtered : allItems}
+              mode="instruments"
+              title="OSCE Instrument Identification Drill (10 Cards)"
+              sharePath="/instruments"
+              onClose={() => setFlashcardMode(false)}
+            />
+          )}
 
           {/* Interactive Category Pill Filter Buttons (No Dropdown) */}
           <div className="nu-inst-filter-bar" role="group" aria-label="Filter instruments by clinical category">

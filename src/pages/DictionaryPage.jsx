@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, Lightbulb, Search, ShieldCheck, Stethoscope, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Lightbulb, Search, ShieldCheck, Sparkles, Stethoscope, X } from "lucide-react";
 import AdSlot from "../components/AdSlot";
+import FlashcardDrill from "../components/FlashcardDrill";
 import NursingLoader from "../components/NursingLoader";
 import ReferencesBox from "../components/ReferencesBox";
 import { setPageSeo } from "../components/RouteSeo";
@@ -21,6 +22,7 @@ export default function DictionaryPage() {
   const [cat, setCat] = useState("All");
   const [letter, setLetter] = useState("ALL");
   const [tab, setTab] = useState(initialTab);
+  const [flashcardMode, setFlashcardMode] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(48);
 
   useEffect(() => {
@@ -257,7 +259,25 @@ export default function DictionaryPage() {
             >
               Ward Abbreviations ({data.abbreviations.length})
             </button>
+            <button
+              type="button"
+              className={`nu-btn ${flashcardMode ? "nu-btn-primary" : "nu-btn-outline"}`}
+              style={{ marginLeft: "auto", height: 38, padding: "0 14px", fontSize: "0.84rem" }}
+              onClick={() => setFlashcardMode((v) => !v)}
+            >
+              <Sparkles size={15} /> {flashcardMode ? "Close Flashcards" : "Flashcard Drill (10 Terms)"}
+            </button>
           </div>
+
+          {flashcardMode && (
+            <FlashcardDrill
+              items={filteredTerms.length >= 4 ? filteredTerms : data.terms}
+              mode="dictionary"
+              title="Medical Dictionary Flashcard Drill (10 Terms)"
+              sharePath="/dictionary"
+              onClose={() => setFlashcardMode(false)}
+            />
+          )}
 
           {/* Search Bar + Counter */}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>

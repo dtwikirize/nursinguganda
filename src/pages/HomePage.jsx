@@ -169,26 +169,26 @@ export default function HomePage() {
         />
         <div className="nu-hero-card nu-hero-card--xmas">
           <div className="nu-xmas-hero-ribbon">
-            <HollySprigIcon size={17} />
-            <span>Season&apos;s Greetings · Festive Nursing Revision</span>
+            <HollySprigIcon size={16} />
+            <span>Season&apos;s Greetings</span>
           </div>
-          <h1>Clinical &amp; licensing mastery for nurses worldwide</h1>
+          <h1>Clinical mastery for nurses</h1>
           <p>
-            Structured Certificate, Diploma, BScN &amp; NCLEX-RN courses, 87 free referenced textbooks, and timed licensing exams aligned with WHO, Uganda MoH 2023, Saunders &amp; NCSBN standards.
+            85 courses, 87 free eBooks &amp; 109 past papers — WHO &amp; NCSBN aligned.
           </p>
           <div className="nu-hero-actions">
-            <Link to="/courses" className="nu-btn nu-btn-primary nu-btn-lg">
+            <Link to="/courses" className="nu-btn nu-btn-primary">
               Explore {courses.length || 85} Courses
             </Link>
-            <Link to="/nclex-rn" className="nu-btn nu-btn-outline nu-btn-lg">
-              NCLEX-RN Academy ($99)
+            <Link to="/nclex-rn" className="nu-btn nu-btn-outline">
+              NCLEX-RN ($99)
             </Link>
             <button
               type="button"
               onClick={() => setTourOpen(true)}
-              className="nu-btn nu-btn-outline nu-btn-lg"
+              className="nu-btn nu-btn-outline"
             >
-              <PlayCircle size={17} /> Watch Tour
+              <PlayCircle size={16} /> Watch Tour
             </button>
           </div>
         </div>
